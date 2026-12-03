@@ -61,14 +61,14 @@
       "obligatorio": false
     },
     {
-      "id": "tcu-widget",
-      "papel": "El widget de términos comprensibles de TECOUS (TCU): el producto con el que la propuesta de recorridos quiere convivir.",
+      "id": "tecous",
+      "papel": "La capa legal de hoy: TECOUS y su widget de términos comprensibles (TCU). ñ la trata como un externo del tipo «capa legal»; los recorridos no dependen de ella.",
       "remoto": "https://tecous.es/developers",
       "licencia": "Propietaria. Sus términos prohíben copiar, descompilar e ingeniería inversa",
       "leido_en": "documentación pública, 2026-12-03",
       "como_se_usa": "Leído, no incluido: solo su interfaz pública documentada (la cola window.Tecous y sus eventos). El puente se prueba contra un simulador propio; nunca contra el widget real.",
       "donde": [
-        "anfitriones/tcu/"
+        "anfitriones/tecous/"
       ],
       "obligatorio": false
     }

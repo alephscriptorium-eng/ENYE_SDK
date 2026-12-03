@@ -148,8 +148,25 @@ export function construir(id, destino) {
   mkdirSync(dirname(salida), { recursive: true });
   writeFileSync(salida, html);
   if (d.miniatura) copyFileSync(join(dir, 'thumbnail.svg'), join(dirname(salida), 'thumbnail.svg'));
-  for (const copia of d.copias || []) { const f = join(RAIZ, copia(id)); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); }
+  for (const copia of d.copias || []) {
+    const f = join(RAIZ, copia(id)); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html);
+    // El catálogo del portal enseña la miniatura de cada juego.
+    if (existsSync(join(dir, 'thumbnail.svg'))) copyFileSync(join(dir, 'thumbnail.svg'), f.replace(/\.html$/, '.svg'));
+  }
   return { salida, relativa, bytes: Buffer.byteLength(html), rondas: tipoDe(contenido) === 'recorridos' ? contenido.recorridos.reduce((n, r) => n + r.pasos.length, 0) : contenido.niveles.reduce((n, l) => n + l.rondas.length, 0), tipo: tipoDe(contenido) };
+}
+
+// Los juegos de sueltos/ no son packs: páginas autónomas que se copian tal cual, con su miniatura,
+// a dist/ y al portal. Ver sueltos/LEEME.md.
+export function copiarSueltos() {
+  const dir = join(RAIZ, 'sueltos');
+  if (!existsSync(dir)) return [];
+  const ficheros = readdirSync(dir).filter((f) => /\.(html|svg)$/.test(f)).sort();
+  for (const destino of ['dist', join('docs', 'jugar')]) {
+    mkdirSync(join(RAIZ, destino), { recursive: true });
+    for (const f of ficheros) copyFileSync(join(dir, f), join(RAIZ, destino, f));
+  }
+  return ficheros.filter((f) => f.endsWith('.html'));
 }
 
 const esPrincipal = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -160,4 +177,5 @@ if (esPrincipal) {
       console.log(`${destino.padEnd(7)} ${r.relativa} · ${r.rondas} ${r.tipo === 'recorridos' ? 'pasos' : 'rondas'} · ${r.bytes} bytes`);
     }
   }
+  for (const f of copiarSueltos()) console.log(`suelto  dist/${f} · copiado de sueltos/ (no es un pack)`);
 }

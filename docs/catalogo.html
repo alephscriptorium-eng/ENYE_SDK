@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo · Ñ_SDK</title>
+<meta name="description" content="Los juegos de Ñ_SDK, con su ficha: qué es cada uno, de qué tipo, cómo se maneja y en qué estado está.">
+<link rel="stylesheet" href="puesta-en-marcha/fanzine.css">
+<link rel="stylesheet" href="puesta-en-marcha/esquemas.css">
+<link rel="stylesheet" href="tema.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header class="header">
+  <button type="button" class="tema" id="tema" hidden>◑ oscuro</button>
+  <span class="stamp"><span aria-hidden="true">● </span>3 juegos</span>
+  <h1>Catálogo</h1>
+  <p class="sub">Ñ_SDK · lo que se puede jugar hoy</p>
+  <p class="sub2">dos packs y un suelto</p>
+  <span class="issue"><a href="index.html" style="color:inherit">← portada</a></span>
+</header>
+
+<main>
+<p class="lead">Cada juego es contenido sobre el mismo kit. Los dos primeros son packs: una carpeta de datos que se construye para cada sitio. El tercero es una página suelta, guardada tal cual.</p>
+<div class="washi"></div>
+
+<section class="cutout tilt-l" id="compila">
+  <span class="tape tape-tl"></span><span class="tape tape-br"></span>
+  <div class="pieza">
+    <div>
+      <img src="jugar/compila.svg" alt="" width="320" height="180">
+      <a class="jugar" href="jugar/compila.html">Jugar →</a>
+    </div>
+    <div>
+      <span class="etq">Juego de preguntas</span>
+      <h2>¿Compila?</h2>
+      <p class="txt">42 afirma algo y tú decides si se sostiene. Dos niveles: validar demostraciones con Lean y el euro digital.</p>
+      <table class="tbl"><tbody><tr><th scope="row">Tipo</th><td>Juego de preguntas: una respuesta se sostiene, fallar cuesta puntos</td></tr><tr><th scope="row">Tamaño</th><td>2 niveles, 12 rondas</td></tr><tr><th scope="row">Se maneja con</th><td>Teclado y ratón · agitar la mano · dedos · voz</td></tr><tr><th scope="row">Quién responde</th><td>42 de guion; con Ollama en tu equipo, un modelo local</td></tr><tr><th scope="row">Dónde corre</th><td>Doble clic, web, o una red P2P (p. ej. Oasis)</td></tr><tr><th scope="row">Está hecho de</th><td><a href="https://github.com/alephscriptorium-eng/ENYE_SDK/tree/main/packs/compila">packs/compila</a>: datos, sin código</td></tr><tr><th scope="row">Estado</th><td>El de referencia. Gestos y voz, sin probar con personas</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="cutout tilt-r" id="letra">
+  <span class="tape tape-tr"></span><span class="tape tape-bl"></span>
+  <div class="pieza">
+    <div>
+      <img src="jugar/letra.svg" alt="" width="320" height="180">
+      <a class="jugar" href="jugar/letra.html">Jugar →</a>
+    </div>
+    <div>
+      <span class="etq">Recorridos con elenco</span>
+      <h2>Letra clara</h2>
+      <p class="txt">No es un examen: llegas con una necesidad y ocho agentes te acompañan por el texto legal. Cuatro perfiles, tres capas y un cuaderno.</p>
+      <table class="tbl"><tbody><tr><th scope="row">Tipo</th><td>Recorridos guionizados: sin aciertos ni puntos, eliges el camino</td></tr><tr><th scope="row">Tamaño</th><td>4 perfiles (ecommerce, SaaS, administración pública, entidades), 25 pasos</td></tr><tr><th scope="row">Elenco</th><td>42, Letra, Clara, Icono, Norma, Ada, Kit y Medida: ocho agentes con guion</td></tr><tr><th scope="row">Se maneja con</th><td>Teclado y ratón; gestos y voz, sin probar aquí</td></tr><tr><th scope="row">Convive con</th><td>Una capa legal (p. ej. TECOUS), por su interfaz pública. Sin ella funciona igual</td></tr><tr><th scope="row">Está hecho de</th><td><a href="https://github.com/alephscriptorium-eng/ENYE_SDK/tree/main/packs/letra">packs/letra</a> y el tipo de pack «recorridos»</td></tr><tr><th scope="row">Estado</th><td>Maqueta. El contenido legal no lo ha revisado ningún jurista</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="cutout tilt-l" id="laligagate">
+  <span class="tape tape-tl"></span><span class="tape tape-br"></span>
+  <div class="pieza">
+    <div>
+      <img src="jugar/laligagate.svg" alt="" width="320" height="180">
+      <a class="jugar" href="jugar/laligagate.html">Jugar →</a>
+    </div>
+    <div>
+      <span class="etq">Nivel 3 · suelto</span>
+      <h2>¿Compila? #LaLigaGate</h2>
+      <p class="txt">El Constitucional inadmite el amparo de RootedCON por los bloqueos de IP. Seis afirmaciones de 42 y un «elige tu aventura» con pronóstico.</p>
+      <table class="tbl"><tbody><tr><th scope="row">Tipo</th><td>Preguntas y, después, «elige tu aventura» con probabilidades</td></tr><tr><th scope="row">Tamaño</th><td>6 rondas, 3 cruces y 5 finales. Corte: 3 dic 2026</td></tr><tr><th scope="row">Se maneja con</th><td>Teclado y ratón</td></tr><tr><th scope="row">Quién responde</th><td>42 de guion. El pronóstico es una opinión, y lo dice</td></tr><tr><th scope="row">Está hecho de</th><td><a href="https://github.com/alephscriptorium-eng/ENYE_SDK/tree/main/sueltos">sueltos/laligagate.html</a>: una página autónoma, todavía no es un pack</td></tr><tr><th scope="row">Estado</th><td>Rescatado tal cual de un artefacto. No es asesoramiento jurídico</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<p class="callout">¿El tuyo? Una carpeta en packs/</p>
+<p class="txt">Cómo se hace un juego nuevo: <a href="https://github.com/alephscriptorium-eng/ENYE_SDK#hacer-tu-propio-juego">README</a>. Qué exige cada tipo de pack: <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/nucleo/contenido.mjs">nucleo/contenido.mjs</a>.</p>
+</main>
+
+<p class="footer">Ñ_SDK · GPL-3.0-or-later + Animus Iocandi · <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/LICENSE.md" style="color:inherit">licencia</a> · piel fanzine de la familia</p>
+</body>
+</html>

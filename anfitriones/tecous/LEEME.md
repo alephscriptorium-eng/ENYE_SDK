@@ -1,10 +1,14 @@
-# TCU · el widget de TECOUS, visto desde ñ
+# Capa legal · p. ej. TECOUS (su widget TCU), vista desde ñ
 
-A qué se tiene que atener una propuesta de ñ para convivir con el producto de TECOUS. Todo sale de su
+Para ñ, el tipo es **capa legal**: un producto que pone sobre un texto legal una capa de iconos, un
+resumen en lenguaje claro y el original, y registra la aceptación. **TECOUS** es la capa legal que hay
+hoy, el ejemplo; el kit y los packs no la nombran. Todo lo que es solo suyo vive en esta carpeta, que
+se puede borrar sin romper nada más. Otra capa legal entraría igual: su carpeta en `anfitriones/`.
+
+A qué se tiene que atener un recorrido de ñ para convivir con el producto de TECOUS. Todo sale de su
 **documentación pública**, <https://tecous.es/developers>, leída el 3 de diciembre de 2026. No se ha
 mirado el código del widget: sus términos (`/terms`, v2.0.0) prohíben copiar, descompilar e ingeniería
-inversa, y aquí no hace falta. Una copia de la web para consulta está fuera del repo, en
-`../tecous_code/` (con sus notas de precios y contratación).
+inversa, y aquí no hace falta.
 
 ## La interfaz que publican
 
@@ -58,7 +62,7 @@ registra.»
 
 | Lo suyo | Lo nuestro | Dónde |
 |---|---|---|
-| Tres capas: icono, resumen, original | `capas` en un paso de un recorrido | `packs/tecous/` |
+| Tres capas: icono, resumen, original | `capas` en un paso de un recorrido | cualquier pack de recorridos (p. ej. `packs/letra/`) |
 | `ready` → `snapshotId` | El guion queda atado a una versión del documento | `puente.mjs` |
 | `document_changed` | Avisar de que el guion puede estar viejo | `puente.mjs` |
 | `panel_opened: terms` / `tutorial` | Ofrecer el recorrido con el elenco | `sugerenciaPara` |

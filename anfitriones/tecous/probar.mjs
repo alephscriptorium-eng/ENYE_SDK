@@ -54,4 +54,4 @@ export default async function probarTcu() {
   });
 }
 
-if (process.argv[1] && process.argv[1].endsWith('anfitriones/tcu/probar.mjs')) { await probarTcu(); console.log(`\n${cuenta.bien} pruebas bien, ${cuenta.mal.length} mal.`); process.exit(cuenta.mal.length ? 1 : 0); }
+if (process.argv[1] && process.argv[1].endsWith('anfitriones/tecous/probar.mjs')) { await probarTcu(); console.log(`\n${cuenta.bien} pruebas bien, ${cuenta.mal.length} mal.`); process.exit(cuenta.mal.length ? 1 : 0); }

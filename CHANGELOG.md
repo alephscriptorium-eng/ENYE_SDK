@@ -1,5 +1,18 @@
 # Changelog — Ñ_SDK
 
+## 0.2.0 — 2026-12-03
+
+Tres juegos y un catálogo.
+
+- Tipo de pack nuevo, «recorridos»: un elenco de agentes con guion y pasos que se ramifican, sin
+  aciertos ni puntos (`nucleo/recorrido.mjs`, `nucleo/escenario.mjs`).
+- Pack «Letra clara» (`packs/letra/`): cuatro recorridos por el texto legal, con tres capas (icono,
+  resumen, original) y un cuaderno de términos.
+- Externo nuevo del tipo «capa legal» (p. ej. TECOUS), en `anfitriones/tecous/`: puente con su
+  interfaz pública y simulador. Sin probar con el producto real.
+- `sueltos/`: juegos que aún no son packs. Entra «¿Compila? #LaLigaGate».
+- Portal: una ficha por juego en la portada, catálogo y selector de claro y oscuro.
+
 ## 0.1.0 — 2026-12-03
 
 Arranque del mundo Ñ.

@@ -133,11 +133,11 @@ const MINI_R = {
   ],
 };
 const copia = (o) => JSON.parse(JSON.stringify(o));
-await prueba('el pack de recorridos mínimo pasa la revisión, y el de TECOUS también', () => {
+await prueba('el pack de recorridos mínimo pasa la revisión, y «Letra clara» también', () => {
   igual(revisar(MINI_R).join(' | '), '');
-  const tecous = leerPack('tecous').contenido;
-  igual(tecous.recorridos.length, 4, 'cuatro perfiles');
-  igual(tecous.recorridos.map((r) => r.perfil).join(' | '), 'Ecommerce | SaaS y plataformas | Administración pública | Entidades y fundaciones');
+  const letra = leerPack('letra').contenido;
+  igual(letra.recorridos.length, 4, 'cuatro perfiles');
+  igual(letra.recorridos.map((r) => r.perfil).join(' | '), 'Ecommerce | SaaS y plataformas | Administración pública | Entidades y fundaciones');
 });
 await prueba('la revisión caza un recorrido roto: opción a ninguna parte, paso suelto, callejón sin fin y alguien fuera del elenco', () => {
   const roto = (f) => { const c = copia(MINI_R); f(c.recorridos[0]); return revisar(c).join(' | '); };
@@ -628,13 +628,21 @@ await prueba('todo lo ajeno está declarado en externos.json, y lo declarado exi
 await prueba('el portal (docs/, lo que sirve GitHub Pages): la portada no carga nada de fuera, sus enlaces existen y el juego es el construido', () => {
   const PORTAL = join(RAIZ, 'docs');
   const portada = readFileSync(join(PORTAL, 'index.html'), 'utf8');
-  cierto(!/<script\b/i.test(portada), 'la portada no lleva scripts');
+  cierto(!/<script\b/i.test(portada.replace('<script src="tema.js"></script>', '')), 'la portada no lleva más guion que el selector de tema');
   cierto(!/<(link|img|script)\b[^>]+(href|src)=["']https?:/i.test(portada), 'carga algo de fuera');
   const locales = [...portada.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]).filter((u) => !/^https?:/.test(u));
   cierto(locales.length >= 4, 'pocos enlaces locales');
   for (const u of locales) cierto(existsSync(join(PORTAL, u)), `la portada enlaza a «${u}», que no está en docs/`);
   cierto(existsSync(join(PORTAL, '.nojekyll')), 'falta docs/.nojekyll: sin él, Pages pasa el portal por Jekyll');
   for (const id of listaPacks()) igual(readFileSync(join(PORTAL, 'jugar', `${id}.html`), 'utf8'), leePagina(id, 'suelto'), `docs/jugar/${id}.html no es lo construido: ejecuta node construir.mjs`);
+  const catalogo = readFileSync(join(PORTAL, 'catalogo.html'), 'utf8');
+  for (const u of [...catalogo.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]).filter((x) => !/^https?:/.test(x))) cierto(existsSync(join(PORTAL, u)), `el catálogo enlaza a «${u}», que no está en docs/`);
+  for (const id of listaPacks()) cierto(portada.includes(`jugar/${id}.html`) && catalogo.includes(`jugar/${id}.html`), `el pack «${id}» no tiene ficha en la portada y en el catálogo`);
+  const SUELTOS = join(RAIZ, 'sueltos');
+  for (const f of existsSync(SUELTOS) ? readdirSync(SUELTOS).filter((x) => x.endsWith('.html')) : []) {
+    for (const donde of ['dist', join('docs', 'jugar')]) igual(readFileSync(join(RAIZ, donde, f), 'utf8'), readFileSync(join(SUELTOS, f), 'utf8'), `${donde}/${f} no es el de sueltos/: ejecuta node construir.mjs`);
+    cierto(catalogo.includes(`jugar/${f}`), `el suelto «${f}» no tiene ficha en el catálogo`);
+  }
 });
 // La prueba de verdad: una copia del repo sin las carpetas ajenas construye y pasa esto mismo.
 // En la copia no se repite (ya no hay nada que quitar).
@@ -650,7 +658,7 @@ if (!process.env.SIN_AJENOS) {
       const corre = (...args) => spawnSync(process.execPath, args, { cwd: copia, encoding: 'utf8', env: { ...process.env, SIN_AJENOS: '1' } });
       const c = corre('construir.mjs');
       igual(c.status, 0, `construir.mjs falla sin lo ajeno: ${c.stderr.slice(-400)}`);
-      igual(c.stdout.trim().split('\n').length, listaPacks().length, 'debía salir solo el destino suelto');
+      igual(c.stdout.trim().split('\n').filter((l) => !l.includes('copiado de sueltos/')).length, listaPacks().length, 'debía salir solo el destino suelto');
       const p = corre('probar.mjs');
       igual(p.status, 0, `probar.mjs falla sin lo ajeno: ${(p.stdout + p.stderr).split('\n').filter((l) => /FALLA|Error|mal\./.test(l)).join(' | ').slice(0, 600)}`);
       cierto(/\d+ pruebas bien, 0 mal\./.test(p.stdout), p.stdout.slice(-200));

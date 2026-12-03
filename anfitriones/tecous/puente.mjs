@@ -1,4 +1,6 @@
-// puente.mjs — lo que une un recorrido de ñ con el widget TCU de TECOUS, por su interfaz pública.
+// puente.mjs — lo que une un recorrido de ñ con una capa legal: aquí, el widget TCU de TECOUS, por su
+// interfaz pública. Para ñ el tipo es «capa legal» (iconos, resumen y texto original sobre un texto
+// legal, con registro de aceptación); TECOUS es la que hay hoy, el ejemplo. El kit no sabe cuál es.
 //
 // Todo lo que hay aquí sale de la documentación pública de TECOUS (https://tecous.es/developers,
 // leída el 2026-12-03) y de nada más: no se ha mirado el código del widget. Está resumida en LEEME.md.

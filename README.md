@@ -18,6 +18,12 @@ uno sobre validar demostraciones con Lean y otro sobre el euro digital.
 **Portal → [alephscriptorium-eng.github.io/ENYE_SDK](https://alephscriptorium-eng.github.io/ENYE_SDK/)**:
 el juego para probarlo en el navegador y los esquemas de la puesta en marcha.
 
+Hay tres juegos (ver el [catálogo](https://alephscriptorium-eng.github.io/ENYE_SDK/catalogo.html)):
+«¿Compila?», de preguntas; **«Letra clara»**, de otro tipo de pack, los *recorridos*: eliges un perfil y
+un elenco de agentes con guion te acompaña por un texto legal, sin aciertos ni puntos; y
+«¿Compila? #LaLigaGate», una página suelta (`sueltos/`). Los recorridos pueden convivir con una
+**capa legal** (p. ej. TECOUS): lo suyo está aparte, en `anfitriones/tecous/`.
+
 Sin dependencias: ni `npm install`, ni empaquetador, ni CDN. Cómo está hecho y por qué:
 [`ARQUITECTURA.md`](ARQUITECTURA.md).
 

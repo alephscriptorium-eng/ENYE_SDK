@@ -1,0 +1,37 @@
+/* tema.css — claro y oscuro para el portal, sin tocar la piel fanzine.
+   La piel es tinta negra sobre papel blanco. El oscuro es su negativo exacto: se invierte la página
+   entera y se vuelve a invertir lo que ya trae sus colores (miniaturas, capturas).
+   Sin guion manda el sistema (prefers-color-scheme); con tema.js, el botón, y se recuerda. */
+html { background: #fff; }
+html[data-tema="oscuro"] { filter: invert(1) hue-rotate(180deg); }
+html[data-tema="oscuro"] img { filter: invert(1) hue-rotate(180deg); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-tema]) { filter: invert(1) hue-rotate(180deg); }
+  html:not([data-tema]) img { filter: invert(1) hue-rotate(180deg); }
+}
+
+/* El selector: un sello más, arriba a la izquierda de la cabecera. */
+.tema { position: absolute; top: 12px; left: 14px; font: inherit; font-size: 0.7rem; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; background: #fff; color: #000; border: 3px solid #000; padding: 4px 10px; cursor: pointer; transform: rotate(-6deg); }
+.tema:hover, .tema:focus-visible { background: #000; color: #fff; }
+.tema[hidden] { display: none; }
+
+/* Fichas de juego: recortes con su miniatura pegada. */
+.fichas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 24px; }
+.ficha { display: flex; flex-direction: column; text-decoration: none; color: #000; }
+.ficha img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid #000; margin-bottom: 10px; }
+.ficha .card-title { display: inline-block; align-self: flex-start; font-size: 1.15rem; font-weight: bold; padding: 0 6px; }
+.ficha:hover .card-title, .ficha:focus-visible .card-title { background: #000; color: #fff; }
+.ficha .datos { margin-top: auto; padding-top: 8px; font-size: 0.62rem; letter-spacing: 1px; text-transform: uppercase; border-top: 1px dashed #000; }
+.lead { font-size: 0.95rem; margin: 12px 0; max-width: 70ch; }
+main a { color: #000; text-underline-offset: 2px; }
+main a:hover { background: #000; color: #fff; }
+.mas { display: inline-block; font-weight: bold; margin: 4px 0 10px; }
+
+/* Catálogo: una ficha larga por juego. */
+.pieza { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 18px; align-items: start; }
+.pieza img { width: 100%; border: 2px solid #000; display: block; }
+.pieza h2 { font-size: 1.3rem; letter-spacing: 1px; }
+.pieza .jugar { display: inline-block; margin-top: 10px; font-weight: bold; border: 3px solid #000; padding: 6px 14px; text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase; }
+.pieza .tbl { min-width: 0; }
+@media (max-width: 640px) { .pieza { grid-template-columns: 1fr; } .tema { position: static; display: inline-block; margin-bottom: 10px; } }
+.puerta { display: block; text-decoration: none; color: #000; }
