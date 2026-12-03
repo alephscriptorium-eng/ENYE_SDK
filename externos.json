@@ -59,6 +59,18 @@
         "docs/puesta-en-marcha/fanzine.css"
       ],
       "obligatorio": false
+    },
+    {
+      "id": "tcu-widget",
+      "papel": "El widget de términos comprensibles de TECOUS (TCU): el producto con el que la propuesta de recorridos quiere convivir.",
+      "remoto": "https://tecous.es/developers",
+      "licencia": "Propietaria. Sus términos prohíben copiar, descompilar e ingeniería inversa",
+      "leido_en": "documentación pública, 2026-12-03",
+      "como_se_usa": "Leído, no incluido: solo su interfaz pública documentada (la cola window.Tecous y sus eventos). El puente se prueba contra un simulador propio; nunca contra el widget real.",
+      "donde": [
+        "anfitriones/tcu/"
+      ],
+      "obligatorio": false
     }
   ]
 }

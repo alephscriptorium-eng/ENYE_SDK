@@ -18,11 +18,14 @@ Clon de Ñ_SDK para una propuesta a TECOUS (tecous.es, Legal Design). Abierto el
 - **Pack `packs/tecous/` («Letra clara»)**: elenco de ocho agentes (42, Letra, Clara, Icono, Norma, Ada,
   Kit, Medida) y cuatro recorridos patrón, uno por perfil de TECOUS: Ecommerce, SaaS y plataformas,
   Administración pública, Entidades y fundaciones. 25 pasos. Cada intercambio dice qué agente responde.
-- **Comprobado**: `node probar.mjs` → 80 pruebas bien, 0 mal. Las URLs de las fuentes respondían ese día.
+- **Comprobado**: `node probar.mjs` → 88 pruebas bien, 0 mal. Las URLs de las fuentes respondían ese día.
 - **Sin comprobar**: la página `dist/tecous.html` no se ha abierto en un navegador (ni captura ni
   `pruebas/navegador.py`). El contenido legal lo escribió Claude de memoria y nadie con formación
   jurídica lo ha revisado. Gestos y voz sobre recorridos, sin probar. La página suelta pesa 99,9 KB:
   no cabe más texto sin aligerar algo.
+- **Acople con su widget** (`anfitriones/tcu/`): la interfaz pública documentada, resumida en su
+  `LEEME.md`; un puente sobre la cola `window.Tecous` y un simulador para probarlo. 88 pruebas bien.
+  Sin probar contra el widget real (hace falta su `pk_`) y sin montar en ninguna página.
 - **Aparte**, en `../tecous_code/`: lo público de TECOUS (widget minificado, web) y `NOTAS.md` con
   precios y proceso de compra. Sus términos prohíben copiar e ingeniería inversa: solo lectura.
 
