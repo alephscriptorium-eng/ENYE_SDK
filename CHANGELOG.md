@@ -1,0 +1,16 @@
+# Changelog — Ñ_SDK
+
+## 0.1.0 — 2026-12-03
+
+Arranque del mundo Ñ.
+
+- El juego «¿Compila?» sale del simulador de Oasis (`m_sdk/oasis-sim`) y se parte en núcleo,
+  entradas, voces de 42 y anfitriones. Un HTML autónomo por pack y destino, sin dependencias.
+- Entradas: teclado y ratón, agitar ante la cámara, dedos (MediaPipe) y voz. Las tres últimas
+  nacen apagadas, y están sin probar con personas.
+- Voces de 42: el guion dentro de la página y un modelo local por Ollama (`servir.mjs`, `/42`).
+- Oasis pasa a ser un anfitrión ajeno, entero en `anfitriones/oasis/`: el kit no depende de él.
+- Capa de ecosistema: `LICENSE.md` (puntero al composite), `externos.json`, `.npmrc` del registry
+  común y este fichero.
+
+Qué está comprobado y qué no: `ESTADO.md`.

@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+# puntuaciones de las pruebas del simulador
+estado/
+# clips de cámara para pruebas: son datos personales
+clips/
+__pycache__/
+# el modelo de gestos se trae con «node terceros/traer-modelo.mjs»: su licencia está sin mirar, no se sube
+terceros/mediapipe/gesture_recognizer.task
+terceros/mediapipe/MODELO.txt

@@ -1,0 +1,151 @@
+#!/usr/bin/env node
+// construir.mjs — de un pack a un HTML por anfitrión.
+//
+//   packs/<id>/contenido.json, intercambios.json     el juego, como datos
+//   nucleo/, entradas/, ia/, anfitriones/            el código, en módulos
+//   → dist/<id>.html                                 suelto: se abre con doble clic o se sirve tal cual
+//   → lo que diga cada anfitriones/<ajeno>/destino.mjs   una página más por cada producto de otro
+//
+// El kit solo conoce el destino suelto. Los demás se descubren: una carpeta en anfitriones/ con su
+// destino.mjs. Quitar la carpeta quita el destino, y aquí no hay que tocar nada.
+//
+// Cada salida es un solo fichero autónomo. Los módulos se pegan, en orden, dentro de un único
+// <script>, y por eso siguen tres normas: cada import ocupa una línea; lo que se exporta se declara
+// con «export function» o «export const»; y ningún nombre de primer nivel se repite entre módulos.
+// Sin dependencias.   Uso:  node construir.mjs
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { revisar } from './nucleo/contenido.mjs';
+
+const RAIZ = dirname(fileURLToPath(import.meta.url));
+
+// Lo que lleva toda página, en el orden en que se pega. Detrás van las entradas del destino, su
+// anfitrión y el arranque.
+export const COMUNES = [
+  'nucleo/dom.mjs', 'ia/guion.mjs', 'nucleo/motor.mjs', 'nucleo/intenciones.mjs',
+  'nucleo/pantallas.mjs', 'entradas/teclado.mjs',
+];
+const CON_CAMARA = new Set(['movimiento', 'manos']);
+
+// Cada destino lleva su anfitrión y las entradas que caben en él, además del teclado. Si su
+// anfitrión usa más voces de 42 que el guion, las nombra (`voces`, ficheros de ia/). Puede traer
+// también su marcado, pedir la miniatura del pack y retocar el contenido que enseña (`contenido`).
+async function destinosAjenos() {
+  const dir = join(RAIZ, 'anfitriones');
+  const ajenos = {};
+  for (const nombre of readdirSync(dir).sort()) {
+    const f = join(dir, nombre, 'destino.mjs');
+    if (existsSync(f)) ajenos[nombre] = (await import(pathToFileURL(f).href)).default;
+  }
+  return ajenos;
+}
+export const DESTINOS = {
+  suelto: { anfitrion: 'anfitriones/suelto.mjs', entradas: ['movimiento', 'manos', 'voz'], voces: ['local'], marcado: null, salida: (id) => join('dist', `${id}.html`) },
+  ...(await destinosAjenos()),
+};
+// El contenido tal como lo enseña un destino: el del pack, salvo que el anfitrión retoque algo.
+export const contenidoDe = (destino, contenido) => (DESTINOS[destino].contenido ? DESTINOS[destino].contenido(contenido) : contenido);
+
+export function modulosDe(destino) {
+  const d = DESTINOS[destino];
+  const camara = d.entradas.some((e) => CON_CAMARA.has(e)) ? ['entradas/camara.mjs'] : [];
+  const voces = (d.voces || []).map((v) => `ia/${v}.mjs`);
+  return [...COMUNES, ...camara, ...d.entradas.map((e) => `entradas/${e}.mjs`), ...voces, d.anfitrion, 'nucleo/arranque.mjs'];
+}
+const conectorDe = (entrada) => `conectar${entrada[0].toUpperCase()}${entrada.slice(1)}`;
+
+const leeTexto = (ruta) => readFileSync(join(RAIZ, ruta), 'utf8');
+
+// Pega módulos en un solo guion: quita los import y los export, y se niega si dos chocan en un nombre.
+// Las líneas que son solo comentario se quedan en el repo: la página lleva el código, no las explicaciones.
+export function empaquetar(rutas, leer = leeTexto) {
+  const vistos = new Map();
+  return rutas.map((ruta) => {
+    const codigo = leer(ruta).split('\n')
+      .filter((l) => !/^import\s[^;]*\sfrom\s+'[^']+';\s*$/.test(l) && !/^export\s+\{[^}]*\}\s+from\s+'[^']+';\s*$/.test(l))
+      .filter((l) => !/^\s*\/\//.test(l))
+      .join('\n')
+      .replace(/^export\s+(?=(?:async\s+)?function\b|const\b|let\b|class\b)/gm, '');
+    if (/^\s*(?:import|export)\b/m.test(codigo)) throw new Error(`${ruta}: queda un import o un export que no se sabe pegar`);
+    for (const m of codigo.matchAll(/^(?:async\s+)?(?:function\*?|const|let|class)\s+([A-Za-z_$][\w$]*)/gm)) {
+      if (vistos.has(m[1])) throw new Error(`«${m[1]}» está declarado en ${vistos.get(m[1])} y en ${ruta}`);
+      vistos.set(m[1], ruta);
+    }
+    return `// ── ${ruta}\n${codigo.replace(/\n{3,}/g, '\n\n').trim()}\n`;
+  }).join('\n');
+}
+
+const escapaHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// «<» va escapado para que ningún texto pueda cerrar la etiqueta <script> que lo contiene.
+export const comoDatos = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
+
+export function listaPacks() {
+  const dir = join(RAIZ, 'packs');
+  return readdirSync(dir).filter((id) => existsSync(join(dir, id, 'contenido.json'))).sort();
+}
+
+export function leerPack(id) {
+  const dir = join(RAIZ, 'packs', id);
+  const contenido = JSON.parse(readFileSync(join(dir, 'contenido.json'), 'utf8'));
+  const fallos = revisar(contenido);
+  if (fallos.length) throw new Error(`packs/${id}/contenido.json no pasa la revisión:\n  - ${fallos.join('\n  - ')}`);
+  if (contenido.id !== id) throw new Error(`packs/${id}: el contenido dice llamarse «${contenido.id}»`);
+  const fIntercambios = join(dir, 'intercambios.json');
+  const intercambios = existsSync(fIntercambios) ? JSON.parse(readFileSync(fIntercambios, 'utf8')) : { intercambios: [] };
+  return { dir, contenido, intercambios };
+}
+
+export function construir(id, destino) {
+  const d = DESTINOS[destino];
+  if (!d) throw new Error(`destino desconocido: ${destino}. Valen: ${Object.keys(DESTINOS).join(', ')}.`);
+  const { dir, contenido: delPack, intercambios } = leerPack(id);
+  const contenido = contenidoDe(destino, delPack);
+
+  // Lo que el anfitrión añade a la página: sus estilos, lo que pone en la barra y lo que deja al pie.
+  let estilo = ''; let barra = ''; let pie = '';
+  if (d.marcado) {
+    const m = leeTexto(d.marcado).match(/^<!--estilo-->\n([\s\S]*?)<!--barra-->\n([\s\S]*?)<!--pie-->\n([\s\S]*)$/);
+    if (!m) throw new Error(`${d.marcado}: debe traer <!--estilo-->, <!--barra--> y <!--pie-->, en ese orden`);
+    estilo = m[1].trim(); barra = m[2].trim(); pie = m[3].trim().replace(/__ID__/g, id);
+  }
+
+  const conectores = d.entradas.map((e) => `${e}: ${conectorDe(e)}`).join(', ');
+  const codigo = `// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.\n(function () {\n'use strict';\n\n${empaquetar(modulosDe(destino))}\nwindow.juego = arrancar(crearAnfitrion, { ${conectores} });\n})();`;
+  if (/<\/script|<!--/i.test(codigo)) throw new Error('el código no puede contener </script ni <!--');
+
+  // Lo más grande va al final: así ningún texto ya puesto puede confundirse con una marca.
+  const piezas = [
+    ['__TITULO__', escapaHtml(contenido.titulo)],
+    ['__MARCA__', escapaHtml(contenido.titulo.toUpperCase())],
+    ['/*__ESTILO__*/', estilo],
+    ['<!--__BARRA__-->', barra],
+    ['<!--__PIE__-->', pie],
+    ['/*__CONTENIDO__*/', comoDatos(contenido)],
+    ['/*__INTERCAMBIOS__*/', comoDatos(intercambios)],
+    ['/*__CODIGO__*/', codigo],
+  ];
+  let html = leeTexto('nucleo/plantilla.html');
+  for (const [marca, valor] of piezas) {
+    if (html.split(marca).length !== 2) throw new Error(`nucleo/plantilla.html debe contener ${marca} una sola vez`);
+    html = html.replace(marca, () => valor);
+  }
+
+  const relativa = d.salida(id);
+  const salida = join(RAIZ, relativa);
+  mkdirSync(dirname(salida), { recursive: true });
+  writeFileSync(salida, html);
+  if (d.miniatura) copyFileSync(join(dir, 'thumbnail.svg'), join(dirname(salida), 'thumbnail.svg'));
+  return { salida, relativa, bytes: Buffer.byteLength(html), rondas: contenido.niveles.reduce((n, l) => n + l.rondas.length, 0) };
+}
+
+const esPrincipal = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (esPrincipal) {
+  for (const id of listaPacks()) {
+    for (const destino of Object.keys(DESTINOS)) {
+      const r = construir(id, destino);
+      console.log(`${destino.padEnd(7)} ${r.relativa} · ${r.rondas} rondas · ${r.bytes} bytes`);
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>sonda</title>
+<video id="v" muted playsinline width="160" height="120"></video><canvas id="c" width="64" height="48"></canvas>
+<script>
+(async () => {
+  const R = {}, viol = [];
+  document.addEventListener('securitypolicyviolation', (e) => viol.push(e.effectiveDirective));
+  const prueba = async (nombre, f) => { try { R[nombre] = await f(); } catch (e) { R[nombre] = 'NO: ' + (e.name || 'Error') + (e.message ? ' — ' + String(e.message).slice(0, 70) : ''); } };
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  await prueba('wasm', async () => { new WebAssembly.Module(new Uint8Array([0,97,115,109,1,0,0,0])); return 'sí'; });
+  await prueba('fetch propio', async () => { const r = await fetch('./thumbnail.svg'); return r.ok ? 'sí' : 'NO: ' + r.status; });
+  await prueba('import módulo', async () => { const m = await import('./mod.js'); return m.ok === 1 ? 'sí' : 'NO'; });
+  await prueba('script de CDN', async () => {
+    const antes = viol.length;
+    await new Promise((res) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/x/y.js'; s.onload = s.onerror = res; document.head.appendChild(s); setTimeout(res, 1500); });
+    await espera(50);
+    return viol.slice(antes).some((d) => d.startsWith('script-src')) ? 'NO: lo bloquea la CSP' : 'la CSP no lo bloquea';
+  });
+  let flujo = null;
+  await prueba('cámara', async () => { flujo = await navigator.mediaDevices.getUserMedia({ video: true }); return 'sí'; });
+  await prueba('vídeo en pantalla', async () => {
+    if (!flujo) throw new Error('sin cámara');
+    const v = document.getElementById('v'); v.srcObject = flujo; await v.play();
+    for (let i = 0; i < 40 && !v.videoWidth; i++) await espera(50);
+    return v.videoWidth ? 'sí' : 'NO: sin imagen';
+  });
+  await prueba('leer píxeles', async () => {
+    const v = document.getElementById('v'), x = document.getElementById('c').getContext('2d', { willReadFrequently: true });
+    const toma = () => { x.drawImage(v, 0, 0, 64, 48); return x.getImageData(0, 0, 64, 48).data; };
+    const a = toma(); await espera(400); const b = toma();
+    let d = 0; for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]);
+    return d > 0 ? 'sí (los fotogramas cambian)' : 'sí (sin cambio)';
+  });
+  await prueba('micrófono', async () => { const m = await navigator.mediaDevices.getUserMedia({ audio: true }); m.getTracks().forEach((t) => t.stop()); return 'sí'; });
+  await prueba('voz (API presente)', async () => (window.SpeechRecognition || window.webkitSpeechRecognition) ? 'sí' : 'NO');
+  await prueba('guardar en el navegador', async () => { localStorage.setItem('sonda', '1'); localStorage.removeItem('sonda'); return 'sí'; });
+  R['contexto seguro'] = window.isSecureContext ? 'sí' : 'NO';
+  R['directivas violadas'] = [...new Set(viol)].join(', ') || '—';
+  window.__sonda = R;
+})();
+</script>

@@ -1,0 +1,22 @@
+{
+  "nota": "Lo que Oasis guarda en su código por cada juego. El simulador lo lee de aquí; un PR a upstream tendría que escribirlo en los ficheros que lista PR-UPSTREAM.md.",
+  "juegos": [
+    {
+      "id": "compila",
+      "puntuable": true,
+      "altoIframe": "95vh",
+      "claveI18n": { "titulo": "gamesCompilaTitle", "desc": "gamesCompilaDesc" },
+      "i18n": {
+        "es": {
+          "titulo": "¿Compila?",
+          "desc": "Tú eres el comprobador. 42 propone demostraciones y frases sobre una ley; tú decides si compilan. Dos niveles: mates con Lean y el euro digital."
+        },
+        "en": {
+          "titulo": "Does it compile?",
+          "desc": "You are the proof checker. 42 offers proofs and claims about a law; you decide whether they compile. Two levels: maths with Lean and the digital euro."
+        }
+      },
+      "idiomasPendientes": ["ar", "ca", "de", "eu", "fr", "gl", "hi", "it", "pt", "ru", "zh"]
+    }
+  ]
+}

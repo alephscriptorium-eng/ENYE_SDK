@@ -1,0 +1,334 @@
+{
+  "id": "compila",
+  "titulo": "¿Compila?",
+  "lema": "42 afirma. Tú compruebas.",
+  "corte": "2026-12-02",
+  "avisoGuion": "En este juego las frases de 42 son un guion escrito de antemano, no un modelo.",
+  "portada": [
+    "Un comprobador de demostraciones no opina. Sigue cada paso y lo acepta o lo rechaza.",
+    "En dos niveles haces su trabajo: primero con matemáticas, luego con una ley."
+  ],
+  "reglas": "Cada ronda tiene una respuesta que se sostiene. A la primera vale 100 puntos; cada fallo resta. Acertar seguido suma.",
+  "puntos": { "intentos": [100, 50, 20, 0], "racha": 20 },
+  "preguntas": [
+    "¿Queda algún hueco?",
+    "¿Qué se da por bueno sin prueba?",
+    "¿El enunciado dice lo que creemos?"
+  ],
+  "niveles": [
+    {
+      "id": "lean",
+      "nombre": "Mates: validar con Lean",
+      "caso": "La hipótesis de Riemann",
+      "entradilla": [
+        "Lean es un comprobador de demostraciones. Escribes cada paso y Lean lo acepta o lo rechaza. No se fía de quién firma.",
+        "En 2026 ha pasado de herramienta de especialistas a noticia. Aquí haces su trabajo con seis afirmaciones de 42."
+      ],
+      "rondas": [
+        {
+          "titulo": "El comprobador",
+          "dice": "Empiezo fácil. Dos teoremas. Lean calcula los dos lados y compara.",
+          "codigo": "theorem a : 2 + 2 = 4 := rfl\ntheorem b : 2 + 2 = 5 := rfl",
+          "pregunta": "¿Qué hace Lean con ellos?",
+          "opciones": [
+            { "texto": "Acepta a y rechaza b.", "correcta": true,
+              "porque": "Lean calcula 2 + 2, obtiene 4 y compara. En b no coincide y lo rechaza. No se le puede convencer." },
+            { "texto": "Acepta los dos: son solo ejemplos.",
+              "porque": "Lean no distingue ejemplos de teoremas serios. Comprueba todo igual." },
+            { "texto": "Rechaza los dos: `rfl` no es una demostración.",
+              "porque": "`rfl` sí lo es: dice «los dos lados son lo mismo». Vale para a, no para b." },
+            { "texto": "Acepta b si lo firma alguien con prestigio.",
+              "porque": "El comprobador no mira quién firma. Mira si cada paso encaja." }
+          ],
+          "sello": { "texto": "a sí · b no", "tono": "ojo" },
+          "leccion": "Compilar es esto: cada paso se ha comprobado y todos encajan."
+        },
+        {
+          "titulo": "El hueco",
+          "dice": "Este se me resiste. Pongo `sorry` y sigo; ya lo rellenaré.",
+          "codigo": "theorem grande : 2 + 2 = 5 := sorry",
+          "pregunta": "El fichero compila. ¿Está demostrado `grande`?",
+          "opciones": [
+            { "texto": "No. `sorry` es un hueco: Lean lo deja pasar con un aviso.", "correcta": true,
+              "porque": "Lean avisa: «declaration uses 'sorry'». Y `#print axioms grande` lo delata: depende de `sorryAx`." },
+            { "texto": "Sí. Si compila, está demostrado.",
+              "porque": "Con `sorry` se «demuestra» cualquier cosa, también que 2 + 2 = 5. Es un pagaré, no una prueba." },
+            { "texto": "No se puede saber.",
+              "porque": "Sí se puede. Lean avisa, y `#print axioms` enseña el hueco." },
+            { "texto": "Sí, hasta que alguien lo revise.",
+              "porque": "No existe «demostrado hasta nuevo aviso». Con un hueco no está demostrado." }
+          ],
+          "sello": { "texto": "hueco", "tono": "no" },
+          "leccion": "Primera pregunta ante una demostración formal: ¿queda algún hueco?"
+        },
+        {
+          "titulo": "El atajo",
+          "dice": "Vale, sin `sorry`. Lo declaro axioma y lo uso.",
+          "codigo": "axiom atajo : 2 + 2 = 5\ntheorem grande : 2 + 2 = 5 := atajo",
+          "pregunta": "Compila, y sin avisos. ¿Qué compruebas?",
+          "opciones": [
+            { "texto": "De qué axiomas depende, con `#print axioms grande`.", "correcta": true,
+              "porque": "Responde que depende de `atajo`. Una demostración seria solo se apoya en los tres axiomas estándar de Lean: `propext`, `Classical.choice` y `Quot.sound`." },
+            { "texto": "Nada. Sin avisos, está bien.",
+              "porque": "Un axioma se acepta sin prueba y Lean no avisa. Hay que preguntarlo." },
+            { "texto": "Que el nombre del teorema esté bien puesto.",
+              "porque": "El nombre no prueba nada. Cuenta de qué depende." },
+            { "texto": "Cuántas líneas tiene.",
+              "porque": "La longitud no dice nada. Dos líneas bastan para colar un axioma falso." }
+          ],
+          "sello": { "texto": "axioma de más", "tono": "no" },
+          "leccion": "Segunda pregunta: ¿qué se da por bueno sin prueba?"
+        },
+        {
+          "titulo": "El nombre engaña",
+          "dice": "Ahora sí. Sin huecos y sin axiomas míos. Fíjate en el nombre.",
+          "codigo": "def HipotesisDeRiemann : Prop := True\ntheorem hipotesis_de_riemann : HipotesisDeRiemann := trivial",
+          "pregunta": "Compila, sin `sorry` y sin axiomas. ¿He demostrado la hipótesis de Riemann?",
+          "opciones": [
+            { "texto": "No. Has demostrado «verdadero». El enunciado no dice lo que su nombre promete.", "correcta": true,
+              "porque": "Lean comprueba que la prueba encaja con el enunciado. Que el enunciado sea el que queremos lo revisan personas. El de verdad está en Mathlib, se llama `RiemannHypothesis` y habla de los ceros de la función zeta." },
+            { "texto": "Sí. No hay huecos ni axiomas.",
+              "porque": "Falta la tercera pregunta: ¿qué dice exactamente el enunciado?" },
+            { "texto": "No, porque falta `#print axioms`.",
+              "porque": "`#print axioms` diría que no depende de ninguno. El fallo está en el enunciado." },
+            { "texto": "Sí, pero solo para números pequeños.",
+              "porque": "Aquí no hay números. La definición dice `True` y nada más." }
+          ],
+          "sello": { "texto": "enunciado vacío", "tono": "no" },
+          "leccion": "Tercera pregunta: ¿el enunciado dice lo que creemos?"
+        },
+        {
+          "titulo": "El avance",
+          "contexto": "20 de noviembre de 2026. Levent Alpöge, matemático de Anthropic, publica una nota de cuatro páginas y una biblioteca de Lean de unos 17 millones de líneas. Dice que demuestra la hipótesis de Riemann y que la encontró trabajando con Claude. Al día siguiente, las comunidades de Lean y Mathlib la certifican.",
+          "dice": "Nadie lee 17 millones de líneas en un día. Entonces, ¿qué comprobaron?",
+          "pregunta": "¿Qué comprobaron para certificarla?",
+          "opciones": [
+            { "texto": "Que el enunciado era el correcto, que compilaba y que otros comprobadores aceptaban la prueba.", "correcta": true,
+              "porque": "La declaración conjunta lista cuatro pasos. El enunciado es `RiemannHypothesis` de Mathlib, revisado por especialistas. Decenas de personas compilaron la biblioteca. Dos herramientas confirmaron que el teorema demostrado es ese enunciado. El núcleo de Lean y otros comprobadores independientes aceptaron la prueba. Otras verificaciones informan de que solo usa los tres axiomas estándar." },
+            { "texto": "La leyeron entera entre mucha gente.",
+              "porque": "No dio tiempo, y para certificar no hace falta. Eso es lo que cambia con Lean." },
+            { "texto": "Se fiaron del autor y de la IA.",
+              "porque": "Al revés. El comprobador no se fía de nadie: ni del autor ni de la IA." },
+            { "texto": "Probaron la hipótesis con muchos números.",
+              "porque": "Probar casos no demuestra nada sobre todos. Se comprobó la demostración, no ejemplos." }
+          ],
+          "sello": { "texto": "certificada", "tono": "ok" },
+          "leccion": "El avance: comprobar una demostración enorme ya no pide años de revisión. Pide horas de máquina y saber qué preguntar."
+        },
+        {
+          "titulo": "La dificultad",
+          "dice": "Certificada. Pues ya está: problema entendido y un millón de dólares cobrado.",
+          "pregunta": "¿Qué falla en esa frase?",
+          "opciones": [
+            { "texto": "Dos cosas: certificar no es entender, y el premio tiene sus reglas.", "correcta": true,
+              "porque": "Entender: la declaración deja para después explicar las ideas nuevas de la prueba, y a finales de noviembre salieron dos reescrituras más cortas para poder leerla. Premiar: el Instituto Clay pide publicación en un medio admitido, al menos dos años y aceptación general. A 2 de diciembre de 2026 no hay premio concedido." },
+            { "texto": "Nada. Si Lean la acepta, lo demás es trámite.",
+              "porque": "Lean responde a una pregunta: ¿la prueba encaja con el enunciado? No explica por qué es verdad ni concede premios." },
+            { "texto": "Todo. Una prueba hecha con IA no cuenta.",
+              "porque": "El comprobador no mira quién la escribió. Las reglas del premio tampoco hablan de IA." },
+            { "texto": "Solo el premio. Entenderla, ya la entiende todo el mundo.",
+              "porque": "Aún no. Por eso se están escribiendo versiones más cortas y legibles." }
+          ],
+          "sello": { "texto": "falta entenderla", "tono": "ojo" },
+          "leccion": "Compilar, entender y premiar son tres cosas distintas. Lean solo hace la primera."
+        }
+      ],
+      "cierre": {
+        "titulo": "Tres preguntas",
+        "preguntas": [
+          "¿Queda algún hueco? En Lean, un `sorry`.",
+          "¿Qué se da por bueno sin prueba? En Lean, un axioma de más.",
+          "¿El enunciado dice lo que creemos? Eso lo revisan personas."
+        ],
+        "bloques": [
+          { "rotulo": "El avance",
+            "texto": "Una demostración de 17 millones de líneas se certificó en un día. La máquina comprueba cada paso; las personas eligen qué preguntar." },
+          { "rotulo": "La dificultad",
+            "texto": "Lean no dice por qué algo es verdad, ni si el enunciado es el que queríamos. Entender la prueba, discutirla y premiarla sigue siendo trabajo de personas. Hay críticas publicadas; se examinan con las mismas tres preguntas." }
+        ],
+        "nota": "No es un caso aislado. El 8 de septiembre de 2026 OpenAI publicó otra prueba formalizada en Lean, sobre Navier–Stokes. Allí se discute la tercera pregunta: qué versión del problema resuelve."
+      },
+      "sugerencias": [
+        "¿Está resuelta la hipótesis de Riemann?",
+        "¿Qué es un sorry en Lean?",
+        "¿Quién concede el premio del milenio?"
+      ],
+      "fuentes": [
+        { "nombre": "Declaración conjunta de las comunidades de Lean y Mathlib, 21 nov 2026",
+          "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+          "sostiene": "qué se certificó y con qué comprobaciones" },
+        { "nombre": "Comprobaciones de M. Rubinstein, Universidad de Waterloo",
+          "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+          "sostiene": "compilación, axiomas estándar, núcleo independiente y edición compacta" },
+        { "nombre": "Verificación independiente, repositorio de Hertaspace",
+          "url": "https://github.com/Hertaspace/alpoge-rh-lean-verification",
+          "sostiene": "tamaño: 175 187 ficheros y unos 17,4 millones de líneas" },
+        { "nombre": "Reglas del Millennium Prize, Instituto Clay",
+          "url": "https://www.claymath.org/millennium-problems/rules/",
+          "sostiene": "publicación, dos años y aceptación general; no mencionan la IA" },
+        { "nombre": "Una crítica publicada en un archivo de preprints",
+          "url": "https://philarchive.org/rec/NIEIOT-2",
+          "sostiene": "que existe al menos una objeción a la validez de la prueba" },
+        { "nombre": "OpenAI, sobre Navier–Stokes, 8 sep 2026",
+          "url": "https://openai.com/index/navier-stokes-solution/",
+          "sostiene": "prueba y formalización en Lean de las versiones C y D del enunciado" }
+      ]
+    },
+    {
+      "id": "ley",
+      "nombre": "Leyes: lo mismo, sin compilador",
+      "caso": "El euro digital",
+      "entradilla": [
+        "Una ley no se compila. Las tres preguntas sirven igual, y aquí el comprobador eres tú.",
+        "El texto es la propuesta de reglamento del euro digital, COM(2023) 369. 42 hace seis afirmaciones sobre ella."
+      ],
+      "equivalencias": [
+        { "lean": "Un hueco (`sorry`)", "ley": "Una frase sin artículo que la respalde" },
+        { "lean": "Un axioma de más", "ley": "Algo que se da por bueno y no está en el texto" },
+        { "lean": "El enunciado", "ley": "Qué texto es y en qué estado está" }
+      ],
+      "rondas": [
+        {
+          "titulo": "¿Qué texto es?",
+          "dice": "Según el Reglamento del euro digital, los comercios están obligados a aceptarlo.",
+          "pregunta": "Antes de mirar ningún artículo, ¿qué compruebas?",
+          "opciones": [
+            { "texto": "Qué texto es y en qué estado está.", "correcta": true,
+              "porque": "No hay reglamento vigente. Hay una propuesta de la Comisión, de 28 de junio de 2023. El Consejo fijó posición el 19 de diciembre de 2025 y el Parlamento el 9 de julio de 2026. La ronda del 18 de noviembre de 2026 acabó sin acuerdo. La negociación sigue." },
+            { "texto": "El número de artículo.",
+              "porque": "Hará falta, pero después. Primero hay que saber si el texto es ley." },
+            { "texto": "Nada. Lo dice 42.",
+              "porque": "El comprobador no se fía de quien afirma. Tampoco de mí." },
+            { "texto": "Si la frase suena razonable.",
+              "porque": "Sonar bien no es estar en el texto." }
+          ],
+          "sello": { "texto": "propuesta, no ley", "tono": "ojo" },
+          "leccion": "Es la tercera pregunta. En una ley empieza así: ¿qué texto es y en qué estado está?"
+        },
+        {
+          "titulo": "Compila",
+          "dice": "Lo digo bien. La propuesta prevé que el euro digital tenga curso legal. Artículo 7, apartado 1.",
+          "cita": { "texto": "El euro digital tendrá curso legal.", "ref": "Propuesta COM(2023) 369, artículo 7, apartado 1" },
+          "pregunta": "¿Compila?",
+          "opciones": [
+            { "texto": "Sí. Dice lo mismo que el artículo y no añade nada.", "correcta": true,
+              "porque": "Texto fijado, artículo citado y la misma afirmación. Y dice «la propuesta prevé», no «la ley obliga»." },
+            { "texto": "No. «Curso legal» es una opinión.",
+              "porque": "Es el término del artículo. La versión clara puede explicarlo, no cambiarlo." },
+            { "texto": "No. Falta la fecha.",
+              "porque": "El artículo no da fecha. Añadirla sería decir más que el texto." },
+            { "texto": "Sí, porque lo dice 42.",
+              "porque": "Compila, pero no por eso. Compila porque coincide con el artículo." }
+          ],
+          "sello": { "texto": "compila", "tono": "ok" },
+          "leccion": "Una frase compila si el texto está fijado, el artículo está citado y dice lo mismo."
+        },
+        {
+          "titulo": "Dice más que el artículo",
+          "dice": "Entonces todos los comercios tendrán que aceptarlo siempre. Artículo 7.",
+          "dato": "Resumen del artículo 9 de la propuesta: hay excepciones. Microempresas y entidades sin ánimo de lucro que no acepten medios digitales comparables. Negativa de buena fe por motivos legítimos y temporales. Particulares en su ámbito personal. Acuerdo previo de pagar de otra forma.",
+          "pregunta": "¿Compila?",
+          "opciones": [
+            { "texto": "No. «Todos» y «siempre» no están en el texto: el artículo 9 lista excepciones.", "correcta": true,
+              "porque": "La frase cita un artículo real y dice más que él. En Lean sería demostrar un enunciado y anunciar otro." },
+            { "texto": "Sí. Cita el artículo 7.",
+              "porque": "Citar no basta. La frase tiene que decir lo mismo que lo citado, con sus excepciones." },
+            { "texto": "No. El artículo 7 no existe.",
+              "porque": "Existe y habla de curso legal. El fallo está en lo que la frase añade." },
+            { "texto": "Sí. Las excepciones son letra pequeña.",
+              "porque": "La letra pequeña es texto. Si la frase la borra, deja de coincidir." }
+          ],
+          "sello": { "texto": "no compila", "tono": "no" },
+          "leccion": "Una cita no es una prueba. La versión clara dice lo mismo que el artículo o no compila."
+        },
+        {
+          "titulo": "El hueco",
+          "dice": "Y estará disponible en 2029.",
+          "pregunta": "¿Qué artículo lo respalda?",
+          "opciones": [
+            { "texto": "Ninguno. La fecha no está en el texto.", "correcta": true,
+              "porque": "El artículo 4 dice quién autoriza la emisión: el Banco Central Europeo. No fija fecha. «2029» viene de fuera: el BCE dice que aspira a estar listo para una primera emisión durante 2029 si el reglamento se adopta en 2026. Es un objetivo con condición, no una norma." },
+            { "texto": "El artículo 4.",
+              "porque": "El artículo 4 dice quién decide, no cuándo." },
+            { "texto": "No hace falta artículo: lo ha dicho el BCE.",
+              "porque": "Puede ser cierto y no estar en el texto. Lo que viene de fuera se dice aparte y con su fuente." },
+            { "texto": "El artículo 42, el de entrada en vigor.",
+              "porque": "El artículo 42 dice que el reglamento entraría en vigor veinte días después de publicarse. No dice cuándo habrá euro digital." }
+          ],
+          "sello": { "texto": "hueco", "tono": "no" },
+          "leccion": "Una frase sin artículo es el `sorry` de las leyes."
+        },
+        {
+          "titulo": "El atajo",
+          "dice": "El límite será de 3 000 euros por persona.",
+          "pregunta": "¿De qué depende esa frase?",
+          "opciones": [
+            { "texto": "De una cifra que el texto no fija.", "correcta": true,
+              "porque": "El artículo 16 trata de los límites al uso como reserva de valor y deja los instrumentos y sus parámetros al BCE. No pone cifra. El BCE dice que ha probado límites hipotéticos de hasta 3 000 euros por persona. Darla por buena es añadir un axioma." },
+            { "texto": "Del artículo 16, que fija 3 000 euros.",
+              "porque": "El artículo 16 habla de límites, sin cifra." },
+            { "texto": "De nada. Es de sentido común.",
+              "porque": "El sentido común no es un artículo." },
+            { "texto": "De la posición del Parlamento, que ya es ley.",
+              "porque": "Una posición negociadora no es ley. Hasta que haya texto acordado y publicado, no obliga a nadie." }
+          ],
+          "sello": { "texto": "axioma de más", "tono": "no" },
+          "leccion": "Segunda pregunta en una ley: ¿qué estoy dando por bueno sin que esté en el texto?"
+        },
+        {
+          "titulo": "La respuesta cercana",
+          "contexto": "Una vecina pregunta: «¿Cuándo podré pagar con el euro digital?»",
+          "dice": "Tengo cuatro respuestas. Elige la que debo dar.",
+          "pregunta": "¿Cuál compila y además ayuda?",
+          "opciones": [
+            { "texto": "«Aún no hay fecha. Hoy es una propuesta, no una ley. Si se aprueba, decide el Banco Central Europeo (artículo 4). El BCE dice que aspira a 2029 si la norma sale en 2026; eso no está en el texto.»", "correcta": true,
+              "porque": "Dice lo que el texto respalda, separa lo que viene de fuera y nombra su fuente. Quien pregunta sabe qué es norma, qué es plan y qué no se sabe." },
+            { "texto": "«En 2029.»",
+              "porque": "Suena cercana y segura. No compila: ningún artículo da esa fecha." },
+            { "texto": "«No puedo responder a eso.»",
+              "porque": "No dice nada falso, pero deja sola a quien pregunta. El texto sí dice cosas útiles." },
+            { "texto": "«Pronto. Europa ya lo ha aprobado.»",
+              "porque": "No está aprobado. Es la respuesta más cómoda y la más falsa." }
+          ],
+          "sello": { "texto": "compila y ayuda", "tono": "ok" },
+          "leccion": "Cercanía no es sonar seguro. Es decir qué respalda el texto, qué no, y de dónde sale lo demás."
+        }
+      ],
+      "cierre": {
+        "titulo": "Lo mismo, sin compilador",
+        "preguntas": [
+          "¿Qué texto es y en qué estado está?",
+          "¿Qué artículo respalda la frase?",
+          "¿Qué doy por bueno sin que esté en el texto?"
+        ],
+        "bloques": [
+          { "rotulo": "La cercanía",
+            "texto": "Una IA puede explicar un texto legal con palabras de casa. Sirve si dice de qué artículo sale cada frase y qué viene de fuera." },
+          { "rotulo": "La dificultad",
+            "texto": "Aquí no hay compilador. El texto cambia mientras se negocia, hay tres versiones sobre la mesa, y la frase que mejor suena suele ser la que menos respalda el texto." }
+        ],
+        "nota": "Comprobar así garantiza que lo dicho coincide con el texto. No garantiza que sea la interpretación correcta para tu caso, y no sustituye el asesoramiento profesional."
+      },
+      "sugerencias": [
+        "¿Cuándo podré usar el euro digital?",
+        "¿Tendrán que aceptarlo todos los comercios?",
+        "¿Cuánto euro digital podré tener?"
+      ],
+      "fuentes": [
+        { "nombre": "Propuesta COM(2023) 369, en EUR-Lex",
+          "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52023PC0369",
+          "sostiene": "artículos 4, 7, 9, 16 y 42; ninguno fija fecha de uso" },
+        { "nombre": "Preguntas frecuentes del BCE, actualizadas el 17 ago 2026",
+          "url": "https://www.ecb.europa.eu/euro/digital_euro/faqs/html/ecb.faq_digital_euro.en.html",
+          "sostiene": "posiciones del Consejo y del Parlamento, objetivo de 2029 y límites de prueba" },
+        { "nombre": "Table.Briefings, 20 nov 2026",
+          "url": "https://table.media/en/europe/news/digital-euro-the-council-and-parliament-are-still-far-from-agreement",
+          "sostiene": "la séptima ronda de negociación acabó sin acuerdo" }
+      ]
+    }
+  ],
+  "final": {
+    "titulo": "Comprobado",
+    "texto": "En mates el comprobador es un programa. En leyes, todavía eres tú. Las preguntas son las mismas."
+  }
+}

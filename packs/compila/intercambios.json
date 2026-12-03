@@ -1,0 +1,65 @@
+{
+  "nota": "Lo que sabe el 42 de guion. Cada entrada es un intercambio aprobado (question, answer, tags, rating, lang). Escritos por Claude; fecha de corte 2026-12-02.",
+  "intercambios": [
+    {
+      "question": "¿Qué es Lean?",
+      "answer": "Un comprobador de demostraciones. Escribes cada paso y Lean lo acepta o lo rechaza. No opina ni se fía de quién firma.",
+      "tags": ["compila", "lean"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Qué es un sorry en Lean?",
+      "answer": "Un hueco. Lean deja compilar el fichero con un aviso («declaration uses 'sorry'»), pero el teorema no queda demostrado. `#print axioms` lo delata: aparece `sorryAx`.",
+      "tags": ["compila", "lean"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Cuáles son los axiomas estándar de Lean?",
+      "answer": "Tres: `propext`, `Classical.choice` y `Quot.sound`. Una demostración seria no debe depender de ningún otro. Se comprueba con `#print axioms`.",
+      "tags": ["compila", "lean"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Está resuelta la hipótesis de Riemann?",
+      "answer": "Hay una demostración formal en Lean, publicada el 20 de noviembre de 2026 y certificada al día siguiente por las comunidades de Lean y Mathlib. Eso es compilar. Entenderla y premiarla van aparte: el Instituto Clay pide publicación en un medio admitido, al menos dos años y aceptación general. A 2 de diciembre de 2026 no hay premio.",
+      "tags": ["compila", "lean", "riemann"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Qué comprobó la comunidad de Lean en la demostración de Riemann?",
+      "answer": "Cuatro cosas: que el enunciado es `RiemannHypothesis` de Mathlib; que la biblioteca compila; que el teorema demostrado coincide con ese enunciado, con dos herramientas; y que el núcleo de Lean y otros comprobadores independientes aceptan la prueba.",
+      "tags": ["compila", "lean", "riemann"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Quién concede el premio del milenio?",
+      "answer": "El Instituto Clay de Matemáticas. Sus reglas piden que la solución esté publicada en un medio admitido, que pasen al menos dos años y que la comunidad matemática la acepte de forma general. No mencionan la IA.",
+      "tags": ["compila", "lean", "riemann"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Cuándo podré usar el euro digital?",
+      "answer": "Aún no hay fecha. Hoy es una propuesta, no una ley. Si se aprueba, decide el Banco Central Europeo (artículo 4 de la propuesta). El BCE dice que aspira a 2029 si la norma se adopta en 2026; eso no está en el texto.",
+      "tags": ["compila", "euro-digital"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Es ya ley el euro digital?",
+      "answer": "No. Es una propuesta de la Comisión, COM(2023) 369, de 28 de junio de 2023. El Consejo y el Parlamento han fijado posición y negocian. La ronda del 18 de noviembre de 2026 acabó sin acuerdo.",
+      "tags": ["compila", "euro-digital"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Tendrán que aceptarlo todos los comercios?",
+      "answer": "No todos. La propuesta prevé curso legal (artículo 7) y lista excepciones (artículo 9): microempresas y entidades sin ánimo de lucro que no acepten medios digitales comparables, negativa de buena fe por motivos legítimos y temporales, particulares en su ámbito personal y acuerdo previo de pagar de otra forma.",
+      "tags": ["compila", "euro-digital"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Cuánto euro digital podré tener?",
+      "answer": "El texto no fija cifra. El artículo 16 de la propuesta deja los límites al Banco Central Europeo. El BCE dice que ha probado límites hipotéticos de hasta 3 000 euros por persona.",
+      "tags": ["compila", "euro-digital"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Quién decide si se emite el euro digital?",
+      "answer": "El Banco Central Europeo. El artículo 4 de la propuesta le da el derecho exclusivo de autorizar la emisión.",
+      "tags": ["compila", "euro-digital"], "rating": 5, "lang": "es"
+    },
+    {
+      "question": "¿Costará dinero usar el euro digital?",
+      "answer": "La propuesta prevé que los servicios básicos no tengan comisión para las personas físicas (artículo 17). Es una propuesta: puede cambiar en la negociación.",
+      "tags": ["compila", "euro-digital"], "rating": 5, "lang": "es"
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+#!/usr/bin/env node
+// probar.mjs — comprueba lo nuestro: el núcleo, las entradas, las voces de 42, el empaquetado y lo
+// construido. Sin dependencias.   Uso:  node probar.mjs
+//
+// De los anfitriones ajenos (una carpeta en anfitriones/, el producto de otro) no importa nada: al
+// final busca el probar.mjs que traiga cada uno y lo corre. Sin esas carpetas, esto sigue pasando,
+// y hay una prueba que lo demuestra sobre una copia sin ellas.
+
+import http from 'node:http';
+import { readFileSync, existsSync, readdirSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import vm from 'node:vm';
+import { cuenta, igual, cierto, lanza, prueba, pide, escucha, cierra } from './pruebas/arnes.mjs';
+import { crear42, ordenar } from './ia/cuarentaydos.mjs';
+import { crearMotor } from './nucleo/motor.mjs';
+import { crearIntenciones, INTENCIONES } from './nucleo/intenciones.mjs';
+import { responderConGuion, crearGuion } from './ia/guion.mjs';
+import { crearVozLocal, buscarVozLocal } from './ia/local.mjs';
+import { MOVIMIENTO, ZONAS, luminancia, cambioPorZona, crearLector } from './entradas/movimiento.mjs';
+import { MANOS, dedosEnAlto, leerMano, crearLectorDeManos } from './entradas/manos.mjs';
+import { interpretar } from './entradas/voz.mjs';
+import { motivoDeCamara, SIN_CAMARA } from './entradas/camara.mjs';
+import { empaquetar, construir, comoDatos, modulosDe, DESTINOS, contenidoDe, listaPacks, leerPack } from './construir.mjs';
+import { crearServidor } from './servir.mjs';
+
+const RAIZ = dirname(fileURLToPath(import.meta.url));
+// Los anfitriones ajenos son las carpetas de anfitriones/. Lo nuestro es todo lo demás.
+const AJENOS = readdirSync(join(RAIZ, 'anfitriones')).filter((n) => statSync(join(RAIZ, 'anfitriones', n)).isDirectory()).sort();
+const leePagina = (id, destino) => readFileSync(join(RAIZ, DESTINOS[destino].salida(id)), 'utf8');
+
+// ───────────── el núcleo: motor, contrato de intenciones, guion y empaquetado
+console.log('Motor (estado y puntos, sin pantallas)');
+const opcionesDe = (buena) => [0, 1, 2, 3].map((i) => ({ texto: `opción ${i}`, porque: `porque ${i}`, correcta: i === buena }));
+const rondaDe = (buena) => ({ titulo: 't', dice: 'd', pregunta: 'p', leccion: 'l', sello: { texto: 's', tono: 'ok' }, opciones: opcionesDe(buena) });
+const MINI = { id: 'mini', titulo: 'Mini', puntos: { intentos: [100, 50, 20, 0], racha: 20 },
+  niveles: [{ rondas: [rondaDe(2), rondaDe(0), rondaDe(1), rondaDe(3), rondaDe(0)] }, { rondas: [rondaDe(1)] }] };
+const sinBarajar = { azar: () => 0.999 }; // con este azar las opciones salen en su orden
+const enRonda = (motor = crearMotor(MINI, sinBarajar)) => { motor.seguir(); motor.seguir(); return motor; };
+
+await prueba('acertar a la primera da 100; cada acierto seguido suma 20 más que el anterior', () => {
+  const m = enRonda();
+  igual(m.E.vista, 'ronda');
+  const a = m.responder(2); igual(a.tipo, 'acierto'); igual(a.base, 100); igual(a.extra, 0); igual(m.E.puntos, 100);
+  m.seguir();
+  const b = m.responder(0); igual(b.base, 100); igual(b.extra, 20); igual(m.E.puntos, 220); igual(m.E.racha, 2);
+  m.seguir();
+  igual(m.responder(1).extra, 40); igual(m.E.puntos, 360); igual(m.E.mejorRacha, 3);
+});
+await prueba('cada fallo abarata el acierto (50, 20, 0) y rompe la racha', () => {
+  const m = enRonda();
+  igual(m.responder(0).tipo, 'fallo'); igual(m.E.racha, 0); igual(m.E.puntos, 0);
+  igual(m.responder(2).base, 50); igual(m.E.puntos, 50); igual(m.E.racha, 0); igual(m.E.marcas[0], 'fallos');
+  m.seguir(); m.responder(1); m.responder(2);
+  igual(m.responder(0).base, 20); igual(m.E.puntos, 70);
+  m.seguir(); m.responder(0); m.responder(2); m.responder(3);
+  const c = m.responder(1); igual(c.base, 0); igual(c.extra, 0); igual(m.E.puntos, 70);
+  m.seguir();
+  const d = m.responder(3); igual(d.base, 100); igual(d.extra, 0, 'tras fallar, la racha empieza de nuevo'); igual(m.E.marcas[3], 'primera');
+});
+await prueba('una opción fallada no se puede repetir, y una ronda resuelta no admite más respuestas', () => {
+  const m = enRonda();
+  m.responder(0); igual(m.responder(0), null); igual(m.E.fallos, 1);
+  m.responder(2); igual(m.responder(1), null); igual(m.responder(2), null); igual(m.E.puntos, 50);
+  igual(m.responder(7), null);
+});
+await prueba('seguir recorre la partida entera y no salta una ronda sin resolver', () => {
+  const m = crearMotor(MINI, sinBarajar);
+  const vistas = []; m.suscribir((s) => { if (s.tipo === 'vista') vistas.push(s.vista); });
+  igual(m.total, 6);
+  cierto(m.seguir()); cierto(m.seguir()); igual(m.E.vista, 'ronda');
+  igual(m.seguir(), false, 'no se sigue sin resolver');
+  for (const buena of [2, 0, 1, 3, 0]) { cierto(m.responder(buena)); cierto(m.seguir()); }
+  igual(m.E.vista, 'cierre'); m.seguir(); igual(m.E.vista, 'nivel'); igual(m.E.n, 1);
+  m.seguir(); m.responder(1); m.seguir(); igual(m.E.vista, 'cierre'); m.seguir(); igual(m.E.vista, 'final');
+  igual(m.seguir(), false, 'en el final no hay acción principal');
+  igual(m.E.puntos, 6 * 100 + 20 * (0 + 1 + 2 + 3 + 4 + 5), 'la racha no se corta al cambiar de nivel');
+  igual(vistas.join(' '), 'nivel ronda ronda ronda ronda ronda cierre nivel ronda cierre final');
+  m.reiniciar(); igual(m.E.vista, 'portada'); igual(m.E.puntos, 0); igual(m.E.marcas.length, 0);
+});
+
+console.log('Contrato de intenciones');
+await prueba('las intenciones son seis y solo esas', () => {
+  const i = crearIntenciones(crearMotor(MINI, sinBarajar));
+  igual(INTENCIONES.join(','), 'elegir,marcar,sellar,soltar,seguir,preguntar');
+  for (const nombre of INTENCIONES) igual(typeof i[nombre], 'function', nombre);
+});
+await prueba('marcar no cuesta nada; sellar responde con lo marcado; soltar quita la marca', () => {
+  const m = enRonda(); const i = crearIntenciones(m);
+  const marcas = []; m.suscribir((s) => { if (s.tipo === 'marca') marcas.push(s.pos); });
+  cierto(i.marcar(1)); igual(m.E.marcada, 0); igual(m.E.fallos, 0); igual(m.E.puntos, 0);
+  cierto(i.marcar(4)); igual(m.E.marcada, 3);
+  cierto(i.soltar()); igual(m.E.marcada, null); igual(i.sellar(), null, 'sin marca no hay nada que sellar');
+  i.marcar(1); igual(i.sellar().tipo, 'fallo'); igual(m.E.fallos, 1); igual(m.E.marcada, null);
+  igual(i.marcar(1), false, 'lo fallado no se vuelve a marcar');
+  i.marcar(3); igual(i.sellar().tipo, 'acierto'); igual(m.E.puntos, 50);
+  igual(i.marcar(2), false, 'ronda resuelta'); igual(marcas.join(','), '0,3,,0,2');
+});
+await prueba('elegir responde de un golpe, como una tecla; fuera de 1 a 4 no hace nada', () => {
+  const m = enRonda(); const i = crearIntenciones(m);
+  for (const n of [0, 5, 2.5, '2', null, undefined]) { igual(i.elegir(n), null); igual(i.marcar(n), false); }
+  igual(i.elegir(3).tipo, 'acierto'); igual(m.E.puntos, 100);
+  cierto(i.seguir()); igual(m.E.r, 1);
+});
+await prueba('preguntar va a donde digan las pantallas, y sin destino no hace nada', () => {
+  const i = crearIntenciones(crearMotor(MINI, sinBarajar));
+  igual(i.preguntar('¿qué es Lean?'), false);
+  const llegadas = []; i.recibePreguntas((t) => { llegadas.push(t); return true; });
+  igual(i.preguntar('  ¿qué es Lean?  '), true); igual(i.preguntar('   '), false);
+  igual(llegadas.join('|'), '¿qué es Lean?');
+});
+
+console.log('Movimiento ante la cámara (sin cámara: fotogramas y tiempos de mentira)');
+const ANCHO = MOVIMIENTO.ancho; const ALTO = MOVIMIENTO.alto;
+// Un fotograma gris con una mancha clara de 12 × 12 en (x, y).
+const fotograma = (x, y) => { const f = new Uint8Array(ANCHO * ALTO).fill(110); if (x != null) for (let j = y; j < y + 12; j++) for (let i = x; i < x + 12; i++) f[j * ANCHO + i] = 235; return f; };
+// Un espía que apunta lo que le piden. Se le dice si hay algo que marcar.
+const espia = (hayQueMarcar = true) => { const visto = []; return { visto, marcar: (n) => { visto.push(`marcar:${n}`); return hayQueMarcar; }, sellar: () => { visto.push('sellar'); }, soltar: () => { visto.push('soltar'); }, seguir: () => { visto.push('seguir'); } }; };
+// Pasa al lector tramos de tiempo: en cada uno se agita una zona (0 a 3), ninguna (null) o lo que diga una función.
+function corre(lector, tramos, reloj = { t: 0 }) {
+  for (const [ms, que] of tramos) {
+    for (const fin = reloj.t + ms; reloj.t < fin; reloj.t += 66) {
+      const z = typeof que === 'function' ? que(reloj.t) : que;
+      const fr = Array.isArray(z) ? z : [0, 1, 2, 3].map((i) => (i === z ? 0.3 : 0));
+      lector.alimentar(fr, Math.max(...fr) * 0.1, reloj.t);
+    }
+  }
+  return reloj;
+}
+const CALIENTA = [MOVIMIENTO.calentamiento + 100, null];
+
+await prueba('la luminancia sale de los tres colores, y solo cuenta el cambio dentro de cada zona', () => {
+  igual(Array.from(luminancia(new Uint8ClampedArray([255, 255, 255, 255, 0, 0, 0, 255, 0, 255, 0, 255]))).join(','), '255,0,153');
+  igual(ZONAS.length, 4);
+  const c = cambioPorZona(fotograma(2, 33), fotograma(6, 35), ANCHO, ALTO);
+  cierto(c.zonas[2] >= MOVIMIENTO.activa, `zona 3: ${c.zonas[2]}`);
+  igual(c.zonas[0] + c.zonas[1] + c.zonas[3], 0, 'las otras zonas no cambian');
+  cierto(c.global < 0.1);
+  igual(cambioPorZona(fotograma(2, 33), fotograma(2, 33), ANCHO, ALTO).zonas.join(','), '0,0,0,0', 'una mancha quieta no es movimiento');
+  igual(cambioPorZona(fotograma(26, 18), fotograma(30, 20), ANCHO, ALTO).zonas.join(','), '0,0,0,0', 'el centro no es de ninguna zona');
+});
+await prueba('agitar en una zona marca; seguir agitando sella; y una mano que no para no encadena', () => {
+  const e = espia(); const lector = crearLector(e);
+  const reloj = corre(lector, [CALIENTA, [MOVIMIENTO.tMarca + 150, 2]]);
+  igual(e.visto.join(' '), 'marcar:3');
+  corre(lector, [[MOVIMIENTO.tSello + 150, 2]], reloj);
+  igual(e.visto.join(' '), 'marcar:3 sellar');
+  corre(lector, [[5000, 2]], reloj);
+  igual(e.visto.join(' '), 'marcar:3 sellar', 'sin bajar la mano no pasa nada más');
+  corre(lector, [[MOVIMIENTO.rearme + 300, null], [MOVIMIENTO.tMarca + 150, 0]], reloj);
+  igual(e.visto.join(' '), 'marcar:3 sellar marcar:1', 'tras bajar la mano se puede volver a marcar');
+});
+await prueba('parar suelta la marca, y cambiar de zona la mueve', () => {
+  const e = espia(); const lector = crearLector(e);
+  const reloj = corre(lector, [CALIENTA, [MOVIMIENTO.tMarca + 150, 0], [MOVIMIENTO.tSuelta + 400, null]]);
+  igual(e.visto.join(' '), 'marcar:1 soltar');
+  // Al pasar de una zona a otra, la primera tarda un par de fotogramas en apagarse: de ahí el margen.
+  corre(lector, [[MOVIMIENTO.tMarca + 150, 1], [MOVIMIENTO.tMarca + 450, 3]], reloj);
+  igual(e.visto.join(' '), 'marcar:1 soltar marcar:2 soltar marcar:4');
+});
+await prueba('una pausa corta al agitar no rompe la marca', () => {
+  const e = espia(); const lector = crearLector(e);
+  const vaiven = (t) => (Math.floor(t / 132) % 3 === 2 ? null : 1); // dos fotogramas agitando, uno parado
+  corre(lector, [CALIENTA, [MOVIMIENTO.tMarca + MOVIMIENTO.tSello + 400, vaiven]]);
+  igual(e.visto.join(' '), 'marcar:2 sellar');
+});
+await prueba('lo que cruza la imagen, un cambio de luz o dos zonas a la vez no hacen nada', () => {
+  const cruza = espia(); corre(crearLector(cruza), [CALIENTA, [6000, (t) => [0, null, 1, null][Math.floor(t / 132) % 4]]]);
+  igual(cruza.visto.length, 0, `cruzando: ${cruza.visto.join(' ')}`);
+  const luz = espia(); const lectorLuz = crearLector(luz);
+  for (let t = 0; t < 5000; t += 66) lectorLuz.alimentar([0.9, 0.9, 0.9, 0.9], 0.9, t);
+  igual(luz.visto.length, 0, 'un cambio de luz');
+  const dos = espia(); corre(crearLector(dos), [CALIENTA, [4000, () => [0.3, 0.3, 0, 0]]]);
+  igual(dos.visto.length, 0, 'dos zonas a la vez');
+  const frio = espia(); corre(crearLector(frio), [[MOVIMIENTO.calentamiento - 100, 2], [300, null]]);
+  igual(frio.visto.length, 0, 'mientras la cámara se prepara');
+});
+await prueba('si no hay nada que marcar, agitar en cualquier zona es seguir, una vez', () => {
+  const e = espia(false); const lector = crearLector(e);
+  const reloj = corre(lector, [CALIENTA, [MOVIMIENTO.tSeguir + 150, 3]]);
+  igual(e.visto.join(' '), 'marcar:4 seguir');
+  corre(lector, [[4000, 3]], reloj);
+  igual(e.visto.join(' '), 'marcar:4 seguir');
+});
+await prueba('con el juego de verdad: marcar y sellar con la mano responde la ronda, y luego se sigue', () => {
+  const m = enRonda(); const i = crearIntenciones(m); const lector = crearLector(i);
+  const reloj = corre(lector, [CALIENTA, [MOVIMIENTO.tMarca + 150, 2]]);
+  igual(m.E.marcada, 2); igual(m.E.puntos, 0);
+  corre(lector, [[MOVIMIENTO.tSello + 150, 2]], reloj);
+  igual(m.E.resuelta, true); igual(m.E.puntos, 100, 'la opción 3 era la buena');
+  corre(lector, [[MOVIMIENTO.pausa + 400, null], [MOVIMIENTO.tSeguir + 150, 0]], reloj);
+  igual(m.E.r, 1, 'agitar con la ronda resuelta pasa a la siguiente');
+});
+
+console.log('Manos (sin cámara ni modelo: puntos y tiempos de mentira)');
+// Una mano de 21 puntos con la muñeca en el origen. Cada dedo sale en abanico; estirado llega lejos, doblado se queda corto.
+function manoDe(enAlto, giro = 0, pulgar = false) {
+  const puntos = [{ x: 0, y: 0, z: 0 }];
+  const dedo = (angulo, estirado) => [0.08, 0.11, estirado ? 0.14 : 0.09, estirado ? 0.17 : 0.07].map((r) => ({ x: r * Math.cos(angulo + giro), y: r * Math.sin(angulo + giro), z: 0 }));
+  puntos.push(...dedo(2.6, pulgar));
+  enAlto.forEach((estirado, i) => puntos.push(...dedo(2.0 - i * 0.3, estirado)));
+  return puntos;
+}
+const espiaConMarca = (hayQueMarcar = true) => { const e = { visto: [], m: null };
+  e.marcada = () => e.m; e.marcar = (n) => { e.visto.push(`marcar:${n}`); if (hayQueMarcar) e.m = n; return hayQueMarcar; };
+  e.sellar = () => { e.visto.push('sellar'); e.m = null; return {}; }; e.soltar = () => { e.visto.push('soltar'); e.m = null; return true; };
+  e.seguir = () => { e.visto.push('seguir'); return true; }; return e; };
+const veo = (dedos, gesto = null, puntuacion = 0.9) => ({ dedos, gesto, puntuacion });
+function correManos(lector, tramos, reloj = { t: 0 }) {
+  for (const [ms, que] of tramos) for (const fin = reloj.t + ms; reloj.t < fin; reloj.t += 66) lector.alimentar(que, reloj.t);
+  return reloj;
+}
+const PUNO = veo(0, 'Closed_Fist'); const NADIE = veo(null);
+
+await prueba('se cuentan los dedos en alto sin el pulgar, con la mano derecha o ladeada', () => {
+  igual(dedosEnAlto(manoDe([false, false, false, false])), 0);
+  igual(dedosEnAlto(manoDe([true, false, false, false])), 1);
+  igual(dedosEnAlto(manoDe([true, true, false, false])), 2);
+  igual(dedosEnAlto(manoDe([true, true, true, false])), 3);
+  igual(dedosEnAlto(manoDe([true, true, true, true])), 4);
+  igual(dedosEnAlto(manoDe([true, false, false, true])), 2, 'índice y meñique');
+  igual(dedosEnAlto(manoDe([false, false, false, false], 0, true)), 0, 'el pulgar no cuenta');
+  for (const giro of [0.8, 1.6, 3.1, -1.2]) igual(dedosEnAlto(manoDe([true, true, true, false], giro)), 3, `ladeada ${giro}`);
+  igual(dedosEnAlto(null), null); igual(dedosEnAlto([]), null);
+});
+await prueba('de lo que devuelve el reconocedor salen dedos, gesto y puntuación', () => {
+  const r = { worldLandmarks: [manoDe([true, true, false, false])], landmarks: [manoDe([true, true, false, false])], gestures: [[{ categoryName: 'Victory', score: 0.83 }]] };
+  const m = leerMano(r); igual(m.dedos, 2); igual(m.gesto, 'Victory'); igual(m.puntuacion, 0.83); igual(m.puntos.length, 21);
+  const nada = leerMano({ worldLandmarks: [], landmarks: [], gestures: [] }); igual(nada.dedos, null); igual(nada.gesto, null);
+});
+await prueba('tres dedos marcan la 3; cerrar el puño la sella sin pasar por la 2 ni la 1', () => {
+  const e = espiaConMarca(); const lector = crearLectorDeManos(e);
+  const reloj = correManos(lector, [[MANOS.tMarca + 150, veo(3)]]);
+  igual(e.visto.join(' '), 'marcar:3');
+  correManos(lector, [[130, veo(2, 'Victory')], [130, veo(1, 'Pointing_Up')], [MANOS.tGesto + 150, PUNO]], reloj);
+  igual(e.visto.join(' '), 'marcar:3 sellar');
+  correManos(lector, [[4000, PUNO]], reloj);
+  igual(e.visto.join(' '), 'marcar:3 sellar', 'el puño apretado no encadena');
+  correManos(lector, [[MANOS.rearme + 200, veo(4, 'Open_Palm')], [MANOS.tMarca + 150, veo(4, 'Open_Palm')]], reloj);
+  igual(e.visto.join(' '), 'marcar:3 sellar marcar:4', 'cuatro dedos son la 4, aunque el clasificador diga palma');
+});
+await prueba('quitar la mano suelta la marca; cambiar de dedos la mueve', () => {
+  const e = espiaConMarca(); const lector = crearLectorDeManos(e);
+  const reloj = correManos(lector, [[MANOS.tMarca + 150, veo(2)], [MANOS.tMarca + 150, veo(1)]]);
+  igual(e.visto.join(' '), 'marcar:2 marcar:1');
+  correManos(lector, [[MANOS.tSuelta + 200, NADIE]], reloj);
+  igual(e.visto.join(' '), 'marcar:2 marcar:1 soltar');
+});
+await prueba('pulgar arriba es seguir, una vez; un puño sin marca o un gesto dudoso no hacen nada', () => {
+  const e = espiaConMarca(); const lector = crearLectorDeManos(e);
+  const reloj = correManos(lector, [[MANOS.tGesto + 150, veo(0, 'Thumb_Up')]]);
+  igual(e.visto.join(' '), 'seguir');
+  correManos(lector, [[4000, veo(0, 'Thumb_Up')]], reloj);
+  igual(e.visto.join(' '), 'seguir');
+  const f = espiaConMarca(); correManos(crearLectorDeManos(f), [[2000, PUNO], [2000, veo(0, 'Thumb_Up', 0.2)], [2000, veo(0, 'None')]]);
+  igual(f.visto.length, 0);
+});
+await prueba('si no hay nada que marcar no se insiste', () => {
+  const e = espiaConMarca(false); correManos(crearLectorDeManos(e), [[3000, veo(2)]]);
+  igual(e.visto.join(' '), 'marcar:2');
+});
+await prueba('con el juego de verdad: dedos y puño responden la ronda, y el pulgar pasa a la siguiente', () => {
+  const m = enRonda(); const lector = crearLectorDeManos(crearIntenciones(m));
+  const reloj = correManos(lector, [[MANOS.tMarca + 150, veo(3)]]);
+  igual(m.E.marcada, 2); igual(m.E.puntos, 0);
+  correManos(lector, [[MANOS.tGesto + 150, PUNO]], reloj);
+  igual(m.E.resuelta, true); igual(m.E.puntos, 100);
+  correManos(lector, [[MANOS.pausa + 400, veo(4)], [MANOS.tGesto + 150, veo(0, 'Thumb_Up')]], reloj);
+  igual(m.E.r, 1);
+});
+
+console.log('Voz (sin micrófono: frases ya reconocidas)');
+const pasos = (frase) => interpretar(frase).map((p) => p.tipo + (p.n ? `:${p.n}` : '') + (p.texto ? `:${p.texto}` : '')).join(' ');
+await prueba('los números marcan, de palabra o en cifra, con relleno o sin él', () => {
+  igual(pasos('dos'), 'marcar:2'); igual(pasos('Dos.'), 'marcar:2'); igual(pasos('4'), 'marcar:4');
+  igual(pasos('la opción tres'), 'marcar:3'); igual(pasos('la primera'), 'marcar:1'); igual(pasos('número uno por favor'), 'marcar:1');
+});
+await prueba('sello, suelta y siguiente; y se pueden encadenar', () => {
+  igual(pasos('sello'), 'sellar'); igual(pasos('Suelta'), 'soltar'); igual(pasos('siguiente'), 'seguir'); igual(pasos('continúa'), 'seguir');
+  igual(pasos('dos sello'), 'marcar:2 sellar'); igual(pasos('la tres y sello'), 'marcar:3 sellar');
+});
+await prueba('pregunta manda lo que sigue a 42, tal como se dijo', () => {
+  igual(pasos('pregunta qué es sorry en Lean'), 'preguntar:qué es sorry en Lean');
+  igual(pasos('Pregúntale a 42: ¿es ley el euro digital?'), 'preguntar:¿es ley el euro digital?');
+  igual(pasos('pregunta'), '', 'sin nada detrás no es una pregunta');
+});
+await prueba('una conversación en la habitación no mueve el juego', () => {
+  for (const frase of ['', 'dos cervezas', 'yo creo que la dos es la buena', 'el sello de correos', 'qué tal el siguiente capítulo de la serie', 'cielo']) igual(pasos(frase), '', frase);
+});
+
+console.log('Cuando no hay cámara');
+await prueba('cada fallo del navegador tiene su motivo y su frase', () => {
+  igual(motivoDeCamara({ name: 'NotFoundError' }), 'sin-camara'); igual(motivoDeCamara({ name: 'OverconstrainedError' }), 'sin-camara');
+  igual(motivoDeCamara({ name: 'NotAllowedError' }), 'sin-permiso'); igual(motivoDeCamara({ name: 'SecurityError' }), 'sin-permiso');
+  igual(motivoDeCamara({ name: 'NotReadableError' }), 'ocupada'); igual(motivoDeCamara({ name: 'Raro' }), 'otro'); igual(motivoDeCamara(null), 'otro');
+  for (const m of ['sin-api', 'sin-camara', 'sin-permiso', 'ocupada', 'perdida', 'otro']) cierto(SIN_CAMARA[m] && SIN_CAMARA[m].endsWith('.'), m);
+});
+
+console.log('Empaquetado');
+const intercambiosPack = JSON.parse(readFileSync(join(RAIZ, 'packs', 'compila', 'intercambios.json'), 'utf8')).intercambios;
+await prueba('el guion pegado en la página responde lo mismo que el del servidor', async () => {
+  const pegado = vm.runInNewContext(`${empaquetar(['ia/guion.mjs'])}\n;({ responderConGuion, crearGuion })`, {});
+  const servidor = crear42({ intercambios: intercambiosPack });
+  const preguntas = [...intercambiosPack.map((x) => x.question), ...intercambiosPack.map((x) => x.question.replace(/[¿?]/g, '').toUpperCase()),
+    'que es sorry en lean', 'euro digital curso legal', 'lean', '¿Cuánto cuesta un kilo de naranjas?'];
+  cierto(preguntas.length >= 28);
+  for (const q of preguntas) {
+    const esperado = JSON.stringify(await servidor.preguntar(q));
+    igual(JSON.stringify(responderConGuion(q, intercambiosPack)), esperado, q);
+    igual(JSON.stringify(pegado.responderConGuion(q, intercambiosPack)), esperado, `pegado: ${q}`);
+    igual(JSON.stringify(await pegado.crearGuion(intercambiosPack).preguntar(q)), esperado, `voz: ${q}`);
+  }
+  igual((await crearGuion(intercambiosPack).preguntar('¿Qué es Lean?')).source, 'trained');
+});
+await prueba('empaquetar se niega si dos módulos chocan en un nombre o queda un import raro', () => {
+  const falsos = { 'a.mjs': "import { x } from './b.mjs';\nexport function uno() {}\nconst dos = 2;\n", 'b.mjs': 'export const dos = 3;\n', 'c.mjs': 'import algo\n  from "x";\n' };
+  const leer = (r) => falsos[r];
+  cierto(!/\bimport\b|\bexport\b/.test(empaquetar(['a.mjs'], leer)));
+  lanza(() => empaquetar(['a.mjs', 'b.mjs'], leer), /«dos» está declarado en a\.mjs y en b\.mjs/);
+  lanza(() => empaquetar(['c.mjs'], leer), /queda un import/);
+});
+await prueba('cada salida lleva sus módulos, sus entradas y un solo anfitrión', () => {
+  for (const [destino, d] of Object.entries(DESTINOS)) {
+    const html = readFileSync(construir('compila', destino).salida, 'utf8');
+    for (const ruta of modulosDe(destino)) cierto(html.includes(`// ── ${ruta}\n`), `${destino}: falta ${ruta}`);
+    igual((html.match(/function crearAnfitrion\(/g) || []).length, 1, destino);
+    igual((html.match(/\/\/ ── entradas\//g) || []).length, d.entradas.length + 1 + (d.entradas.includes('movimiento') ? 1 : 0), `${destino}: entradas de más o de menos`);
+    cierto(html.includes(`window.juego = arrancar(crearAnfitrion, { ${d.entradas.map((e) => `${e}: conectar${e[0].toUpperCase()}${e.slice(1)}`).join(', ')} });`), destino);
+    cierto(!/__[A-Z]+__/.test(html), `${destino}: queda una marca sin sustituir`);
+  }
+});
+
+console.log('Lo construido');
+const sueltaHtml = leePagina('compila', 'suelto');
+await prueba('la salida suelta es autónoma: no carga nada de fuera ni habla con la red', () => {
+  cierto(!/<script[^>]+src=/i.test(sueltaHtml), 'script externo');
+  cierto(!/<link\b/i.test(sueltaHtml), 'hoja de estilos externa');
+  cierto(!/<(img|audio|video|source|iframe)\b[^>]+src=["']?https?:/i.test(sueltaHtml), 'recurso externo');
+  cierto(!/@import|url\(\s*["']?https?:/i.test(sueltaHtml), 'css externo');
+  cierto(!/<form\b[^>]*\baction=/i.test(sueltaHtml), 'manda un formulario a algún sitio');
+  // Solo dos piezas piden algo, y las dos al sitio que sirvió la página. Las manos, su motor y su
+  // modelo, de la carpeta que la acompaña. La voz local, las dos direcciones de 42 y ninguna más.
+  const tramos = sueltaHtml.split('// ── ').map((t) => ({ ruta: t.slice(0, t.indexOf('\n')), codigo: t }));
+  const PIDEN = ['entradas/manos.mjs', 'ia/local.mjs'];
+  for (const t of tramos) cierto(PIDEN.includes(t.ruta) || !/\bfetch\s*\(|\bimport\s*\(/.test(t.codigo), `${t.ruta} pide ficheros`);
+  const local = tramos.find((t) => t.ruta === 'ia/local.mjs').codigo;
+  igual((local.match(/\bfetch\s*\(/g) || []).length, 1, 'la voz local debe tener un solo fetch');
+  igual((local.match(/\bpedir\(([^,)]*)/g) || []).join(' '), "pedir(base + '42' pedir('42/estado'", 'la voz local pide otra cosa');
+  cierto(!/https?:\/\/|\bimport\s*\(/.test(local), 'la voz local nombra una dirección de fuera');
+  cierto(!/XMLHttpRequest|WebSocket|sendBeacon|EventSource/.test(sueltaHtml), 'tiene código que habla con la red');
+  cierto(!/https?:\/\/(?!www\.w3\.org)[a-z0-9.-]+\.[a-z]{2,}[^"'\s]*\.(m?js|wasm|task)\b/i.test(sueltaHtml), 'nombra código o modelos de fuera');
+});
+await prueba('cada salida está al día con su pack: contenido e intercambios', () => {
+  for (const id of listaPacks()) {
+    const { contenido, intercambios: delPack } = leerPack(id);
+    for (const destino of Object.keys(DESTINOS)) {
+      const html = leePagina(id, destino);
+      cierto(html.includes(comoDatos(contenidoDe(destino, contenido))), `${id} en ${destino}: contenido viejo, ejecuta node construir.mjs`);
+      cierto(html.includes(comoDatos(delPack)), `${id} en ${destino}: intercambios viejos, ejecuta node construir.mjs`);
+    }
+  }
+});
+await prueba('cada salida pesa menos de 100 KB', () => {
+  for (const id of listaPacks()) for (const destino of Object.keys(DESTINOS)) {
+    const kb = Buffer.byteLength(leePagina(id, destino)) / 1024;
+    cierto(kb < 100, `${id} en ${destino}: ${kb.toFixed(1)} KB`);
+  }
+});
+
+console.log('42 de servidor (guion y, si se le da, Ollama)');
+const intercambios = JSON.parse(readFileSync(join(RAIZ, 'packs', 'compila', 'intercambios.json'), 'utf8')).intercambios;
+await prueba('una pregunta idéntica a una aprobada da su respuesta tal cual, con o sin tildes', async () => {
+  const ia = crear42({ intercambios });
+  const a = await ia.preguntar('¿Cuándo podré usar el euro digital?');
+  igual(a.source, 'trained'); cierto(a.answer.startsWith('Aún no hay fecha.'));
+  const b = await ia.preguntar('cuando podre usar el euro digital');
+  igual(b.source, 'trained');
+});
+await prueba('una pregunta parecida devuelve la aprobada más cercana y lo dice', async () => {
+  const r = await crear42({ intercambios }).preguntar('¿es obligatorio aceptarlo en los comercios?');
+  igual(r.source, 'closest'); igual(r.matched, '¿Tendrán que aceptarlo todos los comercios?');
+});
+await prueba('lo que no está aprobado no se inventa', async () => {
+  const r = await crear42({ intercambios }).preguntar('¿Qué tiempo hará mañana en Brieva?');
+  igual(r.source, 'none');
+});
+await prueba('una sola palabra no basta para una respuesta directa', async () => {
+  const r = await crear42({ intercambios }).preguntar('Riemann');
+  cierto(r.source !== 'trained', 'no debía ser directa');
+  cierto(ordenar('Riemann', intercambios).length > 0);
+});
+await prueba('con Ollama: se le pasa el contexto aprobado y se devuelve lo que redacta', async () => {
+  let recibido = null;
+  const falso = http.createServer((req, res) => {
+    let c = ''; req.on('data', (x) => { c += x; }); req.on('end', () => {
+      recibido = { ruta: req.url, cuerpo: JSON.parse(c) };
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ model: 'prueba', message: { role: 'assistant', content: 'Respuesta de prueba.' }, done: true }));
+    });
+  });
+  const puerto = await escucha(falso);
+  try {
+    const ia = crear42({ intercambios, ollama: { modelo: 'prueba', url: `http://127.0.0.1:${puerto}` } });
+    const r = await ia.preguntar('¿es obligatorio aceptarlo en los comercios?');
+    igual(r.source, 'model'); igual(r.answer, 'Respuesta de prueba.');
+    igual(recibido.ruta, '/api/chat'); igual(recibido.cuerpo.model, 'prueba'); igual(recibido.cuerpo.stream, false);
+    cierto(recibido.cuerpo.messages[0].content.includes('¿Tendrán que aceptarlo todos los comercios?'), 'falta el contexto aprobado');
+    igual((await ia.preguntar('¿Cuándo podré usar el euro digital?')).source, 'trained', 'la idéntica no pasa por el modelo');
+  } finally { await cierra(falso); }
+});
+await prueba('con Ollama caído: se responde con el guion y se avisa', async () => {
+  const ia = crear42({ intercambios, ollama: { modelo: 'prueba', url: 'http://127.0.0.1:9', plazoMs: 2000 } });
+  const r = await ia.preguntar('¿es obligatorio aceptarlo en los comercios?');
+  igual(r.source, 'closest'); cierto(/^ollama:/.test(r.warning));
+});
+
+console.log('Servir (el juego como una web cualquiera)');
+const dirServido = mkdtempSync(join(tmpdir(), 'servir-'));
+mkdirSync(join(dirServido, 'terceros', 'motor'), { recursive: true });
+writeFileSync(join(dirServido, 'terceros', 'motor', 'm.mjs'), 'export const ok = 1;\n');
+writeFileSync(join(dirServido, 'terceros', 'motor', 'b.wasm'), Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]));
+writeFileSync(join(dirServido, 'secreto.txt'), 'no');
+const web = crearServidor({ dirTerceros: join(dirServido, 'terceros') });
+const puertoWeb = await escucha(web.servidor);
+try {
+  await prueba('lo construido se sirve tal cual, sin política ni marco, y la portada lo lista', async () => {
+    const r = await pide(puertoWeb, { ruta: '/compila.html' });
+    igual(r.estado, 200); cierto(r.cabeceras['content-type'].startsWith('text/html'));
+    cierto(r.cabeceras['content-security-policy'] === undefined, 'no debe llevar política');
+    igual(r.texto, sueltaHtml, 'no es lo construido');
+    cierto((await pide(puertoWeb, { ruta: '/' })).texto.includes('href="/compila.html"'));
+  });
+  await prueba('lo de terceros acompaña a la página con su tipo: módulo y WebAssembly', async () => {
+    cierto((await pide(puertoWeb, { ruta: '/terceros/motor/m.mjs' })).cabeceras['content-type'].startsWith('text/javascript'));
+    igual((await pide(puertoWeb, { ruta: '/terceros/motor/b.wasm' })).cabeceras['content-type'], 'application/wasm');
+  });
+  await prueba('no sirve nada de fuera de dist ni de terceros, y solo lee', async () => {
+    for (const ruta of ['/../construir.mjs', '/%2e%2e/probar.mjs', '/terceros/../secreto.txt', '/terceros/%2e%2e/secreto.txt', '/servir.mjs', '/no-existe.html', '/terceros/']) {
+      igual((await pide(puertoWeb, { ruta })).estado, 404, ruta);
+    }
+    igual((await pide(puertoWeb, { metodo: 'POST', ruta: '/compila.html', cuerpo: 'x' })).estado, 405);
+  });
+} finally {
+  await cierra(web.servidor);
+  rmSync(dirServido, { recursive: true, force: true });
+}
+
+console.log('42 con un modelo de este equipo (servir.mjs con Ollama; aquí, un Ollama de mentira)');
+{
+  let llamadas = 0; let caido = false;
+  const ollamaFalso = http.createServer((req, res) => {
+    let c = ''; req.on('data', (x) => { c += x; }); req.on('end', () => {
+      llamadas += 1;
+      if (caido) { res.writeHead(500); return res.end(); }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ message: { role: 'assistant', content: `Redactado con ${JSON.parse(c).messages[0].content.includes('¿Tendrán que aceptarlo todos los comercios?') ? 'contexto' : 'nada'}.` }, done: true }));
+    });
+  });
+  const puertoOllama = await escucha(ollamaFalso);
+  const conModelo = crearServidor({ ollama: { modelo: 'prueba', url: `http://127.0.0.1:${puertoOllama}`, plazoMs: 3000 } });
+  const sinModelo = crearServidor();
+  const pCon = await escucha(conModelo.servidor); const pSin = await escucha(sinModelo.servidor);
+  const cab = (p) => ({ Origin: `http://localhost:${p}`, 'Content-Type': 'application/json' });
+  const post = (p, cuerpo, cabeceras = cab(p)) => pide(p, { metodo: 'POST', ruta: '/42', cabeceras, cuerpo: typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo) });
+  const PARECIDA = '¿es obligatorio aceptarlo en los comercios?';
+  // La página pide con direcciones relativas; aquí se le da un fetch que las cuelga del servidor, con el Origin que pondría el navegador.
+  const pedirA = (p) => (u, o = {}) => fetch(`http://localhost:${p}/${u}`, { ...o, headers: { ...(o.headers || {}), Origin: `http://localhost:${p}` } });
+  const enEsteEquipo = { protocol: 'http:', hostname: 'localhost' };
+  try {
+    await prueba('sin modelo no hay /42: el estado lo dice y preguntar da 404', async () => {
+      igual((await pide(pSin, { ruta: '/42/estado' })).texto, '{"modelo":null}');
+      igual((await post(pSin, { pack: 'compila', input: PARECIDA })).estado, 404);
+    });
+    await prueba('con modelo: lo parecido lo redacta el modelo con el contexto aprobado; lo idéntico no pasa por él', async () => {
+      igual((await pide(pCon, { ruta: '/42/estado' })).texto, '{"modelo":"ollama:prueba"}');
+      const r = await post(pCon, { pack: 'compila', input: PARECIDA });
+      igual(r.estado, 200); const d = JSON.parse(r.texto);
+      igual(d.source, 'model'); igual(d.answer, 'Redactado con contexto.'); igual(d.model, 'ollama:prueba');
+      const antes = llamadas;
+      igual(JSON.parse((await post(pCon, { pack: 'compila', input: '¿Cuándo podré usar el euro digital?' })).texto).source, 'trained');
+      igual(llamadas, antes, 'la idéntica ha llegado al modelo');
+    });
+    await prueba('no pregunta quien no viene de una página de este servidor, ni sin JSON, ni a un pack que no existe', async () => {
+      const antes = llamadas;
+      igual((await post(pCon, { pack: 'compila', input: PARECIDA }, { 'Content-Type': 'application/json' })).estado, 403, 'sin Origin');
+      igual((await post(pCon, { pack: 'compila', input: PARECIDA }, { Origin: 'http://evil.example', 'Content-Type': 'application/json' })).estado, 403, 'otro origen');
+      igual((await post(pCon, `pack=compila&input=${encodeURIComponent(PARECIDA)}`, { Origin: `http://localhost:${pCon}`, 'Content-Type': 'application/x-www-form-urlencoded' })).estado, 415);
+      igual((await post(pCon, '{mal')).estado, 400);
+      igual((await post(pCon, { pack: 'compila', input: '   ' })).estado, 400);
+      for (const pack of ['no-existe', '../packs/compila', '..', '', null]) igual((await post(pCon, { pack, input: PARECIDA })).estado, 404, String(pack));
+      igual((await post(pCon, { pack: 'compila', input: 'x'.repeat(30000) })).estado, 413, 'cuerpo demasiado grande');
+      igual(llamadas, antes, 'algo de esto ha llegado al modelo');
+    });
+    await prueba('la página busca la voz solo en este equipo, y solo la ofrece si hay modelo', async () => {
+      let pedidas = 0; const cuenta1 = (p) => (u, o) => { pedidas += 1; return pedirA(p)(u, o); };
+      igual(await buscarVozLocal('compila', { sitio: { protocol: 'file:', hostname: '' }, pedir: cuenta1(pCon) }), null, 'doble clic');
+      igual(await buscarVozLocal('compila', { sitio: { protocol: 'https:', hostname: 'ejemplo.github.io' }, pedir: cuenta1(pCon) }), null, 'alojamiento estático');
+      igual(pedidas, 0, 'fuera de este equipo no debe pedir nada');
+      igual(await buscarVozLocal('compila', { sitio: enEsteEquipo, pedir: pedirA(pSin) }), null, 'servidor sin modelo');
+      igual(await buscarVozLocal('compila', { sitio: enEsteEquipo, pedir: () => Promise.reject(new Error('caído')) }), null, 'servidor caído');
+      const voz = await buscarVozLocal('compila', { sitio: enEsteEquipo, pedir: pedirA(pCon) });
+      igual(voz.id, 'local'); cierto(voz.rotulo.length > 0);
+    });
+    await prueba('la voz local dice que responde un modelo en vivo y que nadie lo ha comprobado; si el modelo cae, que es el guion', async () => {
+      const voz = await buscarVozLocal('compila', { sitio: enEsteEquipo, pedir: pedirA(pCon) });
+      const r = await voz.preguntar(PARECIDA);
+      igual(r.source, 'model'); igual(r.nota, 'Modelo en vivo (ollama:prueba). Nadie ha comprobado esta respuesta.');
+      igual((await voz.preguntar('¿Cuándo podré usar el euro digital?')).nota, '', 'una respuesta aprobada no lleva aviso');
+      caido = true;
+      const g = await voz.preguntar(PARECIDA);
+      igual(g.source, 'closest'); igual(g.nota, 'El modelo no ha respondido: esto es el guion.');
+      caido = false;
+      igual((await crearVozLocal({ pack: 'compila', modelo: 'x', pedir: pedirA(pSin) }).preguntar(PARECIDA)).answer, '42 no ha podido responder ahora (error 404).');
+      igual((await crearVozLocal({ pack: 'compila', modelo: 'x', pedir: () => Promise.reject(new Error('red')) }).preguntar(PARECIDA)).answer, 'No se ha podido llegar al servidor de este equipo.');
+    });
+  } finally {
+    await cierra(conModelo.servidor); await cierra(sinModelo.servidor); await cierra(ollamaFalso);
+  }
+}
+
+// ───────────── la frontera: lo nuestro no depende de ningún anfitrión ajeno
+console.log('Lo nuestro, aislado');
+const nuestros = () => {
+  const lista = [];
+  const mira = (dir) => { for (const n of readdirSync(join(RAIZ, dir))) {
+    const rel = dir ? `${dir}/${n}` : n; const info = statSync(join(RAIZ, rel));
+    if (info.isDirectory()) mira(rel); else if (/\.(mjs|html)$/.test(n)) lista.push(rel);
+  } };
+  for (const dir of ['nucleo', 'entradas', 'ia', 'pruebas']) mira(dir);
+  for (const n of readdirSync(RAIZ)) if (/\.mjs$/.test(n)) lista.push(n);
+  for (const n of readdirSync(join(RAIZ, 'anfitriones'))) if (/\.mjs$/.test(n)) lista.push(`anfitriones/${n}`);
+  return lista.sort();
+};
+await prueba('ningún fichero nuestro importa de un anfitrión ajeno ni lo nombra en su código', () => {
+  cierto(nuestros().length > 15, 'se han mirado pocos ficheros');
+  for (const rel of nuestros()) {
+    // Se mira el código, que es lo que se ejecuta y lo que va a la página; los comentarios pueden contar de dónde viene algo.
+    const codigo = readFileSync(join(RAIZ, rel), 'utf8').split('\n').filter((l) => !/^\s*(\/\/|<!--)/.test(l)).join('\n');
+    cierto(!/from\s+'[^']*anfitriones\/[^/']+\//.test(codigo), `${rel} importa de una carpeta de anfitriones/`);
+    for (const ajeno of AJENOS) cierto(!codigo.toLowerCase().includes(ajeno.toLowerCase()), `${rel} nombra a «${ajeno}»`);
+  }
+});
+await prueba('la página suelta y los packs no nombran a ningún anfitrión ajeno', () => {
+  const textos = { 'dist/compila.html': sueltaHtml };
+  for (const id of listaPacks()) for (const f of ['contenido.json', 'intercambios.json']) {
+    if (existsSync(join(RAIZ, 'packs', id, f))) textos[`packs/${id}/${f}`] = readFileSync(join(RAIZ, 'packs', id, f), 'utf8');
+  }
+  for (const [donde, texto] of Object.entries(textos)) {
+    for (const ajeno of AJENOS) cierto(!texto.toLowerCase().includes(ajeno.toLowerCase()), `${donde} nombra a «${ajeno}»`);
+  }
+});
+await prueba('todo lo ajeno está declarado en externos.json, y lo declarado existe o se puede quitar', () => {
+  const { externos } = JSON.parse(readFileSync(join(RAIZ, 'externos.json'), 'utf8'));
+  const declaradas = new Set(externos.flatMap((x) => x.donde));
+  for (const x of externos) {
+    for (const campo of ['id', 'papel', 'remoto', 'licencia', 'como_se_usa']) cierto(typeof x[campo] === 'string' && x[campo].length > 0, `${x.id}: falta «${campo}»`);
+    igual(x.obligatorio, false, `${x.id}: ningún externo puede ser obligatorio`);
+    if (x.envuelve) cierto(externos.some((y) => y.id === x.envuelve), `${x.id} envuelve a «${x.envuelve}», que no está declarado`);
+  }
+  for (const a of AJENOS) cierto(declaradas.has(`anfitriones/${a}/`), `anfitriones/${a}/ no está en externos.json`);
+  const dirTerceros = join(RAIZ, 'terceros');
+  const terceros = existsSync(dirTerceros) ? readdirSync(dirTerceros).filter((n) => statSync(join(dirTerceros, n)).isDirectory()) : [];
+  for (const t of terceros) cierto(declaradas.has(`terceros/${t}/`), `terceros/${t}/ no está en externos.json`);
+});
+// La prueba de verdad: una copia del repo sin las carpetas ajenas construye y pasa esto mismo.
+// En la copia no se repite (ya no hay nada que quitar).
+if (!process.env.SIN_AJENOS) {
+  await prueba(`sin anfitriones ajenos (${AJENOS.join(', ') || 'no hay ninguno'}), lo nuestro construye y pasa sus pruebas`, () => {
+    const copia = mkdtempSync(join(tmpdir(), 'solo-lo-nuestro-'));
+    try {
+      const fuera = new Set(['dist', 'terceros', 'node_modules', 'estado', 'clips', '.git']);
+      for (const n of readdirSync(RAIZ)) {
+        if (fuera.has(n) || n === '.DS_Store') continue;
+        cpSync(join(RAIZ, n), join(copia, n), { recursive: true, filter: (origen) => !AJENOS.some((a) => origen === join(RAIZ, 'anfitriones', a)) });
+      }
+      const corre = (...args) => spawnSync(process.execPath, args, { cwd: copia, encoding: 'utf8', env: { ...process.env, SIN_AJENOS: '1' } });
+      const c = corre('construir.mjs');
+      igual(c.status, 0, `construir.mjs falla sin lo ajeno: ${c.stderr.slice(-400)}`);
+      igual(c.stdout.trim().split('\n').length, listaPacks().length, 'debía salir solo el destino suelto');
+      const p = corre('probar.mjs');
+      igual(p.status, 0, `probar.mjs falla sin lo ajeno: ${(p.stdout + p.stderr).split('\n').filter((l) => /FALLA|Error|mal\./.test(l)).join(' | ').slice(0, 600)}`);
+      cierto(/\d+ pruebas bien, 0 mal\./.test(p.stdout), p.stdout.slice(-200));
+    } finally { rmSync(copia, { recursive: true, force: true }); }
+  });
+}
+
+// ───────────── los anfitriones ajenos traen sus pruebas; si la carpeta no está, no hay nada que correr
+for (const ajeno of AJENOS) {
+  const f = join(RAIZ, 'anfitriones', ajeno, 'probar.mjs');
+  if (!existsSync(f)) continue;
+  console.log(`\n── anfitriones/${ajeno}/probar.mjs`);
+  await (await import(pathToFileURL(f).href)).default();
+}
+
+console.log(`\n${cuenta.bien} pruebas bien, ${cuenta.mal.length} mal.`);
+process.exit(cuenta.mal.length ? 1 : 0);

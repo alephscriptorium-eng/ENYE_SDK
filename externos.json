@@ -1,0 +1,35 @@
+{
+  "nota": "Todo lo que ñ usa y no es suyo. Ninguno hace falta para construir, probar o jugar con teclado: cada uno se puede quitar. Una prueba falla si aparece una carpeta en terceros/ o un anfitrión ajeno en anfitriones/ que no esté aquí.",
+  "externos": [
+    {
+      "id": "o-sdk",
+      "papel": "El vendor de Oasis dentro del ecosistema: el mundo O. Es la vía por la que ñ llega a un Oasis.",
+      "remoto": "alephscriptorium-eng/O_SDK",
+      "licencia": "AIPL v1.0 en sus ficheros; el Oasis que envuelve, AGPL-3.0",
+      "leido_en": "commit d44b4651 (2026-10-08), que lleva Oasis 1.2.3 en src/server/",
+      "como_se_usa": "Leído, no incluido: ni submódulo ni copia. De él sale el perfil «fork» del simulador.",
+      "donde": ["anfitriones/oasis/"],
+      "obligatorio": false,
+      "envuelve": "oasis"
+    },
+    {
+      "id": "oasis",
+      "papel": "El producto de terceros: Oasis, de SolarNET.HuB. ñ lo trata como un anfitrión más.",
+      "remoto": "epsylon/oasis",
+      "licencia": "AGPL-3.0",
+      "leido_en": "upstream 1.4.3, commit 407d897 (2026-11-20)",
+      "como_se_usa": "Leído, no incluido. De él salen los perfiles «upstream» y «propuesta» y el camino de PR (anfitriones/oasis/PR-UPSTREAM.md).",
+      "donde": ["anfitriones/oasis/"],
+      "obligatorio": false
+    },
+    {
+      "id": "mediapipe",
+      "papel": "El motor de la entrada «Dedos».",
+      "remoto": "npm:@mediapipe/tasks-vision@1.2.3",
+      "licencia": "Apache-2.0",
+      "como_se_usa": "Incluido tal cual: tres ficheros fijados, con sus sumas. El modelo de gestos no va en el repo.",
+      "donde": ["terceros/mediapipe/"],
+      "obligatorio": false
+    }
+  ]
+}

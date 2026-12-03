@@ -1,0 +1,290 @@
+# Estado · ñ_sdk
+
+Puesto al día el **3 de diciembre de 2026**, con el paso 3 escrito y a falta de su prueba con cámara,
+y con Oasis apartado en su carpeta (ver «Oasis, aparte»).
+Lo que dice este fichero es lo que había ese día. Antes de tocar, mídelo.
+
+## Dónde estamos
+
+| Paso | Qué | Estado |
+|---|---|---|
+| 0 | Plan y medidas a salvo | Hecho |
+| 1 | ñ suelto: núcleo, doble clic, 42 en la página | Hecho |
+| 2 | Movimiento sin modelo | Hecho. Falta probarlo con una mano de verdad |
+| 3 | Manos y voz | Escrito y probado sin cámara. **Falta la prueba de verdad**: `pruebas/MANUAL.md` |
+| 4 | Artefacto con Claude detrás | Pendiente. No espera a nadie |
+| 5 | Repo y Pages | Pendiente. Espera nombre y licencia |
+
+Qué es cada paso y cuándo se da por hecho: [`PLAN.md`](PLAN.md), apartado 6.
+
+## Qué hay aquí hoy
+
+El juego «¿Compila?» separado en núcleo, entradas, voces de 42 y anfitriones, y construido para dos
+sitios: `dist/compila.html` (se abre con doble clic) y `dist/oasis/src/games/compila/` (lo que iría
+a Oasis). Se maneja con teclado y ratón y con tres interruptores que nacen apagados: «Agitar» (movimiento
+ante la cámara, sin modelo), «Dedos» (MediaPipe) y «Voz». El de Oasis solo lleva «Agitar». El simulador
+de Oasis, sus perfiles y el camino a upstream vinieron enteros y viven en `anfitriones/oasis/`: el kit
+no depende de esa carpeta.
+
+## Cómo comprobarlo
+
+```
+$ node construir.mjs
+suelto  dist/compila.html · 12 rondas · 89683 bytes
+oasis   dist/oasis/src/games/compila/index.html · 12 rondas · 73149 bytes
+
+$ node probar.mjs
+75 pruebas bien, 0 mal.
+
+$ node anfitriones/oasis/probar.mjs
+24 pruebas bien, 0 mal.
+```
+
+Salidas del 3 de diciembre de 2026, tras apartar Oasis y dar la voz de Ollama a `servir.mjs`, con
+Node 22.14 en macOS. Las 75 son 51 del kit y las 24 de Oasis, que `probar.mjs` corre detrás.
+
+Las dos de Python **no se han vuelto a pasar tras apartar Oasis** (en el Mac no hay Playwright). Lo
+último medido es de antes, ese mismo día, en Linux con Chromium 158 sin cabeza:
+
+```
+$ python3 pruebas/navegador.py
+89 comprobaciones bien, 0 mal.
+
+$ python3 medidas/medir.py --comprobar
+60 casillas coinciden con resultado.json, 0 cambian.
+```
+
+## Qué cambió respecto a `oasis-sim`
+
+Lo que hace distinto el juego, además de estar partido en piezas:
+
+- **42 responde en todas partes.** Antes la caja de 42 solo salía dentro de Oasis y siempre llamaba a
+  la red. Ahora sale siempre y responde el guion de la página. Dentro de Oasis hay un segundo botón,
+  «Preguntar al 42 de este nodo», que es el único que llama a la red.
+- **Enter sigue.** Fuera de un botón o de un campo, Enter hace lo que el botón naranja de la pantalla.
+- **El juego suelto guarda la mejor marca** en el navegador y dice que no sale de él.
+- **Marcar y sellar existen**: los usa la cámara y los usará la voz.
+- **Hay un interruptor «Agitar»** en la barra, apagado al nacer. Encendido, abre un visor en la esquina
+  con cuatro zonas. Agitar la mano en una marca esa opción; seguir agitando la sella; parar la suelta.
+  Con la ronda resuelta, o fuera de una ronda, agitar es seguir. Tras cada acción hay que bajar la mano.
+- **El simulador** gana `--estado <carpeta>` y los tipos `.mjs`, `.wasm` y `.task`. `/assets/` ya solo
+  sirve `sim.css`. (Ganó también `/libre/…`; desde que Oasis va aparte, eso es `servir.mjs`.)
+- **La página de Oasis pesa 73 KB**, antes 42: lleva dentro los intercambios, el guion y la cámara.
+- `revisar` exige además que el pack tenga título.
+
+Y con el paso 3:
+
+- **«Dedos»**: de uno a cuatro dedos en alto marcan, el puño sella, el pulgar arriba sigue, quitar la
+  mano suelta. El motor (MediaPipe 1.2.3, 15 MB) está en `terceros/mediapipe/` y se pide al encender;
+  el modelo se trae una vez con `node terceros/traer-modelo.mjs`. Pide página servida: con doble clic
+  lo explica y no enciende.
+- **«Voz»**: «uno» a «cuatro», «sello», «suelta», «siguiente» y «pregunta…». Si el navegador reconoce
+  en el equipo se le pide así; si no, avisa de que el audio sale y no escucha sin un sí.
+- **Que no haya cámara es un caso normal.** Sin cámara, sin permiso, ocupada o desenchufada a media
+  partida: cada caso tiene su frase y el juego sigue con el teclado.
+- **Modo de ajuste**: con `?ajuste` en la dirección el visor enseña sus números y deja copiar un
+  registro; cualquier umbral se cambia ahí mismo (`?ajuste&tMarca=800`).
+- **Una entrada de cámara apaga a la otra.** Las intenciones ganan una lectura, `marcada()`.
+- **La palma abierta no suelta**, contra lo que decía el plan: chocaba con «cuatro dedos».
+- **La página lleva el código sin las líneas de comentario**: las explicaciones se quedan en el repo.
+- **La CSP propia de la página suelta queda para después** de ver MediaPipe funcionando: ponerla a
+  ciegas podía tumbar la prueba de mañana por algo ajeno a las manos.
+
+## Oasis, aparte
+
+La pregunta era si ñ es una unidad que no depende de Oasis. Medido el 3 de diciembre: **no lo era del
+todo**. El núcleo y la página suelta sí, pero `probar.mjs` importaba de `anfitriones/oasis/` y del
+simulador (sin esa carpeta no arrancaba), `construir.mjs` llevaba el destino de Oasis escrito dentro,
+la «web servida» nuestra era una ruta del simulador de Oasis (`/libre`), el 42 de servidor se
+presentaba al modelo como «asistente de un nodo de Oasis», y el pack decía en la portada de la página
+suelta «42 es la IA de Oasis».
+
+Qué se hizo:
+
+- **Todo lo de Oasis, en `anfitriones/oasis/`**: el anfitrión (`anfitrion.mjs`, `anfitrion.html`), el
+  simulador (`simulador/`), sus pruebas (`probar.mjs`) y `destino.mjs`, la única puerta con el kit.
+- **`construir.mjs` y `probar.mjs` descubren a los ajenos** por esos dos ficheros, sin nombrarlos.
+- **`servir.mjs`**: la web servida es nuestra (`http://localhost:3000/compila.html`). El simulador ya
+  no tiene `/libre`.
+- **El pack no nombra a Oasis.** El aviso de la portada dice «En este juego las frases de 42 son un
+  guion escrito de antemano, no un modelo.». La frase «42 es la IA de Oasis…» la pone el destino de
+  Oasis, y su página la sigue llevando igual. La ficha de Escuela sale idéntica (`diff` sin salida).
+- **El 42 de servidor no sabe dónde corre**: la presentación de Oasis se la da el simulador.
+- **`lean/` va con el pack** (`packs/compila/lean/`): son los ejemplos del nivel 1, no algo de Oasis.
+- **Tres pruebas guardan la frontera**: ningún fichero nuestro importa de un anfitrión ajeno ni lo
+  nombra en su código; la página suelta y los packs no lo nombran; y una copia del repo sin esas
+  carpetas construye y pasa sus pruebas. Las dos primeras se han visto fallar a propósito (un `import`
+  de `perfiles.mjs` en `servir.mjs`; «Oasis» en el lema del pack) y volver a verde al deshacerlo.
+
+Lo que queda de Oasis fuera de su carpeta, y por qué: los documentos (que cuentan de dónde viene ñ),
+comentarios de procedencia en `ia/guion.mjs`, las tres columnas de Oasis en `medidas/` y las partes de
+`pruebas/navegador.py` que entran en su simulador (se saltan si la carpeta no está). La forma de las
+respuestas de 42 (`source: 'trained' | 'closest' | …`) se heredó de Oasis y se queda como contrato propio.
+
+La voz de Ollama, que solo montaba el simulador de Oasis, la monta ya `servir.mjs` (ver la bitácora).
+Queda una cosa menor: `dist/oasis/` sale junto a lo nuestro en `dist/`.
+
+## Siguiente movimiento
+
+**La prueba con cámara de verdad.** Está preparada: `node pruebas/listo.mjs` dice qué falta y
+[`pruebas/MANUAL.md`](pruebas/MANUAL.md) es la guía, media hora. De ahí salen los números buenos
+de `MOVIMIENTO` y `MANOS`, que hoy son los primeros que se pusieron.
+
+Después, o mientras tanto: el paso 4, que no espera a nadie.
+
+## Para subirlo
+
+El repo está preparado para que otro equipo lo baje, lo arranque y juegue: `README.md` (preparar,
+configurar, jugar), `ARQUITECTURA.md` (el diseño), `package.json` (solo guiones, sin dependencias),
+`.gitattributes`, y un `.gitignore` que deja fuera el modelo de gestos. `dist/` va dentro: se juega
+con doble clic nada más bajarlo. En los documentos no queda ningún nombre propio ni ruta de esta máquina.
+
+Hecho el 3 de diciembre: licencia (`LICENSE.md`, la del scriptorium), nombre (`ñ_sdk`; sin ñ,
+`enye-sdk`), `git init` en `main` y el primer commit.
+
+Falta, y es de quien mantiene el repo: crear el repo en GitHub y `git push`. Sus hermanos se llaman
+`X_SDK`; con ese patrón sería `ENYE_SDK`. Publicar pide permiso expreso.
+
+Y para entrar del todo en el ecosistema (paso 5): el método como paquete
+(`@alephscript/skills-scriptorium`, que pide instalar del registry), el portal en `docs/` y el alta
+como submódulo en `scriptorium/codebase`.
+
+Antes de hacerlo público, mirar dos cosas: `notas/fun-with-cv.md` (notas propias sobre material de
+mecenas) y que el fichero mayor, el motor de manos, pesa 14,7 MB (GitHub admite hasta 100).
+
+## Esperando
+
+| Qué | De quién | Para |
+|---|---|---|
+| Crear el repo en GitHub y subirlo. Ver «Para subirlo» | Quien mantiene el repo | Que otro equipo lo baje |
+| Pasar la guía `pruebas/MANUAL.md` con cámara, micrófono y el modelo bajado | Quien mantiene el repo | Cerrar los pasos 2 y 3 |
+
+## Sin comprobar
+
+- **El botón «Preguntar al modelo de este equipo», en un navegador.** La ruta `/42` y la voz están
+  probadas desde Node y con `curl`, contra un Ollama de mentira. Nadie ha visto salir el botón en la
+  página ni ha pulsado en él. `pruebas/navegador.py` ya lo mira (`modelo_local`, once comprobaciones,
+  y una más en `libre`), pero esa prueba está escrita y sin ejecutar, como el resto del fichero desde
+  que Oasis va aparte. De ella solo se ha ejercitado lo que no pide navegador: su Ollama de mentira y
+  el arranque de `servir.mjs` con modelo. Si al pasarla sale otra cuenta que 101 (las 89 de antes más
+  estas 12), hay que mirar por qué. Tampoco se ha usado un Ollama de verdad: en el Mac no está instalado.
+
+- **Las pruebas de navegador y la sonda, tras apartar Oasis.** `pruebas/navegador.py` y
+  `medidas/medir.py` se han retocado a ciegas para arrancar `servir.mjs` y el simulador en su sitio
+  nuevo: compilan (`python3 -m py_compile`), pero no se han ejecutado. Hay que pasarlas donde haya
+  Playwright antes de fiarse de ellas. Las direcciones que usan (`/compila.html`,
+  `/terceros/mediapipe/…`, `/games/compila`) sí responden: comprobado con `curl` contra los dos servidores.
+
+- **Nadie lo ha abierto todavía con sus manos.** Todo lo de arriba es un navegador automático.
+  Falta el doble clic de verdad en el Mac, y Safari y Firefox.
+- **El movimiento con una mano de verdad.** Se ha probado con una mancha clara sobre fondo gris. No se
+  sabe cómo va con una mano, con poca luz, con alguien pasando por detrás o con la cámara de un
+  portátil que ajusta la exposición. Los umbrales y los tiempos son los primeros que se pusieron.
+- **El aviso real de permisos** de cámara y micrófono. Se midió con dispositivos simulados y permiso
+  automático: se sabe lo que deja la plataforma, no lo que ve la persona.
+- **GitHub Pages.** No medido.
+- **La voz de verdad.** Probada con un reconocedor de mentira que entrega frases ya hechas. No se ha
+  reconocido ninguna voz, ni se sabe si el castellano en local está disponible en el Mac.
+- **Tres de los cuatro fallos de cámara.** Solo «no hay cámara» se ha provocado. Sin permiso, ocupada y
+  desenchufada están escritos y sin provocar: bloque D de la guía.
+- **MediaPipe en marcha.** De la entrada de manos está probado lo que no necesita modelo: contar dedos
+  y decidir con puntos de mentira, que la biblioteca se importa, que el binario compila en Chromium
+  158 y que sin modelo lo dice. Reconocer una mano no se ha hecho nunca: falta el modelo, cuyo tamaño
+  y licencia siguen sin mirar. La interfaz de la 1.2.3 se leyó en sus tipos y casa con la que se usa.
+- **La dirección del modelo.** `traer-modelo.mjs` prueba dos; ninguna se pudo abrir desde aquí.
+- **El artefacto.** `sample`, `tts` y `dictation` están leídas en su guía, no ejercitadas.
+  WebAssembly dentro de un artefacto, sin medir.
+- **Oasis de verdad.** Nada se ha probado en uno: ni la cámara dentro de su marco, ni el bloqueo del
+  formulario de puntos en 1.4.3.
+- **El nombre del repo.** Que GitHub cambie la ñ por un guion sale de terceros, no de haberlo creado.
+- **Las miniaturas entregadas no son byte a byte las del origen.** Al dejar los ficheros en el Mac, la
+  plataforma de Claude añade a las imágenes SVG un manifiesto de procedencia (C2PA): `thumbnail.svg`
+  pesa 8,9 KB en vez de 1,1. Se ve igual. Para un PR a upstream quizá convenga la limpia, que está en
+  `m_sdk/oasis-sim` solo si aquella entrega no pasó por lo mismo: sin mirar.
+- **Heredado de `oasis-sim`.** Los ejemplos de Lean del nivel 1 no se han compilado. Ollama, solo
+  contra un servidor falso. La ficha de Escuela no se ha cargado en ningún sitio.
+
+## Cómo retomar
+
+Para una sesión nueva o un agente que no estuvo aquí.
+
+1. Lee [`AGENTS.md`](AGENTS.md) y [`PLAN.md`](PLAN.md).
+2. Mide: `node construir.mjs && node probar.mjs`. Con Playwright, también `python3 pruebas/navegador.py`.
+3. Mira la tabla de arriba y empieza por el primer paso que no esté hecho.
+4. Al cerrar: pruebas en verde, una línea en la bitácora con el comando y su salida, y la tabla al día.
+
+## Bitácora
+
+- **2026-12-03 · Capa de ecosistema y primer commit.** Mirados los repos de la cuenta: los `X_SDK`
+  llevan `LICENSE.md` puntero al composite de Z_SDK (GPL-3.0-or-later más Animus Iocandi), paquete
+  `x-sdk`, `.npmrc` del registry y `CHANGELOG.md`. Puesto aquí lo mismo, más `externos.json`, que
+  declara O_SDK (el vendor de Oasis en el ecosistema, leído en d44b4651, con Oasis 1.2.3), Oasis
+  upstream (1.4.3, 407d897) y MediaPipe. `node probar.mjs` → 75 bien, 0 mal (una nueva: todo lo ajeno
+  está declarado). `git init` en `main` y primer commit. Sin remoto y sin publicar.
+
+- **2026-12-03 · Listo para subir.** Escritos `ARQUITECTURA.md` y un `README.md` para quien llega de
+  fuera; añadidos `package.json`, `.gitattributes` y dos líneas al `.gitignore`. `npm test` → 74 bien,
+  0 mal. `npm start` no se ha lanzado como tal: sus dos mitades (`node construir.mjs`, `node servir.mjs`)
+  sí. No se ha hecho `git init` ni se ha publicado nada.
+
+- **2026-12-03 · El botón del modelo local, en `navegador.py`.** Función `modelo_local` (puerto 3217):
+  arranca `servir.mjs` con un Ollama de mentira hecho en Python y mira que la página descubre la voz,
+  que el botón sale, que con el campo vacío no pregunta, que lo parecido lo redacta el modelo con su
+  aviso y el contexto del pack, que lo idéntico no pasa por él, que el guion sigue sin tocar el
+  servidor y que no se pide nada fuera de `compila.html`, `42/estado` y `42`. En `libre`, que sin modelo
+  se pregunta el estado una vez y hay una sola voz. `web()` quita ahora las `OLLAMA_*` del entorno de
+  quien lanza las pruebas. Sin Playwright aquí: `python3 -m py_compile pruebas/navegador.py` pasa, y
+  un guion aparte que usa solo `ollama_de_mentira` y `web` da `{"modelo":"ollama:prueba"}`,
+  `{"modelo":null}` sin modelo y `Respuesta del modelo de mentira. | model`, con una llamada a
+  `/api/chat` que lleva el contexto. **No ejecutada en un navegador.** `node probar.mjs` → 74 bien, 0 mal.
+
+- **2026-12-03 · La voz de Ollama, en `servir.mjs`.** `servir.mjs` monta `ia/cuarentaydos.mjs` en
+  `GET /42/estado` y `POST /42` cuando hay `OLLAMA_MODEL`; `ia/local.mjs` es la voz de la página, que
+  la busca solo en `localhost`; el anfitrión suelto la suma al guion. `node probar.mjs` → 74 bien,
+  0 mal (5 nuevas). Una prueba cambió a sabiendas: «solo las manos piden ficheros» es ahora «solo las
+  manos y la voz local, y esta solo `42` y `42/estado`». Las pruebas destaparon un fallo propio: un
+  cuerpo demasiado grande cortaba la conexión; ahora responde 413. En vivo, con un Ollama de mentira:
+  `/42/estado` → `{"modelo":"ollama:mentira"}`, `POST /42` → `"source":"model"`, y sin `Origin` → 403.
+  La página suelta pesa 89683 bytes.
+
+- **2026-12-03 · Oasis, aparte.** Medido antes: `node probar.mjs` → 62 bien, 0 mal. Movido lo de Oasis a
+  `anfitriones/oasis/` (anfitrión, simulador, pruebas, `destino.mjs`), `lean/` al pack, y escritos
+  `servir.mjs` y `pruebas/arnes.mjs`. `node construir.mjs` → suelto 88257 bytes, oasis 73149.
+  `node probar.mjs` → 69 bien, 0 mal (las 62 de antes, menos la de `/libre`, más 3 de `servir.mjs`,
+  3 de frontera, 1 de Oasis sobre el aviso de 42 y la de «no lleva nada de Oasis» partida en dos).
+  `node anfitriones/oasis/probar.mjs` → 24 bien, 0 mal. La página de Oasis solo cambia en el nombre de
+  un fichero en un comentario y en la nota de los intercambios; la ficha de Escuela, en nada. En vivo:
+  `servir.mjs` da `/compila.html` (200, 88257 bytes) y el `.wasm` como `application/wasm`; el simulador
+  da `/games/compila` y `/game-assets/compila/index.html` (200) y `/libre/compila.html` ya es 404.
+  Sin pasar: `navegador.py` y `medir.py`.
+
+- **2026-12-03 · Paso 3, sin cámara.** `entradas/camara.mjs` (abrir, motivos de fallo, visor, registro),
+  `entradas/manos.mjs`, `entradas/voz.mjs`, y el motor de MediaPipe 1.2.3 en `terceros/mediapipe/`
+  (tres ficheros de npm, con sus sumas). Cada destino lleva sus entradas: el suelto las tres, Oasis solo
+  el movimiento. `node probar.mjs` → 62 bien, 0 mal (12 nuevas: dedos, lector de manos, órdenes de voz,
+  motivos de cámara). `python3 pruebas/navegador.py` → 89 bien, 0 mal: sin cámara lo dice y sigue;
+  la voz con reconocedor de mentira pide el sí, marca, sella, sigue y pregunta; el modo de ajuste
+  enseña números y copia el registro; el motor se importa, compila y, sin modelo, dice cómo traerlo
+  sin pedir la cámara ni salir del sitio. Preparado para mañana: `pruebas/listo.mjs`,
+  `terceros/traer-modelo.mjs` y `pruebas/MANUAL.md`.
+- **2026-12-03 · Paso 2.** `entradas/movimiento.mjs`: diferencia entre fotogramas en cuatro esquinas,
+  un lector que convierte tiempos de agitación en `marcar`, `sellar`, `soltar` y `seguir`, y un visor.
+  El lector es puro y se prueba sin cámara (`node probar.mjs` → 50 bien, 0 mal; 7 pruebas nuevas).
+  En el navegador, con vídeo sintético dado a Chromium por `--use-file-for-fake-video-capture`
+  (`python3 pruebas/navegador.py` → 61 bien, 0 mal): una mancha que se agita en la zona 3 marca y
+  sella la opción 3, con doble clic y dentro del perfil upstream sin violar su política; una mancha
+  quieta y una que cruza la imagen no hacen nada; la cámara nace apagada y al apagarla se sueltan
+  sus pistas; el teclado responde con la cámara encendida. Corrección sobre lo dicho en el plan: es
+  agitar, no dejar la mano quieta, porque lo que se detecta es movimiento.
+- **2026-12-03 · Paso 1.** `m_sdk/oasis-sim` copiado aquí sin cambios: `node probar.mjs` → 28 bien,
+  0 mal, en una carpeta con ñ. Después, separado: `nucleo/` (motor sin DOM, intenciones, pantallas),
+  `entradas/teclado`, `ia/guion` (también dentro de la página), `anfitriones/` (suelto y Oasis),
+  `simulador/`. `construir.mjs` pega los módulos y saca un HTML por anfitrión. Pruebas: las 28
+  heredadas siguen bien y hay 15 nuevas (`node probar.mjs` → 43 bien, 0 mal); el juego en un
+  navegador (`python3 pruebas/navegador.py` → 44 bien, 0 mal), incluida una partida entera con
+  doble clic, solo teclado y ninguna petición de red; la sonda sobre el simulador nuevo
+  (`python3 medidas/medir.py --comprobar` → 60 casillas coinciden). La ficha de Escuela sale idéntica.
+- **2026-12-02 · Paso 0.** Investigación cerrada. Leídos los README de los 17 tutoriales de
+  `fun-with-cv` y repasado su código en busca de APIs, umbrales y licencias. Medidos cinco anfitriones
+  con la sonda (salida en `medidas/LEEME.md`). Comprobado el estado de MediaPipe y de la voz del
+  navegador (`notas/hechos-comprobados.md`). Plan escrito. Ningún código.
