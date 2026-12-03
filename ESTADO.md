@@ -149,11 +149,12 @@ Hecho el 3 de diciembre: licencia (`LICENSE.md`, la del scriptorium), nombre (Ñ
 El repo está en GitHub como `alephscriptorium-eng/ENYE_SDK`, **público**, con la descripción en Ñ.
 GitHub no admite la ñ en el nombre; en todo lo demás se escribe Ñ_SDK. Subido el 3 de diciembre.
 
-**GitHub Pages, sin compilar.** En *Settings › Pages*: «Deploy from a branch», rama `main`, carpeta
-`/ (root)`. No hace falta nada más: `.nojekyll` evita que Pages pase el repo por Jekyll e
-`index.html` es la portada. Quedará en `https://alephscriptorium-eng.github.io/ENYE_SDK/`, con el
-juego en `dist/compila.html` y los esquemas en `docs/puesta-en-marcha/esquemas.html`. Allí no van
-«Dedos» (el modelo no está en el repo) ni el 42 con modelo (es de `localhost`).
+**GitHub Pages, sin compilar.** Activado el 3 de diciembre desde la carpeta `/docs` de `main`. El
+portal es esa carpeta: `docs/index.html` (portada), `docs/jugar/compila.html` (la página suelta, que
+`construir.mjs` copia ahí y una prueba vigila) y `docs/puesta-en-marcha/` (los esquemas).
+`docs/.nojekyll` evita que Pages lo pase por Jekyll. Está en
+`https://alephscriptorium-eng.github.io/ENYE_SDK/`. Allí no van «Dedos» (ni el motor ni el modelo
+están en el portal) ni el 42 con modelo (es de `localhost`).
 
 **En el índice del ecosistema.** Pull request abierto:
 <https://github.com/alephscriptorium-eng/scriptorium/pull/1>. Propone el submódulo `codebase/ñ-sdk`
@@ -249,6 +250,11 @@ Para una sesión nueva o un agente que no estuvo aquí.
 4. Al cerrar: pruebas en verde, una línea en la bitácora con el comando y su salida, y la tabla al día.
 
 ## Bitácora
+
+- **2026-12-03 · El portal, en `docs/`.** Pages se activó desde `/docs`, no desde la raíz, y lo
+  preparado estaba en la raíz: todo daba 404. Movidos `index.html` y `.nojekyll` a `docs/`, y
+  `construir.mjs` deja además una copia de la página suelta en `docs/jugar/`. `node probar.mjs` → 76
+  bien, 0 mal (la prueba de la portada mira ahora `docs/` y que el juego del portal sea el construido).
 
 - **2026-12-03 · Público.** `LICENSE.md` es ya la copia sin cambios del composite de `Z_SDK`
   (`cmp` con el de `N_SDK`: iguales). Portada `index.html` con la piel fanzine y `.nojekyll`, para

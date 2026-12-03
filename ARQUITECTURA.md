@@ -264,6 +264,7 @@ probar.mjs           las pruebas del kit y, detrás, las de cada anfitrión ajen
 pruebas/             arnes.mjs · navegador.py · MANUAL.md · listo.mjs
 medidas/  notas/     qué deja hacer cada sitio · de dónde salió cada idea
 dist/                lo construido: lo que la gente abre
+docs/                el portal, lo que sirve GitHub Pages: portada, jugar/ (copia de la página suelta) y los esquemas
 ```
 
 ## De dónde viene, para no perderse

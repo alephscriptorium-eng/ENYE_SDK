@@ -4,6 +4,7 @@
 //   packs/<id>/contenido.json, intercambios.json     el juego, como datos
 //   nucleo/, entradas/, ia/, anfitriones/            el código, en módulos
 //   → dist/<id>.html                                 suelto: se abre con doble clic o se sirve tal cual
+//   → docs/jugar/<id>.html                           la misma página suelta, para el portal (GitHub Pages sirve docs/)
 //   → lo que diga cada anfitriones/<ajeno>/destino.mjs   una página más por cada producto de otro
 //
 // El kit solo conoce el destino suelto. Los demás se descubren: una carpeta en anfitriones/ con su
@@ -42,7 +43,8 @@ async function destinosAjenos() {
   return ajenos;
 }
 export const DESTINOS = {
-  suelto: { anfitrion: 'anfitriones/suelto.mjs', entradas: ['movimiento', 'manos', 'voz'], voces: ['local'], marcado: null, salida: (id) => join('dist', `${id}.html`) },
+  // El portal (docs/, lo que sirve GitHub Pages) lleva una copia de la página suelta para jugar desde la web.
+  suelto: { anfitrion: 'anfitriones/suelto.mjs', entradas: ['movimiento', 'manos', 'voz'], voces: ['local'], marcado: null, salida: (id) => join('dist', `${id}.html`), copias: [(id) => join('docs', 'jugar', `${id}.html`)] },
   ...(await destinosAjenos()),
 };
 // El contenido tal como lo enseña un destino: el del pack, salvo que el anfitrión retoque algo.
@@ -137,6 +139,7 @@ export function construir(id, destino) {
   mkdirSync(dirname(salida), { recursive: true });
   writeFileSync(salida, html);
   if (d.miniatura) copyFileSync(join(dir, 'thumbnail.svg'), join(dirname(salida), 'thumbnail.svg'));
+  for (const copia of d.copias || []) { const f = join(RAIZ, copia(id)); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); }
   return { salida, relativa, bytes: Buffer.byteLength(html), rondas: contenido.niveles.reduce((n, l) => n + l.rondas.length, 0) };
 }
 
