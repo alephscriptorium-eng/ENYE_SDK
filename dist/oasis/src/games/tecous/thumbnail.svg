@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Letra clara">
+  <rect width="320" height="180" fill="#000"/>
+  <rect x="24" y="22" width="272" height="40" fill="none" stroke="#ffa500" stroke-width="3"/>
+  <text x="40" y="49" font-family="Courier New, monospace" font-size="18" fill="#ffa500" font-weight="bold">↩ 14 · 🛠 3 · 🔒</text>
+  <rect x="24" y="74" width="272" height="34" fill="#fff"/>
+  <text x="36" y="96" font-family="Courier New, monospace" font-size="14" fill="#000">resumen en lenguaje claro</text>
+  <rect x="24" y="118" width="272" height="22" fill="none" stroke="#777" stroke-dasharray="4 3"/>
+  <text x="36" y="134" font-family="Courier New, monospace" font-size="11" fill="#aaa">texto original</text>
+  <text x="24" y="166" font-family="Courier New, monospace" font-size="16" fill="#fff" font-weight="bold">LETRA CLARA</text>
+</svg>

@@ -7,6 +7,25 @@ Lo que dice este fichero es lo que había ese día. Antes de tocar, mídelo.
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+## Rama TECOUS (este clon: `enye_tecous-sdk`)
+
+Clon de Ñ_SDK para una propuesta a TECOUS (tecous.es, Legal Design). Abierto el 3 de diciembre de 2026.
+
+- **Tipo de pack nuevo, `"tipo": "recorridos"`**: no hay aciertos ni puntos. Se elige un perfil, un
+  elenco de agentes con guion habla línea a línea, y cada paso ofrece hasta cuatro caminos. Motor en
+  `nucleo/recorrido.mjs`, pantallas en `nucleo/escenario.mjs`, revisión en `nucleo/contenido.mjs`
+  (`revisarRecorridos`). Las intenciones y las entradas no se han tocado. «¿Compila?» sigue igual.
+- **Pack `packs/tecous/` («Letra clara»)**: elenco de ocho agentes (42, Letra, Clara, Icono, Norma, Ada,
+  Kit, Medida) y cuatro recorridos patrón, uno por perfil de TECOUS: Ecommerce, SaaS y plataformas,
+  Administración pública, Entidades y fundaciones. 25 pasos. Cada intercambio dice qué agente responde.
+- **Comprobado**: `node probar.mjs` → 80 pruebas bien, 0 mal. Las URLs de las fuentes respondían ese día.
+- **Sin comprobar**: la página `dist/tecous.html` no se ha abierto en un navegador (ni captura ni
+  `pruebas/navegador.py`). El contenido legal lo escribió Claude de memoria y nadie con formación
+  jurídica lo ha revisado. Gestos y voz sobre recorridos, sin probar. La página suelta pesa 99,9 KB:
+  no cabe más texto sin aligerar algo.
+- **Aparte**, en `../tecous_code/`: lo público de TECOUS (widget minificado, web) y `NOTAS.md` con
+  precios y proceso de compra. Sus términos prohíben copiar e ingeniería inversa: solo lectura.
+
 ## Dónde estamos
 
 | Paso | Qué | Estado |

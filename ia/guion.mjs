@@ -68,8 +68,10 @@ export const SIN_RESPUESTA = 'No tengo nada aprobado sobre eso. Aquí solo sé l
 // La respuesta del guion, con la misma forma que da cualquier voz de 42.
 export function responderConGuion(entrada, intercambios) {
   const { mejor, directa } = buscar(entrada, intercambios);
-  if (directa) return { answer: mejor.answer, source: 'trained', similarity: mejor.parecido, matched: mejor.question };
-  if (mejor) return { answer: mejor.answer, source: 'closest', similarity: mejor.parecido, matched: mejor.question };
+  // Si el intercambio dice quién lo responde (un agente del elenco), se dice también.
+  const quien = mejor && mejor.quien ? { quien: mejor.quien } : {};
+  if (directa) return { answer: mejor.answer, source: 'trained', similarity: mejor.parecido, matched: mejor.question, ...quien };
+  if (mejor) return { answer: mejor.answer, source: 'closest', similarity: mejor.parecido, matched: mejor.question, ...quien };
   return { answer: SIN_RESPUESTA, source: 'none', similarity: 0, matched: null };
 }
 

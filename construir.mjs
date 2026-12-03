@@ -28,6 +28,15 @@ export const COMUNES = [
   'nucleo/dom.mjs', 'ia/guion.mjs', 'nucleo/motor.mjs', 'nucleo/intenciones.mjs',
   'nucleo/pantallas.mjs', 'entradas/teclado.mjs',
 ];
+// Un pack de recorridos («tipo»: «recorridos») cambia el motor y las pantallas; lo demás es igual.
+const POR_TIPO = {
+  juego: { modulos: COMUNES, llamada: '' },
+  recorridos: {
+    modulos: COMUNES.map((m) => ({ 'nucleo/motor.mjs': 'nucleo/recorrido.mjs', 'nucleo/pantallas.mjs': 'nucleo/escenario.mjs' })[m] || m),
+    llamada: ', { crearMotor: crearMotorRecorridos, crearPantallas: crearEscenario }',
+  },
+};
+export const tipoDe = (contenido) => (contenido && contenido.tipo === 'recorridos' ? 'recorridos' : 'juego');
 const CON_CAMARA = new Set(['movimiento', 'manos']);
 
 // Cada destino lleva su anfitrión y las entradas que caben en él, además del teclado. Si su
@@ -50,11 +59,11 @@ export const DESTINOS = {
 // El contenido tal como lo enseña un destino: el del pack, salvo que el anfitrión retoque algo.
 export const contenidoDe = (destino, contenido) => (DESTINOS[destino].contenido ? DESTINOS[destino].contenido(contenido) : contenido);
 
-export function modulosDe(destino) {
+export function modulosDe(destino, tipo = 'juego') {
   const d = DESTINOS[destino];
   const camara = d.entradas.some((e) => CON_CAMARA.has(e)) ? ['entradas/camara.mjs'] : [];
   const voces = (d.voces || []).map((v) => `ia/${v}.mjs`);
-  return [...COMUNES, ...camara, ...d.entradas.map((e) => `entradas/${e}.mjs`), ...voces, d.anfitrion, 'nucleo/arranque.mjs'];
+  return [...POR_TIPO[tipo].modulos, ...camara, ...d.entradas.map((e) => `entradas/${e}.mjs`), ...voces, d.anfitrion, 'nucleo/arranque.mjs'];
 }
 const conectorDe = (entrada) => `conectar${entrada[0].toUpperCase()}${entrada.slice(1)}`;
 
@@ -114,7 +123,7 @@ export function construir(id, destino) {
   }
 
   const conectores = d.entradas.map((e) => `${e}: ${conectorDe(e)}`).join(', ');
-  const codigo = `// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.\n(function () {\n'use strict';\n\n${empaquetar(modulosDe(destino))}\nwindow.juego = arrancar(crearAnfitrion, { ${conectores} });\n})();`;
+  const codigo = `// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.\n(function () {\n'use strict';\n\n${empaquetar(modulosDe(destino, tipoDe(contenido)))}\nwindow.juego = arrancar(crearAnfitrion, { ${conectores} }${POR_TIPO[tipoDe(contenido)].llamada});\n})();`;
   if (/<\/script|<!--/i.test(codigo)) throw new Error('el código no puede contener </script ni <!--');
 
   // Lo más grande va al final: así ningún texto ya puesto puede confundirse con una marca.
@@ -140,7 +149,7 @@ export function construir(id, destino) {
   writeFileSync(salida, html);
   if (d.miniatura) copyFileSync(join(dir, 'thumbnail.svg'), join(dirname(salida), 'thumbnail.svg'));
   for (const copia of d.copias || []) { const f = join(RAIZ, copia(id)); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); }
-  return { salida, relativa, bytes: Buffer.byteLength(html), rondas: contenido.niveles.reduce((n, l) => n + l.rondas.length, 0) };
+  return { salida, relativa, bytes: Buffer.byteLength(html), rondas: tipoDe(contenido) === 'recorridos' ? contenido.recorridos.reduce((n, r) => n + r.pasos.length, 0) : contenido.niveles.reduce((n, l) => n + l.rondas.length, 0), tipo: tipoDe(contenido) };
 }
 
 const esPrincipal = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -148,7 +157,7 @@ if (esPrincipal) {
   for (const id of listaPacks()) {
     for (const destino of Object.keys(DESTINOS)) {
       const r = construir(id, destino);
-      console.log(`${destino.padEnd(7)} ${r.relativa} · ${r.rondas} rondas · ${r.bytes} bytes`);
+      console.log(`${destino.padEnd(7)} ${r.relativa} · ${r.rondas} ${r.tipo === 'recorridos' ? 'pasos' : 'rondas'} · ${r.bytes} bytes`);
     }
   }
 }

@@ -16,6 +16,8 @@ import vm from 'node:vm';
 import { cuenta, igual, cierto, lanza, prueba, pide, escucha, cierra } from './pruebas/arnes.mjs';
 import { crear42, ordenar } from './ia/cuarentaydos.mjs';
 import { crearMotor } from './nucleo/motor.mjs';
+import { crearMotorRecorridos } from './nucleo/recorrido.mjs';
+import { revisar } from './nucleo/contenido.mjs';
 import { crearIntenciones, INTENCIONES } from './nucleo/intenciones.mjs';
 import { responderConGuion, crearGuion } from './ia/guion.mjs';
 import { crearVozLocal, buscarVozLocal } from './ia/local.mjs';
@@ -110,6 +112,65 @@ await prueba('preguntar va a donde digan las pantallas, y sin destino no hace na
   const llegadas = []; i.recibePreguntas((t) => { llegadas.push(t); return true; });
   igual(i.preguntar('  ¿qué es Lean?  '), true); igual(i.preguntar('   '), false);
   igual(llegadas.join('|'), '¿qué es Lean?');
+});
+
+console.log('Recorridos (packs de «tipo»: «recorridos»: un elenco, perfiles y pasos que se ramifican)');
+// Un pack mínimo: dos perfiles; el primero se ramifica y vuelve a juntarse antes del fin.
+const linea = (quien, dice = 'hola') => ({ quien, dice });
+const MINI_R = {
+  id: 'mini', tipo: 'recorridos', titulo: 'm', lema: 'l', avisoGuion: 'a', corte: 'c', portada: ['p'],
+  elenco: [{ id: '42', nombre: '42', rol: 'guía', hace: 'h', color: '#ffa500' }, { id: 'letra', nombre: 'Letra', rol: 'jurista', hace: 'h', color: '#444444' }],
+  recorridos: [
+    { id: 'uno', perfil: 'Uno', necesidad: 'n', persona: { nombre: 'A', quien: 'q' }, elenco: ['42', 'letra'], inicio: 'a', fuentes: [{ nombre: 'f', url: 'https://x', sostiene: 's' }],
+      pasos: [
+        { id: 'a', titulo: 'A', lineas: [linea('42'), linea('letra')], aprendes: [{ termino: 'T1', es: 'e' }], opciones: [{ texto: 'b', va: 'b' }, { texto: 'c', va: 'c' }] },
+        { id: 'b', titulo: 'B', lineas: [linea('letra')], aprendes: [{ termino: 'T1', es: 'e' }, { termino: 'T2', es: 'e' }], opciones: [{ texto: 'fin', va: 'z' }] },
+        { id: 'c', titulo: 'C', lineas: [linea('42')], opciones: [{ texto: 'fin', va: 'z' }] },
+        { id: 'z', titulo: 'Z', lineas: [linea('42')], fin: { titulo: 'f', texto: 't', llevas: ['x'] } },
+      ] },
+    { id: 'dos', perfil: 'Dos', necesidad: 'n', persona: { nombre: 'B', quien: 'q' }, elenco: ['42'], inicio: 'z', fuentes: [{ nombre: 'f', url: 'https://x', sostiene: 's' }],
+      pasos: [{ id: 'z', titulo: 'Z', lineas: [linea('42')], fin: { titulo: 'f', texto: 't', llevas: ['x'] } }] },
+  ],
+};
+const copia = (o) => JSON.parse(JSON.stringify(o));
+await prueba('el pack de recorridos mínimo pasa la revisión, y el de TECOUS también', () => {
+  igual(revisar(MINI_R).join(' | '), '');
+  const tecous = leerPack('tecous').contenido;
+  igual(tecous.recorridos.length, 4, 'cuatro perfiles');
+  igual(tecous.recorridos.map((r) => r.perfil).join(' | '), 'Ecommerce | SaaS y plataformas | Administración pública | Entidades y fundaciones');
+});
+await prueba('la revisión caza un recorrido roto: opción a ninguna parte, paso suelto, callejón sin fin y alguien fuera del elenco', () => {
+  const roto = (f) => { const c = copia(MINI_R); f(c.recorridos[0]); return revisar(c).join(' | '); };
+  cierto(/lleva a «nada», que no existe/.test(roto((r) => { r.pasos[0].opciones[0].va = 'nada'; })));
+  cierto(/«suelto» no se alcanza/.test(roto((r) => { r.pasos.push({ id: 'suelto', titulo: 's', lineas: [linea('42')], fin: { titulo: 'f', texto: 't', llevas: ['x'] } }); })));
+  cierto(/desde «b» no se llega a ningún fin/.test(roto((r) => { r.pasos[1].opciones = [{ texto: 'vuelta', va: 'a' }]; r.pasos[2].opciones = [{ texto: 'vuelta', va: 'a' }]; })));
+  cierto(/«intruso» no está en el elenco/.test(roto((r) => { r.pasos[0].lineas.push(linea('intruso')); })));
+  cierto(/más de 4 opciones/.test(roto((r) => { r.pasos[0].opciones = Array(5).fill({ texto: 'x', va: 'b' }); })));
+  cierto(/o tiene opciones o es un fin/.test(roto((r) => { delete r.pasos[3].fin; })));
+});
+await prueba('un recorrido se anda con las mismas intenciones: elegir perfil, seguir línea a línea, elegir camino, fin', () => {
+  const m = crearMotorRecorridos(MINI_R); const i = crearIntenciones(m);
+  const vistas = []; m.suscribir((s) => { if (s.tipo === 'vista') vistas.push(s.vista); });
+  m.ir('portada');
+  igual(i.elegir(3), null, 'solo hay dos perfiles');
+  cierto(i.elegir(1)); igual(m.E.vista, 'elenco');
+  cierto(i.seguir()); igual(m.E.paso, 'a'); igual(m.E.lineas, 1);
+  igual(i.elegir(1), null, 'no se elige hasta que han hablado todos');
+  cierto(i.seguir()); cierto(m.entero());
+  igual(i.seguir(), false, 'con el paso entero, seguir no elige por ti');
+  cierto(i.marcar(1)); igual(i.marcada(), 1); cierto(i.sellar()); igual(m.E.paso, 'b'); igual(m.E.dicho, 'b');
+  cierto(i.elegir(1)); igual(m.E.paso, 'z');
+  cierto(i.seguir()); igual(m.E.vista, 'fin');
+  igual(m.E.camino.join('>'), 'a>b>z');
+  igual(m.cuaderno().map((t) => t.termino).join(','), 'T1,T2', 'el cuaderno no repite términos');
+  cierto(i.seguir()); igual(m.E.vista, 'portada'); igual(m.E.hechos.join(), '0');
+  cierto(i.seguir()); igual(m.recorrido().id, 'dos', 'sin elegir, el primero que falte');
+  igual(vistas.join(' '), 'portada elenco paso paso paso fin portada elenco');
+});
+await prueba('«verlo todo» dice de golpe lo que falta del paso', () => {
+  const m = crearMotorRecorridos(MINI_R); const i = crearIntenciones(m);
+  m.ir('portada'); i.elegir(1); i.seguir();
+  cierto(m.todo()); cierto(m.entero()); igual(m.todo(), false);
 });
 
 console.log('Movimiento ante la cámara (sin cámara: fotogramas y tiempos de mentira)');

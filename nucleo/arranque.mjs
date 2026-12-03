@@ -12,13 +12,15 @@ import { crearPantallas } from './pantallas.mjs';
 import { crearGuion } from '../ia/guion.mjs';
 import { conectarTeclado } from '../entradas/teclado.mjs';
 
-export function arrancar(crearAnfitrion, conectores = {}) {
+// El tercer argumento lo pone construir.mjs según el tipo de pack: por defecto, el juego de preguntas;
+// en un pack de recorridos, { crearMotor: crearMotorRecorridos, crearPantallas: crearEscenario }.
+export function arrancar(crearAnfitrion, conectores = {}, tipo = { crearMotor, crearPantallas }) {
   const lee = (id) => JSON.parse(document.getElementById(id).textContent);
   const C = lee('contenido');
-  const motor = crearMotor(C);
+  const motor = tipo.crearMotor(C);
   const intenciones = crearIntenciones(motor);
   const anfitrion = crearAnfitrion({ C, motor, guion: crearGuion(lee('intercambios').intercambios) });
-  crearPantallas({ motor, intenciones, anfitrion });
+  tipo.crearPantallas({ motor, intenciones, anfitrion });
   conectarTeclado(intenciones);
 
   // Lo que una entrada necesita de la página, además de las intenciones.
