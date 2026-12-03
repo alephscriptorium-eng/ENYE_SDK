@@ -6,8 +6,9 @@ Tres juegos y un catálogo.
 
 - Tipo de pack nuevo, «recorridos»: un elenco de agentes con guion y pasos que se ramifican, sin
   aciertos ni puntos (`nucleo/recorrido.mjs`, `nucleo/escenario.mjs`).
-- Pack «Letra clara» (`packs/letra/`): cuatro recorridos por el texto legal, con tres capas (icono,
-  resumen, original) y un cuaderno de términos.
+- Pack «Fabricando consenso» (`packs/consenso/`): cuatro recorridos en los que una persona conoce al
+  elenco y fabrica con él un acuerdo en tres capas (icono, resumen, original), con cuaderno de términos.
+  Demostración de Aleph Scriptorium para redes P2P y cuerpo legal.
 - Externo nuevo del tipo «capa legal» (p. ej. TECOUS), en `anfitriones/tecous/`: puente con su
   interfaz pública y simulador. Sin probar con el producto real.
 - `sueltos/`: juegos que aún no son packs. Entra «¿Compila? #LaLigaGate».

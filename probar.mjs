@@ -133,11 +133,11 @@ const MINI_R = {
   ],
 };
 const copia = (o) => JSON.parse(JSON.stringify(o));
-await prueba('el pack de recorridos mínimo pasa la revisión, y «Letra clara» también', () => {
+await prueba('el pack de recorridos mínimo pasa la revisión, y «Fabricando consenso» también', () => {
   igual(revisar(MINI_R).join(' | '), '');
-  const letra = leerPack('letra').contenido;
-  igual(letra.recorridos.length, 4, 'cuatro perfiles');
-  igual(letra.recorridos.map((r) => r.perfil).join(' | '), 'Ecommerce | SaaS y plataformas | Administración pública | Entidades y fundaciones');
+  const consenso = leerPack('consenso').contenido;
+  igual(consenso.recorridos.length, 4, 'cuatro perfiles');
+  igual(consenso.recorridos.map((r) => r.perfil).join(' | '), 'Ecommerce | SaaS y plataformas | Administración pública | Entidades y fundaciones');
 });
 await prueba('la revisión caza un recorrido roto: opción a ninguna parte, paso suelto, callejón sin fin y alguien fuera del elenco', () => {
   const roto = (f) => { const c = copia(MINI_R); f(c.recorridos[0]); return revisar(c).join(' | '); };

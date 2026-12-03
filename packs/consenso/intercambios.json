@@ -1,0 +1,195 @@
+{
+  "nota": "Lo que sabe el elenco de guion. Cada intercambio lleva «quien»: el agente que lo responde. Escritos por Claude como maqueta; fecha de corte 2026-12-03. Para decidir de verdad, consulta a una jurista.",
+  "intercambios": [
+    {
+      "question": "¿Cuánto dura el derecho de desistimiento?",
+      "answer": "14 días naturales desde que recibes el pedido. Cuando falta el aviso, el plazo se alarga hasta doce meses más.",
+      "quien": "glosa",
+      "tags": [
+        "tienda"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Puedo cobrar el envío de una devolución?",
+      "answer": "Sí, cuando lo avisaste antes de la compra. En otro caso lo paga la tienda.",
+      "quien": "glosa",
+      "tags": [
+        "tienda"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué es la garantía legal?",
+      "answer": "La respuesta del vendedor cuando el producto llega distinto de lo acordado. Tres años en bienes nuevos: reparar, cambiar, rebajar el precio o devolver el dinero.",
+      "quien": "glosa",
+      "tags": [
+        "tienda"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Se pueden devolver los productos personalizados?",
+      "answer": "Se quedan con quien los encarga cuando se avisó antes de comprar.",
+      "quien": "glosa",
+      "tags": [
+        "tienda"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Tengo que avisar de que es una IA?",
+      "answer": "Sí. Desde agosto de 2026, el artículo 50 del Reglamento de IA pide avisar a quien habla con una IA.",
+      "quien": "fiel",
+      "tags": [
+        "saas"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Puedo cambiar los términos cuando quiera?",
+      "answer": "Con motivo, aviso previo y una salida gratis. Reservarse cambiarlo todo a voluntad puede ser abusivo frente a consumidores.",
+      "quien": "fiel",
+      "tags": [
+        "saas"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué es el consentimiento granular?",
+      "answer": "Decir sí a cada uso por separado: marketing, analítica, IA. Y retirarlo con el mismo gesto.",
+      "quien": "trazo",
+      "tags": [
+        "saas"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Cómo se da de baja un usuario?",
+      "answer": "Por el mismo medio que el alta. Quien se apuntó en la app, se borra en la app.",
+      "quien": "glosa",
+      "tags": [
+        "saas"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué es el silencio administrativo?",
+      "answer": "Lo que significa que la Administración deje pasar el plazo. En las ayudas, casi siempre, un no.",
+      "quien": "llana",
+      "tags": [
+        "publico"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿La versión llana tiene validez legal?",
+      "answer": "Acompaña al texto oficial, que es el que obliga. Cada resumen enlaza a su base y dice que, en caso de duda, vale el oficial.",
+      "quien": "fiel",
+      "tags": [
+        "publico"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué es la lectura fácil?",
+      "answer": "Escribir y validar un texto para quien tiene dificultades de comprensión lectora: frases cortas, una idea por línea, probado con personas.",
+      "quien": "eco",
+      "tags": [
+        "publico"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿En qué idiomas se publica?",
+      "answer": "Catalán, castellano e inglés desde el primer día, revisado en cada lengua.",
+      "quien": "eco",
+      "tags": [
+        "publico"
+      ],
+      "rating": 4,
+      "lang": "es"
+    },
+    {
+      "question": "¿Es obligatorio el canal de denuncias?",
+      "answer": "Sí, desde 50 personas en plantilla. Permite avisar de forma anónima y protege frente a represalias.",
+      "quien": "fiel",
+      "tags": [
+        "entidad"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué tiene que publicar una fundación?",
+      "answer": "Al superar los umbrales de ayudas públicas: estatutos, patronato, cuentas y convenios con administraciones, entre otras cosas.",
+      "quien": "fiel",
+      "tags": [
+        "entidad"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué es el Protectorado?",
+      "answer": "El órgano público que vela por que una fundación cumpla sus fines. Los cambios de estatutos pasan por él.",
+      "quien": "glosa",
+      "tags": [
+        "entidad"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Quién es el elenco?",
+      "answer": "Ocho agentes con guion: 42 recibe, Glosa lee el papel, Llana lo dice llano, Trazo lo dibuja, Fiel pone la ley al lado, Eco lo hace llegar, Nodo lo publica y Censo cuenta.",
+      "quien": "42",
+      "tags": [
+        "elenco"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué es Aleph Scriptorium?",
+      "answer": "Un taller de agentes y personas para redes P2P y cuerpo legal. Esta demostración enseña una de sus experiencias: fabricar un acuerdo que se entiende, se firma y se publica.",
+      "quien": "42",
+      "tags": [
+        "elenco"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Para qué sirve la red P2P?",
+      "answer": "Guarda el acuerdo: cada versión y cada firma es un mensaje con fecha que se replica entre nodos, y todas las partes tienen la misma copia. En esta maqueta es guion.",
+      "quien": "nodo",
+      "tags": [
+        "elenco"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Esto es asesoramiento jurídico?",
+      "answer": "Es una maqueta con guion para entrar en el texto legal. Lo que vayas a publicar, llévalo antes a una jurista.",
+      "quien": "42",
+      "tags": [
+        "elenco"
+      ],
+      "rating": 5,
+      "lang": "es"
+    }
+  ]
+}

@@ -13,20 +13,22 @@ Lo que dice este fichero es lo que había ese día. Antes de tocar, mídelo.
   elenco de agentes con guion habla línea a línea, y cada paso ofrece hasta cuatro caminos. Motor en
   `nucleo/recorrido.mjs`, pantallas en `nucleo/escenario.mjs`, revisión en `nucleo/contenido.mjs`
   (`revisarRecorridos`). Las intenciones y las entradas no se han tocado. «¿Compila?» sigue igual.
-- **Pack `packs/letra/` («Letra clara»)**: ocho agentes (42, Letra, Clara, Icono, Norma, Ada, Kit,
-  Medida) y cuatro recorridos por el texto legal: ecommerce, SaaS y plataformas, administración
-  pública, entidades y fundaciones. 25 pasos. Cada intercambio dice qué agente responde.
+- **Pack `packs/consenso/` («Fabricando consenso»)**: demostración de Aleph Scriptorium para redes
+  P2P y cuerpo legal. Cuatro personas (tienda, SaaS, ayuntamiento, fundación) conocen a ocho agentes
+  (42, Glosa, Llana, Trazo, Fiel, Eco, Nodo, Censo) y fabrican con ellos un acuerdo en tres capas.
+  25 pasos. Guion en afirmativo, sin adversativas. Cada intercambio dice qué agente responde.
 - **Un externo más, del tipo «capa legal» (p. ej. TECOUS)**: un producto que pone iconos, resumen y
   original sobre un texto legal y registra la aceptación. Lo suyo vive en `anfitriones/tecous/`: su
   interfaz pública resumida, un puente sobre ella y un simulador. El kit y los packs no lo nombran.
 - **`sueltos/`**: juegos que aún no son packs, guardados tal cual. Hoy, «¿Compila? #LaLigaGate».
 - **Portal**: portada con una ficha por juego, `docs/catalogo.html` y selector de claro y oscuro
   (`docs/tema.css`, `docs/tema.js`; el oscuro es el negativo de la piel fanzine).
-- **Comprobado**: `node probar.mjs`, todo bien. Las URLs de las fuentes de «Letra clara» respondían.
-- **Sin comprobar**: el contenido legal de «Letra clara» lo escribió Claude y nadie con formación
+- **Comprobado**: `node probar.mjs`, todo bien. Las URLs de las fuentes de «Fabricando consenso» respondían.
+- **Sin comprobar**: el contenido legal de «Fabricando consenso» lo escribió Claude y nadie con formación
   jurídica lo ha revisado. Gestos y voz sobre recorridos, sin probar. El puente con la capa legal no
   se ha probado con el producto real ni está montado en ninguna página. El portal nuevo y el tema
-  oscuro no tienen prueba de navegador. La página suelta de «Letra clara» roza los 100 KB.
+  oscuro no tienen prueba de navegador. La publicación de acuerdos y firmas en la red P2P que cuenta el guion es maqueta: no está
+  construida. La página suelta de «Fabricando consenso» roza los 100 KB.
 
 ## Dónde estamos
 

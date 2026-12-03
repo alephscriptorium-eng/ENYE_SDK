@@ -62,7 +62,7 @@ registra.»
 
 | Lo suyo | Lo nuestro | Dónde |
 |---|---|---|
-| Tres capas: icono, resumen, original | `capas` en un paso de un recorrido | cualquier pack de recorridos (p. ej. `packs/letra/`) |
+| Tres capas: icono, resumen, original | `capas` en un paso de un recorrido | cualquier pack de recorridos (p. ej. `packs/consenso/`) |
 | `ready` → `snapshotId` | El guion queda atado a una versión del documento | `puente.mjs` |
 | `document_changed` | Avisar de que el guion puede estar viejo | `puente.mjs` |
 | `panel_opened: terms` / `tutorial` | Ofrecer el recorrido con el elenco | `sugerenciaPara` |

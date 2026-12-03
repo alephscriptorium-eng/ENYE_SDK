@@ -21,10 +21,11 @@ uno sobre validar demostraciones con Lean y otro sobre el euro digital.
 el juego para probarlo en el navegador y los esquemas de la puesta en marcha.
 
 Hay tres juegos (ver el [catálogo](https://alephscriptorium-eng.github.io/ENYE_SDK/catalogo.html)):
-«¿Compila?», de preguntas; **«Letra clara»**, de otro tipo de pack, los *recorridos*: eliges un perfil y
-un elenco de agentes con guion te acompaña por un texto legal, sin aciertos ni puntos; y
-«¿Compila? #LaLigaGate», una página suelta (`sueltos/`). Los recorridos pueden convivir con una
-**capa legal** (p. ej. TECOUS): lo suyo está aparte, en `anfitriones/tecous/`.
+«¿Compila?», de preguntas; **«Fabricando consenso»**, del otro tipo de pack, los *recorridos*: eliges
+un perfil, conoces a un elenco de agentes con guion y fabricas con ellos un acuerdo que se entiende, se
+firma y se publica; y «¿Compila? #LaLigaGate», una página suelta (`sueltos/`). «Fabricando consenso» es
+una demostración de Aleph Scriptorium para redes P2P y cuerpo legal. Puede convivir con una **capa
+legal** (p. ej. TECOUS): lo suyo está aparte, en `anfitriones/tecous/`.
 
 Sin dependencias: ni `npm install`, ni empaquetador, ni CDN. Cómo está hecho y por qué:
 [`ARQUITECTURA.md`](ARQUITECTURA.md).

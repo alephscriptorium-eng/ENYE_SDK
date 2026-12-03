@@ -1,0 +1,1089 @@
+{
+  "id": "consenso",
+  "tipo": "recorridos",
+  "titulo": "Fabricando consenso",
+  "lema": "Lo que se entiende, se firma.",
+  "corte": "2026-12-03",
+  "avisoGuion": "Maqueta con guion: cada frase del elenco está escrita de antemano, y las personas y los textos son inventados. Para decidir de verdad, consulta a una jurista.",
+  "portada": [
+    "Un consenso se fabrica: alguien lee el papel entero, alguien lo dice llano, alguien lo dibuja, alguien pone la ley al lado y alguien lo publica donde todos lo ven.",
+    "Esto es una demostración de Aleph Scriptorium, un taller de agentes y personas para redes P2P y cuerpo legal. Elige quién eres hoy, conoce al elenco y sal con un acuerdo en tres capas, firmado y con fecha."
+  ],
+  "elenco": [
+    {
+      "id": "42",
+      "nombre": "42",
+      "rol": "la anfitriona",
+      "inicial": "42",
+      "color": "#ffa500",
+      "hace": "Recibe, pregunta qué traes y te presenta a quien sabe."
+    },
+    {
+      "id": "glosa",
+      "nombre": "Glosa",
+      "rol": "jurista",
+      "inicial": "G",
+      "color": "#4a4a4a",
+      "hace": "Lee el papel entero y anota al margen qué obliga, a quién y desde cuándo."
+    },
+    {
+      "id": "llana",
+      "nombre": "Llana",
+      "rol": "lenguaje llano",
+      "inicial": "Ll",
+      "color": "#1f7bbf",
+      "hace": "Lo dice para que se entienda a la primera."
+    },
+    {
+      "id": "trazo",
+      "nombre": "Trazo",
+      "rol": "diseño legal",
+      "inicial": "T",
+      "color": "#c2368f",
+      "hace": "Dibuja lo que se ve en dos segundos."
+    },
+    {
+      "id": "fiel",
+      "nombre": "Fiel",
+      "rol": "el fiel de la balanza",
+      "inicial": "F",
+      "color": "#2e8b3e",
+      "hace": "Pone la ley al lado: plazos, cifras y artículos."
+    },
+    {
+      "id": "eco",
+      "nombre": "Eco",
+      "rol": "accesibilidad y lenguas",
+      "inicial": "E",
+      "color": "#b8860b",
+      "hace": "Hace que llegue a todo el mundo: lector de pantalla, lectura fácil y tres lenguas."
+    },
+    {
+      "id": "nodo",
+      "nombre": "Nodo",
+      "rol": "publicación",
+      "inicial": "N",
+      "color": "#6a4fc7",
+      "hace": "Lo publica en la web y en la red P2P, firmado y con fecha."
+    },
+    {
+      "id": "censo",
+      "nombre": "Censo",
+      "rol": "recuento",
+      "inicial": "C",
+      "color": "#d2552d",
+      "hace": "Cuenta qué se abre, qué se firma y cuánto se tarda."
+    }
+  ],
+  "recorridos": [
+    {
+      "id": "tienda",
+      "perfil": "Ecommerce",
+      "persona": {
+        "nombre": "Nuria",
+        "quien": "vende cerámica hecha a mano por internet"
+      },
+      "necesidad": "Quiero que quien compra sepa cuándo y cómo puede devolver, antes de pagar.",
+      "entradilla": "Comprar, devolver y reclamar: un acuerdo entre quien vende y quien compra.",
+      "elenco": [
+        "42",
+        "glosa",
+        "llana",
+        "trazo",
+        "fiel",
+        "eco",
+        "nodo",
+        "censo"
+      ],
+      "inicio": "t1",
+      "pasos": [
+        {
+          "id": "t1",
+          "titulo": "Nuria conoce a Glosa",
+          "lineas": [
+            {
+              "quien": "42",
+              "dice": "Hola, Nuria. Traes unas condiciones de devolución. Te presento a Glosa: lee papeles enteros y anota al margen."
+            },
+            {
+              "quien": "glosa",
+              "dice": "Encantada. Tu web promete «15 días hábiles desde la compra». La ley da 14 días naturales y los cuenta desde que llega el paquete. Lo anoto para ponerlo al día."
+            },
+            {
+              "quien": "glosa",
+              "dice": "Segunda nota: las piezas por encargo, las del nombre grabado, se quedan con quien las pide. Vale cuando se avisa antes de cobrar."
+            },
+            {
+              "quien": "42",
+              "dice": "Ya tenemos el papel leído. Ahora elige a quién quieres conocer."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Desistimiento",
+              "es": "El derecho a echarse atrás en una compra a distancia, con 14 días naturales desde que llega el pedido."
+            },
+            {
+              "termino": "Bien personalizado",
+              "es": "Lo hecho a tu medida o con tus datos. Se queda contigo cuando te lo avisan antes de pagar."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Quiero verlo con ojos de cliente",
+              "va": "t2"
+            },
+            {
+              "texto": "¿Qué gano poniéndolo al día?",
+              "va": "t3"
+            },
+            {
+              "texto": "Me preguntan también por la garantía",
+              "va": "t4"
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "titulo": "Trazo y Llana: tres capas",
+          "lineas": [
+            {
+              "quien": "trazo",
+              "dice": "Soy Trazo. Dibujo lo que se ve en dos segundos: cuánto tiempo hay, qué se queda contigo y quién paga la vuelta."
+            },
+            {
+              "quien": "llana",
+              "dice": "Yo soy Llana. Escribo «14 días desde que lo recibes» y cualquiera lo entiende a la primera."
+            },
+            {
+              "quien": "glosa",
+              "dice": "Y debajo queda mi capa, el texto completo. Es la que decide en un pleito."
+            }
+          ],
+          "capas": {
+            "icono": "↩ 14",
+            "rotulo": "14 días para devolver · las piezas grabadas se quedan contigo · la vuelta la pagas tú",
+            "resumen": "Tienes 14 días desde que te llega para devolverlo, con solo pedirlo. Las piezas grabadas con tu nombre se quedan contigo. El envío de vuelta lo pagas tú.",
+            "original": "7.2. El Cliente podrá desistir del contrato en un plazo de catorce (14) días naturales a contar desde la recepción de los bienes, sin necesidad de justificación. Quedan exceptuados los bienes confeccionados conforme a las especificaciones del consumidor o claramente personalizados. Los costes directos de devolución serán a cargo del Cliente."
+          },
+          "aprendes": [
+            {
+              "termino": "Capa",
+              "es": "Cada altura de lectura de un texto legal: icono, resumen y original. El original es el que obliga."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "¿Dónde se publica?",
+              "va": "t5"
+            },
+            {
+              "texto": "Quiero conocer a quien pone la ley al lado",
+              "va": "t3"
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "titulo": "Fiel pone la ley al lado",
+          "lineas": [
+            {
+              "quien": "fiel",
+              "dice": "Soy Fiel, como el de la balanza. A un lado tu cláusula, al otro la ley de consumidores."
+            },
+            {
+              "quien": "fiel",
+              "dice": "Informar del desistimiento antes de cobrar cierra el plazo a los 14 días. Callarlo lo alarga hasta doce meses más."
+            },
+            {
+              "quien": "glosa",
+              "dice": "Con las piezas grabadas pasa igual: dicho antes de cobrar, vale."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Información precontractual",
+              "es": "Lo que se cuenta antes de cobrar: precio total, plazos, cómo devolver y quién vende."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Enséñamelo en tres capas",
+              "va": "t2"
+            },
+            {
+              "texto": "¿Dónde se publica?",
+              "va": "t5"
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "titulo": "Dos derechos: devolver y reclamar",
+          "lineas": [
+            {
+              "quien": "glosa",
+              "dice": "Son dos derechos y conviven. Desistir es devolver porque sí, en 14 días. La garantía cubre tres años cuando la pieza llega distinta de lo prometido."
+            },
+            {
+              "quien": "llana",
+              "dice": "Para tu cliente: «Si llega rota o falla, la arreglamos, la cambiamos o te devolvemos el dinero. Tienes 3 años»."
+            },
+            {
+              "quien": "trazo",
+              "dice": "Cada derecho con su dibujo: ↩ para devolver y 🛠 para la garantía."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Garantía legal",
+              "es": "La respuesta del vendedor cuando el producto llega distinto de lo acordado. Tres años en bienes nuevos."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Ahora, las tres capas",
+              "va": "t2"
+            },
+            {
+              "texto": "¿Dónde se publica?",
+              "va": "t5"
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "titulo": "Nodo lo publica",
+          "lineas": [
+            {
+              "quien": "nodo",
+              "dice": "Soy Nodo. Lo pongo donde se decide: en la ficha del producto y en el pago, con los dibujos a la vista y el resumen a un clic."
+            },
+            {
+              "quien": "nodo",
+              "dice": "Y lo publico en la red P2P. Cada versión y cada firma es un mensaje con fecha que se replica entre nodos: tu clienta y tú guardáis la misma copia."
+            },
+            {
+              "quien": "eco",
+              "dice": "Soy Eco. Hago que lo lea un lector de pantalla. La ley europea de accesibilidad alcanza desde junio de 2025 a muchas tiendas online, y deja exentas a las microempresas de servicios."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Quiero conocer a quien cuenta",
+              "va": "t6"
+            },
+            {
+              "texto": "Enséñame el acuerdo",
+              "va": "tfin"
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "titulo": "Censo cuenta",
+          "lineas": [
+            {
+              "quien": "censo",
+              "dice": "Soy Censo. Llevo tres números: quién abre el resumen, quién baja al original y cuántas devoluciones llegan en plazo."
+            },
+            {
+              "quien": "censo",
+              "dice": "Cuando un dibujo genera preguntas, se cambia el dibujo y se vuelve a contar."
+            },
+            {
+              "quien": "fiel",
+              "dice": "Se cuenta qué se abre. Quién lo abre queda fuera del recuento."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Minimización de datos",
+              "es": "Tratar solo los datos personales necesarios. Es un principio del RGPD."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Enséñame el acuerdo",
+              "va": "tfin"
+            }
+          ]
+        },
+        {
+          "id": "tfin",
+          "titulo": "El acuerdo",
+          "lineas": [
+            {
+              "quien": "42",
+              "dice": "Aquí lo tienes, Nuria. La versión que publiques la firma también alguien con oficio de jurista."
+            }
+          ],
+          "fin": {
+            "titulo": "Consenso fabricado: devolver, a la vista",
+            "texto": "Quien compra ve en dos segundos cuánto tiempo tiene. Quien vende guarda la misma copia, con fecha. Las dos partes firman lo mismo.",
+            "llevas": [
+              "La cláusula al día: 14 días naturales desde que llega.",
+              "Las piezas grabadas, avisadas antes de cobrar.",
+              "Tres dibujos para devolver y uno para la garantía.",
+              "Publicado en la ficha, en el pago y en la red P2P, con fecha.",
+              "Tres números que Censo sigue contando."
+            ],
+            "siguiente": "llevar la cláusula final a una jurista y publicarla."
+          }
+        }
+      ],
+      "sugerencias": [
+        "¿Cuánto dura el derecho de desistimiento?",
+        "¿Puedo cobrar el envío de una devolución?",
+        "¿Qué es la garantía legal?"
+      ],
+      "fuentes": [
+        {
+          "nombre": "Ley de Consumidores (RDL 1/2007)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "sostiene": "desistimiento, sus excepciones, información previa y garantía"
+        },
+        {
+          "nombre": "Directiva (UE) 2019/882, Ley Europea de Accesibilidad",
+          "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+          "sostiene": "accesibilidad del comercio electrónico y la exención de microempresas"
+        }
+      ]
+    },
+    {
+      "id": "saas",
+      "perfil": "SaaS y plataformas",
+      "persona": {
+        "nombre": "Iker",
+        "quien": "lleva el producto de una app de idiomas por suscripción"
+      },
+      "necesidad": "Sube el precio y llega un asistente con IA. Quiero contarlo de forma que los usuarios lo entiendan y decidan.",
+      "entradilla": "Precio, datos y salida: un acuerdo que se renueva a la vista.",
+      "elenco": [
+        "42",
+        "glosa",
+        "llana",
+        "trazo",
+        "fiel",
+        "eco",
+        "nodo",
+        "censo"
+      ],
+      "inicio": "s1",
+      "pasos": [
+        {
+          "id": "s1",
+          "titulo": "Iker conoce a Glosa y a Fiel",
+          "lineas": [
+            {
+              "quien": "42",
+              "dice": "Hola, Iker. Traes dos noticias: precio e IA. Aquí cada noticia tiene su aviso. Te presento a Glosa y a Fiel."
+            },
+            {
+              "quien": "glosa",
+              "dice": "Tus términos dicen «podremos modificar estas condiciones en cualquier momento». Con consumidores, un cambio se sostiene cuando tiene motivo y aviso. Lo anoto."
+            },
+            {
+              "quien": "fiel",
+              "dice": "La regla que pongo al lado: avisar antes, avisar aparte, decir el motivo y ofrecer una salida gratis."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Cláusula abusiva",
+              "es": "La impuesta que desequilibra el contrato contra el consumidor. La ley la da por borrada."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Empecemos por el precio",
+              "va": "s2"
+            },
+            {
+              "texto": "Empecemos por la IA",
+              "va": "s3"
+            },
+            {
+              "texto": "¿Y quien prefiera irse?",
+              "va": "s4"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "titulo": "Llana y Trazo: el aviso de precio",
+          "lineas": [
+            {
+              "quien": "llana",
+              "dice": "Soy Llana. Un aviso lleva cuatro cosas en este orden: qué cambia, cuándo, cuánto y qué puedes hacer."
+            },
+            {
+              "quien": "trazo",
+              "dice": "Soy Trazo. Arriba dibujo el cambio con su fecha y, al lado, la salida. Las dos cosas a la vista dan confianza."
+            },
+            {
+              "quien": "censo",
+              "dice": "Soy Censo. Guardo las dos versiones con fecha: así cada cual sabe qué aceptó y cuándo."
+            }
+          ],
+          "capas": {
+            "icono": "€↑ 1/3",
+            "rotulo": "Sube el precio el 1 de marzo · hasta entonces, salida gratis",
+            "resumen": "Desde el 1 de marzo el plan mensual pasa de 7,99 € a 9,99 €. Hasta ese día puedes darte de baja gratis.",
+            "original": "9.3. El Proveedor notificará al Usuario cualquier modificación del precio con una antelación mínima de treinta (30) días, indicando su motivo. El Usuario que no acepte la modificación podrá resolver el contrato sin penalización antes de su entrada en vigor."
+          },
+          "aprendes": [
+            {
+              "termino": "Versionado",
+              "es": "Guardar cada versión de unos términos con su fecha: qué aceptó cada cual y cuándo."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Ahora la IA",
+              "va": "s3"
+            },
+            {
+              "texto": "¿Y la baja?",
+              "va": "s4"
+            },
+            {
+              "texto": "¿Dónde se publica?",
+              "va": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "titulo": "Fiel y la máquina",
+          "lineas": [
+            {
+              "quien": "fiel",
+              "dice": "Desde agosto de 2026, quien habla con una IA lo sabe desde el primer mensaje. Es el artículo 50 del Reglamento de IA."
+            },
+            {
+              "quien": "fiel",
+              "dice": "Cuando el asistente usa lo que le escriben, trata datos. La política de privacidad dice con qué base, para qué y hasta cuándo."
+            },
+            {
+              "quien": "llana",
+              "dice": "En pantalla, una línea: «Hablas con un asistente automático. Revisa lo que te diga. Tus mensajes sirven para responderte y se borran a los 30 días»."
+            }
+          ],
+          "capas": {
+            "icono": "🤖",
+            "rotulo": "Asistente automático · revisa lo que dice · borra en 30 días",
+            "resumen": "El asistente es una IA. Usa tus mensajes solo para responderte y los borra a los 30 días. Usarlo es opcional: la app funciona igual.",
+            "original": "12.1. El Servicio incorpora un sistema de inteligencia artificial destinado a interactuar con el Usuario. Los datos introducidos se tratarán con la finalidad de prestar dicha funcionalidad, sobre la base de la ejecución del contrato, y se suprimirán transcurridos treinta (30) días."
+          },
+          "aprendes": [
+            {
+              "termino": "Base jurídica",
+              "es": "La razón legal que permite tratar un dato: consentimiento, contrato, obligación legal, interés legítimo…"
+            },
+            {
+              "termino": "Transparencia de la IA",
+              "es": "El deber de avisar cuando hablas con una máquina o ves algo generado por ella."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "¿Y quien prefiera irse?",
+              "va": "s4"
+            },
+            {
+              "texto": "¿Dónde se publica?",
+              "va": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "titulo": "Se sale por donde se entra",
+          "lineas": [
+            {
+              "quien": "glosa",
+              "dice": "Con consumidores, la baja va por el mismo medio que el alta. Quien se apuntó en la app, se borra en la app."
+            },
+            {
+              "quien": "fiel",
+              "dice": "Con los permisos opcionales, igual: el del marketing se retira con el mismo gesto con que se dio."
+            },
+            {
+              "quien": "trazo",
+              "dice": "Dibujo un interruptor por permiso. Cada cual ve qué da y qué guarda."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Consentimiento granular",
+              "es": "Decir sí a cada uso por separado: marketing, analítica, IA."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "¿Dónde se publica?",
+              "va": "s5"
+            },
+            {
+              "texto": "Quiero conocer a quien cuenta",
+              "va": "s6"
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "titulo": "Nodo lo publica",
+          "lineas": [
+            {
+              "quien": "nodo",
+              "dice": "Soy Nodo. El aviso va en tres sitios: el alta, los ajustes y una franja antes del cambio. Hay piezas para React, Vue y JavaScript a pelo, con tu letra y tus colores."
+            },
+            {
+              "quien": "nodo",
+              "dice": "Y cada versión de los términos se publica en la red P2P como un mensaje con fecha. Cada aceptación apunta a su versión."
+            },
+            {
+              "quien": "eco",
+              "dice": "Soy Eco. Le doy contraste, lectura con lector de pantalla y cierre con el teclado."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Quiero conocer a quien cuenta",
+              "va": "s6"
+            },
+            {
+              "texto": "Enséñame el acuerdo",
+              "va": "sfin"
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "titulo": "Censo cuenta",
+          "lineas": [
+            {
+              "quien": "censo",
+              "dice": "Cuento cuántos abren el aviso, cuántos bajan al texto entero y cuántas consultas sobre el precio llegan esa semana."
+            },
+            {
+              "quien": "censo",
+              "dice": "Que muchos abran «cómo darme de baja» es buena señal: la puerta se ve. Quien se queda, se queda sabiendo."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Enséñame el acuerdo",
+              "va": "sfin"
+            }
+          ]
+        },
+        {
+          "id": "sfin",
+          "titulo": "El acuerdo",
+          "lineas": [
+            {
+              "quien": "42",
+              "dice": "Dos noticias, dos avisos y una puerta, Iker. Los textos finales pasan por tu asesoría."
+            }
+          ],
+          "fin": {
+            "titulo": "Consenso fabricado: el cambio, con fecha y salida",
+            "texto": "Donde ponía «en cualquier momento» hay ahora una fecha, una cifra y una puerta. Quien se queda sabe qué acepta.",
+            "llevas": [
+              "El aviso de precio en tres capas, con fecha y salida gratis.",
+              "El aviso de IA y su sitio en la política de privacidad.",
+              "Baja por donde se entró y un interruptor por permiso.",
+              "Cada versión publicada en la red P2P, con fecha.",
+              "Un número que Censo vigila: las consultas de esa semana."
+            ],
+            "siguiente": "estrenarlo con un grupo pequeño de usuarios."
+          }
+        }
+      ],
+      "sugerencias": [
+        "¿Tengo que avisar de que es una IA?",
+        "¿Puedo cambiar los términos cuando quiera?",
+        "¿Qué es el consentimiento granular?"
+      ],
+      "fuentes": [
+        {
+          "nombre": "Ley de Consumidores (RDL 1/2007)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "sostiene": "cláusulas abusivas y baja por el mismo medio que el alta"
+        },
+        {
+          "nombre": "Reglamento (UE) 2016/679, RGPD",
+          "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+          "sostiene": "bases jurídicas, información clara y retirada del consentimiento"
+        },
+        {
+          "nombre": "Reglamento de IA (UE) 2024/1689",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+          "sostiene": "artículo 50: avisar de que se habla con una IA"
+        }
+      ]
+    },
+    {
+      "id": "publico",
+      "perfil": "Administración pública",
+      "persona": {
+        "nombre": "Jordi",
+        "quien": "técnico de un ayuntamiento mediano"
+      },
+      "necesidad": "Hemos sacado una ayuda al alquiler joven. Quiero que quien la necesita entienda las bases a la primera.",
+      "entradilla": "Bases, trámites y avisos: lo oficial, al alcance de todo el vecindario.",
+      "elenco": [
+        "42",
+        "glosa",
+        "llana",
+        "trazo",
+        "fiel",
+        "eco",
+        "nodo",
+        "censo"
+      ],
+      "inicio": "p1",
+      "pasos": [
+        {
+          "id": "p1",
+          "titulo": "Jordi conoce a Glosa",
+          "lineas": [
+            {
+              "quien": "42",
+              "dice": "Hola, Jordi. Catorce páginas de bases. Glosa las lee enteras y saca lo que decide."
+            },
+            {
+              "quien": "glosa",
+              "dice": "Deciden cinco preguntas: quién puede pedirla, cuánto es, hasta cuándo, con qué papeles y cómo se resuelve."
+            },
+            {
+              "quien": "glosa",
+              "dice": "El resto, fundamentos y partida, sigue en el texto oficial. Ese texto se queda tal cual: es el que vale."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Bases reguladoras",
+              "es": "Las reglas de una ayuda pública: quién, cuánto, hasta cuándo y cómo se decide."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Quiero la versión llana",
+              "va": "p2"
+            },
+            {
+              "texto": "La quiero en catalán y accesible",
+              "va": "p3"
+            },
+            {
+              "texto": "¿Cómo convive con el texto oficial?",
+              "va": "p4"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "titulo": "Llana y Trazo: cinco respuestas",
+          "lineas": [
+            {
+              "quien": "llana",
+              "dice": "Soy Llana. Donde pone «silencio administrativo» escribo: «a los seis meses sin respuesta, la respuesta es no»."
+            },
+            {
+              "quien": "trazo",
+              "dice": "Soy Trazo. Cuatro dibujos en fila: fecha límite, importe, papeles y cuándo contestan."
+            }
+          ],
+          "capas": {
+            "icono": "📅 30/4 · € 250",
+            "rotulo": "Pídela hasta el 30 de abril · hasta 250 € al mes · respuesta en 6 meses",
+            "resumen": "Si tienes entre 18 y 35 años y vives de alquiler en el municipio, puedes pedir hasta 250 € al mes. Pídela en la sede electrónica antes del 30 de abril. A los seis meses sin respuesta, la respuesta es no.",
+            "original": "Base 9. El plazo máximo para resolver y notificar la resolución del procedimiento será de seis meses desde la finalización del plazo de presentación de solicitudes. El vencimiento del plazo sin haberse notificado la resolución legitima a los interesados para entender desestimada por silencio administrativo la solicitud."
+          },
+          "aprendes": [
+            {
+              "termino": "Silencio administrativo",
+              "es": "Lo que significa que la Administración deje pasar el plazo. En las ayudas, casi siempre, un no."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Ahora en catalán y accesible",
+              "va": "p3"
+            },
+            {
+              "texto": "¿Dónde se publica?",
+              "va": "p5"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "titulo": "Eco: que llegue a todo el mundo",
+          "lineas": [
+            {
+              "quien": "eco",
+              "dice": "Soy Eco. Sale en catalán, castellano e inglés desde el primer día, y cada resumen se revisa en su lengua."
+            },
+            {
+              "quien": "eco",
+              "dice": "La web municipal ya publica su declaración de accesibilidad. El resumen entra en la misma obligación."
+            },
+            {
+              "quien": "eco",
+              "dice": "Y preparo la versión de lectura fácil: frases cortas, una idea por línea."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Declaración de accesibilidad",
+              "es": "La página donde un organismo público dice cuánto cumple su web, qué le falta y cómo reclamar."
+            },
+            {
+              "termino": "Lectura fácil",
+              "es": "Escribir y validar un texto para quien tiene dificultades de comprensión lectora."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "¿Cómo convive con el texto oficial?",
+              "va": "p4"
+            },
+            {
+              "texto": "¿Dónde se publica?",
+              "va": "p5"
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "titulo": "Fiel: el texto que vale",
+          "lineas": [
+            {
+              "quien": "fiel",
+              "dice": "Conviven así: la versión llana acompaña y el texto oficial obliga. Obliga lo publicado en el boletín y en la sede."
+            },
+            {
+              "quien": "glosa",
+              "dice": "Cada respuesta enlaza a su base y lleva una frase: «en caso de duda, vale el texto oficial»."
+            },
+            {
+              "quien": "fiel",
+              "dice": "Cuando cambia una base, su resumen cambia ese mismo día, con fecha."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Quiero la versión llana",
+              "va": "p2"
+            },
+            {
+              "texto": "¿Dónde se publica?",
+              "va": "p5"
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "titulo": "Nodo lo publica, Censo cuenta",
+          "lineas": [
+            {
+              "quien": "nodo",
+              "dice": "Soy Nodo. Va junto al botón de solicitar, en la sede y en la web: un fragmento que se pega y convive con el gestor de expedientes."
+            },
+            {
+              "quien": "nodo",
+              "dice": "Y queda en la red P2P con fecha: asociaciones y vecinas replican la misma versión que publica el ayuntamiento."
+            },
+            {
+              "quien": "censo",
+              "dice": "Soy Censo. Mi número es el teléfono: llamadas antes y después, y en qué base se detiene la gente."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Sede electrónica",
+              "es": "La dirección web oficial de una administración para hacer trámites con validez legal."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Enséñame el acuerdo",
+              "va": "pfin"
+            }
+          ]
+        },
+        {
+          "id": "pfin",
+          "titulo": "El acuerdo",
+          "lineas": [
+            {
+              "quien": "42",
+              "dice": "La ayuda es la misma, Jordi. Ahora se entiende antes de pedirla."
+            }
+          ],
+          "fin": {
+            "titulo": "Consenso fabricado: catorce páginas y cinco respuestas",
+            "texto": "Las bases siguen enteras y oficiales. Delante hay cinco respuestas que se leen en la cola del autobús, y todo el municipio guarda la misma versión.",
+            "llevas": [
+              "Las cinco preguntas que deciden, contestadas.",
+              "El silencio administrativo, dicho llano.",
+              "Catalán, castellano, inglés y lectura fácil.",
+              "«En caso de duda, vale el texto oficial», con enlace a cada base.",
+              "Publicado en la sede y en la red P2P; Censo cuenta las llamadas."
+            ],
+            "siguiente": "estrenarlo con una convocatoria y contar las llamadas."
+          }
+        }
+      ],
+      "sugerencias": [
+        "¿Qué es el silencio administrativo?",
+        "¿La versión clara tiene validez legal?",
+        "¿Qué es la lectura fácil?"
+      ],
+      "fuentes": [
+        {
+          "nombre": "Ley 38/2003, General de Subvenciones",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-20977",
+          "sostiene": "bases reguladoras, plazo máximo de seis meses y silencio desestimatorio"
+        },
+        {
+          "nombre": "RD 1112/2018, accesibilidad del sector público",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699",
+          "sostiene": "obligación de accesibilidad y declaración de accesibilidad"
+        },
+        {
+          "nombre": "W3C, Pautas de accesibilidad WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "sostiene": "los criterios de accesibilidad de referencia"
+        }
+      ]
+    },
+    {
+      "id": "entidad",
+      "perfil": "Entidades y fundaciones",
+      "persona": {
+        "nombre": "Laia",
+        "quien": "gerente de una fundación cultural: 55 en plantilla, 200 voluntarias"
+      },
+      "necesidad": "Cambiamos los estatutos y estrenamos código ético. Quiero que el patronato sepa qué vota y que el voluntariado lo haga suyo.",
+      "entradilla": "Estatutos, actas y códigos: lo que se firma arriba y se vive abajo.",
+      "elenco": [
+        "42",
+        "glosa",
+        "llana",
+        "trazo",
+        "fiel",
+        "eco",
+        "nodo",
+        "censo"
+      ],
+      "inicio": "f1",
+      "pasos": [
+        {
+          "id": "f1",
+          "titulo": "Laia conoce a Glosa",
+          "lineas": [
+            {
+              "quien": "42",
+              "dice": "Hola, Laia. Un mismo papel con tres lectores: patronato, plantilla y voluntariado. Glosa empieza."
+            },
+            {
+              "quien": "glosa",
+              "dice": "Los estatutos dicen para qué existe la fundación, quién decide y qué pasa si se disuelve. Quien firma en el patronato responde de cumplirlos."
+            },
+            {
+              "quien": "glosa",
+              "dice": "El código ético es decisión vuestra. El canal para avisar de irregularidades es obligación desde 50 personas en plantilla, y vosotras sois 55."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Patronato",
+              "es": "El órgano que gobierna y representa una fundación. Sus miembros responden de la gestión."
+            },
+            {
+              "termino": "Canal interno de información",
+              "es": "La vía para avisar de irregularidades con protección para quien avisa. Obligatorio desde 50 en plantilla."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Empieza por el patronato",
+              "va": "f2"
+            },
+            {
+              "texto": "Empieza por plantilla y voluntariado",
+              "va": "f3"
+            },
+            {
+              "texto": "¿Qué se publica?",
+              "va": "f4"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "titulo": "Llana: saber qué se vota",
+          "lineas": [
+            {
+              "quien": "llana",
+              "dice": "Soy Llana. Preparo una hoja por reunión: qué se vota hoy, qué cambia respecto a ayer y qué asume quien levanta la mano."
+            },
+            {
+              "quien": "glosa",
+              "dice": "Después del voto, el cambio va al Protectorado, a escritura pública y al Registro de Fundaciones. Con la inscripción empieza a valer."
+            }
+          ],
+          "capas": {
+            "icono": "✍ 3",
+            "rotulo": "Hoy votas tres cambios de los estatutos",
+            "resumen": "Hoy se votan tres cambios: sumar la educación digital a los fines, permitir reuniones en línea y cambiar el domicilio. Una vez aprobados, se comunican al Protectorado y se inscriben; desde entonces valen.",
+            "original": "Artículo 12. El Patronato podrá reunirse válidamente por medios telemáticos que garanticen la identidad de los asistentes, la continuidad de la comunicación y el sentido de su voto, entendiéndose celebrada la sesión en el domicilio de la Fundación."
+          },
+          "aprendes": [
+            {
+              "termino": "Protectorado",
+              "es": "El órgano público que vela por que una fundación cumpla sus fines y su ley."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Ahora plantilla y voluntariado",
+              "va": "f3"
+            },
+            {
+              "texto": "¿Qué se publica?",
+              "va": "f4"
+            },
+            {
+              "texto": "Enséñame el acuerdo",
+              "va": "ffin"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "titulo": "Trazo y Eco: el código en una pantalla",
+          "lineas": [
+            {
+              "quien": "llana",
+              "dice": "Cinco compromisos en primera persona, una línea cada uno. «Trato a todo el mundo con respeto.» «Los regalos que me atan, los devuelvo.»"
+            },
+            {
+              "quien": "trazo",
+              "dice": "Soy Trazo. Un dibujo por compromiso y uno propio para el canal: 🔒 «cuéntalo con confianza»."
+            },
+            {
+              "quien": "fiel",
+              "dice": "Soy Fiel. Quien avisa por el canal tiene protección frente a represalias y puede avisar de forma anónima."
+            },
+            {
+              "quien": "eco",
+              "dice": "Soy Eco. Para muchas voluntarias el castellano es la segunda lengua: sale en catalán, castellano, inglés y lectura fácil."
+            }
+          ],
+          "capas": {
+            "icono": "🔒",
+            "rotulo": "Si ves algo que va mal, cuéntalo con confianza",
+            "resumen": "Si ves algo que va contra la ley o contra este código, cuéntalo por el canal interno. Puedes hacerlo de forma anónima. Quien avisa está protegido.",
+            "original": "Artículo 7. La Fundación dispone de un Sistema interno de información que permite la comunicación de infracciones, incluso de forma anónima, garantizando la confidencialidad del informante y la prohibición de represalias."
+          },
+          "aprendes": [
+            {
+              "termino": "Represalia",
+              "es": "Cualquier perjuicio por haber avisado: despido, cambio de turno, apartarte. La ley la prohíbe."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "¿Qué se publica?",
+              "va": "f4"
+            },
+            {
+              "texto": "Enséñame el acuerdo",
+              "va": "ffin"
+            }
+          ]
+        },
+        {
+          "id": "f4",
+          "titulo": "Nodo y Censo: lo que se publica",
+          "lineas": [
+            {
+              "quien": "fiel",
+              "dice": "Con más de 100.000 € al año en ayudas públicas, o con el 40 % de los ingresos cuando superan 5.000 €, la ley de transparencia pide publicar: estatutos, patronato, cuentas y convenios con administraciones."
+            },
+            {
+              "quien": "nodo",
+              "dice": "Soy Nodo. Lo publico en la web con un índice dibujado y en la red P2P: cada acta y cada versión del código, con fecha y a la vista de quien participa."
+            },
+            {
+              "quien": "censo",
+              "dice": "Soy Censo. Cuento qué se consulta, y con eso sabéis qué explicar mejor."
+            }
+          ],
+          "aprendes": [
+            {
+              "termino": "Publicidad activa",
+              "es": "Lo que una entidad publica por iniciativa propia, a la vista de cualquiera."
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Enséñame el acuerdo",
+              "va": "ffin"
+            }
+          ]
+        },
+        {
+          "id": "ffin",
+          "titulo": "El acuerdo",
+          "lineas": [
+            {
+              "quien": "42",
+              "dice": "Un papel y tres puertas, Laia. Los estatutos siguen su camino con vuestra asesoría y el Protectorado."
+            }
+          ],
+          "fin": {
+            "titulo": "Consenso fabricado: lo que se firma, se entiende",
+            "texto": "El patronato sabe qué vota. La plantilla sabe a quién avisar. El voluntariado tiene el código en su lengua y lo hace suyo.",
+            "llevas": [
+              "Una hoja por reunión: qué se vota, qué cambia y qué se asume.",
+              "El camino de un cambio de estatutos: Protectorado, escritura y Registro.",
+              "El código en cinco compromisos y un canal a la vista.",
+              "Catalán, castellano, inglés y lectura fácil.",
+              "Actas y versiones publicadas en la red P2P, con fecha."
+            ],
+            "siguiente": "empezar por el código ético: es el que más gente lee."
+          }
+        }
+      ],
+      "sugerencias": [
+        "¿Es obligatorio el canal de denuncias?",
+        "¿Qué tiene que publicar una fundación?",
+        "¿Qué es el Protectorado?"
+      ],
+      "fuentes": [
+        {
+          "nombre": "Ley 50/2002, de Fundaciones",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25180",
+          "sostiene": "patronato, Protectorado y modificación de estatutos"
+        },
+        {
+          "nombre": "Ley 2/2023, de protección de las personas informantes",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-4513",
+          "sostiene": "canal interno obligatorio desde 50 trabajadores, anonimato y represalias"
+        },
+        {
+          "nombre": "Ley 19/2013, de transparencia",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887",
+          "sostiene": "umbrales de ayudas públicas y publicidad activa de entidades privadas"
+        }
+      ]
+    }
+  ]
+}
