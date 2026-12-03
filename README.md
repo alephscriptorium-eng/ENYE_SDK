@@ -10,7 +10,7 @@ y tres capas que se cambian sin tocarlo:
 
 - **quién lo maneja**: teclado y ratón, agitar la mano ante la cámara, dedos, voz;
 - **quién responde como 42**: un guion dentro de la página, o un modelo local;
-- **dónde corre**: doble clic, una web cualquiera, o dentro de Oasis.
+- **dónde corre**: doble clic, una web cualquiera, o dentro de una red P2P (p. ej. Oasis).
 
 Trae un juego de ejemplo, **«¿Compila?»**: 42 afirma algo y tú decides si se sostiene. Dos niveles,
 uno sobre validar demostraciones con Lean y otro sobre el euro digital.
@@ -44,7 +44,7 @@ npm start         # construye y sirve el juego en http://localhost:3000/compila.
 | `npm test` | Las pruebas del kit y las de cada anfitrión ajeno |
 | `npm run listo` | Dice qué falta para probar con cámara de verdad |
 | `npm run modelo` | Baja el modelo de gestos que pide «Dedos» |
-| `npm run oasis` | El simulador de Oasis, en `localhost:3100/games` |
+| `npm run red-p2p` | El simulador de la red P2P (hoy, el de Oasis), en `localhost:3100/games` |
 
 ## Configurar
 
@@ -66,7 +66,7 @@ Variables de entorno, todas del servidor y ninguna obligatoria:
 | `PUERTO` | Puerto de `servir.mjs` | `3000` |
 | `OLLAMA_MODEL` | Modelo de Ollama que hará de 42. Sin ella no hay modelo | sin definir |
 | `OLLAMA_URL` | Dónde está Ollama | `http://127.0.0.1:11434` |
-| `SIM_PUERTO`, `SIM_PERFIL`, `SIM_ESTADO` | Solo el simulador de Oasis | `3100`, `propuesta`, `estado/` |
+| `SIM_PUERTO`, `SIM_PERFIL`, `SIM_ESTADO` | Solo el simulador de la red P2P | `3100`, `propuesta`, `estado/` |
 
 Cámara y micrófono nacen apagados y la imagen no sale de la página. Lo que redacta un modelo va
 marcado como sin comprobar. El teclado sigue funcionando con todo lo demás encendido.
@@ -91,7 +91,7 @@ extiende» de [`ARQUITECTURA.md`](ARQUITECTURA.md).
 | Saber qué está hecho, qué falta y qué no se ha comprobado | [`ESTADO.md`](ESTADO.md) |
 | Ver el plan y sus decisiones | [`PLAN.md`](PLAN.md) |
 | Trabajar aquí, seas persona o agente | [`AGENTS.md`](AGENTS.md) |
-| Oasis: el simulador, los perfiles y el camino a upstream | [`anfitriones/oasis/LEEME.md`](anfitriones/oasis/LEEME.md) |
+| Red P2P (p. ej. Oasis): el simulador, los perfiles y el camino a upstream | [`anfitriones/oasis/LEEME.md`](anfitriones/oasis/LEEME.md) |
 | Probar con cámara, micrófono y modelo | [`pruebas/MANUAL.md`](pruebas/MANUAL.md) |
 | Ver qué deja hacer cada sitio | [`medidas/LEEME.md`](medidas/LEEME.md) |
 
@@ -103,7 +103,7 @@ Hay además pruebas en un navegador de verdad (`python3 pruebas/navegador.py`) y
 
 Está contado entero en «Sin comprobar» de [`ESTADO.md`](ESTADO.md). Lo principal: los gestos y la voz
 están probados con cámara y micrófono simulados, no con personas; el modelo local, contra un Ollama de
-mentira; y dentro de un Oasis de verdad no se ha probado nada.
+mentira; y dentro de una red P2P de verdad (un Oasis) no se ha probado nada.
 
 ## En el ecosistema, y lo de otros
 
@@ -111,9 +111,11 @@ Todo lo que ñ usa y no es suyo está declarado en [`externos.json`](externos.js
 obligatorio.
 
 - **O_SDK** ([`alephscriptorium-eng/O_SDK`](https://github.com/alephscriptorium-eng/O_SDK)) es el
-  mundo hermano que envuelve Oasis: el vendor por el que ñ llega a un Oasis. ñ lo lee, no lo incluye.
-- **Oasis** (SolarNET.HuB, AGPL v3) es el producto de terceros que O_SDK envuelve. Aquí es un
-  anfitrión más: todo lo suyo está en `anfitriones/oasis/` y se puede borrar sin que lo demás se entere.
+  mundo hermano que envuelve la red P2P: el vendor por el que ñ llega a ella. ñ lo lee, no lo incluye.
+- **Red P2P: Oasis** (SolarNET.HuB, AGPL v3). Es el producto de terceros que O_SDK envuelve, sobre
+  Scuttlebutt. Para ñ es un anfitrión más, del tipo «red P2P»: todo lo suyo está en
+  `anfitriones/oasis/` y se puede borrar sin que lo demás se entere. Otra red P2P entraría igual,
+  con su carpeta.
 - **MediaPipe** (`terceros/mediapipe/`, Apache-2.0) es el motor de «Dedos», fijado y con sus sumas. El
   modelo de gestos no va en el repo: se baja con `npm run modelo`.
 - El manejo con manos y voz se inspira en los tutoriales «Fun With Computer Vision»

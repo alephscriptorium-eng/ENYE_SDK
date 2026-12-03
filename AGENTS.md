@@ -10,11 +10,11 @@ enteros antes de tocar nada.
 
 El juego separado de su anfitrión. Un núcleo común (contenido como datos, motor, puntos) y tres capas
 que se cambian sin tocarlo: quién lo maneja, quién responde como 42 y dónde corre. Nace de
-`m_sdk/oasis-sim`, el simulador de Oasis con el juego «¿Compila?», y ya no depende de Oasis: es uno
-de los sitios donde puede correr.
+`m_sdk/oasis-sim`, el simulador de Oasis con el juego «¿Compila?», y ya no depende de Oasis: es una
+red P2P, uno de los sitios donde puede correr.
 
 El repo separa **método** e **instancia**. El método es el kit: núcleo, entradas, voces de 42,
-el anfitrión suelto, `servir.mjs` y `construir.mjs`. Los anfitriones ajenos (hoy, Oasis con su
+el anfitrión suelto, `servir.mjs` y `construir.mjs`. Los anfitriones ajenos (hoy, una red P2P: Oasis, con su
 simulador) van aparte, cada uno en su carpeta. La instancia que lo ejercita es el pack «¿Compila?»
 (`packs/compila/`): dos niveles, uno sobre validar con Lean y otro sobre el euro digital. Es la demo:
 quien traiga otro pack no necesita nada de ella.
@@ -28,7 +28,7 @@ Las mismas de `o_sdk`, con lo que significan aquí.
 2. **Parada dura ante desviación.** Si una prueba deja de pasar o una medida no sale como dice el
    plan, paras y lo cuentas. No se arregla un fallo cambiando la prueba.
 3. **Lo irreversible pide permiso expreso, cada vez.** Aquí: publicar (un push, Pages, compartir un
-   artefacto), mandar puntos a un Oasis real (un mensaje SSB no se borra), borrar en la máquina de
+   artefacto), mandar puntos a una red P2P real (p. ej. un Oasis: un mensaje SSB no se borra), borrar en la máquina de
    quien te manda y bajar ficheros de terceros.
 4. **Los secretos nacen en el destino y no viajan.** Una clave de API o una sesión de Claude viven
    solo en el servidor local de quien las tiene. Nunca en la página, en git, en un log ni en
@@ -48,14 +48,17 @@ Las mismas de `o_sdk`, con lo que significan aquí.
 - **Nada se baja en ejecución.** Sin CDN. Lo de terceros va fijado y dentro del repo, con su licencia.
 - **Los tutoriales inspiran, no se copian.** `fun-with-cv` es material de mecenas sin licencia en la
   raíz. La técnica sí; sus ficheros no.
-- **Lo de otro vive en su carpeta.** Oasis es el producto de un tercero, no el suelo de ñ. Todo lo
+- **Lo de otro vive en su carpeta.** La red P2P (hoy, Oasis) es el producto de un tercero, no el suelo de ñ. Todo lo
   que se sabe de él (anfitrión, simulador, perfiles, pruebas, camino a upstream) está en
   `anfitriones/oasis/`. Esa carpeta puede usar el kit; el kit no importa nada de ella ni la nombra en
   su código, y tampoco los packs. Un anfitrión ajeno nuevo entra igual: una carpeta con su
   `destino.mjs` y su `probar.mjs`, que `construir.mjs` y `probar.mjs` encuentran solos.
 - **Sin lo ajeno, lo nuestro sigue en pie.** Borrar una carpeta de `anfitriones/` no puede romper
   nada más. Hay una prueba que lo hace sobre una copia.
-- **La salida a Oasis no se rompe.** Sus pruebas siguen en verde en cada paso.
+- **La salida a la red P2P no se rompe.** Las pruebas de `anfitriones/oasis/` siguen en verde en cada paso.
+- **Se dice «red P2P».** En lo que es del kit (documentos, canvas, textos) el anfitrión se nombra por
+  su tipo, «red P2P (p. ej. Oasis)». «Oasis» a secas queda para lo que es solo suyo: su carpeta, sus
+  rutas, sus versiones y su licencia.
 - **La página base pesa menos de 100 KB.** Lo pesado se pide solo cuando alguien lo enciende.
 - **Lo construido va al día.** Tras tocar un pack o el código, `node construir.mjs`: `dist/` es lo que
   la gente abre, y hay una prueba que falla si se queda atrás.
@@ -75,7 +78,7 @@ comprobar. Quien venga detrás no tiene tu conversación: solo tiene el repo.
 - ñ es un mundo del scriptorium. Su nombre es `ñ_sdk`; donde no cabe una ñ, `enye-sdk`.
 - `o_sdk` (O_SDK) es el vendor de Oasis en el ecosistema, y Oasis el producto de terceros que
   envuelve. Los dos están en `externos.json`. Un externo nuevo se declara ahí antes de usarlo.
-- ñ nació del simulador de Oasis y no depende de Oasis. Es un anfitrión más, y el único ajeno hoy.
+- ñ nació del simulador de Oasis y no depende de Oasis. Es una red P2P, un anfitrión más, y el único ajeno hoy.
 - `terceros/` es código de otros que se usa tal cual. `anfitriones/oasis/` es código nuestro sobre
   el producto de otro.
 - `o_sdk` es O_SDK, el wrapper de Oasis del ecosistema. Desde aquí no se toca. La copia local puede

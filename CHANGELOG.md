@@ -9,11 +9,15 @@ Arranque del mundo Ñ.
 - Entradas: teclado y ratón, agitar ante la cámara, dedos (MediaPipe) y voz. Las tres últimas
   nacen apagadas, y están sin probar con personas.
 - Voces de 42: el guion dentro de la página y un modelo local por Ollama (`servir.mjs`, `/42`).
-- Oasis pasa a ser un anfitrión ajeno, entero en `anfitriones/oasis/`: el kit no depende de él.
+- Oasis pasa a ser un anfitrión ajeno del tipo «red P2P», entero en `anfitriones/oasis/`: el kit no
+  depende de él, y en sus documentos se nombra como «red P2P (p. ej. Oasis)».
 - Capa de ecosistema: `LICENSE.md` (puntero al composite), `externos.json`, `.npmrc` del registry
   común y este fichero.
 
 - El simulador de Oasis queda con dos perfiles: «upstream» (lo que hay hoy en upstream 1.4.3 y en
   O_SDK con 1.3.8) y «propuesta». Se retira «fork», que describía Oasis 1.2.3.
+
+- `docs/puesta-en-marcha/`: esquemas del plan de un canvas de comprobación, en Markdown, página con
+  la piel fanzine e imágenes. Es un plan: no hay nada construido.
 
 Qué está comprobado y qué no: `ESTADO.md`.

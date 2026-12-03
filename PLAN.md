@@ -3,6 +3,9 @@
 Escrito el 2 de diciembre de 2026, al cerrar la investigación. Este fichero cambia poco: lo que está
 hecho y lo que toca ahora vive en [`ESTADO.md`](ESTADO.md).
 
+> **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
+> llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
+
 ## En una frase
 
 ñ es el juego separado de su anfitrión: un núcleo común y tres capas que se cambian sin tocarlo.

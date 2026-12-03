@@ -1,4 +1,4 @@
-# Oasis como anfitrión · el simulador y el camino a upstream
+# Red P2P: Oasis como anfitrión · el simulador y el camino a upstream
 
 > Esto era `m_sdk/oasis-sim`. Desde el 3 de diciembre de 2026 vive aquí, dentro de ñ_sdk: Oasis es
 > uno de los sitios donde corre el juego. Los comandos se lanzan desde la raíz del repo.

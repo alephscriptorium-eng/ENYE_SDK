@@ -14,6 +14,7 @@
     "test": "node probar.mjs",
     "listo": "node pruebas/listo.mjs",
     "modelo": "node terceros/traer-modelo.mjs",
+    "red-p2p": "node anfitriones/oasis/simulador/servidor.mjs",
     "oasis": "node anfitriones/oasis/simulador/servidor.mjs"
   }
 }

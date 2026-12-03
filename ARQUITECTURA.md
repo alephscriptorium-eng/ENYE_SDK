@@ -15,7 +15,7 @@ cosas para que cambiar una no obligue a tocar las otras.
 | **Pack** | ¿A qué se juega? | «¿Compila?» (`packs/compila/`) |
 | **Entradas** | ¿Quién lo maneja? | Teclado y ratón · agitar ante la cámara · dedos · voz |
 | **Voces de 42** | ¿Quién responde? | Guion en la página · modelo local (Ollama) |
-| **Anfitriones** | ¿Dónde corre? | Suelto (doble clic o web) · Oasis |
+| **Anfitriones** | ¿Dónde corre? | Suelto (doble clic o web) · Red P2P (p. ej. Oasis) |
 
 En medio está el **núcleo**: el motor que lleva la partida y los puntos, las pantallas que la pintan y
 el contrato por el que todo lo demás le habla.
@@ -38,7 +38,7 @@ flowchart LR
     servir["servir.mjs"]
   end
   subgraph ajeno["Lo de otros"]
-    oasis["anfitriones/oasis/<br>destino · anfitrión · simulador"]
+    oasis["Red P2P, p. ej. Oasis<br>anfitriones/oasis/<br>destino · anfitrión · simulador"]
     terceros["terceros/mediapipe/"]
   end
   dist["dist/<br>un HTML por pack y destino"]
@@ -121,7 +121,7 @@ teclado nacen apagadas y se encienden con su botón.
 |---|---|---|
 | Guion (`ia/guion.mjs`) | Dentro de la página | Busca entre los intercambios aprobados del pack. Sin red |
 | Local (`ia/local.mjs`) | En la página, pregunta a `servir.mjs` | Un modelo de Ollama redacta con esos intercambios como contexto |
-| El 42 del nodo | En el anfitrión de Oasis | Pregunta al Oasis que aloja el juego |
+| El 42 del nodo | En el anfitrión de la red P2P | Pregunta al nodo que aloja el juego (p. ej. un Oasis) |
 
 `source` dice cuánto fiarse: `trained` y `closest` son respuestas aprobadas por alguien; `model` es
 texto de un modelo en vivo y la página avisa de que nadie lo ha comprobado. Es el lema del juego
@@ -139,7 +139,7 @@ sitio: **a dónde van los puntos** y **qué voces tiene 42**.
 | Anfitrión | Puntos | Voces |
 |---|---|---|
 | Suelto | La mejor marca, en el navegador. No sale de él | Guion; y el modelo local si `servir.mjs` lo ofrece |
-| Oasis | Formulario al salón de la fama del nodo | Guion; y el 42 del nodo |
+| Red P2P (p. ej. Oasis) | Formulario al salón de la fama del nodo | Guion; y el 42 del nodo |
 
 Cada página lleva un solo anfitrión.
 
@@ -161,7 +161,7 @@ Quien traiga otro pack no necesita nada de él.
 
 ## La frontera: lo nuestro y lo de otros
 
-ñ nació dentro del simulador de un producto ajeno, Oasis, y ya no depende de él. Para que siga siendo
+ñ nació dentro del simulador de un producto ajeno, una red P2P llamada Oasis, y ya no depende de él. Para que siga siendo
 así hay una regla y una prueba.
 
 **La regla.** Un anfitrión ajeno es el producto de otro. Vive entero en una carpeta de `anfitriones/`
@@ -182,13 +182,15 @@ versión y la suma de cada fichero. `anfitriones/oasis/` es código nuestro sobr
 
 ### Los externos, con nombre
 
-ñ es un mundo del scriptorium, y en ese ecosistema Oasis no se toca directamente: lo trae **O_SDK**, el
-mundo hermano que lo envuelve. Así que la cadena es `ñ → O_SDK → Oasis`:
+Para ñ, el tipo de anfitrión es **red P2P**: un nodo que aloja el juego, guarda los puntos en su red y
+tiene su propio 42. **Oasis** es la red P2P que hay hoy, el ejemplo; el kit no sabe cuál es. En el
+scriptorium Oasis no se toca directamente: lo trae **O_SDK**, el mundo hermano que lo envuelve. Así
+que la cadena es `ñ → red P2P → O_SDK → Oasis`:
 
 | Externo | Qué es para ñ | Cómo se usa |
 |---|---|---|
-| **O_SDK** | El vendor de Oasis dentro del ecosistema | Leído, no incluido. Hoy se porta como upstream: comparten el perfil «upstream» |
-| **Oasis** (`epsylon/oasis`) | El producto de terceros que O_SDK envuelve | Leído, no incluido. De él salen el perfil «upstream» y la «propuesta» de PR |
+| **O_SDK** | El vendor de la red P2P dentro del ecosistema | Leído, no incluido. Hoy se porta como upstream: comparten el perfil «upstream» |
+| **Oasis** (`epsylon/oasis`) | La red P2P de hoy: el producto de terceros que O_SDK envuelve | Leído, no incluido. De él salen el perfil «upstream» y la «propuesta» de PR |
 | **MediaPipe** | El motor de «Dedos» | Incluido tal cual en `terceros/`, fijado |
 
 Hay un matiz que conviene no perder: O_SDK va siguiendo a upstream con retraso, y lo que deja hacer a
@@ -221,7 +223,7 @@ Una prueba falla si aparece una carpeta ajena que no esté declarada ahí.
 
 No todo cabe en todas partes, y el diseño lo asume: cada destino lleva solo las entradas que le caben.
 
-| | Doble clic | Web servida | Oasis |
+| | Doble clic | Web servida | Red P2P (p. ej. Oasis) |
 |---|---|---|---|
 | Teclado y ratón | sí | sí | sí |
 | 42 de guion | sí | sí | sí |
@@ -253,7 +255,7 @@ packs/<id>/          el juego, como datos
 nucleo/              motor · intenciones · pantallas · dom · arranque · contenido (revisar) · plantilla.html
 entradas/            teclado · movimiento · manos · voz · camara (lo común de las de cámara)
 ia/                  guion · local · cuarentaydos
-anfitriones/         suelto.mjs  ·  oasis/ (ajeno: se puede borrar)
+anfitriones/         suelto.mjs  ·  oasis/ (red P2P, ajena: se puede borrar)
 externos.json        todo lo que no es nuestro, declarado
 terceros/            mediapipe/ (ajeno, fijado) · traer-modelo.mjs
 construir.mjs        packs + código → dist/

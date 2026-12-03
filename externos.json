@@ -3,7 +3,7 @@
   "externos": [
     {
       "id": "o-sdk",
-      "papel": "El vendor de Oasis dentro del ecosistema: el mundo O. Es la vía por la que ñ llega a un Oasis.",
+      "papel": "El vendor de la red P2P dentro del ecosistema: el mundo O. Es la vía por la que ñ llega a una red P2P (hoy, Oasis).",
       "remoto": "alephscriptorium-eng/O_SDK",
       "licencia": "AIPL v1.0 en sus ficheros; el Oasis que envuelve, AGPL-3.0",
       "leido_en": "commit d44b4651 (2026-10-08), que lleva Oasis 1.2.3 en src/server/. Es una copia local atrasada",
@@ -15,7 +15,7 @@
     },
     {
       "id": "oasis",
-      "papel": "El producto de terceros: Oasis, de SolarNET.HuB. ñ lo trata como un anfitrión más.",
+      "papel": "La red P2P de hoy: Oasis, de SolarNET.HuB, el producto de terceros. ñ lo trata como un anfitrión más, del tipo «red P2P».",
       "remoto": "epsylon/oasis",
       "licencia": "AGPL-3.0",
       "leido_en": "upstream 1.4.3, commit 407d897 (2026-11-20)",

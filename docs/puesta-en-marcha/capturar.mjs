@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+// capturar.mjs — saca cada sección de esquemas.html como una imagen PNG, para adjuntarla donde no
+// se pueda mandar una página (un correo, una presentación).
+//
+// Abre la página con un Chrome o Chromium sin ventana: primero le pregunta la altura de cada sección
+// (la página la apunta en data-alto) y luego la fotografía a ese tamaño. No instala ni baja nada.
+//
+// Uso:  node docs/puesta-en-marcha/capturar.mjs          → docs/puesta-en-marcha/img/*.png
+//       CHROME=/ruta/al/navegador node docs/puesta-en-marcha/capturar.mjs
+// Requiere: Node 18 o superior y un Chrome, Chromium, Edge o Brave instalado.
+
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const AQUI = dirname(fileURLToPath(import.meta.url));
+const PAGINA = pathToFileURL(join(AQUI, 'esquemas.html')).href;
+const SALIDA = join(AQUI, 'img');
+const ANCHO = 950;      // la piel maqueta a 900 px como mucho
+const ESCALA = 2;       // imágenes nítidas en pantallas densas y al ampliar
+const MARCO = 90;       // lo que Chrome sin ventana se guarda de alto para un marco que no pinta
+
+// Una imagen por sección; del mapa, además, una por preset.
+const PRESETS = ['chat', 'caracter', 'audio', 'modal', 'gestual', 'dedos'];
+export const TOMAS = [
+  { nombre: '0-entero', consulta: '' },
+  { nombre: '1-mapa', consulta: '?solo=mapa' },
+  ...PRESETS.map((p) => ({ nombre: `1-mapa-${p}`, consulta: `?solo=mapa&preset=${p}` })),
+  { nombre: '2-presets', consulta: '?solo=presets' },
+  { nombre: '3-fabrica', consulta: '?solo=fabrica' },
+  { nombre: '4-donde', consulta: '?solo=donde' },
+  { nombre: '5-guia', consulta: '?solo=guia' },
+  { nombre: '6-por-confirmar', consulta: '?solo=dudas' },
+];
+
+function navegador() {
+  const candidatos = [
+    process.env.CHROME,
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+    '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  ].filter(Boolean);
+  return candidatos.find((c) => existsSync(c)) || null;
+}
+
+// Chrome sin ventana hace su trabajo y a veces no se cierra solo: se le espera hasta que `listo`
+// diga que ya está lo que se le pidió, y entonces se le cierra. Si pasa el plazo, se cierra igual.
+function lanza(chrome, args, listo, plazoMs = 20000) {
+  return new Promise((ok) => {
+    const hijo = spawn(chrome, args, { stdio: ['ignore', 'pipe', 'ignore'] });
+    let salida = ''; let acabado = false;
+    const acaba = () => { if (acabado) return; acabado = true; clearInterval(reloj); clearTimeout(tope); try { hijo.kill('SIGKILL'); } catch { /* ya no está */ } ok(salida); };
+    hijo.stdout.on('data', (c) => { salida += c; });
+    hijo.on('exit', acaba);
+    const reloj = setInterval(() => { if (listo(salida)) acaba(); }, 150);
+    const tope = setTimeout(acaba, plazoMs);
+  });
+}
+// Una imagen está entera cuando existe y su tamaño deja de crecer.
+function imagenQuieta(png) {
+  let antes = -1;
+  return () => { if (!existsSync(png)) return false; const t = statSync(png).size; const quieta = t > 0 && t === antes; antes = t; return quieta; };
+}
+
+const esPrincipal = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (esPrincipal) {
+  const chrome = navegador();
+  if (!chrome) { console.error('No encuentro un Chrome o Chromium. Dime dónde está: CHROME=/ruta node docs/puesta-en-marcha/capturar.mjs'); process.exit(2); }
+  mkdirSync(SALIDA, { recursive: true });
+  const perfil = mkdtempSync(join(tmpdir(), 'capturar-'));
+  const comunes = ['--headless', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', `--user-data-dir=${perfil}`];
+  let mal = 0;
+  try {
+    for (const t of TOMAS) {
+      const url = PAGINA + t.consulta;
+      const dom = await lanza(chrome, [...comunes, `--window-size=${ANCHO},800`, '--dump-dom', url], (s) => s.includes('</html>'));
+      const alto = Number((/data-alto="(\d+)"/.exec(dom) || [])[1]);
+      if (!alto) { mal += 1; console.log(`  NO  ${t.nombre}: la página no ha dicho su altura`); continue; }
+      const png = join(SALIDA, `${t.nombre}.png`);
+      rmSync(png, { force: true });
+      await lanza(chrome, [...comunes, `--window-size=${ANCHO},${alto + MARCO}`, `--force-device-scale-factor=${ESCALA}`, `--screenshot=${png}`, url], imagenQuieta(png));
+      if (existsSync(png) && statSync(png).size > 0) console.log(`  sí  img/${t.nombre}.png · ${alto} px de alto · ${(statSync(png).size / 1024).toFixed(0)} KB`);
+      else { mal += 1; console.log(`  NO  ${t.nombre}: no ha salido la imagen`); }
+    }
+  } finally {
+    // Chrome puede seguir soltando ficheros un instante después de cerrarlo: se insiste, y si no, se deja (es una carpeta temporal).
+    try { rmSync(perfil, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* la limpia el sistema */ }
+  }
+  console.log(`\n${TOMAS.length - mal} imágenes, ${mal} sin salir.`);
+  process.exit(mal ? 1 : 0);
+}

@@ -4,6 +4,9 @@ Puesto al día el **3 de diciembre de 2026**, con el paso 3 escrito y a falta de
 y con Oasis apartado en su carpeta (ver «Oasis, aparte»).
 Lo que dice este fichero es lo que había ese día. Antes de tocar, mídelo.
 
+> **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
+> llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
+
 ## Dónde estamos
 
 | Paso | Qué | Estado |
@@ -162,6 +165,11 @@ mecenas) y que el fichero mayor, el motor de manos, pesa 14,7 MB (GitHub admite 
 
 ## Sin comprobar
 
+- **El plan del canvas de puesta en marcha.** Solo existen sus esquemas (`docs/puesta-en-marcha/`).
+  No hay página que compruebe nada, ni catálogo, ni la ruta de servicios en `servir.mjs`.
+- **Los esquemas en un navegador de verdad.** Se han mirado tres de las capturas; la página no se ha
+  abierto a mano ni en móvil, y el artefacto de claude.ai no se ha visto tras cambiarle la piel.
+
 - **O_SDK 1.3.8, más allá de tres piezas.** Con el perfil «upstream» se han comparado la política de
   `/game-assets` (idéntica: un guion da `true`), la de las páginas y el control de peticiones, leídas
   en `main` de O_SDK (22a965f7). El resto de lo que imita el simulador (rutas de juegos, catálogo,
@@ -223,6 +231,19 @@ Para una sesión nueva o un agente que no estuvo aquí.
 4. Al cerrar: pruebas en verde, una línea en la bitácora con el comando y su salida, y la tabla al día.
 
 ## Bitácora
+
+- **2026-12-03 · Esquemas de la puesta en marcha, y «red P2P».** Dos cosas, ninguna de código del kit.
+  (1) `docs/puesta-en-marcha/`: los esquemas de un plan todavía sin construir (un canvas donde el
+  operador comprueba periféricos y servicios, con presets), en tres formatos: `esquemas.md`,
+  `esquemas.html` con la piel fanzine de la familia (`fanzine.css`, copia sin cambios de
+  `m_sdk/assets/`, y `esquemas.css`, solo maquetación) y 13 imágenes en `img/`, que saca
+  `node docs/puesta-en-marcha/capturar.mjs` con un Chrome sin ventana (→ «13 imágenes, 0 sin salir»;
+  miradas tres). Publicado también como artefacto privado de claude.ai, desde esos mismos ficheros.
+  Los presets «Carácter» y «Modal» son una lectura por confirmar: no se encontró dónde se definieron.
+  (2) Vocabulario: en lo que es del kit el anfitrión se nombra por su tipo, «red P2P (p. ej. Oasis)».
+  Tocados `README.md`, `ARQUITECTURA.md`, `AGENTS.md`, `externos.json`, `CHANGELOG.md` y el canvas; la
+  carpeta sigue siendo `anfitriones/oasis/` y lo que es solo de Oasis conserva su nombre. Hay un
+  guion nuevo, `npm run red-p2p`. `node probar.mjs` → 75 bien, 0 mal.
 
 - **2026-12-03 · Fuera el perfil «fork».** La copia local de `o_sdk` iba atrasada (d44b4651, Oasis
   1.2.3); en GitHub, O_SDK va por 22a965f7 con Oasis 1.3.8, que su `CHANGELOG.md` da por aplicado en
