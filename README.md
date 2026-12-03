@@ -1,5 +1,7 @@
 # Ñ_SDK
 
+**Web → <https://alephscriptorium-eng.github.io/ENYE_SDK/>** · [catálogo de juegos](https://alephscriptorium-eng.github.io/ENYE_SDK/catalogo.html)
+
 **Ñ · el juego separado de su anfitrión** — packs como datos, y tres capas que se cambian sin tocar
 el núcleo. Un mundo más del [scriptorium](https://github.com/alephscriptorium-eng/scriptorium),
 hermano de los `x-sdk`. Se escribe **Ñ_SDK**. Solo dos sitios no admiten la ñ y llevan su
