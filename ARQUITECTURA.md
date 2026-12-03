@@ -1,4 +1,4 @@
-# Arquitectura · ñ_sdk
+# Arquitectura · Ñ_SDK
 
 Cómo está hecho ñ y por qué. Para quien baja el repo y quiere entenderlo antes de tocarlo. Cómo
 arrancarlo está en [`README.md`](README.md); qué falta por hacer, en [`ESTADO.md`](ESTADO.md); las

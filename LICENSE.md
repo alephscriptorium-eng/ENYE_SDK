@@ -1,6 +1,6 @@
 # LICENSE — Animus Iocandi (pointer)
 
-**Scope:** `ñ_sdk` (`enye-sdk`) — mundo **Ñ**: el juego separado de su anfitrión.
+**Scope:** `Ñ_SDK` (en GitHub, `ENYE_SDK`) — mundo **Ñ**: el juego separado de su anfitrión.
 
 Licencia **GPL-3.0-or-later** más la capa **Animus Iocandi**, alineada con el
 monorepo Scriptorium / Zeus (mismo patrón puntero que sus hermanos `x-sdk`).

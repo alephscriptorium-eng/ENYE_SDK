@@ -2,8 +2,8 @@
 
 **Ñ · el juego separado de su anfitrión** — packs como datos, y tres capas que se cambian sin tocar
 el núcleo. Un mundo más del [scriptorium](https://github.com/alephscriptorium-eng/scriptorium),
-hermano de los `x-sdk`. La carpeta se llama `ñ_sdk`; donde no cabe una ñ (npm, GitHub, un dominio),
-`enye-sdk`.
+hermano de los `x-sdk`. Se escribe **Ñ_SDK**. Solo dos sitios no admiten la ñ y llevan su
+transliteración: el repo en GitHub (`ENYE_SDK`) y el nombre del paquete (`enye-sdk`).
 
 Un juego de preguntas separado de su anfitrión. Un núcleo común (contenido como datos, motor, puntos)
 y tres capas que se cambian sin tocarlo:
@@ -28,7 +28,7 @@ seguir. No necesita red, servidor ni Node.
 Hace falta [Node](https://nodejs.org) 18 o superior. Nada más.
 
 ```sh
-git clone <dirección-del-repo> && cd <carpeta>
+git clone https://github.com/alephscriptorium-eng/ENYE_SDK.git ñ_sdk && cd ñ_sdk
 npm test          # las pruebas: deben salir todas bien
 npm start         # construye y sirve el juego en http://localhost:3000/compila.html
 ```

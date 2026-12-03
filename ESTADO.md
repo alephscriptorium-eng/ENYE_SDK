@@ -1,4 +1,4 @@
-# Estado · ñ_sdk
+# Estado · Ñ_SDK
 
 Puesto al día el **3 de diciembre de 2026**, con el paso 3 escrito y a falta de su prueba con cámara,
 y con Oasis apartado en su carpeta (ver «Oasis, aparte»).
@@ -143,11 +143,12 @@ configurar, jugar), `ARQUITECTURA.md` (el diseño), `package.json` (solo guiones
 `.gitattributes`, y un `.gitignore` que deja fuera el modelo de gestos. `dist/` va dentro: se juega
 con doble clic nada más bajarlo. En los documentos no queda ningún nombre propio ni ruta de esta máquina.
 
-Hecho el 3 de diciembre: licencia (`LICENSE.md`, la del scriptorium), nombre (`ñ_sdk`; sin ñ,
-`enye-sdk`), `git init` en `main` y el primer commit.
+Hecho el 3 de diciembre: licencia (`LICENSE.md`, la del scriptorium), nombre (Ñ_SDK; en GitHub,
+`ENYE_SDK`), `git init` en `main` y el primer commit.
 
-Falta, y es de quien mantiene el repo: crear el repo en GitHub y `git push`. Sus hermanos se llaman
-`X_SDK`; con ese patrón sería `ENYE_SDK`. Publicar pide permiso expreso.
+El repo está creado en GitHub como `alephscriptorium-eng/ENYE_SDK`, **privado**, con la descripción
+en Ñ, y puesto aquí como `origin`. GitHub no admite la ñ en el nombre; en todo lo demás se escribe
+Ñ_SDK. **No se ha subido nada todavía**: falta el `git push`, que pide permiso expreso.
 
 Y para entrar del todo en el ecosistema (paso 5): el método como paquete
 (`@alephscript/skills-scriptorium`, que pide instalar del registry), el portal en `docs/` y el alta
@@ -160,7 +161,7 @@ mecenas) y que el fichero mayor, el motor de manos, pesa 14,7 MB (GitHub admite 
 
 | Qué | De quién | Para |
 |---|---|---|
-| Crear el repo en GitHub y subirlo. Ver «Para subirlo» | Quien mantiene el repo | Que otro equipo lo baje |
+| Decir que se suba (`git push`) y si el repo pasa a público. Ver «Para subirlo» | Quien mantiene el repo | Que otro equipo lo baje |
 | Pasar la guía `pruebas/MANUAL.md` con cámara, micrófono y el modelo bajado | Quien mantiene el repo | Cerrar los pasos 2 y 3 |
 
 ## Sin comprobar
@@ -231,6 +232,12 @@ Para una sesión nueva o un agente que no estuvo aquí.
 4. Al cerrar: pruebas en verde, una línea en la bitácora con el comando y su salida, y la tabla al día.
 
 ## Bitácora
+
+- **2026-12-03 · Ñ en los textos y repo en GitHub.** El nombre se escribe Ñ_SDK en títulos, licencia,
+  documentos, canvas e imágenes (recapturadas: «13 imágenes, 0 sin salir»). «enye» queda en dos
+  sitios que no admiten la ñ: el paquete (`enye-sdk`) y el repo. Creado
+  `alephscriptorium-eng/ENYE_SDK`, privado, y añadido como `origin`. Sin `git push`.
+  `node probar.mjs` → 75 bien, 0 mal.
 
 - **2026-12-03 · Esquemas de la puesta en marcha, y «red P2P».** Dos cosas, ninguna de código del kit.
   (1) `docs/puesta-en-marcha/`: los esquemas de un plan todavía sin construir (un canvas donde el

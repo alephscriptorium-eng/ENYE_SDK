@@ -1,7 +1,7 @@
 # Puesta en marcha de ñ · los esquemas del plan
 
 > **Esto es un plan.** Nada de lo que se describe aquí comprueba nada todavía. Las piezas que ya
-> existen en ñ_sdk van con su nombre de fichero; lo que habría que construir se dice en la figura 3.
+> existen en Ñ_SDK van con su nombre de fichero; lo que habría que construir se dice en la figura 3.
 
 Qué tiene que estar enchufado y arrancado para cada forma de usar ñ, y cómo sería la página que lo
 comprueba. Para quien monta un puesto y para quien decide si el plan se construye.

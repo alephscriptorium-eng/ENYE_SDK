@@ -1,4 +1,4 @@
-# Plan · ñ_sdk
+# Plan · Ñ_SDK
 
 Escrito el 2 de diciembre de 2026, al cerrar la investigación. Este fichero cambia poco: lo que está
 hecho y lo que toca ahora vive en [`ESTADO.md`](ESTADO.md).
@@ -351,7 +351,7 @@ Si cuaja, el método se vuelve skill: de un pack a una app.
 
 | # | Decisión | Si nadie dice otra cosa | Frena |
 |---|---|---|---|
-| 1 | Nombre. Decidido el 3 de diciembre de 2026: el mundo es Ñ y la carpeta `ñ_sdk`; donde no cabe una ñ, `enye-sdk` | Hecho. El nombre exacto del repo en GitHub (sus hermanos son `X_SDK`) se fija al crearlo | Nada |
+| 1 | Nombre. Decidido el 3 de diciembre de 2026: el mundo es Ñ, el repo Ñ_SDK y la carpeta `ñ_sdk`. GitHub no admite la ñ: allí es `ENYE_SDK`; el paquete, `enye-sdk`. En todo lo demás, la ñ | Hecho | Nada |
 | 2 | Una sola copia viva | `ñ_sdk` desde el paso 1. `m_sdk/oasis-sim` queda congelado con una nota | Paso 1 |
 | 3 | Modelo de gestos y clip de una mano | Los trae quien mantiene el repo | Paso 3 |
 | 4 | Agentes | Ninguno hasta cerrar el paso 1 | Nada |

@@ -1,4 +1,4 @@
-# AGENTS.md · ñ-sdk
+# AGENTS.md · Ñ_SDK
 
 Eres un agente (o una persona) que llega a este repo porque alguien te ha encargado seguir con ñ:
 sacar el núcleo, añadir una forma de manejarlo, darle otra voz a 42 o llevarlo a otro sitio. Este
@@ -75,7 +75,9 @@ comprobar. Quien venga detrás no tiene tu conversación: solo tiene el repo.
 ## No confundir
 
 - `m_sdk/oasis-sim` es el origen, congelado desde el paso 1. La copia viva es esta.
-- ñ es un mundo del scriptorium. Su nombre es `ñ_sdk`; donde no cabe una ñ, `enye-sdk`.
+- ñ es un mundo del scriptorium y se escribe con ñ: **Ñ_SDK** el repo, «ñ» el kit, `ñ_sdk` la carpeta.
+  La transliteración «enye» solo va donde la ñ no cabe: el repo en GitHub (`ENYE_SDK`) y el nombre del
+  paquete (`enye-sdk`). En títulos, textos, descripciones y documentos, siempre la ñ.
 - `o_sdk` (O_SDK) es el vendor de Oasis en el ecosistema, y Oasis el producto de terceros que
   envuelve. Los dos están en `externos.json`. Un externo nuevo se declara ahí antes de usarlo.
 - ñ nació del simulador de Oasis y no depende de Oasis. Es una red P2P, un anfitrión más, y el único ajeno hoy.
