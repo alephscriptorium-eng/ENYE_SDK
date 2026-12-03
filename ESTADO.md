@@ -155,8 +155,10 @@ GitHub no admite la ñ en el nombre; en todo lo demás se escribe Ñ_SDK. Subido
 juego en `dist/compila.html` y los esquemas en `docs/puesta-en-marcha/esquemas.html`. Allí no van
 «Dedos» (el modelo no está en el repo) ni el 42 con modelo (es de `localhost`).
 
-**En el índice del ecosistema.** Hay un pull request abierto en `alephscriptorium-eng/scriptorium`
-para dar de alta el mundo Ñ. No se ha aprobado ni fusionado: eso es de su custodio.
+**En el índice del ecosistema.** Pull request abierto:
+<https://github.com/alephscriptorium-eng/scriptorium/pull/1>. Propone el submódulo `codebase/ñ-sdk`
+(pin `f1e22ba`), la fila del mapa de letras y la de `plan/MUNDOS.md`. No se ha aprobado ni
+fusionado: eso es de su custodio, y el gitlink pide su GO.
 
 Y para entrar del todo en el ecosistema (paso 5): el método como paquete
 (`@alephscript/skills-scriptorium`, que pide instalar del registry), el portal en `docs/` y el alta
@@ -252,8 +254,9 @@ Para una sesión nueva o un agente que no estuvo aquí.
   (`cmp` con el de `N_SDK`: iguales). Portada `index.html` con la piel fanzine y `.nojekyll`, para
   Pages sin compilar. Crédito a collidingScopes en README, portada, `externos.json`, notas y
   cabeceras. Los commits van firmados por la cuenta `alephscriptorium-eng` con su correo `noreply` de GitHub, para no publicar un correo personal. `node probar.mjs` → 76
-  bien, 0 mal (una nueva: la portada no carga nada de fuera y sus enlaces existen). Repo subido y
-  hecho público; pull request abierto en el índice `scriptorium`, sin fusionar.
+  bien, 0 mal (una nueva: la portada no carga nada de fuera y sus enlaces existen). Repo subido
+  (`git push` → `main -> main`) y hecho público (README servido: 200); temas y página puestos en
+  GitHub. Pull request nº 1 abierto en el índice `scriptorium`, sin fusionar.
 
 - **2026-12-03 · Ñ en los textos y repo en GitHub.** El nombre se escribe Ñ_SDK en títulos, licencia,
   documentos, canvas e imágenes (recapturadas: «13 imágenes, 0 sin salir»). «enye» queda en dos
