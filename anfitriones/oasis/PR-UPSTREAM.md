@@ -1,7 +1,7 @@
 # Qué habría que tocar en upstream
 
 Medido el 2 de diciembre de 2026 sobre `epsylon/oasis` 1.4.3 (commit 407d897, 20 nov 2026) y
-sobre el fork `o_sdk`, que parte de Oasis 1.2.3. Nada de esto se ha enviado, y nada se ha probado
+sobre una copia de `o_sdk` que entonces llevaba Oasis 1.2.3 (hoy O_SDK va por la 1.3.8). Nada de esto se ha enviado, y nada se ha probado
 en un Oasis real.
 
 ## Cómo acepta cambios upstream
@@ -15,7 +15,7 @@ Leído en `docs/devs/` de upstream:
   (`test/mods/i18n`).
 - Cada novedad lleva una línea en `docs/devs/CHANGELOG.txt`.
 - Licencia AGPL-3.0. Los parches van bajo la misma licencia y no se cede la autoría.
-- `maintaining.md` da como origen `code.03c8.net/KrakensLab/oasis.git`; el fork cita
+- `maintaining.md` da como origen `code.03c8.net/KrakensLab/oasis.git`; la copia de O_SDK cita
   `github.com/epsylon/oasis`. Hay que confirmar dónde quieren los PR.
 
 ## Tres parches, de menor a mayor
@@ -113,8 +113,9 @@ Con el mismo criterio que la tabla de `MAPA.md` en `o_sdk`:
 | Llamar a Ollama desde un juego | ❌ no: exigiría abrir la política a otro puerto |
 | Simulador, contenido en JSON, exportador | ❌ no: herramientas nuestras |
 
-## Y el fork
+## Y O_SDK
 
-`o_sdk` está en Oasis 1.2.3. Allí los juegos no van sellados y la puntuación funciona. Cuando el
-fork suba a 1.4.x heredará la política de upstream; el perfil `upstream` del simulador enseña
-cómo quedará. `MAPA.md` ya anota que falta el remote `oasis-upstream` para preparar parches.
+O_SDK ya heredó la política de upstream: con Oasis 1.3.8 (25 de octubre de 2026) los juegos van
+sellados y la puntuación no se puede enviar, igual que en 1.4.3. Mirado el 3 de diciembre de 2026.
+Así que el PR no es solo para upstream: sin él, tampoco en nuestro pub llega un juego al salón de
+la fama. `MAPA.md` de O_SDK anotaba que falta el remote `oasis-upstream` para preparar parches.

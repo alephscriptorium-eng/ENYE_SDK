@@ -1,22 +1,8 @@
 {
  "fecha": "2026-12-02",
  "navegador": "Chromium 158.0.8127.88",
- "nota": "cámara y micrófono simulados; permiso concedido automáticamente",
+ "nota": "cámara y micrófono simulados; permiso concedido automáticamente; la fila del perfil «fork» (Oasis 1.2.3) se retiró el 2026-12-03 con el perfil y queda, tal como se midió, en LEEME.md",
  "resultado": {
-  "Oasis fork 1.2.3 (marco)": {
-   "wasm": "sí",
-   "fetch propio": "sí",
-   "import módulo": "sí",
-   "script de CDN": "la CSP no lo bloquea",
-   "cámara": "sí",
-   "vídeo en pantalla": "sí",
-   "leer píxeles": "sí (los fotogramas cambian)",
-   "micrófono": "sí",
-   "voz (API presente)": "sí",
-   "guardar en el navegador": "sí",
-   "contexto seguro": "sí",
-   "directivas violadas": "—"
-  },
   "Oasis upstream 1.4.3 (marco)": {
    "wasm": "NO: CompileError — WebAssembly.Module(): Compiling or instantiating WebAssembly module vi",
    "fetch propio": "NO: TypeError — Failed to fetch",

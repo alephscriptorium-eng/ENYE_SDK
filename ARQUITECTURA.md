@@ -187,13 +187,18 @@ mundo hermano que lo envuelve. Así que la cadena es `ñ → O_SDK → Oasis`:
 
 | Externo | Qué es para ñ | Cómo se usa |
 |---|---|---|
-| **O_SDK** | El vendor de Oasis dentro del ecosistema | Leído, no incluido. De él sale el perfil «fork» del simulador |
-| **Oasis** (`epsylon/oasis`) | El producto de terceros que O_SDK envuelve | Leído, no incluido. De él salen los perfiles «upstream» y «propuesta» |
+| **O_SDK** | El vendor de Oasis dentro del ecosistema | Leído, no incluido. Hoy se porta como upstream: comparten el perfil «upstream» |
+| **Oasis** (`epsylon/oasis`) | El producto de terceros que O_SDK envuelve | Leído, no incluido. De él salen el perfil «upstream» y la «propuesta» de PR |
 | **MediaPipe** | El motor de «Dedos» | Incluido tal cual en `terceros/`, fijado |
 
-Hay un matiz que conviene no perder: O_SDK es un wrapper no oficial y hoy lleva Oasis 1.2.3, mientras
-que upstream va por la 1.4.3 y se porta distinto (sella los juegos). Por eso `anfitriones/oasis/` mira
-a los dos, y no solo a O_SDK: lo que funciona en el fork puede no entrar en upstream.
+Hay un matiz que conviene no perder: O_SDK va siguiendo a upstream con retraso, y lo que deja hacer a
+un juego cambia de una versión a otra. Por eso `anfitriones/oasis/` mira a los dos, y no solo a O_SDK.
+
+Hoy coinciden. Mirado el 3 de diciembre de 2026, O_SDK lleva Oasis 1.3.8 (y según su `CHANGELOG.md`
+es lo desplegado en `pub.escrivivir.co`), y esa versión sella los juegos con la misma política, letra
+a letra, que upstream 1.4.3. Por eso el simulador tiene dos perfiles y no tres: «upstream», que es lo
+que hay hoy en los dos, y «propuesta», lo que pediríamos en un PR. Hubo un perfil «fork» para la
+1.2.3, que no sellaba nada; se retiró ese día.
 
 La lista vive en [`externos.json`](externos.json), con remoto, licencia y versión leída de cada uno.
 Ninguno es submódulo ni dependencia: ñ no necesita bajar nada de ellos para construir, probar o jugar.

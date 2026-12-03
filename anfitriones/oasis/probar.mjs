@@ -63,14 +63,17 @@ export default async function probarOasis() {
   await prueba('todas rechazan un POST que no dice de dónde viene', () => {
     for (const p of Object.values(PERFILES)) cierto(guardia(p, pet({}), HOSTS), p.id);
   });
-  await prueba('1.4.3 exige el mismo host en Origin; 1.2.3 se conforma con un Referer del nodo', () => {
+  await prueba('se exige el mismo host en Origin; sin Origin vale un Referer del nodo que no venga de /blob/', () => {
     igual(guardia(PERFILES.upstream, pet({ origin: 'http://localhost:3000' }), HOSTS), null);
-    cierto(guardia(PERFILES.upstream, pet({ origin: 'http://localhost:9999' }), HOSTS), 'otro puerto debe fallar en 1.4.3');
+    cierto(guardia(PERFILES.upstream, pet({ origin: 'http://localhost:9999' }), HOSTS), 'otro puerto debe fallar');
     cierto(guardia(PERFILES.upstream, pet({ origin: 'http://evil.example' }), HOSTS));
     igual(guardia(PERFILES.upstream, pet({ origin: 'null', referer: 'http://localhost:3000/games/tetris' }), HOSTS), null);
-    cierto(guardia(PERFILES.fork, pet({ origin: 'http://localhost:3000' }), HOSTS), '1.2.3 no mira Origin');
-    igual(guardia(PERFILES.fork, pet({ referer: 'http://localhost:9999/x' }), HOSTS), null);
-    cierto(guardia(PERFILES.fork, pet({ referer: 'http://localhost:3000/blob/abc' }), HOSTS));
+    cierto(guardia(PERFILES.upstream, pet({ referer: 'http://localhost:9999/x' }), HOSTS), 'un Referer de otro puerto debe fallar');
+    cierto(guardia(PERFILES.upstream, pet({ referer: 'http://localhost:3000/blob/abc' }), HOSTS));
+    for (const p of Object.values(PERFILES)) igual(p.guardia, 'origen', p.id);
+  });
+  await prueba('los perfiles son dos: lo que hay hoy (O_SDK y upstream) y la propuesta', () => {
+    igual(Object.keys(PERFILES).join(','), 'upstream,propuesta');
   });
 
   console.log('Catálogo y contenido');
@@ -141,18 +144,12 @@ export default async function probarOasis() {
       cierto((await pide(puerto, { ruta: '/games/compila' })).cabeceras['content-security-policy'].includes("frame-src 'self'"));
       cierto((await pide(puerto, { ruta: '/games' })).cabeceras['content-security-policy'].includes("frame-src 'none'"));
     });
-    await prueba('upstream 1.4.3: el juego va sellado y las páginas no llevan scripts', async () => {
+    await prueba('O_SDK y upstream: el juego va sellado y las páginas no llevan scripts', async () => {
       const j = await pide(puerto, { ruta: '/game-assets/compila/index.html' });
       const csp = j.cabeceras['content-security-policy'];
       cierto(csp.includes("connect-src 'none'") && csp.includes("form-action 'none'"), csp);
       igual(j.cabeceras['x-frame-options'], 'SAMEORIGIN');
       cierto((await pide(puerto, { ruta: '/games' })).cabeceras['content-security-policy'].includes("script-src 'none'"));
-      igual((await pide(puerto, { metodo: 'POST', ruta: '/games/ai', cabeceras: { ...origen, 'Content-Type': 'application/json' }, cuerpo: '{"input":"hola"}' })).estado, 404);
-    });
-    await prueba('fork 1.2.3: el juego se sirve sin política propia', async () => {
-      await ponPerfil('fork');
-      const j = await pide(puerto, { ruta: '/game-assets/compila/index.html' });
-      cierto(j.cabeceras['content-security-policy'] === undefined);
       igual((await pide(puerto, { metodo: 'POST', ruta: '/games/ai', cabeceras: { ...origen, 'Content-Type': 'application/json' }, cuerpo: '{"input":"hola"}' })).estado, 404);
     });
     await prueba('propuesta: dos directivas abiertas al propio nodo y la ruta de IA', async () => {

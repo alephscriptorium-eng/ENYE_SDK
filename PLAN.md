@@ -92,7 +92,9 @@ mide la sonda) y solo ofrece los botones que pueden funcionar. Si las manos no c
 
 ## 3 · Qué funciona dónde
 
-Medido el 2 de diciembre de 2026 con Chromium 158, cámara y micrófono simulados. Comando y salida
+Medido el 2 de diciembre de 2026 con Chromium 158, cámara y micrófono simulados. La columna «Oasis
+fork 1.2.3» es historia: O_SDK lleva ya Oasis 1.3.8 y se porta como la columna de upstream (mirado
+el 3 de diciembre); el perfil «fork» del simulador se retiró ese día. Comando y salida
 entera en [`medidas/`](medidas/LEEME.md). La columna del artefacto no está medida: sale de su guía.
 
 | | Doble clic | Web servida | Oasis fork 1.2.3 | Oasis upstream 1.4.3 | Oasis + propuesta | Artefacto |
@@ -111,7 +113,7 @@ Lo que se deduce:
 | Teclado y ratón | En todos | |
 | 42 de guion en la página | En todos | |
 | Movimiento sin modelo | En todos menos el artefacto | El artefacto no deja usar la cámara |
-| Manos con MediaPipe | Web servida y Oasis fork | Con doble clic no se cargan el motor ni el modelo. Oasis upstream corta WebAssembly, también con los parches propuestos. El artefacto no tiene cámara |
+| Manos con MediaPipe | Web servida (y el Oasis fork 1.2.3, que ya no existe) | Con doble clic no se cargan el motor ni el modelo. Oasis upstream corta WebAssembly, también con los parches propuestos. El artefacto no tiene cámara |
 | Voz del navegador | La API está en los cinco medidos; sin ejercitar | En el artefacto se usa su propio dictado |
 | 42 con Ollama | Con un servidor al lado | |
 | 42 con Claude | Artefacto | Fuera hace falta un puente local (decisión 6) |

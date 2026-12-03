@@ -164,13 +164,13 @@ ${cuerpo}
     const filas = Object.values(PERFILES).map((x) => `<tr${x.id === st.perfil ? ' class="activo"' : ''}>
       <th scope="row">${e(x.nombre)}<br><small>${e(x.base)}</small></th>
       <td>${x.cspJuego ? `<code>${e(x.cspJuego)}</code>` : 'ninguna'}</td>
-      <td>${x.guardia === 'referer' ? 'Referer de un host del nodo' : 'Origin (o Referer) con el mismo host que el nodo'}</td>
+      <td>Origin (o Referer) con el mismo host que el nodo</td>
       <td>${x.rutaIA ? 'sí: POST /games/ai' : 'no'}</td></tr>`).join('');
     const cambios = PERFILES.propuesta.cambios.map((c) => `<li><code>${e(c.directiva)}</code>: de <code>${e(c.antes)}</code> a <code>${e(c.despues)}</code>, para ${e(c.para)}.</li>`).join('');
     return pagina('Qué imita', `<section><div class="tags-header"><h2>Qué imita este simulador</h2>
-<p>Las rutas de juegos de Oasis, sus cabeceras de seguridad y su control de peticiones. Leído en el fork o_sdk (Oasis 1.2.3) y en upstream 1.4.3.</p></div>
+<p>Las rutas de juegos de Oasis, sus cabeceras de seguridad y su control de peticiones. Leído en upstream 1.4.3 y en O_SDK (Oasis 1.3.8), que en esto coinciden.</p></div>
 <table class="sim-tabla"><tr><th>Perfil</th><th>Política de los ficheros del juego</th><th>Qué exige a un POST</th><th>IA para juegos</th></tr>${filas}</table>
-<h3>Lo que cambia la propuesta respecto a upstream</h3><ul>${cambios}<li>Una ruta nueva: <code>POST /games/ai</code>, que pregunta a 42 y responde JSON.</li></ul>
+<h3>Lo que cambia la propuesta respecto a lo de hoy</h3><ul>${cambios}<li>Una ruta nueva: <code>POST /games/ai</code>, que pregunta a 42 y responde JSON.</li></ul>
 <h3>Lo que no imita</h3><ul><li>La red SSB: aquí las puntuaciones van a un fichero y hay una sola jugadora.</li><li>El modelo 42: las respuestas salen de un guion, o de Ollama si lo configuras.</li><li>El resto de módulos, los temas y los idiomas de Oasis.</li></ul></section>`);
   };
 

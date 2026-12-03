@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // exportar-escuela.mjs — saca el contenido de un juego como hoja para el módulo School de Oasis.
 //
-// School ya existe en Oasis (fork 1.2.3 y upstream 1.4.3) y no necesita ningún PR: un curso con
+// School ya existe en Oasis (visto en 1.2.3 y en upstream 1.4.3) y no necesita ningún PR: un curso con
 // lecciones y un examen de preguntas de cuatro opciones. Las rondas del juego tienen esa misma forma,
 // así que cada ronda es una pregunta de examen. La hoja se copia a mano en los formularios de School.
 //

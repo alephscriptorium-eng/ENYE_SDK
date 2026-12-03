@@ -22,7 +22,8 @@ Qué es cada paso y cuándo se da por hecho: [`PLAN.md`](PLAN.md), apartado 6.
 El juego «¿Compila?» separado en núcleo, entradas, voces de 42 y anfitriones, y construido para dos
 sitios: `dist/compila.html` (se abre con doble clic) y `dist/oasis/src/games/compila/` (lo que iría
 a Oasis). Se maneja con teclado y ratón y con tres interruptores que nacen apagados: «Agitar» (movimiento
-ante la cámara, sin modelo), «Dedos» (MediaPipe) y «Voz». El de Oasis solo lleva «Agitar». El simulador
+ante la cámara, sin modelo), «Dedos» (MediaPipe) y «Voz». El de Oasis solo lleva «Agitar», y su
+simulador tiene dos perfiles: lo que hay hoy (upstream y O_SDK) y la propuesta. El simulador
 de Oasis, sus perfiles y el camino a upstream vinieron enteros y viven en `anfitriones/oasis/`: el kit
 no depende de esa carpeta.
 
@@ -161,13 +162,21 @@ mecenas) y que el fichero mayor, el motor de manos, pesa 14,7 MB (GitHub admite 
 
 ## Sin comprobar
 
+- **O_SDK 1.3.8, más allá de tres piezas.** Con el perfil «upstream» se han comparado la política de
+  `/game-assets` (idéntica: un guion da `true`), la de las páginas y el control de peticiones, leídas
+  en `main` de O_SDK (22a965f7). El resto de lo que imita el simulador (rutas de juegos, catálogo,
+  salón de la fama, página de 42) sigue leído solo en upstream 1.4.3. Un detalle visto y sin tocar:
+  en 1.3.8 solo `GET` pasa sin origen; el simulador deja pasar también `HEAD`.
+- **La versión del pub, en vivo.** Que `pub.escrivivir.co` corre Oasis 1.3.8 sale del `CHANGELOG.md`
+  de O_SDK (WP-O147, 25 de octubre). El pub responde, pero no publica su versión en ninguna dirección
+  que se haya probado.
 - **El botón «Preguntar al modelo de este equipo», en un navegador.** La ruta `/42` y la voz están
   probadas desde Node y con `curl`, contra un Ollama de mentira. Nadie ha visto salir el botón en la
   página ni ha pulsado en él. `pruebas/navegador.py` ya lo mira (`modelo_local`, once comprobaciones,
   y una más en `libre`), pero esa prueba está escrita y sin ejecutar, como el resto del fichero desde
   que Oasis va aparte. De ella solo se ha ejercitado lo que no pide navegador: su Ollama de mentira y
-  el arranque de `servir.mjs` con modelo. Si al pasarla sale otra cuenta que 101 (las 89 de antes más
-  estas 12), hay que mirar por qué. Tampoco se ha usado un Ollama de verdad: en el Mac no está instalado.
+  el arranque de `servir.mjs` con modelo. Si al pasarla sale otra cuenta que 94 (las 89 de antes, más
+  estas 12, menos las 7 del perfil «fork» retirado), hay que mirar por qué. Tampoco se ha usado un Ollama de verdad: en el Mac no está instalado.
 
 - **Las pruebas de navegador y la sonda, tras apartar Oasis.** `pruebas/navegador.py` y
   `medidas/medir.py` se han retocado a ciegas para arrancar `servir.mjs` y el simulador en su sitio
@@ -214,6 +223,15 @@ Para una sesión nueva o un agente que no estuvo aquí.
 4. Al cerrar: pruebas en verde, una línea en la bitácora con el comando y su salida, y la tabla al día.
 
 ## Bitácora
+
+- **2026-12-03 · Fuera el perfil «fork».** La copia local de `o_sdk` iba atrasada (d44b4651, Oasis
+  1.2.3); en GitHub, O_SDK va por 22a965f7 con Oasis 1.3.8, que su `CHANGELOG.md` da por aplicado en
+  el pub. Comparada su política de juegos con la del perfil «upstream»: idéntica. Retirado «fork» de
+  `perfiles.mjs`, del simulador, de sus pruebas, de `navegador.py`, de `medir.py` y de
+  `resultado.json` (48 casillas). `node probar.mjs` → 75 bien, 0 mal (sale la prueba de «fork», entra
+  la de «los perfiles son dos»). En vivo, `/sim` enseña dos botones: «O_SDK y upstream» y
+  «propuesta». Las dos de Python, sin pasar. Consecuencia que no es de código: en nuestro pub, como
+  en upstream, un juego no puede enviar su puntuación sin el PR.
 
 - **2026-12-03 · Capa de ecosistema y primer commit.** Mirados los repos de la cuenta: los `X_SDK`
   llevan `LICENSE.md` puntero al composite de Z_SDK (GPL-3.0-or-later más Animus Iocandi), paquete

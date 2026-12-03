@@ -586,7 +586,6 @@ def main():
         doble_clic(nav)
         if SIM_OASIS.exists():
             dentro_de_oasis(nav, 'upstream', 3211, {'nodo': 'sirve los juegos sellados', 'puntos': False})
-            dentro_de_oasis(nav, 'fork', 3212, {'nodo': 'no tiene todavía una ruta', 'puntos': True})
             dentro_de_oasis(nav, 'propuesta', 3213, {'nodo': '42 simulada.', 'puntos': True})
         libre(nav, 3214)
         modelo_local(nav, 3217)

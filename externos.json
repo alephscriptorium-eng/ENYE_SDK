@@ -6,8 +6,9 @@
       "papel": "El vendor de Oasis dentro del ecosistema: el mundo O. Es la vía por la que ñ llega a un Oasis.",
       "remoto": "alephscriptorium-eng/O_SDK",
       "licencia": "AIPL v1.0 en sus ficheros; el Oasis que envuelve, AGPL-3.0",
-      "leido_en": "commit d44b4651 (2026-10-08), que lleva Oasis 1.2.3 en src/server/",
-      "como_se_usa": "Leído, no incluido: ni submódulo ni copia. De él sale el perfil «fork» del simulador.",
+      "leido_en": "commit d44b4651 (2026-10-08), que lleva Oasis 1.2.3 en src/server/. Es una copia local atrasada",
+      "hoy": "main en 22a965f7 (2026-10-25) lleva Oasis 1.3.8, y su CHANGELOG lo da por aplicado en pub.escrivivir.co. Mirado el 2026-12-03: sirve los juegos con la misma política que el perfil «upstream» y exige Origin del mismo host",
+      "como_se_usa": "Leído, no incluido: ni submódulo ni copia. Comparte con upstream el perfil «upstream» del simulador. El perfil «fork», que describía la 1.2.3, se retiró el 2026-12-03.",
       "donde": ["anfitriones/oasis/"],
       "obligatorio": false,
       "envuelve": "oasis"
@@ -18,7 +19,7 @@
       "remoto": "epsylon/oasis",
       "licencia": "AGPL-3.0",
       "leido_en": "upstream 1.4.3, commit 407d897 (2026-11-20)",
-      "como_se_usa": "Leído, no incluido. De él salen los perfiles «upstream» y «propuesta» y el camino de PR (anfitriones/oasis/PR-UPSTREAM.md).",
+      "como_se_usa": "Leído, no incluido. De él salen el perfil «upstream», la «propuesta» y el camino de PR (anfitriones/oasis/PR-UPSTREAM.md).",
       "donde": ["anfitriones/oasis/"],
       "obligatorio": false
     },

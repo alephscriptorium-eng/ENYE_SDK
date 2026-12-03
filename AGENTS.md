@@ -78,5 +78,6 @@ comprobar. Quien venga detrás no tiene tu conversación: solo tiene el repo.
 - ñ nació del simulador de Oasis y no depende de Oasis. Es un anfitrión más, y el único ajeno hoy.
 - `terceros/` es código de otros que se usa tal cual. `anfitriones/oasis/` es código nuestro sobre
   el producto de otro.
-- `o_sdk` es el fork de Oasis. Desde aquí no se toca.
+- `o_sdk` es O_SDK, el wrapper de Oasis del ecosistema. Desde aquí no se toca. La copia local puede
+  ir atrasada: antes de afirmar qué versión lleva, mírala en GitHub.
 - `notas/fun-with-cv.md` son notas propias sobre los tutoriales, no su código.

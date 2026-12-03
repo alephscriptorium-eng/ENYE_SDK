@@ -10,7 +10,8 @@ nada de aquí: `construir.mjs` encuentra `destino.mjs` y saca una página más; 
 la raíz sobre una copia sin ella.
 
 Imita lo que Oasis ofrece a un juego, para hacer uno sin levantar Oasis. Y enseña, lado a lado,
-qué cambia entre el fork `o_sdk` (Oasis 1.2.3), upstream (Oasis 1.4.3) y lo que pediríamos en un PR.
+qué cambia entre lo que hay hoy (upstream 1.4.3 y O_SDK con 1.3.8, que en esto coinciden) y lo que
+pediríamos en un PR.
 
 Trae un juego de ejemplo: **«¿Compila?»**, dos niveles.
 
@@ -35,9 +36,14 @@ blanca o con `node anfitriones/oasis/simulador/servidor.mjs --perfil upstream`.
 
 | Perfil | Qué es | El juego llama a la red | El juego envía formularios | IA para juegos |
 | --- | --- | --- | --- | --- |
-| `fork` | o_sdk, Oasis 1.2.3 | sí | sí | no |
-| `upstream` | Oasis 1.4.3 | no | no | no |
-| `propuesta` | 1.4.3 + nuestros cambios | solo al propio nodo | solo al propio nodo | `POST /games/ai` |
+| `upstream` | Lo que hay hoy: Oasis 1.4.3 y O_SDK (1.3.8) | no | no | no |
+| `propuesta` | Lo de hoy + nuestros cambios | solo al propio nodo | solo al propio nodo | `POST /games/ai` |
+
+Hubo un tercero, `fork`, leído en una copia de O_SDK con Oasis 1.2.3, que servía los juegos sin
+política. Se retiró el 3 de diciembre de 2026: O_SDK lleva ya la 1.3.8 y sella los juegos igual que
+upstream. De O_SDK 1.3.8 se han comparado tres cosas con el perfil `upstream`: la política de
+`/game-assets` (idéntica, letra a letra), la de las páginas y el control de peticiones. Lo demás que
+imita el simulador sigue leído solo en upstream 1.4.3.
 
 Arranca en `propuesta`. La diferencia entre perfiles está entera en `anfitriones/oasis/perfiles.mjs`.
 

@@ -1,9 +1,15 @@
 // perfiles.mjs — qué ve un juego según la versión de Oasis que lo sirve.
 //
 // Todo lo que hay aquí está leído del código, no supuesto:
-//   fork      · o_sdk, basado en Oasis 1.2.3   (src/client/middleware.js, src/backend/request_guards.js)
-//   upstream  · epsylon/oasis 1.4.3, commit 407d897, 20 nov 2026 (los mismos dos ficheros)
-//   propuesta · upstream 1.4.3 más los cambios que pediríamos en un PR
+//   upstream  · epsylon/oasis 1.4.3, commit 407d897, 20 nov 2026
+//               (src/client/middleware.js, src/backend/request_guards.js)
+//               Y O_SDK, el vendor de Oasis en el ecosistema, con Oasis 1.3.8 (main en 22a965f7,
+//               25 oct 2026): los mismos dos ficheros dan la misma política de juegos, la misma
+//               de páginas y el mismo control de peticiones. Comparado el 3 dic 2026.
+//   propuesta · lo anterior más los cambios que pediríamos en un PR
+//
+// Hubo un tercer perfil, «fork», leído en una copia de O_SDK con Oasis 1.2.3: servía los juegos
+// sin política propia y se conformaba con un Referer. Se retiró el 3 dic 2026: O_SDK ya no es así.
 //
 // Si upstream cambia sus cabeceras, este es el único fichero que hay que tocar.
 
@@ -36,20 +42,6 @@ const CABECERAS_JUEGO_143 = {
 };
 
 // Política de las páginas de Oasis (no clearnet). `marcos` vale true solo en GET /games/<id>.
-const cspPagina123 = (marcos) => [
-  "default-src 'self'",
-  "script-src 'self' http://localhost:3000/js",
-  "style-src 'self'",
-  "img-src 'self'",
-  "media-src 'self' blob:",
-  "worker-src 'self' blob:",
-  marcos ? "frame-src 'self'" : "frame-src 'none'",
-  "form-action 'self'",
-  "object-src 'none'",
-  "base-uri 'none'",
-  "frame-ancestors 'none'",
-].join('; ');
-
 const cspPagina143 = (marcos) => [
   "default-src 'self'",
   "script-src 'none'",
@@ -75,21 +67,10 @@ export const RUTA_DE_JUEGO = /^\/games\/[a-z0-9]+\/?$/;
 export const ID_DE_JUEGO = /^[a-z0-9]+$/;
 
 export const PERFILES = {
-  fork: {
-    id: 'fork',
-    nombre: 'fork o_sdk',
-    base: 'Oasis 1.2.3',
-    resumen: 'Los juegos se sirven sin política propia: pueden llamar a la red y enviar formularios. No hay ruta de IA para juegos.',
-    cspJuego: null,
-    cabecerasJuego: {},
-    cspPagina: cspPagina123,
-    guardia: 'referer',
-    rutaIA: false,
-  },
   upstream: {
     id: 'upstream',
-    nombre: 'upstream',
-    base: 'Oasis 1.4.3',
+    nombre: 'O_SDK y upstream',
+    base: 'Oasis 1.3.8 a 1.4.3',
     resumen: 'Los juegos van sellados: no pueden llamar a la red (connect-src) ni enviar formularios (form-action). No hay ruta de IA para juegos.',
     cspJuego: CSP_JUEGO_143,
     cabecerasJuego: CABECERAS_JUEGO_143,
@@ -101,7 +82,7 @@ export const PERFILES = {
     id: 'propuesta',
     nombre: 'propuesta',
     base: 'Oasis 1.4.3 + PR',
-    resumen: 'Upstream con dos directivas abiertas al propio nodo y una ruta nueva, POST /games/ai, que pregunta a 42.',
+    resumen: 'Lo de hoy con dos directivas abiertas al propio nodo y una ruta nueva, POST /games/ai, que pregunta a 42.',
     cspJuego: CSP_JUEGO_PROPUESTA,
     cabecerasJuego: CABECERAS_JUEGO_143,
     cspPagina: cspPagina143,
@@ -114,7 +95,6 @@ export const PERFILES = {
 export const PERFIL_INICIAL = 'propuesta';
 
 const MENSAJE_GUARDIA = {
-  referer: (hosts) => `Request must be addressed to ${hosts.join(' or ')} and non-GET requests must contain non-blob referer.`,
   origen: () => 'Request must be addressed to this node and non-GET requests must come from its own pages.',
 };
 
@@ -125,18 +105,7 @@ export function guardia(perfil, peticion, hostsValidos) {
   if (!hostsValidos.includes(peticion.hostname)) return rechazo;
   if (peticion.method === 'GET' || peticion.method === 'HEAD') return null;
 
-  if (perfil.guardia === 'referer') {
-    // 1.2.3: basta un Referer de un host válido que no venga de /blob/.
-    if (peticion.referer == null) return rechazo;
-    try {
-      const u = new URL(peticion.referer);
-      if (!hostsValidos.includes(u.hostname)) return rechazo;
-      if (u.pathname.startsWith('/blob/')) return rechazo;
-    } catch { return rechazo; }
-    return null;
-  }
-
-  // 1.4.3: manda Origin si existe y no es "null"; si no, Referer. Y el host debe ser exactamente el del nodo.
+  // Manda Origin si existe y no es "null"; si no, Referer. Y el host debe ser exactamente el del nodo.
   const origen = peticion.origin && peticion.origin !== 'null' ? peticion.origin : peticion.referer;
   if (origen == null) return rechazo;
   try {

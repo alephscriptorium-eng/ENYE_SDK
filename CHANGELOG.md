@@ -13,4 +13,7 @@ Arranque del mundo Ñ.
 - Capa de ecosistema: `LICENSE.md` (puntero al composite), `externos.json`, `.npmrc` del registry
   común y este fichero.
 
+- El simulador de Oasis queda con dos perfiles: «upstream» (lo que hay hoy en upstream 1.4.3 y en
+  O_SDK con 1.3.8) y «propuesta». Se retira «fork», que describía Oasis 1.2.3.
+
 Qué está comprobado y qué no: `ESTADO.md`.

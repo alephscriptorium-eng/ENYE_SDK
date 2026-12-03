@@ -1,6 +1,6 @@
 // juegos.mjs — puntuaciones y salón de la fama, con las reglas de Oasis.
 //
-// Reglas leídas en src/models/games_model.js (idéntico en el fork y en upstream 1.4.3)
+// Reglas leídas en src/models/games_model.js (upstream 1.4.3)
 // y en test/mods/games/games.test.js de upstream:
 //   · solo puntúan los juegos de una lista cerrada;
 //   · la puntuación es un número finito entre 0 y 9 999 999, y se redondea;

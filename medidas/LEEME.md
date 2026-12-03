@@ -6,7 +6,7 @@
 
 Una página sonda ([`sonda.html`](sonda.html)) se mete como si fuera un juego y se abre en cinco
 sitios: dentro del marco de Oasis con cada perfil del simulador (fork 1.2.3, upstream 1.4.3 y
-propuesta), servida suelta en `127.0.0.1` y con doble clic (`file://`). En cada uno prueba a
+propuesta; el perfil «fork» se retiró después, ver la nota de abajo), servida suelta en `127.0.0.1` y con doble clic (`file://`). En cada uno prueba a
 compilar WebAssembly, cargar un fichero propio, importar un módulo, cargar un script de un CDN,
 abrir cámara y micrófono, pintar el vídeo, leer sus píxeles y guardar en el navegador.
 
@@ -39,6 +39,12 @@ día, la web servida es `node servir.mjs` y las tres columnas de Oasis piden la 
 $ python3 medidas/medir.py --comprobar
 60 casillas coinciden con resultado.json, 0 cambian.
 ```
+
+**El perfil «fork» ya no existe.** Se retiró el 3 de diciembre de 2026: describía una copia de O_SDK
+con Oasis 1.2.3, y O_SDK lleva ya la 1.3.8, que se porta como upstream. Su fila sigue en la salida de
+abajo porque es lo que se midió aquel día; `medir.py` ya no la mide y `resultado.json` ya no la
+trae (quedan 48 casillas, y tres puertos en uso). Lo que esa fila dice de WebAssembly y de `fetch`
+ya no vale para ningún Oasis del ecosistema.
 
 ## Salida
 
@@ -144,7 +150,7 @@ Los mismos datos, en [`resultado.json`](resultado.json).
 | Guardar en el navegador | sí | sí | sí | sí | sí |
 
 - Un modelo como MediaPipe necesita WebAssembly y cargar ficheros propios: solo cabe en web servida
-  y en el fork.
+  (cabía también en el fork 1.2.3, que ya no es lo que lleva O_SDK).
 - La cámara y la lectura de píxeles entran en todos: un control por movimiento sin modelo cabe en
   todos, también en Oasis upstream.
 - Los parches propuestos a upstream (`form-action 'self'`, `connect-src 'self'`) no abren WebAssembly.

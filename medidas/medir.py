@@ -2,7 +2,7 @@
 """Mide qué deja hacer cada anfitrión a la página de un juego.
 
 Mete una página sonda (sonda.html) como si fuera un juego en una copia temporal del repo
-y la abre en cinco sitios: dentro del marco de Oasis con cada perfil de su simulador (fork, upstream,
+y la abre en cuatro sitios: dentro del marco de Oasis con cada perfil de su simulador (upstream y
 propuesta), servida suelta en 127.0.0.1 (node servir.mjs) y con doble clic (file://). La cámara y
 el micrófono son simulados y el permiso se concede solo: mide lo que deja la plataforma, no el aviso
 real al usuario.
@@ -82,7 +82,7 @@ def main():
     with sync_playwright() as pw:
         nav = pw.chromium.launch(args=BANDERAS)
         version = nav.version
-        casos = [('Oasis fork 1.2.3 (marco)', 'fork'), ('Oasis upstream 1.4.3 (marco)', 'upstream'), ('Oasis + propuesta (marco)', 'propuesta')]
+        casos = [('Oasis upstream 1.4.3 (marco)', 'upstream'), ('Oasis + propuesta (marco)', 'propuesta')]
         for i, (nombre, perfil) in enumerate(casos):
             srv = arranca(copia, perfil, a.puerto + i)
             try:
