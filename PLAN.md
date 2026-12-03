@@ -328,6 +328,10 @@ Lo que devuelve Claude es texto, nunca marcado: se pinta con `textContent`.
 
 ### Paso 5 · Repo y publicación
 
+Hecho en parte el 3 de diciembre de 2026, por otro camino que el previsto: el repo es público
+(`ENYE_SDK`) y Pages sirve el repo tal cual, sin compilar, con una portada `index.html` y la piel
+fanzine. Queda lo que se dice abajo del skill `site-web` y sus verificadores, y medir la sonda en Pages.
+
 Hecho cuando:
 
 - El repo existe con nombre sin ñ y la forma de sus hermanos (método e instancia separados).
@@ -355,7 +359,7 @@ Si cuaja, el método se vuelve skill: de un pack a una app.
 | 2 | Una sola copia viva | `ñ_sdk` desde el paso 1. `m_sdk/oasis-sim` queda congelado con una nota | Paso 1 |
 | 3 | Modelo de gestos y clip de una mano | Los trae quien mantiene el repo | Paso 3 |
 | 4 | Agentes | Ninguno hasta cerrar el paso 1 | Nada |
-| 5 | Licencia. Decidida el 3 de diciembre de 2026: la del scriptorium, GPL-3.0-or-later más Animus Iocandi (`LICENSE.md`, puntero). Casa con la AGPL-3.0 de Oasis | Hecho | Nada |
+| 5 | Licencia. Decidida el 3 de diciembre de 2026: la del scriptorium, GPL-3.0-or-later más Animus Iocandi (`LICENSE.md`, copia sin cambios del de `Z_SDK`). Casa con la AGPL-3.0 de Oasis | Hecho | Nada |
 | 6 | Puente local para tener cámara y Claude a la vez (Claude Code sin interfaz, o una clave de API en el servidor) | No se hace | Nada |
 
 ## 9 · Aparcado

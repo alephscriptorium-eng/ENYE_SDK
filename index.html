@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ñ_SDK</title>
+<meta name="description" content="Ñ · el juego separado de su anfitrión. Un juego de preguntas que se maneja con teclado, gestos o voz, y corre con doble clic, en una web o dentro de una red P2P.">
+<link rel="stylesheet" href="docs/puesta-en-marcha/fanzine.css">
+<link rel="stylesheet" href="docs/puesta-en-marcha/esquemas.css">
+<style>
+/* Solo maquetación de la portada: las tres puertas. Sin colores nuevos. */
+.puerta { display: block; text-decoration: none; color: #000; }
+.puerta .card-title { display: inline-block; font-size: 1.2rem; font-weight: bold; padding: 0 6px; }
+.puerta:hover .card-title, .puerta:focus-visible .card-title { background: #000; color: #fff; }
+.lead { font-size: 0.95rem; margin: 12px 0; max-width: 70ch; }
+main a { color: #000; text-underline-offset: 2px; }
+main a:hover { background: #000; color: #fff; }
+</style>
+</head>
+<body>
+<header class="header">
+  <span class="stamp"><span aria-hidden="true">● </span>v0.1.0</span>
+  <h1>Ñ_SDK</h1>
+  <p class="sub">Ñ · el juego separado de su anfitrión</p>
+  <p class="sub2">packs como datos · entradas · voces de 42 · anfitriones</p>
+  <span class="issue">un mundo del scriptorium</span>
+</header>
+
+<main>
+<p class="lead">Un juego de preguntas que no depende de con qué se maneja, de quién responde ni de dónde corre. Trae uno de ejemplo, «¿Compila?»: 42 afirma algo y tú decides si se sostiene.</p>
+<div class="washi"></div>
+
+<div class="rejilla">
+  <a class="puerta cutout tilt-l" href="dist/compila.html">
+    <span class="tape tape-tl"></span><span class="tape tape-br"></span>
+    <span class="etq">Pruébalo ahora</span>
+    <span class="card-title">Jugar →</span>
+    <p class="txt">«¿Compila?», dos niveles. Teclas 1 a 4 para responder y Enter para seguir. Con «Agitar» se maneja moviendo la mano ante la cámara.</p>
+  </a>
+  <a class="puerta cutout tilt-r" href="docs/puesta-en-marcha/esquemas.html">
+    <span class="tape tape-tr"></span><span class="tape tape-bl"></span>
+    <span class="etq">Monta un puesto</span>
+    <span class="card-title">Puesta en marcha →</span>
+    <p class="txt">Qué se enchufa y qué se arranca para cada forma de usarlo. Es el esquema de un plan: todavía no comprueba nada.</p>
+  </a>
+  <a class="puerta cutout tilt-l" href="https://github.com/alephscriptorium-eng/ENYE_SDK">
+    <span class="tape tape-tl"></span><span class="tape tape-br"></span>
+    <span class="etq">Bájalo y cámbialo</span>
+    <span class="card-title">Código →</span>
+    <p class="txt">Sin dependencias: Node 18 y nada más. Cómo arrancarlo, configurarlo y hacer tu propio juego, en el README.</p>
+  </a>
+</div>
+
+<p class="callout">42 afirma · tú compruebas</p>
+
+<section class="sec">
+  <h2>Qué funciona en esta web</h2>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Qué</th><th>Aquí</th><th>Para tenerlo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Teclado y ratón</th><td><span class="kw-inv">sí</span></td><td></td></tr>
+      <tr><th scope="row">42 de guion</th><td><span class="kw-inv">sí</span></td><td>Responde desde dentro de la página, sin red</td></tr>
+      <tr><th scope="row">«Agitar» y «Voz»</th><td><span class="kw-inv">sí</span></td><td>Piden permiso de cámara o micrófono. Sin probar con personas</td></tr>
+      <tr><th scope="row">«Dedos»</th><td><span class="kw-trazo">no</span></td><td>Baja el repo, trae el modelo de gestos y sírvelo en tu equipo</td></tr>
+      <tr><th scope="row">42 con un modelo</th><td><span class="kw-trazo">no</span></td><td>En tu equipo, con Ollama: <code>OLLAMA_MODEL=… npm start</code></td></tr>
+      <tr><th scope="row">Dentro de una red P2P</th><td><span class="kw-trazo">no</span></td><td>P. ej. Oasis, vía O_SDK; aquí hay un simulador para probarlo en tu equipo</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Por dentro</h2>
+  <p class="txt">El diseño está contado en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ARQUITECTURA.md">ARQUITECTURA.md</a>; lo hecho, lo que falta y lo que nadie ha comprobado, en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ESTADO.md">ESTADO.md</a>.</p>
+  <p class="txt">El manejo con manos y voz se inspira en los tutoriales «Fun With Computer Vision», de <a href="https://github.com/collidingScopes">collidingScopes</a>. Aquí la técnica; el código es propio.</p>
+</section>
+</main>
+
+<p class="footer">Ñ_SDK · GPL-3.0-or-later + Animus Iocandi · <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/LICENSE.md" style="color:inherit">licencia</a> · piel fanzine de la familia</p>
+</body>
+</html>

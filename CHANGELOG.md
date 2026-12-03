@@ -20,4 +20,8 @@ Arranque del mundo Ñ.
 - `docs/puesta-en-marcha/`: esquemas del plan de un canvas de comprobación, en Markdown, página con
   la piel fanzine e imágenes. Es un plan: no hay nada construido.
 
+- Para publicar: `LICENSE.md` pasa a ser la copia sin cambios del composite de `Z_SDK` (AIPLv1 =
+  GPL-3.0-or-later + Animus Iocandi); portada `index.html` y `.nojekyll` para GitHub Pages sin
+  compilar; crédito a «Fun With Computer Vision», de collidingScopes, con el permiso de su autor.
+
 Qué está comprobado y qué no: `ESTADO.md`.

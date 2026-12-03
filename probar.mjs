@@ -564,6 +564,15 @@ await prueba('todo lo ajeno está declarado en externos.json, y lo declarado exi
   const terceros = existsSync(dirTerceros) ? readdirSync(dirTerceros).filter((n) => statSync(join(dirTerceros, n)).isDirectory()) : [];
   for (const t of terceros) cierto(declaradas.has(`terceros/${t}/`), `terceros/${t}/ no está en externos.json`);
 });
+await prueba('la portada (index.html) no carga nada de fuera y enlaza a ficheros que están', () => {
+  const portada = readFileSync(join(RAIZ, 'index.html'), 'utf8');
+  cierto(!/<script\b/i.test(portada), 'la portada no lleva scripts');
+  cierto(!/<(link|img|script)\b[^>]+(href|src)=["']https?:/i.test(portada), 'carga algo de fuera');
+  const locales = [...portada.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]).filter((u) => !/^https?:/.test(u));
+  cierto(locales.length >= 4, 'pocos enlaces locales');
+  for (const u of locales) cierto(existsSync(join(RAIZ, u)), `la portada enlaza a «${u}», que no está`);
+  cierto(existsSync(join(RAIZ, '.nojekyll')), 'falta .nojekyll: sin él, Pages pasa el repo por Jekyll');
+});
 // La prueba de verdad: una copia del repo sin las carpetas ajenas construye y pasa esto mismo.
 // En la copia no se repite (ya no hay nada que quitar).
 if (!process.env.SIN_AJENOS) {

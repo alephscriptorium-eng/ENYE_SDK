@@ -2,14 +2,18 @@
 
 Notas propias, tomadas el 2 de diciembre de 2026 sobre la carpeta `fun-with-cv-tutorials-main`
 (repo privado para mecenas, `collidingScopes/fun-with-cv-tutorials`). **Aquí no hay código suyo.**
-Antes de publicar este repo, decidir si esta nota se queda dentro.
+
+**Permiso y crédito.** El 3 de diciembre de 2026 su autor dijo en su Discord que, con la debida
+acreditación, se puede publicar. Lo cuenta quien mantiene este repo; aquí no hay copia del mensaje.
+El crédito está en `README.md`, en la portada (`index.html`), en `externos.json` y en la cabecera de
+`entradas/movimiento.mjs` y `entradas/manos.mjs`. Esta nota se queda dentro.
 
 ## Licencia
 
 La raíz no trae fichero de licencia; su README agradece el apoyo y no concede redistribución. Solo
 `hand-tracking-101/readme.md` declara MIT. Regla para ñ: se toma la técnica, se escribe código propio
 y se da crédito. No se copian sus ficheros ni sus recursos a un repo público. Si algún día hace
-falta reutilizar algo literal, se le pregunta al autor.
+falta reutilizar algo literal, se le pregunta al autor: el permiso de arriba se entiende para lo que hay hoy.
 
 ## Qué enseña cada uno
 

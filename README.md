@@ -15,6 +15,9 @@ y tres capas que se cambian sin tocarlo:
 Trae un juego de ejemplo, **«¿Compila?»**: 42 afirma algo y tú decides si se sostiene. Dos niveles,
 uno sobre validar demostraciones con Lean y otro sobre el euro digital.
 
+**Portal → [alephscriptorium-eng.github.io/ENYE_SDK](https://alephscriptorium-eng.github.io/ENYE_SDK/)**:
+el juego para probarlo en el navegador y los esquemas de la puesta en marcha.
+
 Sin dependencias: ni `npm install`, ni empaquetador, ni CDN. Cómo está hecho y por qué:
 [`ARQUITECTURA.md`](ARQUITECTURA.md).
 
@@ -118,11 +121,14 @@ obligatorio.
   con su carpeta.
 - **MediaPipe** (`terceros/mediapipe/`, Apache-2.0) es el motor de «Dedos», fijado y con sus sumas. El
   modelo de gestos no va en el repo: se baja con `npm run modelo`.
-- El manejo con manos y voz se inspira en los tutoriales «Fun With Computer Vision»
-  (`fun-with-cv-tutorials`, material para mecenas). Aquí no hay código suyo: la técnica sí, sus
-  ficheros no.
+- **«Fun With Computer Vision»**, de [collidingScopes](https://github.com/collidingScopes)
+  (`fun-with-cv-tutorials`, material para mecenas). El manejo con manos y voz se inspira en sus
+  tutoriales: agitar en zonas de la pantalla, contar dedos, el puño, las órdenes de voz con números.
+  Aquí no hay ficheros suyos: la técnica es suya y el código es propio. Su autor dio permiso para
+  publicarlo con este crédito. Qué idea salió de qué tutorial: [`notas/fun-with-cv.md`](notas/fun-with-cv.md).
 
 ## Licencia
 
-**GPL-3.0-or-later** más la capa **Animus Iocandi**, como el resto del scriptorium:
-[`LICENSE.md`](LICENSE.md). Lo de otros conserva la suya.
+**AIPLv1**: GPL-3.0-or-later más la capa **Animus Iocandi**, la misma del resto del scriptorium.
+El texto es [`LICENSE.md`](LICENSE.md), copia sin cambios del de `Z_SDK`. Lo de otros conserva su
+licencia: está declarado en [`externos.json`](externos.json).

@@ -9,7 +9,9 @@
       "leido_en": "commit d44b4651 (2026-10-08), que lleva Oasis 1.2.3 en src/server/. Es una copia local atrasada",
       "hoy": "main en 22a965f7 (2026-10-25) lleva Oasis 1.3.8, y su CHANGELOG lo da por aplicado en pub.escrivivir.co. Mirado el 2026-12-03: sirve los juegos con la misma política que el perfil «upstream» y exige Origin del mismo host",
       "como_se_usa": "Leído, no incluido: ni submódulo ni copia. Comparte con upstream el perfil «upstream» del simulador. El perfil «fork», que describía la 1.2.3, se retiró el 2026-12-03.",
-      "donde": ["anfitriones/oasis/"],
+      "donde": [
+        "anfitriones/oasis/"
+      ],
       "obligatorio": false,
       "envuelve": "oasis"
     },
@@ -20,7 +22,9 @@
       "licencia": "AGPL-3.0",
       "leido_en": "upstream 1.4.3, commit 407d897 (2026-11-20)",
       "como_se_usa": "Leído, no incluido. De él salen el perfil «upstream», la «propuesta» y el camino de PR (anfitriones/oasis/PR-UPSTREAM.md).",
-      "donde": ["anfitriones/oasis/"],
+      "donde": [
+        "anfitriones/oasis/"
+      ],
       "obligatorio": false
     },
     {
@@ -29,7 +33,31 @@
       "remoto": "npm:@mediapipe/tasks-vision@1.2.3",
       "licencia": "Apache-2.0",
       "como_se_usa": "Incluido tal cual: tres ficheros fijados, con sus sumas. El modelo de gestos no va en el repo.",
-      "donde": ["terceros/mediapipe/"],
+      "donde": [
+        "terceros/mediapipe/"
+      ],
+      "obligatorio": false
+    },
+    {
+      "id": "fun-with-cv",
+      "papel": "La inspiración del manejo con manos y voz: los tutoriales «Fun With Computer Vision», de collidingScopes.",
+      "remoto": "collidingScopes/fun-with-cv-tutorials (privado, para mecenas)",
+      "licencia": "Sin licencia en la raíz. Su autor dio permiso para publicar con acreditación (Discord, 2026-12-03)",
+      "como_se_usa": "No incluido. Se tomó la técnica; el código es propio. Crédito en README.md, index.html y notas/fun-with-cv.md.",
+      "donde": [
+        "notas/fun-with-cv.md"
+      ],
+      "obligatorio": false
+    },
+    {
+      "id": "piel-fanzine",
+      "papel": "La piel de los documentos y de la portada: fanzine.css, de la familia (pub.escrivivir.co, skill site-web).",
+      "remoto": "escrivivir-co/aleph-scriptorium",
+      "licencia": "La del scriptorium",
+      "como_se_usa": "Incluida tal cual: una copia sin cambios, llegada desde m_sdk/assets/.",
+      "donde": [
+        "docs/puesta-en-marcha/fanzine.css"
+      ],
       "obligatorio": false
     }
   ]

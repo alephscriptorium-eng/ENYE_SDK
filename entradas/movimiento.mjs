@@ -13,7 +13,7 @@
 //
 // No usa red ni WebAssembly, así que funciona con doble clic y dentro de un anfitrión que selle
 // la página con su política. La imagen se mira y se tira: no se guarda ni sale de la página.
-// La idea de tocar zonas en pantalla viene de un tutorial de «Fun With Computer Vision»; el código es propio.
+// La idea de tocar zonas en pantalla viene de un tutorial de «Fun With Computer Vision», de collidingScopes; el código es propio.
 
 import { el } from '../nucleo/dom.mjs';
 import { hayApiDeCamara, crearVisor, crearRegistro, encenderCamara, apagarCamara, SIN_CAMARA } from './camara.mjs';

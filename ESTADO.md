@@ -16,7 +16,7 @@ Lo que dice este fichero es lo que había ese día. Antes de tocar, mídelo.
 | 2 | Movimiento sin modelo | Hecho. Falta probarlo con una mano de verdad |
 | 3 | Manos y voz | Escrito y probado sin cámara. **Falta la prueba de verdad**: `pruebas/MANUAL.md` |
 | 4 | Artefacto con Claude detrás | Pendiente. No espera a nadie |
-| 5 | Repo y Pages | Pendiente. Espera nombre y licencia |
+| 5 | Repo y Pages | Repo público y portada lista para Pages sin compilar. Falta activar Pages y medirlo |
 
 Qué es cada paso y cuándo se da por hecho: [`PLAN.md`](PLAN.md), apartado 6.
 
@@ -38,14 +38,14 @@ suelto  dist/compila.html · 12 rondas · 89683 bytes
 oasis   dist/oasis/src/games/compila/index.html · 12 rondas · 73149 bytes
 
 $ node probar.mjs
-75 pruebas bien, 0 mal.
+76 pruebas bien, 0 mal.
 
 $ node anfitriones/oasis/probar.mjs
 24 pruebas bien, 0 mal.
 ```
 
 Salidas del 3 de diciembre de 2026, tras apartar Oasis y dar la voz de Ollama a `servir.mjs`, con
-Node 22.14 en macOS. Las 75 son 51 del kit y las 24 de Oasis, que `probar.mjs` corre detrás.
+Node 22.14 en macOS. Las 76 son 52 del kit y las 24 de Oasis, que `probar.mjs` corre detrás.
 
 Las dos de Python **no se han vuelto a pasar tras apartar Oasis** (en el Mac no hay Playwright). Lo
 último medido es de antes, ese mismo día, en Linux con Chromium 158 sin cabeza:
@@ -146,9 +146,17 @@ con doble clic nada más bajarlo. En los documentos no queda ningún nombre prop
 Hecho el 3 de diciembre: licencia (`LICENSE.md`, la del scriptorium), nombre (Ñ_SDK; en GitHub,
 `ENYE_SDK`), `git init` en `main` y el primer commit.
 
-El repo está creado en GitHub como `alephscriptorium-eng/ENYE_SDK`, **privado**, con la descripción
-en Ñ, y puesto aquí como `origin`. GitHub no admite la ñ en el nombre; en todo lo demás se escribe
-Ñ_SDK. **No se ha subido nada todavía**: falta el `git push`, que pide permiso expreso.
+El repo está en GitHub como `alephscriptorium-eng/ENYE_SDK`, **público**, con la descripción en Ñ.
+GitHub no admite la ñ en el nombre; en todo lo demás se escribe Ñ_SDK. Subido el 3 de diciembre.
+
+**GitHub Pages, sin compilar.** En *Settings › Pages*: «Deploy from a branch», rama `main`, carpeta
+`/ (root)`. No hace falta nada más: `.nojekyll` evita que Pages pase el repo por Jekyll e
+`index.html` es la portada. Quedará en `https://alephscriptorium-eng.github.io/ENYE_SDK/`, con el
+juego en `dist/compila.html` y los esquemas en `docs/puesta-en-marcha/esquemas.html`. Allí no van
+«Dedos» (el modelo no está en el repo) ni el 42 con modelo (es de `localhost`).
+
+**En el índice del ecosistema.** Hay un pull request abierto en `alephscriptorium-eng/scriptorium`
+para dar de alta el mundo Ñ. No se ha aprobado ni fusionado: eso es de su custodio.
 
 Y para entrar del todo en el ecosistema (paso 5): el método como paquete
 (`@alephscript/skills-scriptorium`, que pide instalar del registry), el portal en `docs/` y el alta
@@ -161,10 +169,17 @@ mecenas) y que el fichero mayor, el motor de manos, pesa 14,7 MB (GitHub admite 
 
 | Qué | De quién | Para |
 |---|---|---|
-| Decir que se suba (`git push`) y si el repo pasa a público. Ver «Para subirlo» | Quien mantiene el repo | Que otro equipo lo baje |
+| Activar GitHub Pages (rama `main`, raíz). Ver «Para subirlo» | Quien mantiene el repo | Que el equipo lo pruebe en el navegador |
+| Revisar el pull request del índice `scriptorium` | Su custodio | Que Ñ conste en el mapa de mundos |
 | Pasar la guía `pruebas/MANUAL.md` con cámara, micrófono y el modelo bajado | Quien mantiene el repo | Cerrar los pasos 2 y 3 |
 
 ## Sin comprobar
+
+- **GitHub Pages.** La portada y sus enlaces están probados en local (hay una prueba). Que Pages la
+  sirva bien, que el juego funcione allí con cámara y que la sonda dé lo esperado, sin medir: Pages
+  no está activado todavía.
+- **El permiso de «Fun With Computer Vision».** Consta por lo que cuenta quien mantiene el repo (un
+  mensaje del autor en su Discord). Aquí no hay copia.
 
 - **El plan del canvas de puesta en marcha.** Solo existen sus esquemas (`docs/puesta-en-marcha/`).
   No hay página que compruebe nada, ni catálogo, ni la ruta de servicios en `servir.mjs`.
@@ -232,6 +247,13 @@ Para una sesión nueva o un agente que no estuvo aquí.
 4. Al cerrar: pruebas en verde, una línea en la bitácora con el comando y su salida, y la tabla al día.
 
 ## Bitácora
+
+- **2026-12-03 · Público.** `LICENSE.md` es ya la copia sin cambios del composite de `Z_SDK`
+  (`cmp` con el de `N_SDK`: iguales). Portada `index.html` con la piel fanzine y `.nojekyll`, para
+  Pages sin compilar. Crédito a collidingScopes en README, portada, `externos.json`, notas y
+  cabeceras. Los commits van firmados por la cuenta `alephscriptorium-eng` con su correo `noreply` de GitHub, para no publicar un correo personal. `node probar.mjs` → 76
+  bien, 0 mal (una nueva: la portada no carga nada de fuera y sus enlaces existen). Repo subido y
+  hecho público; pull request abierto en el índice `scriptorium`, sin fusionar.
 
 - **2026-12-03 · Ñ en los textos y repo en GitHub.** El nombre se escribe Ñ_SDK en títulos, licencia,
   documentos, canvas e imágenes (recapturadas: «13 imágenes, 0 sin salir»). «enye» queda en dos

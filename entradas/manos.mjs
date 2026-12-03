@@ -10,7 +10,7 @@
 // El motor (15 MB) y el modelo no van dentro de la página: se piden al encender, de la carpeta
 // terceros/mediapipe/ que acompaña a la página, nunca de fuera. Por eso esta entrada pide que la
 // página esté servida (no vale el doble clic) y que el sitio deje usar WebAssembly (hay anfitriones que lo cortan).
-// La idea de contar dedos y de leer el puño viene de los tutoriales de «Fun With Computer Vision»;
+// La idea de contar dedos y de leer el puño viene de los tutoriales de «Fun With Computer Vision», de collidingScopes;
 // el código es propio y usa una versión del motor dos años posterior.
 
 import { el } from '../nucleo/dom.mjs';
