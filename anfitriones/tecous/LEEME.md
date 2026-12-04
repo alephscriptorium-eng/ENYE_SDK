@@ -77,13 +77,20 @@ Sin widget en la página el puente no hace nada: el recorrido sigue funcionando 
 - `puente.mjs`: el adaptador sobre la cola documentada.
 - `simulador.mjs`: una cola de mentira que se porta como dice la documentación. No es el widget.
 - `probar.mjs`: las pruebas del puente contra el simulador.
+- `destino.mjs` y `anfitrion.mjs`: un destino más de `construir.mjs`, `dist/tecous/<pack>.html`. Es la
+  página suelta (sin la entrada «manos», por el tope de 100 KB) con la cola **simulada** arrancada al
+  cargar y el puente escuchándola: una franja dice «Capa legal (simulada): documento <snapshotId>» y,
+  en los packs de tipo «deslinde», el asiento de cierre del acta lleva `capaLegal: <snapshotId>`.
+  Sale una página por pack, del tipo que sea. Sin widget real, sin clave y sin red.
 
 ## Sin comprobar
 
 - **Nada se ha probado contra el widget real**: hace falta una `pk_` y un dominio autorizado, que da
   TECOUS al contratar. Lo que la documentación no dice (la forma exacta de los datos de cada evento,
   si hay un comando para abrir un panel desde fuera) no se ha supuesto.
-- **El puente no está montado en ninguna página todavía.** Falta decidir dónde vive el recorrido:
+- **El puente solo está montado contra la cola simulada** (`dist/tecous/`), no junto al widget. Falta decidir dónde vive el recorrido:
   dentro de un panel suyo, junto a su botón, o como página aparte enlazada. Eso es cosa de hablarlo
   con ellos.
+- **La franja no se ha visto en un navegador**, ni se ha jugado una partida entera en `dist/tecous/`:
+  la prueba monta la página y comprueba el cierre con un motor de mentira, sin DOM.
 - La página suelta de ñ no carga nada de fuera. Una página con su snippet sí, y sería un destino aparte.

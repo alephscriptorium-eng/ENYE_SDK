@@ -5,6 +5,9 @@
 import { cuenta, igual, cierto, prueba } from '../../pruebas/arnes.mjs';
 import { crearPuente, sugerenciaPara, EVENTOS_TCU } from './puente.mjs';
 import { crearColaSimulada } from './simulador.mjs';
+import { conCapaLegal } from './anfitrion.mjs';
+import { crearLibro } from '../../nucleo/libro.mjs';
+import { montar, leerPack } from '../../construir.mjs';
 
 export default async function probarTcu() {
   console.log('Puente con el widget TCU (cola simulada, según su documentación pública)');
@@ -51,6 +54,23 @@ export default async function probarTcu() {
   await prueba('el puente escucha los cinco eventos documentados y ninguno más', () => {
     const pedidos = []; crearPuente({ cola: { push: (c) => pedidos.push(c[1]) } });
     igual(pedidos.sort().join(), [...EVENTOS_TCU].sort().join());
+  });
+  await prueba('la página de este destino se construye y, con la cola simulada, el cierre del acta lleva el documento', async () => {
+    const { html } = montar(leerPack('licencia'), 'tecous');
+    cierto(html.includes('crearAnfitrion = conCapaLegal(crearAnfitrion);\nwindow.juego = arrancar(crearAnfitrion, '), 'el anfitrión no va envuelto');
+    for (const m of ['suelto', 'tecous/puente', 'tecous/simulador', 'tecous/anfitrion']) cierto(html.includes(`// ── anfitriones/${m}.mjs\n`), `falta ${m}`);
+    cierto(!/cdn\.tecous|<script[^>]+src=/.test(html), 'la página no carga nada de fuera');
+    // Sin navegador: el anfitrión envuelto es uno de mentira, y el motor, uno que solo avisa de sus asientos.
+    const anfitrion = conCapaLegal(() => ({ id: 'falso' }), { cola: crearColaSimulada({ documento: 'snap-9' }) })({});
+    igual(anfitrion.id, 'falso');
+    const oyentes = []; const motor = { C: { obra: 'repo' }, suscribir: (f) => oyentes.push(f) };
+    const libro = crearLibro(motor, { alCerrar: anfitrion.alCerrar });
+    for (const asiento of [{ clase: 'apertura', quien: '42', contenido: {} }, { clase: 'cierre', quien: '42', contenido: { cobertura: 90 } }]) oyentes.forEach((f) => f({ tipo: 'asiento', asiento }));
+    await libro.alDia();
+    igual(libro.fallos.join(' | '), '');
+    const [apertura, cierre] = libro.registro().asientos;
+    igual(cierre.clase, 'cierre'); igual(cierre.contenido.capaLegal, 'snap-9'); igual(cierre.contenido.cobertura, 90);
+    cierto(!('capaLegal' in apertura.contenido), 'solo el cierre lo lleva');
   });
 }
 

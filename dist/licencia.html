@@ -613,7 +613,7 @@ return fallos.length ? { registro: null, fallos } : { registro: fusionar(nuevoRe
 
 // ── nucleo/libro.mjs
 const sesion = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-function crearLibro(motor, { obra = motor.C.obra, ahora = () => Date.now(), nuevaPartida = sesion } = {}) {
+function crearLibro(motor, { obra = motor.C.obra, ahora = () => Date.now(), nuevaPartida = sesion, alCerrar } = {}) {
 let registro = nuevoRegistro(obra);
 let partida = null; let ultima = 0; let cola = Promise.resolve();
 const fallos = [];
@@ -631,7 +631,8 @@ if (s.tipo !== 'asiento') return;
 if (s.asiento.clase === 'apertura') partida = nuevaPartida();
 ultima = Math.max(ahora(), ultima + 1);
 const campos = { partida }; const fecha = new Date(ultima).toISOString();
-cola = cola.then(() => escribe(s.asiento, campos, fecha));
+const a = { ...s.asiento }; if (a.clase === 'cierre') a.contenido = { ...a.contenido, ...alCerrar?.() };
+cola = cola.then(() => escribe(a, campos, fecha));
 });
 return {
 fallos,
@@ -1667,7 +1668,7 @@ motor.ir(tipo.inicio || 'portada');
 return { motor, intenciones, anfitrion, entradas };
 }
 
-window.juego = arrancar(crearAnfitrion, { movimiento: conectarMovimiento, manos: conectarManos, voz: conectarVoz }, { crearMotor: crearMotorDeslinde, crearPantallas: (p) => crearMesa({ ...p, libro: crearLibro(p.motor) }), inicio: 'inventario' });
+window.juego = arrancar(crearAnfitrion, { movimiento: conectarMovimiento, manos: conectarManos, voz: conectarVoz }, { crearMotor: crearMotorDeslinde, crearPantallas: (p) => crearMesa({ ...p, libro: crearLibro(p.motor, { alCerrar: p.anfitrion.alCerrar }) }), inicio: 'inventario' });
 })();
 </script>
 </body>

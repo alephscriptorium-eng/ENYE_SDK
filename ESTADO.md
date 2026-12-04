@@ -31,6 +31,13 @@ Rama `licencia`. Se juega de principio a fin: `dist/licencia.html` (doble clic) 
   cercano como contexto, y devuelve la pregunta en vez de elegir (la `presentacion` del pack). Pendiente:
   verlo desde el botón de la página, con ventana. Y dos frases de esa respuesta dicen de más («lleva una
   protesta», «la sección 7 permite quitarlas»): un modelo pequeño resume y afirma; no está corregido.
+- **La capa legal junto a 42 (simulada).** Destino `anfitriones/tecous/destino.mjs`: una página más por
+  pack en `dist/tecous/` (la de licencia, 88 570 bytes), con la cola simulada, una franja con el
+  documento cargado y su `snapshotId` en el asiento de cierre (opción genérica `alCerrar` del libro).
+  Pendiente: verla en un navegador; jugar una partida entera en esa página; decidir si compila y
+  consenso deben tener página aquí (sin acta, la capa no llega a ningún sitio). La prueba de sintaxis de
+  las páginas construidas no mira `dist/tecous/`. El presupuesto de pantalla y montaje (16 896) está a
+  10 bytes del tope.
 - **Lo jurídico.** Los textos los escribió una IA generativa. Las frases sobre la GPL (§7), SPDX y el
   artículo 5 de la Ley de Propiedad Intelectual se contrastaron con sus textos, no con una jurista.
 - **Pendiente, anotado en la revisión.** Cargar al empezar un acta descargada (`cargarRegistro` ya

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fabricando consenso</title>
+<style>
+/* Dos voces, dos materiales: lo que 42 afirma va en papel blanco; el comprobador habla en negro. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body { background: #000; color: #eee; font-family: 'Courier New', Courier, monospace; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; }
+code { font: inherit; font-weight: bold; }
+a { color: #FFA500; }
+
+#topbar { flex: none; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; background: #111; border-bottom: 1px solid #333; font-size: 14px; }
+#topbar a { text-decoration: none; }
+#topbar a:hover { text-decoration: underline; }
+#topbar .marca { color: #FFA500; font-weight: bold; }
+#marcador { margin-left: auto; color: #aaa; }
+#marcador b { color: #FFA500; font-weight: bold; }
+
+#pantalla { flex: 1; overflow-y: auto; padding: 24px 16px 48px; outline: none; }
+.hoja { max-width: 46rem; margin: 0 auto; }
+
+h1 { color: #FFA500; font-size: clamp(2.2rem, 9vw, 3.6rem); line-height: 1; letter-spacing: -1px; }
+h2 { color: #fff; font-size: 1.45rem; line-height: 1.2; }
+h3 { color: #FFA500; font-size: 1rem; }
+.lema { font-size: 1.25rem; color: #fff; margin: 10px 0 18px; }
+.hoja > p { margin-top: 10px; }
+.tenue { color: #aaa; font-size: 14px; }
+.caso { color: #FFA500; margin-top: 4px; }
+
+.niveles { list-style: none; margin: 18px 0; border-top: 1px solid #333; }
+.niveles li { padding: 10px 0; border-bottom: 1px solid #333; }
+.niveles b { color: #fff; }
+
+.marcas { color: #777; font-size: 14px; letter-spacing: 3px; margin-bottom: 6px; }
+.marcas .primera { color: #FFA500; }
+.marcas .conFallos { color: #bbb; }
+.marcas .actual { color: #fff; }
+.marcas .corte { margin-right: 10px; }
+
+/* El papel: lo que 42 afirma */
+.papel { position: relative; background: #fff; color: #000; border: 2.5px solid #000; outline: 1.5px dashed #fff; outline-offset: 4px; padding: 16px 18px 20px; margin: 22px 6px 30px; transform: rotate(-0.4deg); }
+.papel::before { content: ''; position: absolute; top: -11px; left: 22px; width: 62px; height: 18px; background: #d6d6d6; border: 1px solid #000; transform: rotate(-3deg); }
+.quien { font-size: 13px; color: #444; margin-bottom: 6px; }
+.dice { font-size: 17px; font-weight: bold; }
+.contexto { font-size: 14px; border-left: 4px solid #000; padding-left: 10px; margin-bottom: 12px; }
+pre.codigo { background: #000; color: #fff; padding: 12px; margin-top: 12px; overflow-x: auto; font: inherit; font-size: 14px; line-height: 1.45; }
+.cita { margin-top: 12px; border: 1.5px solid #000; padding: 10px 12px; }
+.cita q { font-size: 16px; quotes: '«' '»'; }
+.cita cite { display: block; font-size: 12.5px; font-style: normal; color: #444; margin-top: 4px; }
+.dato { margin-top: 12px; font-size: 14px; background: #efefef; border-left: 4px solid #000; padding: 8px 10px; }
+.sello { position: absolute; right: 14px; bottom: -17px; background: #fff; border: 3px solid currentColor; padding: 2px 10px; font-weight: bold; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; transform: rotate(-5deg); animation: sellar 0.18s ease-out; }
+.sello.ok { color: #1b6e20; }
+.sello.no { color: #b3261e; }
+.sello.ojo { color: #7a4f00; }
+@keyframes sellar { from { transform: rotate(-5deg) scale(1.9); opacity: 0; } to { transform: rotate(-5deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sello { animation: none; } }
+
+/* El comprobador: tu veredicto */
+.pregunta { font-size: 17px; font-weight: bold; color: #fff; margin-bottom: 12px; }
+.pregunta::before { content: '> '; color: #FFA500; }
+.opciones { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.opcion { width: 100%; text-align: left; font: inherit; color: #eee; background: #111; border: 1px solid #444; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; min-height: 44px; }
+.opcion .tecla { color: #FFA500; flex: none; }
+.opcion:hover:not(:disabled) { border-color: #FFA500; background: #1a1200; }
+.opcion:disabled { cursor: default; }
+.opcion.fallada { color: #999; border-style: dashed; }
+.opcion.fallada .tecla { color: #ff7b6e; }
+.opcion.acertada { border-color: #4CAF50; color: #fff; }
+.opcion.acertada .tecla { color: #4CAF50; }
+/* Marcada: un gesto o la voz la han señalado, pero todavía no se ha respondido. */
+.opcion.marcada { border-color: #FFA500; background: #1a1200; box-shadow: inset 4px 0 0 #FFA500; }
+:focus-visible { outline: 2px solid #FFA500; outline-offset: 2px; }
+/* Los títulos reciben el foco al cambiar de pantalla, para lectores de pantalla; no son controles. */
+h1:focus, h2:focus { outline: none; }
+
+.veredicto { margin-top: 14px; min-height: 1.5em; }
+.veredicto p { margin-top: 8px; }
+.linea { font-weight: bold; }
+.linea.bien { color: #4CAF50; }
+.linea.mal { color: #ff7b6e; }
+.leccion { margin-top: 12px; border: 1px solid #FFA500; padding: 10px 12px; color: #fff; }
+
+.accion { margin-top: 18px; font: inherit; font-weight: bold; font-size: 16px; background: #FFA500; color: #000; border: 1px solid #FFA500; padding: 11px 22px; cursor: pointer; min-height: 44px; }
+.accion:hover { background: #ffb700; }
+.accion.secundaria { background: #000; color: #FFA500; }
+.accion.secundaria:hover { background: #1a1200; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0 12px; }
+
+/* Entradas y cierres de nivel */
+.equivalencias { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+.equivalencias th, .equivalencias td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top; }
+.equivalencias th { color: #FFA500; }
+.tres { margin: 14px 0 0 1.6em; }
+.tres li { margin-top: 6px; color: #fff; }
+.bloques { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 22px; margin-top: 20px; }
+.bloque { border-top: 2px solid #FFA500; padding-top: 8px; }
+.bloque p { margin-top: 4px; }
+.nota { margin-top: 18px; border-left: 4px solid #777; padding-left: 12px; color: #ccc; }
+details { margin-top: 20px; border: 1px solid #333; }
+summary { cursor: pointer; padding: 8px 12px; color: #FFA500; }
+details ul { list-style: none; padding: 4px 12px 12px; font-size: 14px; }
+details li { margin-top: 8px; }
+details li span { color: #aaa; }
+
+/* 42 en directo */
+.caja42 { margin-top: 24px; border: 1px dashed #777; padding: 14px; }
+.caja42 p { margin-top: 8px; }
+.caja42 form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.caja42 input { flex: 1 1 240px; font: inherit; background: #000; color: #eee; border: 1px solid #777; padding: 9px 10px; min-height: 44px; }
+.caja42 .accion { margin-top: 0; }
+.sugerencias { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sugerencia { font: inherit; font-size: 13px; background: #000; color: #ccc; border: 1px solid #444; padding: 6px 8px; cursor: pointer; text-align: left; }
+.sugerencia:hover { border-color: #FFA500; color: #fff; }
+.respuesta42 { margin-top: 12px; }
+.respuesta42 .texto { color: #fff; border-left: 3px solid #FFA500; padding-left: 10px; }
+.respuesta42 .fuente { color: #aaa; font-size: 13px; }
+
+/* Final */
+.puntuacion { font-size: clamp(2.6rem, 12vw, 4.4rem); font-weight: bold; color: #FFA500; line-height: 1; margin-top: 14px; }
+.resumen { list-style: none; margin-top: 14px; }
+.resumen li { margin-top: 4px; }
+/* Recorridos: el elenco habla en burbujas; el texto legal, en tres capas */
+.separado { margin-top: 22px; }
+.elenco { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 18px; margin-top: 10px; font-size: 14px; }
+.ficha { display: flex; gap: 10px; align-items: flex-start; }
+.avatar { flex: none; min-width: 34px; height: 34px; padding: 0 4px; border: 2px solid #777; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; background: #111; }
+.charla { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.burbuja { display: flex; gap: 12px; align-items: flex-start; background: #fff; color: #000; border: 2px solid #000; border-left: 8px solid #777; padding: 10px 12px; }
+.burbuja .avatar { color: #000; background: #fff; }
+.burbuja .dice { font-size: 16px; }
+.burbuja.tu { background: #111; color: #eee; border-color: #444; border-left-color: #FFA500; margin-left: 12%; }
+.burbuja.tu .quien { color: #aaa; }
+.burbuja.tu .avatar { background: #000; color: #FFA500; border-color: #FFA500; font-size: 12px; }
+.cola { margin-top: 6px; }
+.capas { margin-top: 18px; border: 2px solid #FFA500; padding: 12px 14px; }
+.capa-icono { display: flex; gap: 12px; align-items: center; font-weight: bold; color: #fff; }
+.capa-icono .simbolo { font-size: 1.5rem; border: 2px solid #FFA500; padding: 2px 10px; color: #FFA500; white-space: nowrap; }
+.capa-resumen { margin-top: 10px; color: #fff; }
+.capas details { margin-top: 10px; }
+.capa-original { padding: 8px 12px 12px; font-size: 13.5px; color: #ccc; }
+.aprendes { margin-top: 8px; font-size: 14px; }
+.aprendes dt { color: #FFA500; font-weight: bold; margin-top: 8px; }
+.aprendes dd { margin-left: 1.2em; }
+.llevas { margin: 10px 0 0 1.4em; }
+.llevas li { margin-top: 6px; color: #fff; }
+.camino { margin: 6px 0 0 1.4em; font-size: 14px; }
+.respuesta42 .burbuja { margin-top: 4px; }
+
+.aviso { margin-top: 12px; border-left: 4px solid #ff7b6e; padding-left: 12px; color: #fff; }
+
+/* La cámara: un interruptor en la barra y un visor en la esquina */
+.interruptor { font: inherit; font-size: 13px; background: #000; color: #ccc; border: 1px solid #555; padding: 3px 10px; cursor: pointer; }
+.interruptor:hover { border-color: #FFA500; color: #fff; }
+.interruptor[aria-pressed="true"] { background: #FFA500; border-color: #FFA500; color: #000; font-weight: bold; }
+.visor { position: fixed; right: 12px; bottom: 12px; width: 184px; background: #000; border: 2px solid #555; padding: 6px; font-size: 12px; line-height: 1.35; z-index: 5; }
+.entradas { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.entradas-rotulo { color: #888; font-size: 13px; }
+.visor-imagen { position: relative; aspect-ratio: 4 / 3; background: #111; overflow: hidden; }
+.visor-capa { position: absolute; inset: 0; }
+.visor-puntos { position: absolute; inset: 0; width: 100%; height: 100%; }
+.visor-cifra { position: absolute; right: 6px; top: 2px; color: #FFA500; font-size: 30px; font-weight: bold; line-height: 1; text-shadow: 0 0 3px #000; }
+.visor-datos { margin-top: 5px; color: #9f9; font: inherit; font-size: 10.5px; white-space: pre-wrap; }
+.visor-boton, .oido-boton { font: inherit; margin-top: 5px; background: #000; color: #FFA500; border: 1px solid #FFA500; padding: 3px 8px; cursor: pointer; }
+.visor-copia { width: 100%; margin-top: 5px; font: inherit; font-size: 10px; background: #111; color: #ccc; border: 1px solid #444; }
+/* La voz: una franja al pie, que ocupa su sitio y no tapa nada */
+.oido { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; background: #111; border-top: 2px solid #555; padding: 6px 16px; font-size: 13px; line-height: 1.4; }
+.oido-estado { color: #fff; }
+.oido-frase { color: #FFA500; }
+.oido-acciones { display: flex; gap: 6px; }
+.oido-acciones .oido-boton { margin-top: 0; }
+.oido-ordenes { color: #999; flex-basis: 100%; }
+body.con-camara .oido { padding-right: 212px; }
+.oido.fase-escuchando { border-color: #4CAF50; }
+.oido.fase-fallo { border-color: #ff7b6e; }
+.visor video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.zona { position: absolute; width: 30%; height: 36%; border: 1px dashed #fff; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.35); }
+.zona.z1 { left: 0; top: 0; }
+.zona.z2 { right: 0; top: 0; }
+.zona.z3 { left: 0; bottom: 0; }
+.zona.z4 { right: 0; bottom: 0; }
+.zona.activa { background: rgba(255, 165, 0, 0.78); color: #000; border-style: solid; border-color: #FFA500; }
+.visor-progreso { height: 5px; background: #222; margin-top: 5px; }
+.visor-progreso span { display: block; height: 100%; width: 0; background: #FFA500; }
+.visor-estado { margin-top: 5px; color: #fff; min-height: 2.7em; }
+.visor-nota { color: #999; }
+.visor.fase-apuntando, .visor.fase-siguiendo, .visor.fase-viendo { border-color: #fff; }
+.visor.fase-marcada, .visor.fase-sellando { border-color: #FFA500; }
+.visor.fase-pausa { border-color: #4CAF50; }
+.visor.fase-rearmando { border-color: #777; }
+.visor.fase-sin-camara { border-color: #ff7b6e; }
+/* Con el visor abierto, el juego le hace sitio: nada queda debajo. */
+body.con-camara #pantalla { padding-right: 212px; }
+@media (max-width: 700px) {
+  .visor { width: 150px; }
+  body.con-camara #pantalla { padding-right: 10px; padding-bottom: 240px; }
+}
+
+@media (max-width: 520px) {
+  body { font-size: 14px; }
+  #pantalla { padding: 16px 10px 40px; }
+  .papel { margin: 20px 4px 30px; padding: 14px 12px 20px; }
+  .dice, .pregunta { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  
+  <span class="marca">FABRICANDO CONSENSO</span>
+  <span id="marcador"></span>
+</div>
+<main id="pantalla" tabindex="-1"></main>
+
+<script type="application/json" id="contenido">{"id":"consenso","tipo":"recorridos","titulo":"Fabricando consenso","lema":"Lo que se entiende, se firma.","corte":"2026-12-03","avisoGuion":"Maqueta con guion: cada frase del elenco está escrita de antemano, y las personas y los textos son inventados. Para decidir de verdad, consulta a una jurista.","portada":["Un consenso se fabrica: alguien lee el papel entero, alguien lo dice llano, alguien lo dibuja, alguien pone la ley al lado y alguien lo publica donde todos lo ven.","Esto es una demostración de Aleph Scriptorium, un taller de agentes y personas para redes P2P y cuerpo legal. Elige quién eres hoy, conoce al elenco y sal con un acuerdo en tres capas, firmado y con fecha."],"elenco":[{"id":"42","nombre":"42","rol":"la anfitriona","inicial":"42","color":"#ffa500","hace":"Recibe, pregunta qué traes y te presenta a quien sabe."},{"id":"glosa","nombre":"Glosa","rol":"jurista","inicial":"G","color":"#4a4a4a","hace":"Lee el papel entero y anota al margen qué obliga, a quién y desde cuándo."},{"id":"llana","nombre":"Llana","rol":"lenguaje llano","inicial":"Ll","color":"#1f7bbf","hace":"Lo dice para que se entienda a la primera."},{"id":"trazo","nombre":"Trazo","rol":"diseño legal","inicial":"T","color":"#c2368f","hace":"Dibuja lo que se ve en dos segundos."},{"id":"fiel","nombre":"Fiel","rol":"el fiel de la balanza","inicial":"F","color":"#2e8b3e","hace":"Pone la ley al lado: plazos, cifras y artículos."},{"id":"eco","nombre":"Eco","rol":"accesibilidad y lenguas","inicial":"E","color":"#b8860b","hace":"Hace que llegue a todo el mundo: lector de pantalla, lectura fácil y tres lenguas."},{"id":"nodo","nombre":"Nodo","rol":"publicación","inicial":"N","color":"#6a4fc7","hace":"Lo publica en la web y en la red P2P, firmado y con fecha."},{"id":"censo","nombre":"Censo","rol":"recuento","inicial":"C","color":"#d2552d","hace":"Cuenta qué se abre, qué se firma y cuánto se tarda."}],"recorridos":[{"id":"tienda","perfil":"Ecommerce","persona":{"nombre":"Nuria","quien":"vende cerámica hecha a mano por internet"},"necesidad":"Quiero que quien compra sepa cuándo y cómo puede devolver, antes de pagar.","entradilla":"Comprar, devolver y reclamar: un acuerdo entre quien vende y quien compra.","elenco":["42","glosa","llana","trazo","fiel","eco","nodo","censo"],"inicio":"t1","pasos":[{"id":"t1","titulo":"Nuria conoce a Glosa","lineas":[{"quien":"42","dice":"Hola, Nuria. Traes unas condiciones de devolución. Te presento a Glosa: lee papeles enteros y anota al margen."},{"quien":"glosa","dice":"Encantada. Tu web promete «15 días hábiles desde la compra». La ley da 14 días naturales y los cuenta desde que llega el paquete. Lo anoto para ponerlo al día."},{"quien":"glosa","dice":"Segunda nota: las piezas por encargo, las del nombre grabado, se quedan con quien las pide. Vale cuando se avisa antes de cobrar."},{"quien":"42","dice":"Ya tenemos el papel leído. Ahora elige a quién quieres conocer."}],"aprendes":[{"termino":"Desistimiento","es":"El derecho a echarse atrás en una compra a distancia, con 14 días naturales desde que llega el pedido."},{"termino":"Bien personalizado","es":"Lo hecho a tu medida o con tus datos. Se queda contigo cuando te lo avisan antes de pagar."}],"opciones":[{"texto":"Quiero verlo con ojos de cliente","va":"t2"},{"texto":"¿Qué gano poniéndolo al día?","va":"t3"},{"texto":"Me preguntan también por la garantía","va":"t4"}]},{"id":"t2","titulo":"Trazo y Llana: tres capas","lineas":[{"quien":"trazo","dice":"Soy Trazo. Dibujo lo que se ve en dos segundos: cuánto tiempo hay, qué se queda contigo y quién paga la vuelta."},{"quien":"llana","dice":"Yo soy Llana. Escribo «14 días desde que lo recibes» y cualquiera lo entiende a la primera."},{"quien":"glosa","dice":"Y debajo queda mi capa, el texto completo. Es la que decide en un pleito."}],"capas":{"icono":"↩ 14","rotulo":"14 días para devolver · las piezas grabadas se quedan contigo · la vuelta la pagas tú","resumen":"Tienes 14 días desde que te llega para devolverlo, con solo pedirlo. Las piezas grabadas con tu nombre se quedan contigo. El envío de vuelta lo pagas tú.","original":"7.2. El Cliente podrá desistir del contrato en un plazo de catorce (14) días naturales a contar desde la recepción de los bienes, sin necesidad de justificación. Quedan exceptuados los bienes confeccionados conforme a las especificaciones del consumidor o claramente personalizados. Los costes directos de devolución serán a cargo del Cliente."},"aprendes":[{"termino":"Capa","es":"Cada altura de lectura de un texto legal: icono, resumen y original. El original es el que obliga."}],"opciones":[{"texto":"¿Dónde se publica?","va":"t5"},{"texto":"Quiero conocer a quien pone la ley al lado","va":"t3"}]},{"id":"t3","titulo":"Fiel pone la ley al lado","lineas":[{"quien":"fiel","dice":"Soy Fiel, como el de la balanza. A un lado tu cláusula, al otro la ley de consumidores."},{"quien":"fiel","dice":"Informar del desistimiento antes de cobrar cierra el plazo a los 14 días. Callarlo lo alarga hasta doce meses más."},{"quien":"glosa","dice":"Con las piezas grabadas pasa igual: dicho antes de cobrar, vale."}],"aprendes":[{"termino":"Información precontractual","es":"Lo que se cuenta antes de cobrar: precio total, plazos, cómo devolver y quién vende."}],"opciones":[{"texto":"Enséñamelo en tres capas","va":"t2"},{"texto":"¿Dónde se publica?","va":"t5"}]},{"id":"t4","titulo":"Dos derechos: devolver y reclamar","lineas":[{"quien":"glosa","dice":"Son dos derechos y conviven. Desistir es devolver porque sí, en 14 días. La garantía cubre tres años cuando la pieza llega distinta de lo prometido."},{"quien":"llana","dice":"Para tu cliente: «Si llega rota o falla, la arreglamos, la cambiamos o te devolvemos el dinero. Tienes 3 años»."},{"quien":"trazo","dice":"Cada derecho con su dibujo: ↩ para devolver y 🛠 para la garantía."}],"aprendes":[{"termino":"Garantía legal","es":"La respuesta del vendedor cuando el producto llega distinto de lo acordado. Tres años en bienes nuevos."}],"opciones":[{"texto":"Ahora, las tres capas","va":"t2"},{"texto":"¿Dónde se publica?","va":"t5"}]},{"id":"t5","titulo":"Nodo lo publica","lineas":[{"quien":"nodo","dice":"Soy Nodo. Lo pongo donde se decide: en la ficha del producto y en el pago, con los dibujos a la vista y el resumen a un clic."},{"quien":"nodo","dice":"Y lo publico en la red P2P. Cada versión y cada firma es un mensaje con fecha que se replica entre nodos: tu clienta y tú guardáis la misma copia."},{"quien":"eco","dice":"Soy Eco. Hago que lo lea un lector de pantalla. La ley europea de accesibilidad alcanza desde junio de 2025 a muchas tiendas online, y deja exentas a las microempresas de servicios."}],"opciones":[{"texto":"Quiero conocer a quien cuenta","va":"t6"},{"texto":"Enséñame el acuerdo","va":"tfin"}]},{"id":"t6","titulo":"Censo cuenta","lineas":[{"quien":"censo","dice":"Soy Censo. Llevo tres números: quién abre el resumen, quién baja al original y cuántas devoluciones llegan en plazo."},{"quien":"censo","dice":"Cuando un dibujo genera preguntas, se cambia el dibujo y se vuelve a contar."},{"quien":"fiel","dice":"Se cuenta qué se abre. Quién lo abre queda fuera del recuento."}],"aprendes":[{"termino":"Minimización de datos","es":"Tratar solo los datos personales necesarios. Es un principio del RGPD."}],"opciones":[{"texto":"Enséñame el acuerdo","va":"tfin"}]},{"id":"tfin","titulo":"El acuerdo","lineas":[{"quien":"42","dice":"Aquí lo tienes, Nuria. La versión que publiques la firma también alguien con oficio de jurista."}],"fin":{"titulo":"Consenso fabricado: devolver, a la vista","texto":"Quien compra ve en dos segundos cuánto tiempo tiene. Quien vende guarda la misma copia, con fecha. Las dos partes firman lo mismo.","llevas":["La cláusula al día: 14 días naturales desde que llega.","Las piezas grabadas, avisadas antes de cobrar.","Tres dibujos para devolver y uno para la garantía.","Publicado en la ficha, en el pago y en la red P2P, con fecha.","Tres números que Censo sigue contando."],"siguiente":"llevar la cláusula final a una jurista y publicarla."}}],"sugerencias":["¿Cuánto dura el derecho de desistimiento?","¿Puedo cobrar el envío de una devolución?","¿Qué es la garantía legal?"],"fuentes":[{"nombre":"Ley de Consumidores (RDL 1/2007)","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555","sostiene":"desistimiento, sus excepciones, información previa y garantía"},{"nombre":"Directiva (UE) 2019/882, Ley Europea de Accesibilidad","url":"https://eur-lex.europa.eu/eli/dir/2019/882/oj","sostiene":"accesibilidad del comercio electrónico y la exención de microempresas"}]},{"id":"saas","perfil":"SaaS y plataformas","persona":{"nombre":"Iker","quien":"lleva el producto de una app de idiomas por suscripción"},"necesidad":"Sube el precio y llega un asistente con IA. Quiero contarlo de forma que los usuarios lo entiendan y decidan.","entradilla":"Precio, datos y salida: un acuerdo que se renueva a la vista.","elenco":["42","glosa","llana","trazo","fiel","eco","nodo","censo"],"inicio":"s1","pasos":[{"id":"s1","titulo":"Iker conoce a Glosa y a Fiel","lineas":[{"quien":"42","dice":"Hola, Iker. Traes dos noticias: precio e IA. Aquí cada noticia tiene su aviso. Te presento a Glosa y a Fiel."},{"quien":"glosa","dice":"Tus términos dicen «podremos modificar estas condiciones en cualquier momento». Con consumidores, un cambio se sostiene cuando tiene motivo y aviso. Lo anoto."},{"quien":"fiel","dice":"La regla que pongo al lado: avisar antes, avisar aparte, decir el motivo y ofrecer una salida gratis."}],"aprendes":[{"termino":"Cláusula abusiva","es":"La impuesta que desequilibra el contrato contra el consumidor. La ley la da por borrada."}],"opciones":[{"texto":"Empecemos por el precio","va":"s2"},{"texto":"Empecemos por la IA","va":"s3"},{"texto":"¿Y quien prefiera irse?","va":"s4"}]},{"id":"s2","titulo":"Llana y Trazo: el aviso de precio","lineas":[{"quien":"llana","dice":"Soy Llana. Un aviso lleva cuatro cosas en este orden: qué cambia, cuándo, cuánto y qué puedes hacer."},{"quien":"trazo","dice":"Soy Trazo. Arriba dibujo el cambio con su fecha y, al lado, la salida. Las dos cosas a la vista dan confianza."},{"quien":"censo","dice":"Soy Censo. Guardo las dos versiones con fecha: así cada cual sabe qué aceptó y cuándo."}],"capas":{"icono":"€↑ 1/3","rotulo":"Sube el precio el 1 de marzo · hasta entonces, salida gratis","resumen":"Desde el 1 de marzo el plan mensual pasa de 7,99 € a 9,99 €. Hasta ese día puedes darte de baja gratis.","original":"9.3. El Proveedor notificará al Usuario cualquier modificación del precio con una antelación mínima de treinta (30) días, indicando su motivo. El Usuario que no acepte la modificación podrá resolver el contrato sin penalización antes de su entrada en vigor."},"aprendes":[{"termino":"Versionado","es":"Guardar cada versión de unos términos con su fecha: qué aceptó cada cual y cuándo."}],"opciones":[{"texto":"Ahora la IA","va":"s3"},{"texto":"¿Y la baja?","va":"s4"},{"texto":"¿Dónde se publica?","va":"s5"}]},{"id":"s3","titulo":"Fiel y la máquina","lineas":[{"quien":"fiel","dice":"Desde agosto de 2026, quien habla con una IA lo sabe desde el primer mensaje. Es el artículo 50 del Reglamento de IA."},{"quien":"fiel","dice":"Cuando el asistente usa lo que le escriben, trata datos. La política de privacidad dice con qué base, para qué y hasta cuándo."},{"quien":"llana","dice":"En pantalla, una línea: «Hablas con un asistente automático. Revisa lo que te diga. Tus mensajes sirven para responderte y se borran a los 30 días»."}],"capas":{"icono":"🤖","rotulo":"Asistente automático · revisa lo que dice · borra en 30 días","resumen":"El asistente es una IA. Usa tus mensajes solo para responderte y los borra a los 30 días. Usarlo es opcional: la app funciona igual.","original":"12.1. El Servicio incorpora un sistema de inteligencia artificial destinado a interactuar con el Usuario. Los datos introducidos se tratarán con la finalidad de prestar dicha funcionalidad, sobre la base de la ejecución del contrato, y se suprimirán transcurridos treinta (30) días."},"aprendes":[{"termino":"Base jurídica","es":"La razón legal que permite tratar un dato: consentimiento, contrato, obligación legal, interés legítimo…"},{"termino":"Transparencia de la IA","es":"El deber de avisar cuando hablas con una máquina o ves algo generado por ella."}],"opciones":[{"texto":"¿Y quien prefiera irse?","va":"s4"},{"texto":"¿Dónde se publica?","va":"s5"}]},{"id":"s4","titulo":"Se sale por donde se entra","lineas":[{"quien":"glosa","dice":"Con consumidores, la baja va por el mismo medio que el alta. Quien se apuntó en la app, se borra en la app."},{"quien":"fiel","dice":"Con los permisos opcionales, igual: el del marketing se retira con el mismo gesto con que se dio."},{"quien":"trazo","dice":"Dibujo un interruptor por permiso. Cada cual ve qué da y qué guarda."}],"aprendes":[{"termino":"Consentimiento granular","es":"Decir sí a cada uso por separado: marketing, analítica, IA."}],"opciones":[{"texto":"¿Dónde se publica?","va":"s5"},{"texto":"Quiero conocer a quien cuenta","va":"s6"}]},{"id":"s5","titulo":"Nodo lo publica","lineas":[{"quien":"nodo","dice":"Soy Nodo. El aviso va en tres sitios: el alta, los ajustes y una franja antes del cambio. Hay piezas para React, Vue y JavaScript a pelo, con tu letra y tus colores."},{"quien":"nodo","dice":"Y cada versión de los términos se publica en la red P2P como un mensaje con fecha. Cada aceptación apunta a su versión."},{"quien":"eco","dice":"Soy Eco. Le doy contraste, lectura con lector de pantalla y cierre con el teclado."}],"opciones":[{"texto":"Quiero conocer a quien cuenta","va":"s6"},{"texto":"Enséñame el acuerdo","va":"sfin"}]},{"id":"s6","titulo":"Censo cuenta","lineas":[{"quien":"censo","dice":"Cuento cuántos abren el aviso, cuántos bajan al texto entero y cuántas consultas sobre el precio llegan esa semana."},{"quien":"censo","dice":"Que muchos abran «cómo darme de baja» es buena señal: la puerta se ve. Quien se queda, se queda sabiendo."}],"opciones":[{"texto":"Enséñame el acuerdo","va":"sfin"}]},{"id":"sfin","titulo":"El acuerdo","lineas":[{"quien":"42","dice":"Dos noticias, dos avisos y una puerta, Iker. Los textos finales pasan por tu asesoría."}],"fin":{"titulo":"Consenso fabricado: el cambio, con fecha y salida","texto":"Donde ponía «en cualquier momento» hay ahora una fecha, una cifra y una puerta. Quien se queda sabe qué acepta.","llevas":["El aviso de precio en tres capas, con fecha y salida gratis.","El aviso de IA y su sitio en la política de privacidad.","Baja por donde se entró y un interruptor por permiso.","Cada versión publicada en la red P2P, con fecha.","Un número que Censo vigila: las consultas de esa semana."],"siguiente":"estrenarlo con un grupo pequeño de usuarios."}}],"sugerencias":["¿Tengo que avisar de que es una IA?","¿Puedo cambiar los términos cuando quiera?","¿Qué es el consentimiento granular?"],"fuentes":[{"nombre":"Ley de Consumidores (RDL 1/2007)","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555","sostiene":"cláusulas abusivas y baja por el mismo medio que el alta"},{"nombre":"Reglamento (UE) 2016/679, RGPD","url":"https://eur-lex.europa.eu/eli/reg/2016/679/oj","sostiene":"bases jurídicas, información clara y retirada del consentimiento"},{"nombre":"Reglamento de IA (UE) 2024/1689","url":"https://eur-lex.europa.eu/eli/reg/2024/1689/oj","sostiene":"artículo 50: avisar de que se habla con una IA"}]},{"id":"publico","perfil":"Administración pública","persona":{"nombre":"Jordi","quien":"técnico de un ayuntamiento mediano"},"necesidad":"Hemos sacado una ayuda al alquiler joven. Quiero que quien la necesita entienda las bases a la primera.","entradilla":"Bases, trámites y avisos: lo oficial, al alcance de todo el vecindario.","elenco":["42","glosa","llana","trazo","fiel","eco","nodo","censo"],"inicio":"p1","pasos":[{"id":"p1","titulo":"Jordi conoce a Glosa","lineas":[{"quien":"42","dice":"Hola, Jordi. Catorce páginas de bases. Glosa las lee enteras y saca lo que decide."},{"quien":"glosa","dice":"Deciden cinco preguntas: quién puede pedirla, cuánto es, hasta cuándo, con qué papeles y cómo se resuelve."},{"quien":"glosa","dice":"El resto, fundamentos y partida, sigue en el texto oficial. Ese texto se queda tal cual: es el que vale."}],"aprendes":[{"termino":"Bases reguladoras","es":"Las reglas de una ayuda pública: quién, cuánto, hasta cuándo y cómo se decide."}],"opciones":[{"texto":"Quiero la versión llana","va":"p2"},{"texto":"La quiero en catalán y accesible","va":"p3"},{"texto":"¿Cómo convive con el texto oficial?","va":"p4"}]},{"id":"p2","titulo":"Llana y Trazo: cinco respuestas","lineas":[{"quien":"llana","dice":"Soy Llana. Donde pone «silencio administrativo» escribo: «a los seis meses sin respuesta, la respuesta es no»."},{"quien":"trazo","dice":"Soy Trazo. Cuatro dibujos en fila: fecha límite, importe, papeles y cuándo contestan."}],"capas":{"icono":"📅 30/4 · € 250","rotulo":"Pídela hasta el 30 de abril · hasta 250 € al mes · respuesta en 6 meses","resumen":"Si tienes entre 18 y 35 años y vives de alquiler en el municipio, puedes pedir hasta 250 € al mes. Pídela en la sede electrónica antes del 30 de abril. A los seis meses sin respuesta, la respuesta es no.","original":"Base 9. El plazo máximo para resolver y notificar la resolución del procedimiento será de seis meses desde la finalización del plazo de presentación de solicitudes. El vencimiento del plazo sin haberse notificado la resolución legitima a los interesados para entender desestimada por silencio administrativo la solicitud."},"aprendes":[{"termino":"Silencio administrativo","es":"Lo que significa que la Administración deje pasar el plazo. En las ayudas, casi siempre, un no."}],"opciones":[{"texto":"Ahora en catalán y accesible","va":"p3"},{"texto":"¿Dónde se publica?","va":"p5"}]},{"id":"p3","titulo":"Eco: que llegue a todo el mundo","lineas":[{"quien":"eco","dice":"Soy Eco. Sale en catalán, castellano e inglés desde el primer día, y cada resumen se revisa en su lengua."},{"quien":"eco","dice":"La web municipal ya publica su declaración de accesibilidad. El resumen entra en la misma obligación."},{"quien":"eco","dice":"Y preparo la versión de lectura fácil: frases cortas, una idea por línea."}],"aprendes":[{"termino":"Declaración de accesibilidad","es":"La página donde un organismo público dice cuánto cumple su web, qué le falta y cómo reclamar."},{"termino":"Lectura fácil","es":"Escribir y validar un texto para quien tiene dificultades de comprensión lectora."}],"opciones":[{"texto":"¿Cómo convive con el texto oficial?","va":"p4"},{"texto":"¿Dónde se publica?","va":"p5"}]},{"id":"p4","titulo":"Fiel: el texto que vale","lineas":[{"quien":"fiel","dice":"Conviven así: la versión llana acompaña y el texto oficial obliga. Obliga lo publicado en el boletín y en la sede."},{"quien":"glosa","dice":"Cada respuesta enlaza a su base y lleva una frase: «en caso de duda, vale el texto oficial»."},{"quien":"fiel","dice":"Cuando cambia una base, su resumen cambia ese mismo día, con fecha."}],"opciones":[{"texto":"Quiero la versión llana","va":"p2"},{"texto":"¿Dónde se publica?","va":"p5"}]},{"id":"p5","titulo":"Nodo lo publica, Censo cuenta","lineas":[{"quien":"nodo","dice":"Soy Nodo. Va junto al botón de solicitar, en la sede y en la web: un fragmento que se pega y convive con el gestor de expedientes."},{"quien":"nodo","dice":"Y queda en la red P2P con fecha: asociaciones y vecinas replican la misma versión que publica el ayuntamiento."},{"quien":"censo","dice":"Soy Censo. Mi número es el teléfono: llamadas antes y después, y en qué base se detiene la gente."}],"aprendes":[{"termino":"Sede electrónica","es":"La dirección web oficial de una administración para hacer trámites con validez legal."}],"opciones":[{"texto":"Enséñame el acuerdo","va":"pfin"}]},{"id":"pfin","titulo":"El acuerdo","lineas":[{"quien":"42","dice":"La ayuda es la misma, Jordi. Ahora se entiende antes de pedirla."}],"fin":{"titulo":"Consenso fabricado: catorce páginas y cinco respuestas","texto":"Las bases siguen enteras y oficiales. Delante hay cinco respuestas que se leen en la cola del autobús, y todo el municipio guarda la misma versión.","llevas":["Las cinco preguntas que deciden, contestadas.","El silencio administrativo, dicho llano.","Catalán, castellano, inglés y lectura fácil.","«En caso de duda, vale el texto oficial», con enlace a cada base.","Publicado en la sede y en la red P2P; Censo cuenta las llamadas."],"siguiente":"estrenarlo con una convocatoria y contar las llamadas."}}],"sugerencias":["¿Qué es el silencio administrativo?","¿La versión clara tiene validez legal?","¿Qué es la lectura fácil?"],"fuentes":[{"nombre":"Ley 38/2003, General de Subvenciones","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2003-20977","sostiene":"bases reguladoras, plazo máximo de seis meses y silencio desestimatorio"},{"nombre":"RD 1112/2018, accesibilidad del sector público","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699","sostiene":"obligación de accesibilidad y declaración de accesibilidad"},{"nombre":"W3C, Pautas de accesibilidad WCAG 2.2","url":"https://www.w3.org/TR/WCAG22/","sostiene":"los criterios de accesibilidad de referencia"}]},{"id":"entidad","perfil":"Entidades y fundaciones","persona":{"nombre":"Laia","quien":"gerente de una fundación cultural: 55 en plantilla, 200 voluntarias"},"necesidad":"Cambiamos los estatutos y estrenamos código ético. Quiero que el patronato sepa qué vota y que el voluntariado lo haga suyo.","entradilla":"Estatutos, actas y códigos: lo que se firma arriba y se vive abajo.","elenco":["42","glosa","llana","trazo","fiel","eco","nodo","censo"],"inicio":"f1","pasos":[{"id":"f1","titulo":"Laia conoce a Glosa","lineas":[{"quien":"42","dice":"Hola, Laia. Un mismo papel con tres lectores: patronato, plantilla y voluntariado. Glosa empieza."},{"quien":"glosa","dice":"Los estatutos dicen para qué existe la fundación, quién decide y qué pasa si se disuelve. Quien firma en el patronato responde de cumplirlos."},{"quien":"glosa","dice":"El código ético es decisión vuestra. El canal para avisar de irregularidades es obligación desde 50 personas en plantilla, y vosotras sois 55."}],"aprendes":[{"termino":"Patronato","es":"El órgano que gobierna y representa una fundación. Sus miembros responden de la gestión."},{"termino":"Canal interno de información","es":"La vía para avisar de irregularidades con protección para quien avisa. Obligatorio desde 50 en plantilla."}],"opciones":[{"texto":"Empieza por el patronato","va":"f2"},{"texto":"Empieza por plantilla y voluntariado","va":"f3"},{"texto":"¿Qué se publica?","va":"f4"}]},{"id":"f2","titulo":"Llana: saber qué se vota","lineas":[{"quien":"llana","dice":"Soy Llana. Preparo una hoja por reunión: qué se vota hoy, qué cambia respecto a ayer y qué asume quien levanta la mano."},{"quien":"glosa","dice":"Después del voto, el cambio va al Protectorado, a escritura pública y al Registro de Fundaciones. Con la inscripción empieza a valer."}],"capas":{"icono":"✍ 3","rotulo":"Hoy votas tres cambios de los estatutos","resumen":"Hoy se votan tres cambios: sumar la educación digital a los fines, permitir reuniones en línea y cambiar el domicilio. Una vez aprobados, se comunican al Protectorado y se inscriben; desde entonces valen.","original":"Artículo 12. El Patronato podrá reunirse válidamente por medios telemáticos que garanticen la identidad de los asistentes, la continuidad de la comunicación y el sentido de su voto, entendiéndose celebrada la sesión en el domicilio de la Fundación."},"aprendes":[{"termino":"Protectorado","es":"El órgano público que vela por que una fundación cumpla sus fines y su ley."}],"opciones":[{"texto":"Ahora plantilla y voluntariado","va":"f3"},{"texto":"¿Qué se publica?","va":"f4"},{"texto":"Enséñame el acuerdo","va":"ffin"}]},{"id":"f3","titulo":"Trazo y Eco: el código en una pantalla","lineas":[{"quien":"llana","dice":"Cinco compromisos en primera persona, una línea cada uno. «Trato a todo el mundo con respeto.» «Los regalos que me atan, los devuelvo.»"},{"quien":"trazo","dice":"Soy Trazo. Un dibujo por compromiso y uno propio para el canal: 🔒 «cuéntalo con confianza»."},{"quien":"fiel","dice":"Soy Fiel. Quien avisa por el canal tiene protección frente a represalias y puede avisar de forma anónima."},{"quien":"eco","dice":"Soy Eco. Para muchas voluntarias el castellano es la segunda lengua: sale en catalán, castellano, inglés y lectura fácil."}],"capas":{"icono":"🔒","rotulo":"Si ves algo que va mal, cuéntalo con confianza","resumen":"Si ves algo que va contra la ley o contra este código, cuéntalo por el canal interno. Puedes hacerlo de forma anónima. Quien avisa está protegido.","original":"Artículo 7. La Fundación dispone de un Sistema interno de información que permite la comunicación de infracciones, incluso de forma anónima, garantizando la confidencialidad del informante y la prohibición de represalias."},"aprendes":[{"termino":"Represalia","es":"Cualquier perjuicio por haber avisado: despido, cambio de turno, apartarte. La ley la prohíbe."}],"opciones":[{"texto":"¿Qué se publica?","va":"f4"},{"texto":"Enséñame el acuerdo","va":"ffin"}]},{"id":"f4","titulo":"Nodo y Censo: lo que se publica","lineas":[{"quien":"fiel","dice":"Con más de 100.000 € al año en ayudas públicas, o con el 40 % de los ingresos cuando superan 5.000 €, la ley de transparencia pide publicar: estatutos, patronato, cuentas y convenios con administraciones."},{"quien":"nodo","dice":"Soy Nodo. Lo publico en la web con un índice dibujado y en la red P2P: cada acta y cada versión del código, con fecha y a la vista de quien participa."},{"quien":"censo","dice":"Soy Censo. Cuento qué se consulta, y con eso sabéis qué explicar mejor."}],"aprendes":[{"termino":"Publicidad activa","es":"Lo que una entidad publica por iniciativa propia, a la vista de cualquiera."}],"opciones":[{"texto":"Enséñame el acuerdo","va":"ffin"}]},{"id":"ffin","titulo":"El acuerdo","lineas":[{"quien":"42","dice":"Un papel y tres puertas, Laia. Los estatutos siguen su camino con vuestra asesoría y el Protectorado."}],"fin":{"titulo":"Consenso fabricado: lo que se firma, se entiende","texto":"El patronato sabe qué vota. La plantilla sabe a quién avisar. El voluntariado tiene el código en su lengua y lo hace suyo.","llevas":["Una hoja por reunión: qué se vota, qué cambia y qué se asume.","El camino de un cambio de estatutos: Protectorado, escritura y Registro.","El código en cinco compromisos y un canal a la vista.","Catalán, castellano, inglés y lectura fácil.","Actas y versiones publicadas en la red P2P, con fecha."],"siguiente":"empezar por el código ético: es el que más gente lee."}}],"sugerencias":["¿Es obligatorio el canal de denuncias?","¿Qué tiene que publicar una fundación?","¿Qué es el Protectorado?"],"fuentes":[{"nombre":"Ley 50/2002, de Fundaciones","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2002-25180","sostiene":"patronato, Protectorado y modificación de estatutos"},{"nombre":"Ley 2/2023, de protección de las personas informantes","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2023-4513","sostiene":"canal interno obligatorio desde 50 trabajadores, anonimato y represalias"},{"nombre":"Ley 19/2013, de transparencia","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887","sostiene":"umbrales de ayudas públicas y publicidad activa de entidades privadas"}]}]}</script>
+<script type="application/json" id="intercambios">{"nota":"Lo que sabe el elenco de guion. Cada intercambio lleva «quien»: el agente que lo responde. Escritos por Claude como maqueta; fecha de corte 2026-12-03. Para decidir de verdad, consulta a una jurista.","intercambios":[{"question":"¿Cuánto dura el derecho de desistimiento?","answer":"14 días naturales desde que recibes el pedido. Cuando falta el aviso, el plazo se alarga hasta doce meses más.","quien":"glosa","tags":["tienda"],"rating":5,"lang":"es"},{"question":"¿Puedo cobrar el envío de una devolución?","answer":"Sí, cuando lo avisaste antes de la compra. En otro caso lo paga la tienda.","quien":"glosa","tags":["tienda"],"rating":5,"lang":"es"},{"question":"¿Qué es la garantía legal?","answer":"La respuesta del vendedor cuando el producto llega distinto de lo acordado. Tres años en bienes nuevos: reparar, cambiar, rebajar el precio o devolver el dinero.","quien":"glosa","tags":["tienda"],"rating":5,"lang":"es"},{"question":"¿Se pueden devolver los productos personalizados?","answer":"Se quedan con quien los encarga cuando se avisó antes de comprar.","quien":"glosa","tags":["tienda"],"rating":5,"lang":"es"},{"question":"¿Tengo que avisar de que es una IA?","answer":"Sí. Desde agosto de 2026, el artículo 50 del Reglamento de IA pide avisar a quien habla con una IA.","quien":"fiel","tags":["saas"],"rating":5,"lang":"es"},{"question":"¿Puedo cambiar los términos cuando quiera?","answer":"Con motivo, aviso previo y una salida gratis. Reservarse cambiarlo todo a voluntad puede ser abusivo frente a consumidores.","quien":"fiel","tags":["saas"],"rating":5,"lang":"es"},{"question":"¿Qué es el consentimiento granular?","answer":"Decir sí a cada uso por separado: marketing, analítica, IA. Y retirarlo con el mismo gesto.","quien":"trazo","tags":["saas"],"rating":5,"lang":"es"},{"question":"¿Cómo se da de baja un usuario?","answer":"Por el mismo medio que el alta. Quien se apuntó en la app, se borra en la app.","quien":"glosa","tags":["saas"],"rating":5,"lang":"es"},{"question":"¿Qué es el silencio administrativo?","answer":"Lo que significa que la Administración deje pasar el plazo. En las ayudas, casi siempre, un no.","quien":"llana","tags":["publico"],"rating":5,"lang":"es"},{"question":"¿La versión llana tiene validez legal?","answer":"Acompaña al texto oficial, que es el que obliga. Cada resumen enlaza a su base y dice que, en caso de duda, vale el oficial.","quien":"fiel","tags":["publico"],"rating":5,"lang":"es"},{"question":"¿Qué es la lectura fácil?","answer":"Escribir y validar un texto para quien tiene dificultades de comprensión lectora: frases cortas, una idea por línea, probado con personas.","quien":"eco","tags":["publico"],"rating":5,"lang":"es"},{"question":"¿En qué idiomas se publica?","answer":"Catalán, castellano e inglés desde el primer día, revisado en cada lengua.","quien":"eco","tags":["publico"],"rating":4,"lang":"es"},{"question":"¿Es obligatorio el canal de denuncias?","answer":"Sí, desde 50 personas en plantilla. Permite avisar de forma anónima y protege frente a represalias.","quien":"fiel","tags":["entidad"],"rating":5,"lang":"es"},{"question":"¿Qué tiene que publicar una fundación?","answer":"Al superar los umbrales de ayudas públicas: estatutos, patronato, cuentas y convenios con administraciones, entre otras cosas.","quien":"fiel","tags":["entidad"],"rating":5,"lang":"es"},{"question":"¿Qué es el Protectorado?","answer":"El órgano público que vela por que una fundación cumpla sus fines. Los cambios de estatutos pasan por él.","quien":"glosa","tags":["entidad"],"rating":5,"lang":"es"},{"question":"¿Quién es el elenco?","answer":"Ocho agentes con guion: 42 recibe, Glosa lee el papel, Llana lo dice llano, Trazo lo dibuja, Fiel pone la ley al lado, Eco lo hace llegar, Nodo lo publica y Censo cuenta.","quien":"42","tags":["elenco"],"rating":5,"lang":"es"},{"question":"¿Qué es Aleph Scriptorium?","answer":"Un taller de agentes y personas para redes P2P y cuerpo legal. Esta demostración enseña una de sus experiencias: fabricar un acuerdo que se entiende, se firma y se publica.","quien":"42","tags":["elenco"],"rating":5,"lang":"es"},{"question":"¿Para qué sirve la red P2P?","answer":"Guarda el acuerdo: cada versión y cada firma es un mensaje con fecha que se replica entre nodos, y todas las partes tienen la misma copia. En esta maqueta es guion.","quien":"nodo","tags":["elenco"],"rating":5,"lang":"es"},{"question":"¿Esto es asesoramiento jurídico?","answer":"Es una maqueta con guion para entrar en el texto legal. Lo que vayas a publicar, llévalo antes a una jurista.","quien":"42","tags":["elenco"],"rating":5,"lang":"es"}]}</script>
+<script>
+// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.
+(function () {
+'use strict';
+
+// ── nucleo/dom.mjs
+function el(tag, attrs, ...hijos) {
+const n = document.createElement(tag);
+if (attrs) Object.keys(attrs).forEach((k) => { if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
+hijos.forEach((h) => { if (h != null) n.append(h); });
+return n;
+}
+function rico(texto) {
+const f = document.createDocumentFragment();
+String(texto).split('`').forEach((trozo, i) => {
+if (!trozo) return;
+f.append(i % 2 ? el('code', null, trozo) : document.createTextNode(trozo));
+});
+return f;
+}
+function parrafo(texto, clase) { return el('p', clase ? { class: clase } : null, rico(texto)); }
+function boton(texto, clase, alPulsar) {
+const b = el('button', { type: 'button', class: clase }, texto);
+b.addEventListener('click', alPulsar);
+return b;
+}
+
+// ── ia/guion.mjs
+const RESPUESTA_DIRECTA = 0.92;
+const CONTEXTO_MINIMO = 0.35;
+const MAX_ENTRADA = 5000;
+const PESO_VALORACION = 0.03;
+const VACIAS = new Set(('que cual cuales como cuando donde quien quienes ' +
+'los las del una uno unos unas por para con sin sobre entre esta este esto estos estas ese esa eso ' +
+'hay son ser estan era fue han has hace mas menos muy tambien pero porque puede pueden ' +
+'podre podra podran puedo tendra tendran sera seran tiene tienen dice the and').split(' '));
+const normalizar = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '')
+.replace(/[^\p{L}\p{N}\s]+/gu, ' ').replace(/\s+/g, ' ').trim();
+const terminos = (s) => [...new Set(normalizar(s).split(' ').filter((t) => t.length > 2 && !VACIAS.has(t)))];
+const recorta = (s, n) => String(s || '').slice(0, n);
+function ordenar(pregunta, intercambios, k = 5) {
+const quiero = normalizar(pregunta);
+const ts = terminos(pregunta);
+if (!ts.length) return [];
+const puntuados = [];
+for (const ex of intercambios) {
+const enPregunta = normalizar(ex.question);
+const texto = `${enPregunta} ${normalizar(ex.answer)}`;
+const aciertos = ts.filter((t) => texto.includes(t)).length;
+if (!aciertos) continue;
+const exacta = enPregunta === quiero;
+const parecido = exacta ? 1 : aciertos / ts.length;
+const enTitulo = ts.filter((t) => enPregunta.includes(t)).length;
+const nota = parecido + PESO_VALORACION * (Number(ex.rating) || 0) + (exacta ? 1 : 0) + 0.001 * enTitulo;
+puntuados.push({ ...ex, parecido, exacta, nota });
+}
+puntuados.sort((a, b) => b.nota - a.nota);
+return puntuados.filter((x) => x.parecido >= CONTEXTO_MINIMO).slice(0, k);
+}
+function buscar(entrada, intercambios) {
+const pregunta = recorta(entrada, MAX_ENTRADA).trim();
+if (!pregunta) throw new Error('empty_input');
+const cercanos = ordenar(pregunta, intercambios);
+const mejor = cercanos[0] || null;
+const directa = Boolean(mejor && (mejor.exacta || (mejor.parecido >= RESPUESTA_DIRECTA && terminos(pregunta).length >= 2)));
+return { pregunta, cercanos, mejor, directa };
+}
+const SIN_RESPUESTA = 'No tengo nada aprobado sobre eso. Aquí solo sé lo que está en los intercambios del pack.';
+function responderConGuion(entrada, intercambios) {
+const { mejor, directa } = buscar(entrada, intercambios);
+const quien = mejor && mejor.quien ? { quien: mejor.quien } : {};
+if (directa) return { answer: mejor.answer, source: 'trained', similarity: mejor.parecido, matched: mejor.question, ...quien };
+if (mejor) return { answer: mejor.answer, source: 'closest', similarity: mejor.parecido, matched: mejor.question, ...quien };
+return { answer: SIN_RESPUESTA, source: 'none', similarity: 0, matched: null };
+}
+function crearGuion(intercambios) {
+return {
+id: 'guion',
+rotulo: 'Preguntar a 42',
+nota: 'Guion dentro de la página: no sale nada de aquí.',
+preguntar: (texto) => Promise.resolve().then(() => responderConGuion(texto, intercambios)),
+};
+}
+
+// ── nucleo/recorrido.mjs
+function crearMotorRecorridos(C) {
+const NUEVO = () => ({ vista: 'portada', k: null, paso: null, lineas: 0, camino: [], dicho: null, marcada: null, hechos: [] });
+const E = NUEVO();
+const oyentes = [];
+const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
+const recorrido = () => C.recorridos[E.k];
+const paso = () => recorrido().pasos.find((p) => p.id === E.paso);
+const agente = (id) => C.elenco.find((a) => a.id === id) || null;
+const entero = () => E.vista === 'paso' && E.lineas >= paso().lineas.length;
+function opciones() {
+if (E.vista === 'portada') return C.recorridos;
+if (entero()) return paso().opciones || [];
+return [];
+}
+const libre = (pos) => Number.isInteger(pos) && pos >= 0 && pos < opciones().length;
+function ir(vista) {
+E.vista = vista; E.marcada = null;
+avisa({ tipo: 'vista', vista });
+}
+function entrarEn(id, dicho) {
+E.paso = id; E.dicho = dicho || null; E.camino.push(id);
+E.lineas = Math.min(1, paso().lineas.length);
+ir('paso');
+}
+function responder(pos) {
+if (!libre(pos)) return null;
+E.marcada = null;
+if (E.vista === 'portada') {
+E.k = pos; E.camino = []; E.paso = null; E.dicho = null;
+const s = avisa({ tipo: 'eleccion', pos, recorrido: recorrido() });
+ir('elenco');
+return s;
+}
+const opcion = paso().opciones[pos];
+const s = avisa({ tipo: 'eleccion', pos, opcion });
+entrarEn(opcion.va, opcion.texto);
+return s;
+}
+function marcar(pos) {
+if (!libre(pos)) return false;
+if (E.marcada !== pos) { E.marcada = pos; avisa({ tipo: 'marca', pos }); }
+return true;
+}
+function soltar() {
+if (E.marcada === null) return false;
+E.marcada = null; avisa({ tipo: 'marca', pos: null });
+return true;
+}
+function sellar() { return E.marcada === null ? null : responder(E.marcada); }
+function seguir() {
+switch (E.vista) {
+case 'portada': {
+const k = C.recorridos.findIndex((_, i) => !E.hechos.includes(i));
+return Boolean(responder(k < 0 ? 0 : k));
+}
+case 'elenco': entrarEn(recorrido().inicio, null); return true;
+case 'paso':
+if (!entero()) { E.lineas += 1; avisa({ tipo: 'linea', i: E.lineas - 1, entero: entero() }); return true; }
+if (paso().fin) { if (!E.hechos.includes(E.k)) E.hechos.push(E.k); ir('fin'); return true; }
+return false;
+case 'fin': ir('portada'); return true;
+default: return false;
+}
+}
+function todo() {
+if (E.vista !== 'paso' || entero()) return false;
+E.lineas = paso().lineas.length;
+avisa({ tipo: 'linea', i: E.lineas - 1, entero: true, todo: true });
+return true;
+}
+function cuaderno() {
+const vistos = new Map();
+if (E.k === null) return [];
+E.camino.forEach((id) => {
+const p = recorrido().pasos.find((x) => x.id === id);
+(p && p.aprendes || []).forEach((t) => { if (!vistos.has(t.termino)) vistos.set(t.termino, t); });
+});
+return [...vistos.values()];
+}
+function reiniciar() { const hechos = E.hechos; Object.assign(E, NUEVO(), { hechos }); ir('portada'); }
+return {
+C, E, recorrido, paso, agente, entero, opciones, cuaderno,
+ir, responder, marcar, soltar, sellar, seguir, todo, reiniciar,
+suscribir(f) { oyentes.push(f); },
+};
+}
+
+// ── nucleo/intenciones.mjs
+const INTENCIONES = ['elegir', 'marcar', 'sellar', 'soltar', 'seguir', 'preguntar'];
+function crearIntenciones(motor) {
+const opcion = (n) => (Number.isInteger(n) && n >= 1 && n <= 4 ? n - 1 : null);
+let destinoDePreguntas = null;
+return {
+elegir(n) { const pos = opcion(n); return pos === null ? null : motor.responder(pos); },
+marcar(n) { const pos = opcion(n); return pos === null ? false : motor.marcar(pos); },
+sellar() { return motor.sellar(); },
+soltar() { return motor.soltar(); },
+seguir() { return motor.seguir(); },
+preguntar(texto) {
+const t = String(texto == null ? '' : texto).trim();
+return t && destinoDePreguntas ? destinoDePreguntas(t) : false;
+},
+marcada() { return motor.E.marcada === null ? null : motor.E.marcada + 1; },
+recibePreguntas(fn) { destinoDePreguntas = fn; },
+};
+}
+
+// ── nucleo/charla.mjs
+const FIABILIDAD = {
+trained: 'Respuesta del guion, igual que tu pregunta.',
+closest: 'Respuesta del guion más parecida a tu pregunta.',
+model: 'Redactada por un modelo con las respuestas del guion. Nadie la ha comprobado.',
+none: 'Sin respuesta en el guion.',
+};
+function crearCharla({ R, intenciones, deOpcion = (o) => rico(o.texto), conduce = '42', trae = () => [] }) {
+let enPaso = null;
+let botones = [];
+let caja = null;
+const seguir = () => intenciones.seguir();
+function hojaNueva(vista) {
+const pantalla = document.getElementById('pantalla');
+pantalla.textContent = '';
+enPaso = null; botones = []; caja = null;
+const hoja = el('div', { class: 'hoja' });
+pantalla.append(hoja);
+vista(hoja);
+pantalla.scrollTop = 0;
+const titulo = hoja.querySelector('h1, h2');
+if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus({ preventScroll: true }); }
+}
+function avatar(a) {
+const n = el('span', { class: 'avatar', 'aria-hidden': 'true' }, a ? (a.inicial || a.nombre[0]) : 'tú');
+if (a) n.style.borderColor = a.color;
+return n;
+}
+function burbuja(quien, dice) {
+const a = quien === 'tu' ? null : R.agente(quien);
+const b = el('div', { class: 'burbuja' + (a ? '' : ' tu') }, avatar(a),
+el('div', null, el('p', { class: 'quien' }, a ? a.nombre + ' · ' + a.rol : 'Tú'), parrafo(dice, 'dice')));
+if (a) b.style.borderLeftColor = a.color;
+return b;
+}
+function opcionesDe(lista, texto) {
+const ol = el('ol', { class: 'opciones' });
+botones = lista.map((x, pos) => {
+const b = el('button', { type: 'button', class: 'opcion', 'data-pos': String(pos) },
+el('span', { class: 'tecla' }, '[' + (pos + 1) + ']'), el('span', null, texto(x)));
+b.addEventListener('click', () => { intenciones.elegir(pos + 1); });
+ol.append(el('li', null, b));
+return b;
+});
+return ol;
+}
+function vistaPaso(hoja) {
+const p = R.paso();
+hoja.append(el('h2', null, p.titulo));
+const charla = el('section', { class: 'charla', 'aria-label': 'Conversación', 'aria-live': 'polite' });
+if (R.E.dicho) charla.append(burbuja('tu', R.E.dicho));
+for (let i = 0; i < R.E.lineas; i++) charla.append(burbuja(p.lineas[i].quien, p.lineas[i].dice));
+const cola = el('div', { class: 'cola' });
+hoja.append(charla, cola);
+enPaso = { charla, cola };
+pintaCola();
+}
+function pintaCola() {
+const p = R.paso();
+const { cola } = enPaso;
+cola.textContent = '';
+botones = [];
+if (!R.entero()) {
+const fila = el('div', { class: 'acciones' }, boton('Sigue  [Enter]', 'accion', seguir), boton('Verlo todo', 'accion secundaria', () => R.todo()));
+cola.append(fila);
+return;
+}
+cola.append(...trae(p));
+if (p.fin) { cola.append(boton('Ver lo que te llevas', 'accion', seguir)); return; }
+cola.append(el('p', { class: 'pregunta separado' }, '¿Y ahora?'), opcionesDe(p.opciones, deOpcion));
+if (botones[0]) botones[0].focus({ preventScroll: true });
+cola.scrollIntoView({ block: 'nearest' });
+}
+function alLinea(s) {
+if (!enPaso) return;
+const p = R.paso();
+const desde = s.todo ? enPaso.charla.querySelectorAll('.burbuja:not(.tu)').length : s.i;
+for (let i = desde; i <= s.i; i++) {
+const b = burbuja(p.lineas[i].quien, p.lineas[i].dice);
+enPaso.charla.append(b);
+b.scrollIntoView({ block: 'nearest' });
+}
+pintaCola();
+}
+function alMarcar(pos) {
+botones.forEach((b, i) => {
+b.classList.toggle('marcada', i === pos);
+if (i === pos) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+});
+if (pos !== null && botones[pos]) botones[pos].scrollIntoView({ block: 'nearest' });
+}
+function fuentesDe(lista, rotulo) {
+const fuentes = el('details', null, el('summary', null, rotulo));
+const ul = el('ul');
+lista.forEach((f) => { ul.append(el('li', null, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.nombre), el('br'), el('span', null, 'Sostiene: ' + f.sostiene + '.'))); });
+fuentes.append(ul);
+return fuentes;
+}
+function cajaElenco(voces, sugerencias) {
+const seccion = el('section', { class: 'caja42', 'aria-label': 'Preguntar al elenco' }, el('h3', null, '¿Te queda algo? Pregunta al elenco'));
+const campo = el('input', { type: 'text', name: 'input', maxlength: '300', 'aria-label': 'Tu pregunta al elenco', autocomplete: 'off' });
+const form = el('form', null, campo, el('button', { type: 'submit', class: 'accion secundaria' }, 'Preguntar'));
+const salida = el('div', { class: 'respuesta42', role: 'status', 'aria-live': 'polite' });
+const pregunta = (texto, i) => preguntar(texto, voces[i || 0], salida);
+voces.slice(1).forEach((voz, i) => { form.append(boton(voz.rotulo, 'accion secundaria', () => { if (campo.value.trim()) pregunta(campo.value.trim(), i + 1); })); });
+const lista = el('div', { class: 'sugerencias' });
+(sugerencias || []).forEach((s) => { lista.append(boton(s, 'sugerencia', () => { campo.value = s; pregunta(s, 0); })); });
+form.addEventListener('submit', (ev) => { ev.preventDefault(); if (campo.value.trim()) pregunta(campo.value.trim(), 0); });
+seccion.append(form, lista, salida);
+caja = { campo, pregunta, seccion };
+return seccion;
+}
+function preguntar(texto, voz, salida) {
+salida.textContent = '';
+salida.append(el('p', { class: 'fuente' }, 'El elenco está pensando…'));
+voz.preguntar(texto).then((d) => {
+salida.textContent = '';
+const a = R.agente(d.quien || conduce);
+salida.append(burbuja(a ? a.id : conduce, d.answer));
+const nota = d.nota != null ? d.nota : (voz.nota || '');
+salida.append(el('p', { class: 'fuente' }, [FIABILIDAD[d.source] || '', nota].filter(Boolean).join(' ')));
+}).catch(() => {
+salida.textContent = '';
+salida.append(parrafo('El elenco no ha podido responder ahora.', 'texto'));
+});
+}
+intenciones.recibePreguntas((texto) => {
+if (!caja) return false;
+caja.campo.value = texto;
+caja.pregunta(texto, 0);
+caja.seccion.scrollIntoView({ block: 'nearest' });
+return true;
+});
+return { hojaNueva, avatar, burbuja, opcionesDe, vistaPaso, alLinea, alMarcar, fuentesDe, cajaElenco, botones: () => botones };
+}
+
+// ── nucleo/escenario.mjs
+function crearEscenario({ motor, intenciones, anfitrion }) {
+const C = motor.C;
+const E = motor.E;
+const marcador = document.getElementById('marcador');
+const charla = crearCharla({ R: motor, intenciones, trae });
+const { avatar, opcionesDe } = charla;
+const VISTAS = { portada: vistaPortada, elenco: vistaElenco, paso: charla.vistaPaso, fin: vistaFin };
+const seguir = () => intenciones.seguir();
+function pintaMarcador() {
+marcador.textContent = '';
+const trozos = E.vista === 'portada'
+? ['recorridos hechos ', E.hechos.length + '/' + C.recorridos.length]
+: [motor.recorrido().perfil + ' ', '', '  paso ', String(Math.max(E.camino.length, 0)), '  cuaderno ', String(motor.cuaderno().length)];
+trozos.forEach((t, i) => { if (t) marcador.append(i % 2 ? el('b', null, t) : document.createTextNode(t)); });
+}
+function pinta(vista) {
+charla.hojaNueva(VISTAS[vista]);
+pintaMarcador();
+}
+const fichas = (ids) => {
+const grupo = el('div', { class: 'elenco' });
+ids.forEach((id) => { const a = motor.agente(id); grupo.append(el('div', { class: 'ficha' }, avatar(a), el('div', null, el('b', null, a.nombre), ' · ' + a.rol, el('br'), el('span', { class: 'tenue' }, a.hace)))); });
+return grupo;
+};
+const glosario = (lista) => {
+const dl = el('dl', { class: 'aprendes' });
+lista.forEach((t) => { dl.append(el('dt', null, t.termino), el('dd', null, rico(t.es))); });
+return dl;
+};
+function capas(c) {
+const s = el('section', { class: 'capas', 'aria-label': 'El texto en tres capas' });
+s.append(el('div', { class: 'capa-icono' }, el('span', { class: 'simbolo' }, c.icono), el('span', null, c.rotulo)));
+s.append(el('p', { class: 'capa-resumen' }, rico(c.resumen)));
+const d = el('details', null, el('summary', null, 'Texto original'), el('p', { class: 'capa-original' }, rico(c.original)));
+s.append(d);
+return s;
+}
+function trae(p) {
+return [p.capas ? capas(p.capas) : null, ...(p.aprendes && p.aprendes.length ? [el('h3', { class: 'separado' }, 'Al cuaderno'), glosario(p.aprendes)] : [])].filter(Boolean);
+}
+function vistaPortada(hoja) {
+hoja.append(el('h1', null, C.titulo), parrafo(C.lema, 'lema'));
+C.portada.forEach((t) => { hoja.append(parrafo(t)); });
+hoja.append(el('p', { class: 'pregunta' }, '¿Quién eres hoy?'));
+hoja.append(opcionesDe(C.recorridos, (r) => {
+const f = document.createDocumentFragment();
+f.append(el('b', null, r.perfil + (E.hechos.includes(C.recorridos.indexOf(r)) ? '  ✓' : '')), el('br'), r.persona.nombre + ', ' + r.persona.quien + '. ', el('span', { class: 'tenue' }, '«' + r.necesidad + '»'));
+return f;
+}));
+hoja.append(el('h3', { class: 'separado' }, 'El elenco'), fichas(C.elenco.map((a) => a.id)));
+hoja.append(parrafo(C.avisoGuion, 'tenue'), parrafo('Guion a fecha de ' + C.corte + '.', 'tenue'));
+}
+function vistaElenco(hoja) {
+const r = motor.recorrido();
+hoja.append(el('h2', null, r.perfil), parrafo(r.entradilla || '', 'caso'));
+const papel = el('section', { class: 'papel', 'aria-label': 'Tu papel' },
+el('p', { class: 'quien' }, 'En este recorrido eres'), parrafo(r.persona.nombre + ', ' + r.persona.quien + '.', 'dice'),
+el('p', { class: 'quien separado' }, 'Lo que necesitas'), parrafo('«' + r.necesidad + '»', 'dice'));
+hoja.append(papel, el('h3', null, 'Te acompañan'), fichas(r.elenco), boton('Empezar', 'accion', seguir));
+}
+function vistaFin(hoja) {
+const r = motor.recorrido();
+const p = motor.paso();
+hoja.append(el('h2', null, p.fin.titulo), parrafo(p.fin.texto));
+const llevas = el('ul', { class: 'llevas' });
+p.fin.llevas.forEach((t) => { llevas.append(el('li', null, rico(t))); });
+hoja.append(el('h3', { class: 'separado' }, 'Te llevas'), llevas);
+if (p.fin.siguiente) hoja.append(parrafo('Siguiente paso: ' + p.fin.siguiente, 'nota'));
+const camino = el('ol', { class: 'camino' });
+E.camino.forEach((id) => { camino.append(el('li', null, r.pasos.find((x) => x.id === id).titulo)); });
+const hablaron = [...new Set(E.camino.flatMap((id) => r.pasos.find((x) => x.id === id).lineas.map((l) => l.quien)))].filter((q) => q !== 'tu').map((q) => motor.agente(q).nombre);
+hoja.append(el('div', { class: 'bloques' },
+el('div', { class: 'bloque' }, el('h3', null, 'Tu camino'), camino),
+el('div', { class: 'bloque' }, el('h3', null, 'Han intervenido'), parrafo(hablaron.join(', ') + '.'))));
+const cuaderno = motor.cuaderno();
+if (cuaderno.length) hoja.append(el('h3', { class: 'separado' }, 'Tu cuaderno: ' + cuaderno.length + ' palabras del mundo legal'), glosario(cuaderno));
+hoja.append(charla.fuentesDe(r.fuentes, 'Fuentes de este recorrido (a ' + C.corte + ')'));
+if (anfitrion.voces && anfitrion.voces.length) hoja.append(charla.cajaElenco(anfitrion.voces, r.sugerencias));
+hoja.append(parrafo(C.avisoGuion, 'tenue'));
+hoja.append(el('div', { class: 'acciones' }, boton('Otro perfil', 'accion', seguir),
+boton('Repetir este recorrido', 'accion secundaria', () => { const k = E.k; motor.reiniciar(); intenciones.elegir(k + 1); })));
+}
+motor.suscribir((s) => {
+if (s.tipo === 'vista') pinta(s.vista);
+else if (s.tipo === 'linea') { charla.alLinea(s); pintaMarcador(); }
+else if (s.tipo === 'marca') charla.alMarcar(s.pos);
+});
+}
+
+// ── entradas/teclado.mjs
+function conectarTeclado(intenciones, { documento = document } = {}) {
+documento.addEventListener('keydown', (ev) => {
+if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+const donde = ev.target && ev.target.tagName;
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(donde || '')) return;
+const pos = '1234'.indexOf(ev.key);
+if (pos >= 0) {
+if (intenciones.elegir(pos + 1)) ev.preventDefault();
+return;
+}
+if (ev.key === 'Enter' && !/^(BUTTON|A|SUMMARY)$/.test(donde || '')) {
+if (intenciones.seguir()) ev.preventDefault();
+}
+});
+}
+
+// ── entradas/camara.mjs
+const SIN_CAMARA = {
+'sin-api': 'Este sitio no deja usar la cámara.',
+'sin-camara': 'No hay ninguna cámara conectada.',
+'sin-permiso': 'No hay permiso para usar la cámara. Se cambia en los permisos del navegador para esta página.',
+ocupada: 'La cámara no responde. Puede que la esté usando otro programa.',
+perdida: 'La cámara se ha desconectado.',
+otro: 'No se ha podido abrir la cámara.',
+};
+function motivoDeCamara(error) {
+const nombre = (error && error.name) || '';
+if (/^(NotFoundError|DevicesNotFoundError|OverconstrainedError)$/.test(nombre)) return 'sin-camara';
+if (/^(NotAllowedError|PermissionDeniedError|SecurityError)$/.test(nombre)) return 'sin-permiso';
+if (/^(NotReadableError|TrackStartError|AbortError)$/.test(nombre)) return 'ocupada';
+return 'otro';
+}
+const hayApiDeCamara = () => typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+async function camarasALaVista() {
+try {
+const aparatos = await navigator.mediaDevices.enumerateDevices();
+return aparatos.filter((a) => a.kind === 'videoinput').length;
+} catch (_) { return null; }
+}
+async function abrirCamara() {
+const falla = (motivo) => Object.assign(new Error(SIN_CAMARA[motivo]), { motivo });
+if (!hayApiDeCamara()) throw falla('sin-api');
+if ((await camarasALaVista()) === 0) throw falla('sin-camara');
+try {
+return await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false });
+} catch (e) { throw falla(motivoDeCamara(e)); }
+}
+function crearRegistro(tope = 400) {
+const lineas = [];
+const t0 = Date.now();
+return {
+apunta(que, datos) {
+lineas.push({ t: Date.now() - t0, que, ...datos });
+if (lineas.length > tope) lineas.shift();
+},
+texto: () => lineas.map((l) => JSON.stringify(l)).join('\n'),
+};
+}
+function crearVisor({ ajuste = false, registro = null, nota = 'La imagen no sale de esta página.' } = {}) {
+const video = el('video', { playsinline: '' });
+video.muted = true;
+const capa = el('div', { class: 'visor-capa' });
+const relleno = el('span');
+const estado = el('p', { class: 'visor-estado', role: 'status' });
+const numeros = ajuste ? el('pre', { class: 'visor-datos' }) : null;
+const copia = ajuste && registro ? el('textarea', { class: 'visor-copia', readonly: '', rows: '3', 'aria-label': 'Registro para copiar', hidden: '' }) : null;
+const copiar = copia ? boton('Copiar registro', 'visor-boton', () => {
+copia.value = registro.texto();
+copia.hidden = false;
+copia.select();
+const hecho = () => { copiar.textContent = 'Copiado'; };
+if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copia.value).then(hecho, () => {});
+}) : null;
+const raiz = el('aside', { class: 'visor' + (ajuste ? ' con-ajuste' : ''), 'aria-label': 'Cámara' },
+el('div', { class: 'visor-imagen' }, video, capa), el('div', { class: 'visor-progreso' }, relleno),
+estado, numeros, copiar, copia, nota ? el('p', { class: 'visor-nota' }, nota) : null);
+document.body.append(raiz);
+document.body.classList.add('con-camara');
+const base = raiz.className;
+return {
+raiz, video, capa,
+dice(texto) { estado.textContent = texto; },
+fase(nombre) { raiz.className = base + ' fase-' + nombre; },
+progreso(p) { relleno.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; },
+numeros(texto) { if (numeros) numeros.textContent = texto; },
+cerrar() { raiz.remove(); document.body.classList.remove('con-camara'); },
+};
+}
+async function encenderCamara(visor, alPerderla) {
+visor.fase('pidiendo');
+visor.dice('Pidiendo permiso para la cámara…');
+let flujo;
+try { flujo = await abrirCamara(); } catch (e) {
+visor.fase('sin-camara');
+visor.dice((SIN_CAMARA[e.motivo] || SIN_CAMARA.otro) + ' El juego sigue con el teclado.');
+return null;
+}
+flujo.getVideoTracks().forEach((pista) => { pista.addEventListener('ended', alPerderla); });
+visor.video.srcObject = flujo;
+try { await visor.video.play(); } catch (_) { /* el navegador ya lo reproducirá */ }
+return flujo;
+}
+function apagarCamara(flujo, alPerderla) {
+if (!flujo) return;
+flujo.getTracks().forEach((pista) => { pista.removeEventListener('ended', alPerderla); pista.stop(); });
+}
+
+// ── entradas/movimiento.mjs
+const MOVIMIENTO = {
+ancho: 64, alto: 48,     // la imagen se mira en pequeño: sobra para saber dónde se mueve algo
+umbralPixel: 24,         // cuánto tiene que cambiar un píxel (de 0 a 255) para contar
+activa: 0.08,            // fracción de la zona que tiene que cambiar para darla por activa
+dominio: 2,              // y tiene que cambiar al menos el doble que cualquier otra
+global: 0.5,             // si cambia media imagen es la luz o la cámara, no una mano
+alfa: 0.4,               // suavizado exponencial
+hueco: 250,              // ms que una zona aguanta sin movimiento: al agitar, la mano se para al dar la vuelta
+tMarca: 500,             // ms agitando para marcar
+tSello: 1000,            // ms más para sellar
+tSeguir: 1000,           // ms agitando para seguir, cuando no hay nada que marcar
+tSuelta: 600,            // ms sin movimiento para soltar la marca
+pausa: 1200,             // ms sin hacer caso a nada tras una acción
+rearme: 300,             // ms de quietud que hacen falta antes de la siguiente
+calentamiento: 1000,     // ms al encender, mientras la cámara ajusta la luz
+};
+const ZONAS = [
+{ x: 0, y: 0, w: 0.3, h: 0.36 }, { x: 0.7, y: 0, w: 0.3, h: 0.36 },
+{ x: 0, y: 0.64, w: 0.3, h: 0.36 }, { x: 0.7, y: 0.64, w: 0.3, h: 0.36 },
+];
+function luminancia(rgba) {
+const n = rgba.length >> 2;
+const y = new Uint8Array(n);
+for (let i = 0, j = 0; i < n; i++, j += 4) y[i] = (rgba[j] * 3 + rgba[j + 1] * 6 + rgba[j + 2]) / 10;
+return y;
+}
+function cambioPorZona(antes, ahora, ancho, alto, umbral = MOVIMIENTO.umbralPixel) {
+const cambia = (i) => Math.abs(ahora[i] - antes[i]) > umbral;
+let total = 0;
+for (let i = 0; i < ahora.length; i++) if (cambia(i)) total += 1;
+const zonas = ZONAS.map((z) => {
+const x0 = Math.round(z.x * ancho); const x1 = Math.round((z.x + z.w) * ancho);
+const y0 = Math.round(z.y * alto); const y1 = Math.round((z.y + z.h) * alto);
+let n = 0;
+for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (cambia(y * ancho + x)) n += 1;
+return n / ((x1 - x0) * (y1 - y0));
+});
+return { zonas, global: total / ahora.length };
+}
+function crearLector(intenciones, ajustes = MOVIMIENTO) {
+const suave = [0, 0, 0, 0];
+let inicio = null;
+let zona = null;
+let desde = 0;
+let vista = 0;
+let modo = null;         // null: aún no ha pasado nada · 'sellar': está marcada · 'seguir': no había nada que marcar
+let quietaDesde = null;
+let pausaHasta = 0;
+let armado = true;
+function zonaActiva(fracciones, global) {
+let mejor = 0; let otra = 0;
+for (let i = 0; i < 4; i++) {
+suave[i] = ajustes.alfa * fracciones[i] + (1 - ajustes.alfa) * suave[i];
+if (suave[i] > suave[mejor]) mejor = i;
+}
+for (let i = 0; i < 4; i++) if (i !== mejor && suave[i] > otra) otra = suave[i];
+if (global > ajustes.global) return null;
+return suave[mejor] >= ajustes.activa && suave[mejor] >= ajustes.dominio * otra ? mejor : null;
+}
+const informe = (fase, progreso = 0) => ({ fase, zona, progreso: Math.max(0, Math.min(1, progreso)), niveles: suave.slice() });
+const descansa = (t) => { pausaHasta = t + ajustes.pausa; armado = false; zona = null; modo = null; quietaDesde = null; };
+return {
+alimentar(fracciones, global, t) {
+if (inicio === null) inicio = t;
+const z = zonaActiva(fracciones, global);
+if (t - inicio < ajustes.calentamiento) return informe('calentando');
+if (t < pausaHasta) return informe('pausa');
+if (z === null) {
+if (quietaDesde === null) quietaDesde = t;
+const quieta = t - quietaDesde;
+if (!armado) { if (quieta >= ajustes.rearme) armado = true; return informe(armado ? 'quieta' : 'rearmando'); }
+if (zona !== null && t - vista <= ajustes.hueco) return informe(modo === 'sellar' ? 'marcada' : modo === 'seguir' ? 'siguiendo' : 'apuntando');
+if (modo === 'sellar') {
+if (quieta < ajustes.tSuelta) return informe('marcada');
+intenciones.soltar();
+}
+zona = null; modo = null;
+return informe('quieta');
+}
+quietaDesde = null;
+if (!armado) return informe('rearmando');
+if (z !== zona) {
+if (modo === 'sellar') intenciones.soltar();
+zona = z; desde = t; modo = null;
+}
+vista = t;
+const llevo = t - desde;
+if (modo === null) {
+if (llevo < ajustes.tMarca) return informe('apuntando', llevo / ajustes.tMarca);
+modo = intenciones.marcar(zona + 1) ? 'sellar' : 'seguir';
+}
+if (modo === 'sellar') {
+const resto = llevo - ajustes.tMarca;
+if (resto < ajustes.tSello) return informe('marcada', resto / ajustes.tSello);
+intenciones.sellar();
+descansa(t);
+return informe('pausa', 1);
+}
+if (llevo < ajustes.tSeguir) return informe('siguiendo', llevo / ajustes.tSeguir);
+intenciones.seguir();
+descansa(t);
+return informe('pausa', 1);
+},
+};
+}
+const TEXTO_MOVIMIENTO = {
+calentando: 'Preparando la cámara…',
+quieta: 'Agita la mano en una esquina.',
+apuntando: 'Te veo. Sigue…',
+marcada: 'Marcada. Sigue agitando para sellar; para y se suelta.',
+siguiendo: 'Sigue agitando para continuar…',
+pausa: 'Hecho.',
+rearmando: 'Baja la mano un momento.',
+};
+function conectarMovimiento(intenciones, contexto) {
+if (!hayApiDeCamara()) return null;
+const ajustes = contexto.ajustes(MOVIMIENTO);
+let flujo = null; let reloj = null; let visor = null; let lector = null; let antes = null;
+let fase = 'apagada'; let zonas = []; let registro = null; let ultimaMuestra = 0;
+const lienzo = document.createElement('canvas');
+lienzo.width = ajustes.ancho; lienzo.height = ajustes.alto;
+const ctx = lienzo.getContext('2d', { willReadFrequently: true });
+const salida = {};
+['marcar', 'sellar', 'soltar', 'seguir'].forEach((nombre) => {
+salida[nombre] = (...a) => { const r = intenciones[nombre](...a); if (registro) registro.apunta(nombre, { n: a[0], vale: Boolean(r) }); return r; };
+});
+const interruptor = contexto.interruptor('movimiento', 'Agitar', 'Manejar el juego agitando la mano ante la cámara, sin modelo',
+() => { if (visor) apagar(); else encender(); });
+function pinta(info, cambio) {
+fase = info.fase;
+visor.fase(info.fase);
+visor.dice(TEXTO_MOVIMIENTO[info.fase] || '');
+visor.progreso(info.progreso);
+zonas.forEach((z, i) => { z.classList.toggle('activa', info.zona === i); });
+if (!registro) return;
+visor.numeros('zonas  ' + info.niveles.map((v) => v.toFixed(2)).join(' ') + '\nglobal ' + cambio.global.toFixed(2) + '  ' + info.fase);
+const t = performance.now();
+if (t - ultimaMuestra > 500) {
+ultimaMuestra = t;
+registro.apunta('muestra', { zonas: info.niveles.map((v) => Number(v.toFixed(3))), global: Number(cambio.global.toFixed(3)), fase: info.fase });
+}
+}
+function paso() {
+const video = visor && visor.video;
+if (!video || video.readyState < 2) return;
+ctx.save();
+ctx.setTransform(-1, 0, 0, 1, ajustes.ancho, 0);
+ctx.drawImage(video, 0, 0, ajustes.ancho, ajustes.alto);
+ctx.restore();
+const ahora = luminancia(ctx.getImageData(0, 0, ajustes.ancho, ajustes.alto).data);
+if (antes) {
+const cambio = cambioPorZona(antes, ahora, ajustes.ancho, ajustes.alto, ajustes.umbralPixel);
+pinta(lector.alimentar(cambio.zonas, cambio.global, performance.now()), cambio);
+}
+antes = ahora;
+}
+async function encender() {
+if (visor) return false;
+registro = contexto.ajuste ? crearRegistro() : null;
+if (registro) registro.apunta('ajustes', ajustes);
+const mio = crearVisor({ ajuste: contexto.ajuste, registro });
+visor = mio;
+zonas = ZONAS.map((_, i) => el('span', { class: 'zona z' + (i + 1), 'aria-hidden': 'true' }, String(i + 1)));
+visor.capa.append(...zonas);
+interruptor.setAttribute('aria-pressed', 'true');
+contexto.toma('camara', apagar);
+const abierto = await encenderCamara(mio, pierde);
+if (visor !== mio) { apagarCamara(abierto, pierde); return false; } // se apagó mientras se pedía permiso
+if (!abierto) { fase = 'sin-camara'; return false; }
+flujo = abierto;
+lector = crearLector(salida, ajustes);
+antes = null;
+reloj = setInterval(paso, 66);
+return true;
+}
+function para() {
+if (reloj) clearInterval(reloj);
+reloj = null;
+apagarCamara(flujo, pierde);
+flujo = null; lector = null; antes = null;
+if (visor) visor.video.srcObject = null;
+intenciones.soltar();
+}
+function pierde() {
+para();
+fase = 'sin-camara';
+if (visor) { visor.fase('sin-camara'); visor.dice(SIN_CAMARA.perdida + ' El juego sigue con el teclado.'); }
+}
+function apagar() {
+para();
+fase = 'apagada';
+if (visor) visor.cerrar();
+visor = null;
+interruptor.setAttribute('aria-pressed', 'false');
+contexto.deja('camara', apagar);
+}
+return {
+encender, apagar,
+estado: () => ({ encendida: Boolean(flujo), fase, pistasVivas: flujo ? flujo.getTracks().filter((p) => p.readyState === 'live').length : 0 }),
+};
+}
+
+// ── entradas/voz.mjs
+const VOZ = { idioma: 'es-ES', maxPalabras: 4 };
+const NUMEROS = {
+uno: 1, una: 1, primera: 1, primero: 1, 1: 1, dos: 2, segunda: 2, segundo: 2, 2: 2,
+tres: 3, tercera: 3, tercero: 3, 3: 3, cuatro: 4, cuarta: 4, cuarto: 4, 4: 4,
+};
+const ORDENES = {
+sello: 'sellar', sella: 'sellar', sellar: 'sellar', confirmo: 'sellar', confirmar: 'sellar',
+suelta: 'soltar', soltar: 'soltar', cancela: 'soltar', cancelar: 'soltar',
+siguiente: 'seguir', sigue: 'seguir', seguir: 'seguir', continua: 'seguir', continuar: 'seguir', adelante: 'seguir',
+};
+const RELLENO = new Set(['la', 'el', 'opcion', 'numero', 'y', 'por', 'favor', 'respuesta', 'marca', 'marcar']);
+const PALABRAS_DE_ORDEN = ['uno', 'dos', 'tres', 'cuatro', 'sello', 'suelta', 'siguiente', 'pregunta'];
+function interpretar(frase) {
+const dicho = String(frase || '').trim();
+const pregunta = dicho.match(/^preg[uú]nta(?:r|le)?(?:\s+a\s+(?:42|cuarenta\s+y\s+dos))?[\s,:]+(.+)$/i);
+if (pregunta) return [{ tipo: 'preguntar', texto: pregunta[1].trim() }];
+const palabras = normalizar(dicho).split(' ').filter(Boolean);
+if (!palabras.length || palabras.length > VOZ.maxPalabras) return [];
+const pasos = [];
+for (const p of palabras) {
+if (NUMEROS[p]) pasos.push({ tipo: 'marcar', n: NUMEROS[p] });
+else if (ORDENES[p]) pasos.push({ tipo: ORDENES[p] });
+else if (!RELLENO.has(p)) return [];
+}
+return pasos;
+}
+const FALLO_DE_VOZ = {
+'not-allowed': 'No hay permiso para usar el micrófono.',
+'service-not-allowed': 'El navegador no deja usar el reconocimiento de voz aquí.',
+'audio-capture': 'No hay ningún micrófono conectado.',
+network: 'No se llega al servicio de voz.',
+'language-not-supported': 'Este navegador no reconoce el castellano.',
+};
+function conectarVoz(intenciones, contexto) {
+const Reconocedor = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Reconocedor) return null;
+let rec = null; let caja = null; let escuchando = false; let fase = 'apagada'; let local = null;
+const interruptor = contexto.interruptor('voz', 'Voz', 'Manejar el juego hablando', () => { if (caja) apagar(); else encender(); });
+async function sabeEnLocal() {
+if (typeof Reconocedor.available !== 'function') return 'no';
+try {
+const r = await Reconocedor.available({ langs: [VOZ.idioma], processLocally: true });
+return r === 'available' ? 'si' : (r === 'downloadable' || r === 'downloading') ? 'descargable' : 'no';
+} catch (_) { return 'no'; }
+}
+function monta() {
+const estado = el('p', { class: 'oido-estado', role: 'status' }, 'Preparando la voz…');
+const frase = el('p', { class: 'oido-frase' });
+const acciones = el('div', { class: 'oido-acciones' });
+const raiz = el('aside', { class: 'oido', 'aria-label': 'Voz' }, estado, frase, acciones,
+el('p', { class: 'oido-ordenes' }, 'Di «uno» a «cuatro» para marcar, «sello», «suelta», «siguiente» o «pregunta» y tu pregunta.'));
+document.getElementById('pantalla').after(raiz);
+return { raiz, estado, frase, acciones };
+}
+function ejecuta(dicho) {
+const pasos = interpretar(dicho);
+const hecho = pasos.map((p) => {
+if (p.tipo === 'marcar') return intenciones.marcar(p.n) ? 'marcada la ' + p.n : 'la ' + p.n + ' no se puede marcar ahora';
+if (p.tipo === 'preguntar') return intenciones.preguntar(p.texto) ? 'preguntado a 42' : '42 solo escucha al cerrar cada nivel';
+return intenciones[p.tipo]() ? p.tipo : 'nada que ' + p.tipo;
+});
+caja.frase.textContent = 'He oído «' + dicho + '»: ' + (hecho.length ? hecho.join(', ') + '.' : 'no es una orden.');
+}
+function para(porque) {
+escuchando = false;
+if (rec) { rec.onend = null; rec.onerror = null; rec.onresult = null; try { rec.abort(); } catch (_) { /* ya estaba parado */ } }
+rec = null;
+if (porque && caja) { fase = 'no-se-puede'; caja.raiz.className = 'oido fase-fallo'; caja.estado.textContent = porque + ' El juego sigue con el teclado.'; }
+}
+function escucha(enLocal) {
+caja.acciones.textContent = '';
+rec = new Reconocedor();
+rec.lang = VOZ.idioma; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+if (enLocal) rec.processLocally = true;
+try { if (window.SpeechRecognitionPhrase) rec.phrases = PALABRAS_DE_ORDEN.map((p) => new window.SpeechRecognitionPhrase(p, 5)); } catch (_) { /* sin refuerzo */ }
+const donde = enLocal ? 'La voz se reconoce en este equipo.' : 'La voz se reconoce en un servicio externo.';
+rec.onstart = () => { fase = 'escuchando'; caja.raiz.className = 'oido fase-escuchando'; caja.estado.textContent = 'Escuchando. ' + donde; };
+rec.onresult = (ev) => {
+for (let i = ev.resultIndex; i < ev.results.length; i++) {
+const dicho = ev.results[i][0].transcript.trim();
+if (ev.results[i].isFinal) ejecuta(dicho); else caja.frase.textContent = '… ' + dicho;
+}
+};
+rec.onerror = (ev) => { if (FALLO_DE_VOZ[ev.error]) para(FALLO_DE_VOZ[ev.error]); };
+rec.onend = () => { if (escuchando) setTimeout(() => { if (escuchando && rec) { try { rec.start(); } catch (_) { /* ya está en marcha */ } } }, 250); };
+escuchando = true;
+try { rec.start(); } catch (_) { para('No se ha podido arrancar el reconocimiento de voz.'); }
+}
+async function encender() {
+if (caja) return false;
+const mia = monta();
+caja = mia;
+interruptor.setAttribute('aria-pressed', 'true');
+local = await sabeEnLocal();
+if (caja !== mia) return false;
+if (local === 'si') { escucha(true); return true; }
+fase = 'pidiendo';
+caja.estado.textContent = 'En este navegador, para reconocer la voz el audio se manda a un servicio externo.'
++ (local === 'descargable' ? ' Puede hacerlo en el equipo si se descarga el idioma en los ajustes del navegador.' : '');
+caja.acciones.append(boton('Encender así', 'oido-boton', () => escucha(false)), boton('No', 'oido-boton', apagar));
+return true;
+}
+function apagar() {
+para(null);
+fase = 'apagada';
+if (caja) caja.raiz.remove();
+caja = null;
+interruptor.setAttribute('aria-pressed', 'false');
+}
+return { encender, apagar, estado: () => ({ encendida: escuchando, fase, local }) };
+}
+
+// ── ia/local.mjs
+const EQUIPO = ['localhost', '127.0.0.1', '[::1]'];
+const AVISO_MODELO = 'Nadie ha comprobado esta respuesta.';
+function crearVozLocal({ pack, modelo, pedir, base = '' }) {
+return {
+id: 'local',
+rotulo: 'Preguntar al modelo de este equipo',
+preguntar(texto) {
+return pedir(base + '42', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pack, input: texto }) })
+.then((r) => {
+if (!r.ok) return { answer: '42 no ha podido responder ahora (error ' + r.status + ').', nota: '' };
+return r.json().then((d) => ({
+...d,
+nota: d.source === 'model' ? 'Modelo en vivo (' + modelo + '). ' + AVISO_MODELO
+: d.warning ? 'El modelo no ha respondido: esto es el guion.' : '',
+}));
+})
+.catch(() => ({ answer: 'No se ha podido llegar al servidor de este equipo.', nota: '' }));
+},
+};
+}
+function buscarVozLocal(pack, { sitio = location, pedir = (u, o) => fetch(u, o) } = {}) {
+if (!/^https?:$/.test(sitio.protocol) || !EQUIPO.includes(sitio.hostname)) return Promise.resolve(null);
+return pedir('42/estado')
+.then((r) => (r.ok ? r.json() : null))
+.then((e) => (e && e.modelo ? crearVozLocal({ pack, modelo: e.modelo, pedir }) : null))
+.catch(() => null);
+}
+
+// ── anfitriones/suelto.mjs
+function crearAnfitrion({ C, motor, guion }) {
+const CLAVE = 'juego:' + C.id + ':mejor';
+const mejorGuardada = () => {
+try { const v = Number(localStorage.getItem(CLAVE)); return Number.isFinite(v) && v > 0 ? v : 0; } catch (_) { return 0; }
+};
+const guarda = (v) => { try { localStorage.setItem(CLAVE, String(v)); return true; } catch (_) { return false; } };
+const voces = [guion];
+buscarVozLocal(C.id).then((voz) => { if (voz) voces.push(voz); });
+return {
+id: 'suelto',
+voces,
+pintaFinal(hoja) {
+const puntos = motor.E.puntos;
+const antes = mejorGuardada();
+let linea;
+if (puntos > antes) {
+linea = !guarda(puntos) ? 'No se ha podido guardar la marca en este navegador.'
+: antes ? 'Nueva mejor marca en este navegador. La anterior era ' + antes + '.'
+: 'Marca guardada en este navegador.';
+} else {
+linea = 'Tu mejor marca en este navegador sigue siendo ' + antes + '.';
+}
+hoja.append(parrafo(linea, 'tenue marca-local'), parrafo('La puntuación no se envía a ningún sitio.', 'tenue'));
+},
+alReiniciar() {},
+};
+}
+
+// ── anfitriones/tecous/puente.mjs
+const EVENTOS_TCU = ['ready', 'acceptance', 'error', 'document_changed', 'panel_opened'];
+const PANELES_TCU = ['terms', 'feedback', 'tutorial', 'accessibility'];
+function crearPuente({ cola, alCambiar = () => {} } = {}) {
+const estado = { hay: Boolean(cola), listo: false, documento: null, plan: null, cambiado: false, panel: null, aceptaciones: [], error: null };
+const avisa = (suceso) => { alCambiar(suceso, estado); return suceso; };
+if (!cola) return { estado, aceptar: () => false };
+const oye = (evento, fn) => cola.push(['on', evento, fn]);
+oye('ready', (d = {}) => {
+estado.cambiado = estado.listo && estado.documento !== null && d.snapshotId !== estado.documento;
+estado.listo = true; estado.documento = d.snapshotId ?? null; estado.plan = d.plan ?? null;
+avisa({ tipo: 'listo', documento: estado.documento });
+});
+oye('document_changed', () => { estado.cambiado = true; avisa({ tipo: 'documento-cambiado' }); });
+oye('panel_opened', (d = {}) => {
+estado.panel = PANELES_TCU.includes(d.panel) ? d.panel : null;
+avisa({ tipo: 'panel', panel: estado.panel, porPersona: d.trigger === 'user' });
+});
+oye('acceptance', (d = {}) => { estado.aceptaciones.push(d.auditLogId ?? null); avisa({ tipo: 'aceptada', registro: d.auditLogId ?? null }); });
+oye('error', (e = {}) => { estado.error = { reintentable: e.retryable === true }; avisa({ tipo: 'error', reintentable: e.retryable === true }); });
+return {
+estado,
+aceptar() { cola.push(['reportAcceptance']); return true; },
+};
+}
+function sugerenciaPara(panel) {
+return ({ terms: 'recorrido', tutorial: 'recorrido', accessibility: 'entradas', feedback: null })[panel] ?? null;
+}
+
+// ── anfitriones/tecous/simulador.mjs
+function crearColaSimulada({ documento = 'snap-1', plan = 'pro' } = {}) {
+const oyentes = {};
+const pendientes = [];
+let cargado = false; let iniciado = false; let actual = documento; let n = 0;
+const emite = (evento, datos) => (oyentes[evento] || []).forEach((f) => f(datos));
+const listo = () => ({ snapshotId: actual, plan });
+function procesa([orden, a, b]) {
+if (orden === 'init') { iniciado = Boolean(a && /^pk_/.test(a.apiKey || '')); if (iniciado) emite('ready', listo()); else emite('error', { retryable: false }); }
+else if (orden === 'on') { (oyentes[a] ||= []).push(b); if (a === 'ready' && iniciado) b(listo()); }
+else if (orden === 'reportAcceptance') { if (iniciado) emite('acceptance', { auditLogId: `audit-${++n}` }); else emite('error', { retryable: false }); }
+}
+return {
+push(comando) { if (cargado) procesa(comando); else pendientes.push(comando); },
+getState: () => ({ initialized: iniciado }),
+cargar() { cargado = true; pendientes.splice(0).forEach(procesa); },
+abrirPanel(panel, trigger = 'user') { emite('panel_opened', { panel, trigger }); },
+publicar(nuevo) { actual = nuevo; emite('document_changed', {}); emite('ready', listo()); },
+};
+}
+
+// ── anfitriones/tecous/anfitrion.mjs
+function conCapaLegal(crear, { cola = crearColaSimulada() } = {}) {
+return (piezas) => {
+const anfitrion = crear(piezas);
+let franja = null;
+const pinta = (suceso, estado) => {
+if (suceso.tipo !== 'listo' || typeof document === 'undefined') return;
+if (!franja) {
+franja = el('div', { id: 'capa-legal', style: 'position:sticky;top:0;z-index:4;flex:none;padding:4px 16px;background:#222;border-bottom:1px solid #555;font-size:13px' });
+document.getElementById('pantalla').before(franja);
+}
+franja.textContent = 'Capa legal (simulada): documento ' + estado.documento;
+};
+const puente = crearPuente({ cola, alCambiar: pinta });
+cola.push(['init', { apiKey: 'pk_simulada' }]);
+if (cola.cargar) cola.cargar();
+return { ...anfitrion, alCerrar: () => (puente.estado.documento ? { capaLegal: puente.estado.documento } : {}) };
+};
+}
+
+// ── nucleo/arranque.mjs
+function arrancar(crearAnfitrion, conectores = {}, tipo = { crearMotor, crearPantallas }) {
+const lee = (id) => JSON.parse(document.getElementById(id).textContent);
+const C = lee('contenido');
+const motor = tipo.crearMotor(C);
+const intenciones = crearIntenciones(motor);
+const anfitrion = crearAnfitrion({ C, motor, guion: crearGuion(lee('intercambios').intercambios) });
+tipo.crearPantallas({ motor, intenciones, anfitrion });
+conectarTeclado(intenciones);
+const enDireccion = new URLSearchParams(location.search);
+const turnos = {};
+let grupo = null;
+const contexto = {
+ajuste: enDireccion.has('ajuste'),
+ajustes(porDefecto) {
+const a = { ...porDefecto };
+Object.keys(a).forEach((k) => { const v = Number(enDireccion.get(k)); if (enDireccion.has(k) && Number.isFinite(v)) a[k] = v; });
+return a;
+},
+interruptor(id, texto, titulo, alPulsar) {
+if (!grupo) {
+grupo = el('span', { class: 'entradas' }, el('span', { class: 'entradas-rotulo' }, 'manejar con'));
+document.getElementById('topbar').insertBefore(grupo, document.getElementById('marcador'));
+}
+const b = boton(texto, 'interruptor', alPulsar);
+b.id = 'entrada-' + id;
+b.title = titulo;
+b.setAttribute('aria-pressed', 'false');
+grupo.append(b);
+return b;
+},
+toma(recurso, soltar) { const otro = turnos[recurso]; if (otro && otro !== soltar) otro(); turnos[recurso] = soltar; },
+deja(recurso, soltar) { if (turnos[recurso] === soltar) turnos[recurso] = null; },
+};
+const entradas = {};
+Object.keys(conectores).forEach((nombre) => { entradas[nombre] = conectores[nombre](intenciones, contexto); });
+motor.ir(tipo.inicio || 'portada');
+return { motor, intenciones, anfitrion, entradas };
+}
+
+crearAnfitrion = conCapaLegal(crearAnfitrion);
+window.juego = arrancar(crearAnfitrion, { movimiento: conectarMovimiento, voz: conectarVoz }, { crearMotor: crearMotorRecorridos, crearPantallas: crearEscenario });
+})();
+</script>
+</body>
+</html>

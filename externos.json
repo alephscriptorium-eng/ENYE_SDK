@@ -66,7 +66,7 @@
       "remoto": "https://tecous.es/developers",
       "licencia": "Propietaria. Sus términos prohíben copiar, descompilar e ingeniería inversa",
       "leido_en": "documentación pública, 2026-12-03",
-      "como_se_usa": "Leído, no incluido: solo su interfaz pública documentada (la cola window.Tecous y sus eventos). El puente se prueba contra un simulador propio; nunca contra el widget real.",
+      "como_se_usa": "Leído, no incluido: solo su interfaz pública documentada (la cola window.Tecous y sus eventos). El puente se prueba contra un simulador propio; nunca contra el widget real. Hay un destino (dist/tecous/) que monta la cola simulada junto al juego: no carga su script ni lleva clave.",
       "donde": [
         "anfitriones/tecous/"
       ],

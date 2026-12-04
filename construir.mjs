@@ -43,7 +43,7 @@ const POR_TIPO = {
   // libro se crea aquí, en el montaje, y no en el motor: es quien pone la partida y mira el reloj.
   deslinde: {
     modulos: en({ 'nucleo/motor.mjs': ['nucleo/recorrido.mjs', 'nucleo/deslinde.mjs', 'nucleo/acta.mjs', 'nucleo/libro.mjs'], 'nucleo/pantallas.mjs': ['nucleo/charla.mjs', 'nucleo/mesa.mjs'] }),
-    llamada: ", { crearMotor: crearMotorDeslinde, crearPantallas: (p) => crearMesa({ ...p, libro: crearLibro(p.motor) }), inicio: 'inventario' }",
+    llamada: ", { crearMotor: crearMotorDeslinde, crearPantallas: (p) => crearMesa({ ...p, libro: crearLibro(p.motor, { alCerrar: p.anfitrion.alCerrar }) }), inicio: 'inventario' }",
     estilo: 'nucleo/mesa.css',
     piezas: 'cartas', cuenta: (c) => c.cartas.length,
   },
@@ -54,6 +54,8 @@ const CON_CAMARA = new Set(['movimiento', 'manos']);
 // Cada destino lleva su anfitrión y las entradas que caben en él, además del teclado. Si su
 // anfitrión usa más voces de 42 que el guion, las nombra (`voces`, ficheros de ia/). Puede traer
 // también su marcado, pedir la miniatura del pack y retocar el contenido que enseña (`contenido`).
+// Si necesita más módulos suyos los nombra (`modulos`), y si uno de ellos envuelve al anfitrión, dice
+// con qué función (`envuelve`): recibe crearAnfitrion y devuelve otro.
 async function destinosAjenos() {
   const dir = join(RAIZ, 'anfitriones');
   const ajenos = {};
@@ -75,7 +77,7 @@ export function modulosDe(destino, tipo = 'juego') {
   const d = DESTINOS[destino];
   const camara = d.entradas.some((e) => CON_CAMARA.has(e)) ? ['entradas/camara.mjs'] : [];
   const voces = (d.voces || []).map((v) => `ia/${v}.mjs`);
-  return [...POR_TIPO[tipo].modulos, ...camara, ...d.entradas.map((e) => `entradas/${e}.mjs`), ...voces, d.anfitrion, 'nucleo/arranque.mjs'];
+  return [...POR_TIPO[tipo].modulos, ...camara, ...d.entradas.map((e) => `entradas/${e}.mjs`), ...voces, d.anfitrion, ...(d.modulos || []), 'nucleo/arranque.mjs'];
 }
 const conectorDe = (entrada) => `conectar${entrada[0].toUpperCase()}${entrada.slice(1)}`;
 
@@ -151,7 +153,7 @@ export function montar({ contenido: delPack, intercambios = { intercambios: [] }
   }
 
   const conectores = d.entradas.map((e) => `${e}: ${conectorDe(e)}`).join(', ');
-  const codigo = `// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.\n(function () {\n'use strict';\n\n${empaquetar(modulosDe(destino, tipoDe(contenido)))}\nwindow.juego = arrancar(crearAnfitrion, { ${conectores} }${tipo.llamada});\n})();`;
+  const codigo = `// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.\n(function () {\n'use strict';\n\n${empaquetar(modulosDe(destino, tipoDe(contenido)))}\n${d.envuelve ? `crearAnfitrion = ${d.envuelve}(crearAnfitrion);\n` : ''}window.juego = arrancar(crearAnfitrion, { ${conectores} }${tipo.llamada});\n})();`;
   if (/<\/script|<!--/i.test(codigo)) throw new Error('el código no puede contener </script ni <!--');
 
   // Lo más grande va al final: así ningún texto ya puesto puede confundirse con una marca.

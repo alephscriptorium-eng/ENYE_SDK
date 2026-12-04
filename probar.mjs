@@ -510,7 +510,7 @@ async function partidaEnPagina(p) {
 await prueba('construir saca de un pack de deslinde una página autónoma, con su motor, su pantalla, el acta y quien la escribe', () => {
   for (const ruta of ['nucleo/recorrido.mjs', 'nucleo/deslinde.mjs', 'nucleo/acta.mjs', 'nucleo/libro.mjs', 'nucleo/charla.mjs', 'nucleo/mesa.mjs', 'ia/guion.mjs', 'entradas/teclado.mjs', 'entradas/voz.mjs', 'anfitriones/suelto.mjs']) cierto(paginaD.includes(`// ── ${ruta}\n`), `falta ${ruta}`);
   for (const ruta of ['nucleo/motor.mjs', 'nucleo/pantallas.mjs', 'nucleo/escenario.mjs']) cierto(!paginaD.includes(`// ── ${ruta}\n`), `sobra ${ruta}`);
-  cierto(paginaD.includes("crearPantallas: (p) => crearMesa({ ...p, libro: crearLibro(p.motor) }), inicio: 'inventario' });"), 'el libro del acta se crea en el montaje');
+  cierto(paginaD.includes("crearPantallas: (p) => crearMesa({ ...p, libro: crearLibro(p.motor, { alCerrar: p.anfitrion.alCerrar }) }), inicio: 'inventario' });"), 'el libro del acta se crea en el montaje');
   cierto(!/__[A-Z]+__/.test(paginaD), 'queda una marca sin sustituir');
   cierto(!/<script[^>]+src=|<link\b|@import|url\(\s*["']?https?:|<form\b[^>]*\baction=/i.test(paginaD), 'carga algo de fuera o manda un formulario');
   cierto(!/XMLHttpRequest|WebSocket|sendBeacon|EventSource/.test(paginaD), 'tiene código que habla con la red');
