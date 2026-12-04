@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Licenciando el consenso · comprobaciones</title>
-<meta name="description" content="Plan del juego 3 de Ñ_SDK, «Licenciando el consenso»: cómo se comprueba. El punto de partida medido, la verificación de cada fase, 42 con un modelo local y lo que queda sin comprobar.">
+<meta name="description" content="Plan del juego 3 de Ñ_SDK, «Licenciando el consenso»: cómo se comprueba. El punto de partida medido, la fase ya hecha, la verificación de cada fase, las tres voces de 42 y lo que queda sin decidir y sin comprobar.">
 <link rel="stylesheet" href="../puesta-en-marcha/fanzine.css">
 <link rel="stylesheet" href="../puesta-en-marcha/esquemas.css">
 <link rel="stylesheet" href="licenciando.css">
@@ -22,27 +22,28 @@ svg .orden { font-weight: bold; }
   <h1>Licenciando el consenso</h1>
   <p class="sub">Ñ_SDK · juego 3 · comprobaciones</p>
   <p class="sub2">qué se mide antes · qué se espera de cada fase · qué queda sin comprobar</p>
-  <span class="issue">4 dic 2026 · v.000</span>
+  <span class="issue">4 dic 2026 · v.001</span>
 </header>
 
 <nav class="barra" aria-label="Licenciando el consenso">
   <a href="../index.html">← Ñ_SDK</a>
   <a href="juego.html">Juego</a>
   <a href="construccion.html">Construcción</a>
+  <a href="acta.html">Acta</a>
   <a href="comprobaciones.html" aria-current="page">Comprobaciones</a>
 </nav>
 
 <main>
 <p class="callout">Esto es un plan: el juego todavía no existe</p>
 <p class="key-concept"><strong>Dos avisos.</strong> Nada de lo que hay aquí está construido ni se ha jugado. Y nada de lo jurídico lo ha revisado una jurista: es un juego, no asesoramiento.</p>
-<p class="txt">Estos tres documentos ordenan un plan de trabajo previo que no está publicado. Cuando aquí se lee «el plan dice», es ese plan; lo que añade este documento se avisa en cada sitio.</p>
-<p class="txt">Cómo se sabrá que cada parte del juego 3 funciona. Cada comprobación es un comando y la salida que se espera de él. Hoy solo hay una medida hecha: el punto de partida. Todo lo demás está sin hacer, y así se dice.</p>
-<p class="txt">De qué va el juego se cuenta en <a href="juego.html">Juego</a>. Qué piezas se construyen y en qué orden, en <a href="construccion.html">Construcción</a>. Aquí no se repite.</p>
+<p class="txt">Estos documentos ordenan un plan de trabajo previo que no está publicado. Cuando aquí se lee «el plan dice», es ese plan. El 4 de diciembre de 2026, quien encarga el juego tomó varias decisiones que cambian ese plan: donde chocan, mandan las decisiones, y aquí se avisa.</p>
+<p class="txt">Cómo se sabrá que cada parte del juego 3 funciona. Cada comprobación es un comando y la salida que se espera de él. Hoy hay dos cosas medidas: el punto de partida y la única fase hecha, que trae a la máquina el material del B.O.E. (la gaceta donde el juego deja su acta). Todo lo demás está sin hacer, y así se dice.</p>
+<p class="txt">De qué va el juego se cuenta en <a href="juego.html">Juego</a>. Qué piezas se construyen y en qué orden, en <a href="construccion.html">Construcción</a>. Qué mensajes forman el acta y cómo cambia la cadena, en <a href="acta.html">Acta</a>. Aquí no se repite.</p>
 <div class="washi"></div>
 
 <section class="sec" id="partida" aria-labelledby="t-partida">
   <h2 id="t-partida">1 · El punto de partida, medido hoy</h2>
-  <p class="txt">Antes de tocar nada se mide lo que hay. Esta medida se tomó el 4 de diciembre de 2026 en la rama <code>docs/licenciando</code> de Ñ_SDK, sobre el commit <code>d678578</code>, con Node <code>v24.22.0</code>. Quien llegue después la repite: lo escrito aquí es lo que había ese día.</p>
+  <p class="txt">Antes de tocar nada se mide lo que hay. Esta medida se tomó el 4 de diciembre de 2026, a las 16:08, en la rama <code>docs/licenciando</code> de Ñ_SDK, sobre el commit <code>f5abbc5</code>, con Node <code>v24.22.0</code>. Quien llegue después la repite: lo escrito aquí es lo que había ese día.</p>
   <pre class="cmd" tabindex="0" role="region" aria-label="Comando y final de su salida"><span class="prompt">node probar.mjs</span>
 <span class="comment">[…]</span>
 ── anfitriones/tecous/probar.mjs
@@ -65,12 +66,14 @@ Puente con el widget TCU (cola simulada, según su documentación pública)
         <tr><th scope="row">Lo que pesan las páginas construidas</th><td><code>wc -c dist/*.html</code></td><td>91 742 bytes «¿Compila?», 101 922 «Fabricando consenso» y 33 605 «¿Compila? #LaLigaGate», la página del catálogo que no es un pack</td></tr>
         <tr><th scope="row">Dónde pone la prueba el tope de «100 KB»</th><td><code>sed -n 426,431p probar.mjs</code></td><td>Divide entre 1024: el tope son 102 400 bytes. A «Fabricando consenso» le quedan 478</td></tr>
         <tr><th scope="row">Las piezas del juego 3 en Ñ_SDK</th><td><code>ls packs/licencia nucleo/deslinde.mjs nucleo/acta.mjs anfitriones/oasis/boe.mjs</code></td><td>Ninguna existe</td></tr>
-        <tr><th scope="row">La carpeta del B.O.E. en tablero</th><td><code>ls -d ~/repos/tablero/b-sdk</code></td><td>No existe</td></tr>
-        <tr><th scope="row">Los números de script que pide el plan en ox, el repo que cuida la máquina</th><td><code>ls ~/repos/ox/scripts | grep -E '^(13|78)-'</code></td><td>Nada: el 13 y el 78 están libres</td></tr>
+        <tr><th scope="row">Lo que hay hoy de la capa legal</th><td><code>ls anfitriones/tecous</code></td><td><code>LEEME.md</code>, <code>probar.mjs</code>, <code>puente.mjs</code> y <code>simulador.mjs</code>. Falta <code>destino.mjs</code>, la pieza que montaría el widget en una página</td></tr>
+        <tr><th scope="row">El documento del acta</th><td><code>ls docs/licenciando/acta.md docs/licenciando/acta.html</code></td><td>A la hora de la medida no existía ninguno de los dos. Se está escribiendo</td></tr>
+        <tr><th scope="row">La carpeta del B.O.E. en tablero</th><td><code>ls ~/repos/tablero/b-sdk</code> y <code>find ~/repos/tablero/b-sdk/originales -type f | wc -l</code></td><td>Existe: <code>MAPEO.md</code>, <code>originales</code>, <code>PROCEDENCIA.md</code> y <code>README.md</code>. En <code>originales</code> hay 22 ficheros. Detalle más abajo</td></tr>
+        <tr><th scope="row">Los números de script en ox, el repo que cuida la máquina</th><td><code>ls ~/repos/ox/scripts | grep -E '^(13|78)-'</code> y <code>git -C ~/repos/ox status --short scripts/</code></td><td>El 13 ya está ocupado por <code>13-tablero-boe.sh</code>, que todavía no está en git (<code>??</code>). El 78 sigue libre</td></tr>
         <tr><th scope="row">La skill y el mando en ox</th><td><code>ls -d ~/repos/ox/.claude/skills/licenciando ~/repos/ox/bin/licencia</code></td><td>Ninguno existe</td></tr>
-        <tr><th scope="row">El clon donde se haría el pack</th><td><code>git -C ~/repos/tablero/enye_tecous-sdk remote -v</code> y <code>ls anfitriones</code></td><td>Rama <code>main</code>. Tiene un remoto llamado <code>ñ</code> que apunta a la carpeta local de Ñ_SDK. Todavía usa el nombre antiguo, <code>anfitriones/tcu</code>, para la carpeta que aquí es <code>anfitriones/tecous</code></td></tr>
-        <tr><th scope="row">Cuánto va el clon por detrás</th><td><code>git -C ~/repos/tablero/enye_tecous-sdk rev-parse HEAD</code> y <code>status --short</code>; en Ñ_SDK, <code>git merge-base --is-ancestor 69df4d3 main</code> y <code>git rev-list --count 69df4d3..main</code></td><td>El clon está en <code>69df4d3</code>, sin cambios a medias. Ese commit es antepasado de <code>main</code>: va 3 commits por detrás y no tiene ninguno propio. La fusión sería un avance rápido</td></tr>
-        <tr><th scope="row">La sesión de GitHub</th><td><code>gh auth status</code></td><td>Abierta: cuenta <code>alephscriptorium-eng</code>, protocolo <code>https</code>. El plan decía que no valía</td></tr>
+        <tr><th scope="row">El clon donde se haría el pack</th><td><code>git -C ~/repos/tablero/enye_tecous-sdk remote -v</code> y <code>ls anfitriones</code></td><td>Rama <code>main</code>. Su único remoto se llama <code>ñ</code> y apunta a la carpeta local de Ñ_SDK: no hace falta añadir otro. Todavía usa el nombre antiguo, <code>anfitriones/tcu</code>, para la carpeta que aquí es <code>anfitriones/tecous</code></td></tr>
+        <tr><th scope="row">Cuánto va el clon por detrás</th><td><code>git -C ~/repos/tablero/enye_tecous-sdk log --oneline -1</code> y <code>status --short</code>; en Ñ_SDK, <code>git merge-base --is-ancestor 69df4d3 main</code>, <code>git rev-list --count 69df4d3..main</code> y <code>git rev-list --count main..69df4d3</code></td><td>El clon está en <code>69df4d3</code>, sin cambios a medias. Ese commit es antepasado de <code>main</code>: va 3 commits por detrás y no tiene ninguno propio (el segundo recuento da 0). La fusión sería un avance rápido. No se ha hecho <code>fetch</code> en el clon: se ha comparado desde Ñ_SDK, sin cambiar nada</td></tr>
+        <tr><th scope="row">La sesión de GitHub</th><td><code>gh auth status</code></td><td>Abierta: cuenta <code>alephscriptorium-eng</code>, protocolo <code>https</code>, permisos <code>gist</code>, <code>read:org</code> y <code>repo</code>. El plan decía que no valía. La clave no se copia aquí</td></tr>
         <tr><th scope="row">Los enlaces de la sala Parlament, la página del Scriptorium que presenta el B.O.E.</th><td><code>grep -o 'href="https://github.com[^"]*"' ~/repos/aleph/pub/site/parlament/index.html | sort -u</code> y, con cada dirección, <code>curl -s -o /dev/null -w '%{http_code}'</code></td><td>Siete enlaces a GitHub. Seis dan 404; el de <code>LICENSE.md</code> da 200. El plan decía «sus seis enlaces»</td></tr>
         <tr><th scope="row">El modelo local</th><td><code>systemctl is-active ollama</code></td><td><code>inactive</code></td></tr>
         <tr><th scope="row">Quién escucha en los puertos</th><td><code>ss -ltn | grep -E ':(3000|3002|3010|11434)\s'</code></td><td>Nadie: todo está apagado</td></tr>
@@ -79,135 +82,231 @@ Puente con el widget TCU (cola simulada, según su documentación pública)
       </tbody>
     </table>
     </div>
-    <figcaption class="pie">Todo se miró en solo lectura.</figcaption>
+    <figcaption class="pie">Todo se miró en solo lectura, salvo la fase A, que se volvió a pasar: solo lee de GitHub y reescribe su propia carpeta.</figcaption>
   </figure>
+
+  <h3 id="hecha-a">La fase A, hecha y vuelta a medir</h3>
+  <p class="txt">La fase A trae a <code>~/repos/tablero/b-sdk</code> lo que el Scriptorium tiene escrito en GitHub sobre el B.O.E., tal cual, y apunta de dónde sale cada fichero. Se da por buena si pasar el guion otra vez no cambia nada. Se midió con la huella md5 del fichero de procedencia y con una huella de todos los originales juntos, antes y después de dos pasadas.</p>
+  <pre class="cmd" tabindex="0" role="region" aria-label="La fase A pasada dos veces, con las huellas antes y después"><span class="prompt">cd ~/repos/tablero/b-sdk</span>
+<span class="prompt">md5sum PROCEDENCIA.md</span>
+897a7b31a87e1ea9617078df283ac25d  PROCEDENCIA.md
+<span class="prompt">(cd originales &amp;&amp; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 md5sum | md5sum)</span>
+a48bd52cfd12c1b30a536ec638699268  -
+<span class="prompt">bash ~/repos/ox/scripts/13-tablero-boe.sh</span>
+b-sdk al día: 22 ficheros del commit 35fd75463fe3
+<span class="comment">[…]</span>
+<span class="prompt">md5sum PROCEDENCIA.md</span>
+897a7b31a87e1ea9617078df283ac25d  PROCEDENCIA.md
+<span class="prompt">bash ~/repos/ox/scripts/13-tablero-boe.sh</span>
+b-sdk al día: 22 ficheros del commit 35fd75463fe3
+<span class="comment">[…]</span>
+<span class="prompt">md5sum PROCEDENCIA.md</span>
+897a7b31a87e1ea9617078df283ac25d  PROCEDENCIA.md
+<span class="prompt">(cd originales &amp;&amp; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 md5sum | md5sum)</span>
+a48bd52cfd12c1b30a536ec638699268  -
+<span class="prompt">sed -n 3,4p PROCEDENCIA.md</span>
+Copia literal de ficheros del repo &lt;https://github.com/escrivivir-co/aleph-scriptorium&gt;,
+rama `integration/beta/scriptorium`, en el commit `35fd75463fe3` (2026-07-23).</pre>
+  <p class="txt">Las dos huellas salen iguales las tres veces. Son 22 ficheros del commit <code>35fd75463fe3</code>. Lo que esto no prueba: que esos 22 sean todo el material que hay en GitHub. Eso sigue en <a href="#sin-comprobar">«Sin comprobar»</a>.</p>
+
+  <h3 id="campos">Lo que la red P2P de ejemplo guarda de un documento</h3>
+  <p class="txt">El acta subirá a una red P2P (p. ej. Oasis). Antes solo se habían visto los nombres de sus tipos de mensaje. Hoy se han leído los campos en la copia local de Oasis, <code>~/repos/aleph</code>, en el commit <code>0d5d5e98</code>. Se ha leído el código; no se ha encendido ni se ha publicado nada.</p>
+  <pre class="cmd" tabindex="0" role="region" aria-label="Los campos de un documento en la copia local de Oasis"><span class="prompt">cd ~/repos/aleph</span>
+<span class="prompt">sed -n 154,165p src/models/documents_model.js</span>
+      const content = {
+        type: "document",
+        url: blobId,
+        createdAt: new Date().toISOString(),
+        author: userId,
+        tags,
+        title: title || "",
+        description: description || "",
+        opinions: {},
+        opinions_inhabitants: [],
+        ...(license ? { license } : {})
+      };
+<span class="prompt">grep -n 'replaces: tipId\|type: "tombstone"' src/models/documents_model.js</span>
+194:        replaces: tipId,
+203:      const tombstone = { type: "tombstone", target: tipId, deletedAt: updatedAt, author: userId };
+222:      const tombstone = { type: "tombstone", target: tipId, deletedAt: new Date().toISOString(), author: userId };
+<span class="prompt">grep -n 'targetAuthors.get(target) !== author' src/models/tombstone_validator.js</span>
+25:    if (targetAuthors.get(target) !== author &amp;&amp; targetContentAuthors.get(target) !== author) continue;</pre>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Qué</th><th>Lo que se ha leído</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Un documento</th><td>Un mensaje de tipo <code>document</code> con <code>url</code>, <code>title</code>, <code>description</code>, <code>tags</code>, <code>author</code> y <code>createdAt</code>. Lleva además un campo <code>license</code>, que solo se escribe si se da</td></tr>
+      <tr><th scope="row">Una versión nueva</th><td>Otro <code>document</code> con <code>replaces</code>, que señala al anterior, y además una lápida del anterior: un mensaje <code>tombstone</code> con <code>target</code></td></tr>
+      <tr><th scope="row">Cuándo vale una lápida</th><td>Solo si la firma el autor del mensaje al que señala. La de otro autor se descarta (<code>tombstone_validator.js</code>, línea 25)</td></tr>
+      <tr><th scope="row">La ruta <code>/api/publish</code> de los guiones antiguos</th><td><code>grep -rn "api/publish" ~/repos/aleph/src | head</code> no da ninguna línea: no está. En los originales bajados sí aparece, en <code>publicar-boe.prompt.md</code>, contra <code>localhost:3000</code></td></tr>
+      <tr><th scope="row">Lo que sí existe para publicar</th><td><code>grep -n "publish-json" ~/repos/aleph/pub/tools/ssb-admin.js</code> da las líneas 74, 149 y 151: la herramienta tiene una orden <code>publish-json</code> que publica el objeto que se le pasa. No se ha ejecutado</td></tr>
+    </tbody>
+  </table>
+  </div>
 </section>
 
 <section class="sec" id="escalera" aria-labelledby="t-escalera">
   <h2 id="t-escalera">2 · La escalera de comprobaciones</h2>
-  <p class="txt">Seis fases, de la A a la F. Cada una se cierra con su comprobación antes de subir a la siguiente. Se lee de abajo arriba. Qué se hace en cada fase está en <a href="construccion.html#fases">Construcción</a>.</p>
+  <p class="txt">Siete peldaños. El orden cambió el 4 de diciembre: primero se juega una partida en directo, después se escribe el documento del acta y solo entonces se construye. Las fases conservan su letra; el documento del acta, que es nuevo, va entre la B y la C y no tiene letra. Cada peldaño se cierra con su comprobación antes de subir al siguiente. Se lee de abajo arriba. Qué se hace en cada fase está en <a href="construccion.html#fases">Construcción</a>.</p>
   <figure class="cutout">
     <span class="tape tape-tl"></span><span class="tape tape-br"></span>
     <div class="lienzo">
-    <svg viewBox="0 0 1000 540" role="img" aria-label="Escalera de seis peldaños que se sube desde el suelo de hoy, 88 pruebas bien y 0 mal. Peldaño A: bash scripts/13-tablero-boe.sh dos veces, la segunda no cambia nada. B: /licenciando abre la partida y cierra enseñando el B.O.E. C: node construir.mjs y node probar.mjs, las 88 de hoy más las nuevas y la página por debajo de 100 KB. D: licencia abrir, la página responde y tiene su ficha en el catálogo. E: ollama ps y enye status, el modelo en la GPU y detrás de 42. F: registrar, sin comando en el plan. Los seis peldaños están sin hacer.">
+    <svg viewBox="0 0 1000 614" role="img" aria-label="Escalera de siete peldaños que se sube desde el suelo de hoy, 88 pruebas bien y 0 mal. Peldaño A, hecho el 4 de diciembre: bash scripts/13-tablero-boe.sh dos veces, 22 ficheros y la misma huella tras cada pasada. B: una partida en directo, cerrada con la elección y su motivo apuntados. Documento del acta: existe en sus dos formatos. C: node construir.mjs y node probar.mjs, con el tipo deslinde, el acta, el pack, el widget montado y el plugin de enviar y recibir; las 88 de hoy más las nuevas y la página por debajo de 100 KB. D: licencia abrir, la página responde y tiene su ficha en el catálogo. E: ollama ps y enye status, el modelo en la GPU y detrás de 42. F: registrar, todavía sin comando. De B a F, sin hacer.">
       <defs>
         <marker id="flecha-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker>
       </defs>
       <text class="rotulo" x="20" y="24">FASE · COMANDO · QUÉ SE ESPERA</text>
-      <text class="rotulo" x="800" y="24">ESTADO</text>
+      <text class="rotulo" x="826" y="24">ESTADO</text>
 
       <!-- F -->
-      <rect class="caja" x="200" y="40" width="700" height="58"/>
-      <rect class="negra" x="200" y="40" width="44" height="58"/>
-      <text class="en-negro" x="222" y="76" text-anchor="middle" font-weight="bold" font-size="18">F</text>
-      <text class="orden" x="256" y="62">Registrar: bitácora, casillas y commits</text>
-      <text class="menor" x="256" y="78">el plan no da comando para esta fase</text>
-      <text class="menor" x="256" y="91">se espera: todo apuntado y ningún push</text>
-      <rect class="peldano-estado" x="790" y="57" width="96" height="24"/>
-      <text class="menor" x="838" y="73" text-anchor="middle">SIN HACER</text>
+      <rect class="caja" x="236" y="40" width="700" height="58"/>
+      <rect class="negra" x="236" y="40" width="44" height="58"/>
+      <text class="en-negro" x="258" y="76" text-anchor="middle" font-weight="bold" font-size="18">F</text>
+      <text class="orden" x="292" y="62">Registrar: bitácora, casillas y commits</text>
+      <text class="menor" x="292" y="78">todavía sin comando</text>
+      <text class="menor" x="292" y="91">se espera: todo apuntado y ningún push</text>
+      <rect class="peldano-estado" x="826" y="57" width="96" height="24"/>
+      <text class="menor" x="874" y="73" text-anchor="middle">SIN HACER</text>
 
       <!-- E -->
-      <rect class="caja" x="164" y="114" width="700" height="58"/>
-      <rect class="negra" x="164" y="114" width="44" height="58"/>
-      <text class="en-negro" x="186" y="150" text-anchor="middle" font-weight="bold" font-size="18">E</text>
-      <text class="orden" x="220" y="136">ollama ps · enye status</text>
-      <text class="menor" x="220" y="152">42 con un modelo local</text>
-      <text class="menor" x="220" y="165">se espera: 100 % GPU y «ollama:&lt;modelo&gt;» detrás de 42</text>
-      <rect class="peldano-estado" x="754" y="131" width="96" height="24"/>
-      <text class="menor" x="802" y="147" text-anchor="middle">SIN HACER</text>
+      <rect class="caja" x="200" y="114" width="700" height="58"/>
+      <rect class="negra" x="200" y="114" width="44" height="58"/>
+      <text class="en-negro" x="222" y="150" text-anchor="middle" font-weight="bold" font-size="18">E</text>
+      <text class="orden" x="256" y="136">ollama ps · enye status</text>
+      <text class="menor" x="256" y="152">42 con un modelo local</text>
+      <text class="menor" x="256" y="165">se espera: 100 % GPU y «ollama:&lt;modelo&gt;» detrás de 42</text>
+      <rect class="peldano-estado" x="790" y="131" width="96" height="24"/>
+      <text class="menor" x="838" y="147" text-anchor="middle">SIN HACER</text>
 
       <!-- D -->
-      <rect class="caja" x="128" y="188" width="700" height="58"/>
-      <rect class="negra" x="128" y="188" width="44" height="58"/>
-      <text class="en-negro" x="150" y="224" text-anchor="middle" font-weight="bold" font-size="18">D</text>
-      <text class="orden" x="184" y="210">licencia abrir</text>
-      <text class="menor" x="184" y="226">instalado en Ñ_SDK y en la máquina</text>
-      <text class="menor" x="184" y="239">se espera: localhost:3010/licencia.html y su ficha en el catálogo</text>
-      <rect class="peldano-estado" x="718" y="205" width="96" height="24"/>
-      <text class="menor" x="766" y="221" text-anchor="middle">SIN HACER</text>
+      <rect class="caja" x="164" y="188" width="700" height="58"/>
+      <rect class="negra" x="164" y="188" width="44" height="58"/>
+      <text class="en-negro" x="186" y="224" text-anchor="middle" font-weight="bold" font-size="18">D</text>
+      <text class="orden" x="220" y="210">licencia abrir</text>
+      <text class="menor" x="220" y="226">instalado en Ñ_SDK y en la máquina</text>
+      <text class="menor" x="220" y="239">se espera: localhost:3010/licencia.html y su ficha en el catálogo</text>
+      <rect class="peldano-estado" x="754" y="205" width="96" height="24"/>
+      <text class="menor" x="802" y="221" text-anchor="middle">SIN HACER</text>
 
       <!-- C -->
-      <rect class="caja" x="92" y="262" width="700" height="58"/>
-      <rect class="negra" x="92" y="262" width="44" height="58"/>
-      <text class="en-negro" x="114" y="298" text-anchor="middle" font-weight="bold" font-size="18">C</text>
-      <text class="orden" x="148" y="284">node construir.mjs · node probar.mjs</text>
-      <text class="menor" x="148" y="300">el tipo de juego, el acta, el pack y el subir y bajar</text>
-      <text class="menor" x="148" y="313">se espera: las 88 de hoy más las nuevas, 0 mal; menos de 100 KB</text>
-      <rect class="peldano-estado" x="682" y="279" width="96" height="24"/>
-      <text class="menor" x="730" y="295" text-anchor="middle">SIN HACER</text>
+      <rect class="caja" x="128" y="262" width="700" height="58"/>
+      <rect class="negra" x="128" y="262" width="44" height="58"/>
+      <text class="en-negro" x="150" y="298" text-anchor="middle" font-weight="bold" font-size="18">C</text>
+      <text class="orden" x="184" y="284">node construir.mjs · node probar.mjs</text>
+      <text class="menor" x="184" y="300">tipo «deslinde», acta, pack, widget montado y plugin de enviar y recibir</text>
+      <text class="menor" x="184" y="313">se espera: las 88 de hoy más las nuevas, 0 mal; menos de 100 KB</text>
+      <rect class="peldano-estado" x="718" y="279" width="96" height="24"/>
+      <text class="menor" x="766" y="295" text-anchor="middle">SIN HACER</text>
+
+      <!-- DOC -->
+      <rect class="caja" x="92" y="336" width="700" height="58"/>
+      <rect class="negra" x="92" y="336" width="44" height="58"/>
+      <text class="en-negro" x="114" y="372" text-anchor="middle" font-weight="bold" font-size="13">DOC</text>
+      <text class="orden" x="148" y="358">ls docs/licenciando/acta.md docs/licenciando/acta.html</text>
+      <text class="menor" x="148" y="374">el documento del acta: sus mensajes y cómo cambia la cadena</text>
+      <text class="menor" x="148" y="387">se espera: los dos formatos, con el mismo contenido</text>
+      <rect class="peldano-estado" x="682" y="353" width="96" height="24"/>
+      <text class="menor" x="730" y="369" text-anchor="middle">SIN HACER</text>
 
       <!-- B -->
-      <rect class="caja" x="56" y="336" width="700" height="58"/>
-      <rect class="negra" x="56" y="336" width="44" height="58"/>
-      <text class="en-negro" x="78" y="372" text-anchor="middle" font-weight="bold" font-size="18">B</text>
-      <text class="orden" x="112" y="358">/licenciando</text>
-      <text class="menor" x="112" y="374">la partida y la skill que la repite</text>
-      <text class="menor" x="112" y="387">se espera: abre la partida con el pack y cierra enseñando el B.O.E.</text>
-      <rect class="peldano-estado" x="646" y="353" width="96" height="24"/>
-      <text class="menor" x="694" y="369" text-anchor="middle">SIN HACER</text>
+      <rect class="caja" x="56" y="410" width="700" height="58"/>
+      <rect class="negra" x="56" y="410" width="44" height="58"/>
+      <text class="en-negro" x="78" y="446" text-anchor="middle" font-weight="bold" font-size="18">B</text>
+      <text class="orden" x="112" y="432">Partida en directo  (a ojo)</text>
+      <text class="menor" x="112" y="448">jugar antes de construir: lo que salga pasa al caso de ejemplo</text>
+      <text class="menor" x="112" y="461">se espera: partida cerrada, con la elección y su motivo apuntados</text>
+      <rect class="peldano-estado" x="646" y="427" width="96" height="24"/>
+      <text class="menor" x="694" y="443" text-anchor="middle">SIN HACER</text>
 
       <!-- A -->
-      <rect class="caja" x="20" y="410" width="700" height="58"/>
-      <rect class="negra" x="20" y="410" width="44" height="58"/>
-      <text class="en-negro" x="42" y="446" text-anchor="middle" font-weight="bold" font-size="18">A</text>
-      <text class="orden" x="76" y="432">bash scripts/13-tablero-boe.sh  (dos veces)</text>
-      <text class="menor" x="76" y="448">traer el B.O.E. a la carpeta de trabajo</text>
-      <text class="menor" x="76" y="461">se espera: la segunda pasada no cambia nada</text>
-      <rect class="peldano-estado" x="610" y="427" width="96" height="24"/>
-      <text class="menor" x="658" y="443" text-anchor="middle">SIN HACER</text>
-
-      <!-- suelo -->
-      <rect class="negra" x="20" y="484" width="330" height="40"/>
-      <text class="en-negro" x="34" y="502" font-weight="bold">HOY · node probar.mjs</text>
-      <text class="en-negro menor" x="34" y="516">88 pruebas bien, 0 mal · medido el 4 dic 2026</text>
-      <text class="menor" x="366" y="502">un peldaño se cierra con sus pruebas;</text>
-      <text class="menor" x="366" y="516">después, el siguiente</text>
+      <rect class="caja" x="20" y="484" width="700" height="58"/>
+      <rect class="negra" x="20" y="484" width="44" height="58"/>
+      <text class="en-negro" x="42" y="520" text-anchor="middle" font-weight="bold" font-size="18">A</text>
+      <text class="orden" x="76" y="506">bash scripts/13-tablero-boe.sh  (dos veces)</text>
+      <text class="menor" x="76" y="522">traer el B.O.E. a la carpeta de trabajo</text>
+      <text class="menor" x="76" y="535">salió: 22 ficheros y la misma huella md5 tras cada pasada</text>
+      <rect class="negra" x="610" y="501" width="96" height="24"/>
+      <text class="en-negro menor" x="658" y="517" text-anchor="middle">HECHA · 4 DIC</text>
 
       <!-- subidas -->
-      <path class="hilo" d="M42 484 L42 470" marker-end="url(#flecha-e)"/>
-      <path class="hilo" d="M78 410 L78 396" marker-end="url(#flecha-e)"/>
-      <path class="hilo" d="M114 336 L114 322" marker-end="url(#flecha-e)"/>
-      <path class="hilo" d="M150 262 L150 248" marker-end="url(#flecha-e)"/>
-      <path class="hilo" d="M186 188 L186 174" marker-end="url(#flecha-e)"/>
-      <path class="hilo" d="M222 114 L222 100" marker-end="url(#flecha-e)"/>
+      <path class="hilo" d="M42 558 L42 544" marker-end="url(#flecha-e)"/>
+      <path class="hilo" d="M78 484 L78 470" marker-end="url(#flecha-e)"/>
+      <path class="hilo" d="M114 410 L114 396" marker-end="url(#flecha-e)"/>
+      <path class="hilo" d="M150 336 L150 322" marker-end="url(#flecha-e)"/>
+      <path class="hilo" d="M186 262 L186 248" marker-end="url(#flecha-e)"/>
+      <path class="hilo" d="M222 188 L222 174" marker-end="url(#flecha-e)"/>
+      <path class="hilo" d="M258 114 L258 100" marker-end="url(#flecha-e)"/>
+
+      <!-- suelo -->
+      <rect class="negra" x="20" y="558" width="330" height="40"/>
+      <text class="en-negro" x="34" y="576" font-weight="bold">HOY · node probar.mjs</text>
+      <text class="en-negro menor" x="34" y="590">88 pruebas bien, 0 mal · medido el 4 dic 2026</text>
+      <text class="menor" x="366" y="576">un peldaño se cierra con sus pruebas;</text>
+      <text class="menor" x="366" y="590">después, el siguiente</text>
     </svg>
     </div>
-    <div class="leyenda" aria-hidden="true"><span class="kw-inv">medido hoy</span><span class="kw-trazo">sin hacer</span></div>
-    <figcaption class="pie">Solo el suelo está medido. Los seis peldaños llevan «sin hacer» porque nada está construido. Cuando una fase se cierre, su casilla pasa a llevar la fecha, el comando y la salida.</figcaption>
+    <div class="leyenda" aria-hidden="true"><span class="kw-inv">hecho y medido</span><span class="kw-trazo">sin hacer</span></div>
+    <figcaption class="pie">El suelo y el peldaño A están medidos. Los otros seis llevan «sin hacer» porque nada del juego está construido ni jugado. Cuando una fase se cierre, su casilla pasa a llevar la fecha, el comando y la salida.</figcaption>
   </figure>
 </section>
 
 <section class="sec" id="fases" aria-labelledby="t-fases">
   <h2 id="t-fases">3 · La comprobación de cada fase</h2>
-  <p class="txt">La misma escalera, con cada comprobación en su fila. Una fase puede tener varias. Las que no se hacen con un comando, sino mirando, llevan «a ojo».</p>
+  <p class="txt">La misma escalera, con cada comprobación en su fila. Una fase puede tener varias. Las que no se hacen con un comando, sino mirando, llevan «a ojo». Donde dice «prueba nueva», la prueba todavía no está escrita: se escribe con la pieza y entra en el comando de su fila.</p>
   <figure class="cutout tilt-l">
     <span class="tape tape-tl"></span>
     <div class="tbl-wrap">
     <table class="tbl">
       <thead><tr><th>Fase</th><th>Comando</th><th>Resultado esperado</th><th>Estado</th></tr></thead>
       <tbody>
-        <tr><th scope="row" rowspan="2">A · Traer el B.O.E.</th><td><code>ls ~/repos/tablero/b-sdk</code></td><td>La carpeta existe, con los ficheros originales, su procedencia, el mapa de las tres formas y su léeme</td><td><span class="kw-trazo">sin hacer</span></td></tr>
-        <tr><td><code>bash scripts/13-tablero-boe.sh</code>, dos veces seguidas</td><td>La segunda pasada no cambia nada</td><td><span class="kw-trazo">sin hacer</span></td></tr>
-        <tr><th scope="row">B · Jugar y la skill</th><td><code>/licenciando</code> <span class="kw-trazo">a ojo</span></td><td>Abre la partida con el pack y, al cerrar, enseña el B.O.E. de esa partida</td><td><span class="kw-trazo">sin hacer</span></td></tr>
-        <tr><th scope="row" rowspan="4">C · El pack, en el clon</th><td><code>git status</code> y <code>git log --oneline -1</code>, en el clon y después de fusionar</td><td>Árbol limpio y <code>main</code> de Ñ_SDK fusionada</td><td><span class="kw-trazo">sin hacer</span></td></tr>
-        <tr><td><code>node probar.mjs</code></td><td>En verde: las 88 de hoy, más las del tipo de juego nuevo, las del acta y las de subir y bajar. 0 mal</td><td><span class="kw-trazo">sin hacer</span></td></tr>
-        <tr><td><code>node anfitriones/oasis/probar.mjs</code></td><td>En verde en cada paso, con las pruebas nuevas de subir y bajar contra el simulador</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><th scope="row" rowspan="2">A · Traer el B.O.E.</th><td><code>ls ~/repos/tablero/b-sdk</code></td><td>La carpeta existe, con los ficheros originales, su procedencia, el mapa de las tres formas y su léeme. Salió: <code>MAPEO.md</code>, <code>originales</code> (22 ficheros), <code>PROCEDENCIA.md</code> y <code>README.md</code></td><td><span class="kw-inv">hecha · 4 dic</span></td></tr>
+        <tr><td><code>bash ~/repos/ox/scripts/13-tablero-boe.sh</code>, dos veces seguidas, con <code>md5sum PROCEDENCIA.md</code> antes y después</td><td>La segunda pasada no cambia nada. Salió: la huella es <code>897a7b31a87e1ea9617078df283ac25d</code> las tres veces. La salida entera está en el <a href="#hecha-a">apartado 1</a></td><td><span class="kw-inv">hecha · 4 dic</span></td></tr>
+        <tr><th scope="row" rowspan="2">B · Jugar en directo</th><td>Una partida entera en la sesión <span class="kw-trazo">a ojo</span></td><td>La partida se abre, se juega y se cierra. Lo que salga queda apuntado para el caso de ejemplo del pack</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><td>Leer lo apuntado al cerrar <span class="kw-trazo">a ojo</span></td><td>Cada carta de decisión tiene apuntada la opción elegida y su motivo. Está también la lista de lo que denuncia la protesta, que se trabaja jugando</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><th scope="row" rowspan="2">Documento del acta</th><td><code>ls docs/licenciando/acta.md docs/licenciando/acta.html</code></td><td>Existen los dos formatos, con el mismo contenido</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><td><code>grep -ciE 'alta|reemplazo|lápida|fusión|conflicto|bajada|subida' docs/licenciando/acta.md</code> y leerlo <span class="kw-trazo">a ojo</span></td><td>Cuenta los mensajes del acta y cómo cambia la cadena en esos siete casos, con palabras que valen para cualquier red P2P. Lo que es solo de la red de ejemplo (p. ej. Oasis) va en un apartado propio</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><th scope="row" rowspan="10">C · Construir, en el clon</th><td><code>git status</code> y <code>git log --oneline -1</code>, en el clon y después de fusionar</td><td>Árbol limpio y <code>main</code> de Ñ_SDK fusionada</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><td><code>node probar.mjs</code></td><td>En verde: las 88 de hoy, más las del tipo «deslinde», las del acta, las del widget montado y las de enviar y recibir. 0 mal</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><td><code>node probar.mjs</code>, prueba nueva del tipo «deslinde»: cartas de decisión</td><td>Elegir cualquier opción de una carta de decisión deja la cobertura como estaba. Fallar una carta de hecho sí la baja</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><td><code>node probar.mjs</code>, prueba nueva del acta</td><td>Tras una carta de decisión, el acta tiene una entrada con la opción elegida y su motivo</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><td><code>node anfitriones/tecous/probar.mjs</code>, prueba nueva: la página de 42 con el widget de la capa legal montado, contra el simulador</td><td>El puente recibe <code>ready</code></td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><td><code>node anfitriones/tecous/probar.mjs</code>, prueba nueva: la misma página sin el widget</td><td>La página de 42 sigue funcionando. Hoy solo está probado el puente suelto («sin widget en la página, el puente no hace nada y no rompe»)</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><td><code>node anfitriones/oasis/probar.mjs</code>, prueba nueva: el plugin de enviar y recibir, contra el simulador</td><td>Lo que se envía se recibe igual</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><td><code>node anfitriones/oasis/probar.mjs</code>, prueba nueva: recibir dos veces</td><td>La segunda vez no duplica nada</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><td><code>node anfitriones/oasis/probar.mjs</code>, entero</td><td>En verde en cada paso: las 24 de hoy más las nuevas</td><td><span class="kw-trazo">sin hacer</span></td></tr>
         <tr><td><code>node construir.mjs</code> y <code>wc -c dist/licencia.html</code></td><td>La página sale y pesa menos de 100 KB (102 400 bytes, como lo mide la prueba)</td><td><span class="kw-trazo">sin hacer</span></td></tr>
         <tr><th scope="row" rowspan="3">D · Instalarlo</th><td><code>licencia abrir</code></td><td>Se abre <code>http://localhost:3010/licencia.html</code></td><td><span class="kw-trazo">sin hacer</span></td></tr>
         <tr><td>Abrir el catálogo <span class="kw-trazo">a ojo</span></td><td>El juego 3 aparece en el catálogo con su ficha, como tercer pack. El plan dice «el tercero», pero el catálogo ya tiene tres entradas y la tercera es la página #LaLigaGate: el puesto está por decidir</td><td><span class="kw-trazo">sin hacer</span></td></tr>
         <tr><td>Jugar una partida entera en el navegador y descargar la gaceta <span class="kw-trazo">a ojo</span></td><td>Las huellas de la gaceta cuadran al recalcularlas</td><td><span class="kw-trazo">sin hacer</span></td></tr>
-        <tr><th scope="row">E · 42 con un modelo local</th><td><code>ollama ps</code> y <code>enye status</code></td><td>El modelo al 100 % en la GPU, y <code>ollama:&lt;modelo&gt;</code> detrás de 42. Detalle en el <a href="#modelo">apartado 4</a></td><td><span class="kw-trazo">sin hacer</span></td></tr>
-        <tr class="duda"><th scope="row">F · Registrar</th><td>El plan no da comando</td><td>Entrada en la bitácora de la máquina, casillas al día y commits en los dos repos. Ningún <code>push</code></td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr><th scope="row">E · 42 con un modelo local</th><td><code>ollama ps</code> y <code>enye status</code></td><td>El modelo al 100 % en la GPU, y <code>ollama:&lt;modelo&gt;</code> detrás de 42. Detalle en el <a href="#modelo">apartado 5</a></td><td><span class="kw-trazo">sin hacer</span></td></tr>
+        <tr class="duda"><th scope="row">F · Registrar</th><td>Todavía sin comando</td><td>Entrada en la bitácora de la máquina, casillas al día y commits en los dos repos. Ningún <code>push</code></td><td><span class="kw-trazo">sin hacer</span></td></tr>
       </tbody>
     </table>
     </div>
-    <figcaption class="pie">La fila con doble raya no tiene comando en el plan: habrá que escribirlo antes de dar la fase por cerrada. El plan tampoco dice con qué orden se ve que la segunda pasada de la fase A «no cambia nada», ni con qué herramienta se recalculan las huellas de la gaceta.</figcaption>
+    <figcaption class="pie">La fila con doble raya no tiene comando en el plan: habrá que escribirlo antes de dar la fase por cerrada. El plan tampoco dice con qué herramienta se recalculan las huellas de la gaceta. Para la fase A el plan no decía cómo ver que la segunda pasada «no cambia nada»: se ha hecho con <code>md5sum</code>.</figcaption>
   </figure>
+  <p class="txt">Las pruebas del widget van siempre contra el simulador de la capa legal. Montar el widget de verdad pide una clave <code>pk_</code> y un dominio autorizado: queda fuera, y solo se haría con permiso expreso.</p>
+</section>
+
+<section class="sec" id="voces" aria-labelledby="t-voces">
+  <h2 id="t-voces">4 · Las tres voces de 42</h2>
+  <p class="txt">42 es quien conduce la partida y responde a las preguntas. Podrá hablar con tres voces, y se elige una según la situación: el guion que trae el pack, un modelo que corre en la propia máquina, o Claude con una skill. Cada voz tiene su comprobación.</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Voz</th><th>Comando</th><th>Resultado esperado</th><th>Hoy</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">El guion del pack</th><td><code>node probar.mjs</code>, prueba nueva con el pack del juego 3</td><td>Sin ningún modelo encendido, 42 responde con los intercambios aprobados del pack</td><td>Con los packs que ya existen, la prueba «la página de 42 responde con los intercambios aprobados» pasa</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+      <tr><th scope="row">Un modelo local</th><td><code>enye status</code> y una pregunta a 42 dentro del juego 3 <span class="kw-trazo">a ojo</span></td><td><code>enye status</code> dice <code>ollama:&lt;modelo&gt;</code> y 42 responde con ese modelo. Detalle en el <a href="#modelo">apartado 5</a></td><td>Las pruebas pasan con un Ollama de mentira. <code>systemctl is-active ollama</code> → <code>inactive</code></td><td><span class="kw-trazo">sin hacer</span></td></tr>
+      <tr><th scope="row">Claude con una skill</th><td><code>/licenciando</code> <span class="kw-trazo">a ojo</span></td><td>Abre la partida leyendo el pack como datos, 42 la conduce y, al cerrar, enseña el B.O.E. de esa partida. Avisa de que es un juego, no asesoramiento</td><td>La skill no existe: <code>ls -d ~/repos/ox/.claude/skills/licenciando</code> no la encuentra</td><td><span class="kw-trazo">sin hacer</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="txt">Cómo se elige la voz en cada situación no está escrito todavía. Va en <a href="#sin-decidir">«Sin decidir»</a>.</p>
 </section>
 
 <section class="sec" id="modelo" aria-labelledby="t-modelo">
-  <h2 id="t-modelo">4 · 42 con un modelo local en la GPU</h2>
-  <p class="txt">42 puede responder con un modelo que corre en la propia máquina (Ollama). El código que lo hace existe, y sus pruebas pasan con un Ollama de mentira. <strong>Nunca se ha probado con un Ollama de verdad.</strong> Esta fase lo prueba, y de paso comprueba que el modelo usa la tarjeta gráfica y no el procesador.</p>
+  <h2 id="t-modelo">5 · 42 con un modelo local en la GPU</h2>
+  <p class="txt">Es la segunda de las tres voces. 42 puede responder con un modelo que corre en la propia máquina (Ollama). El código que lo hace existe, y sus pruebas pasan con un Ollama de mentira. <strong>Nunca se ha probado con un Ollama de verdad.</strong> Esta fase lo prueba, y de paso comprueba que el modelo usa la tarjeta gráfica y no el procesador.</p>
   <figure class="cutout tilt-r">
     <span class="tape tape-tr"></span><span class="tape tape-bl"></span>
     <div class="lienzo">
@@ -262,24 +361,42 @@ Puente con el widget TCU (cola simulada, según su documentación pública)
   <p class="txt">El plan no fija qué modelo se usa ni qué velocidad se da por buena: se apunta la que salga. Con esta fase se cierra además un pendiente de la máquina: comprobar que Ollama usa la GPU después del último cambio de controlador.</p>
 </section>
 
+<section class="sec" id="sin-decidir" aria-labelledby="t-decidir">
+  <h2 id="t-decidir">Sin decidir</h2>
+  <p class="txt">Lo que hace falta decidir antes de poder escribir su comprobación. Mientras no se decida, no hay nada que medir.</p>
+  <ul class="dudas">
+    <li class="key-concept"><strong>El ciclo del acta.</strong> Se supone que la partida «baja lo aprobado y sube lo sellado»: baja la gaceta anterior y los intercambios aprobados para 42, y sube lo que la partida deja sellado. Es un supuesto: nadie lo ha confirmado.</li>
+    <li class="key-concept"><strong>Los identificadores.</strong> Se supone que cada pieza del acta se llama <code>&lt;OBRA&gt;-&lt;TIPO&gt;-&lt;fecha&gt;</code>. También es un supuesto sin confirmar.</li>
+    <li class="key-concept"><strong>Cómo se elige la voz de 42.</strong> Hay tres voces y se elige «según la situación». Quién elige y con qué orden no está escrito.</li>
+    <li class="key-concept"><strong>El puesto en el catálogo.</strong> El catálogo ya tiene tres entradas. Falta decidir en qué puesto entra el juego 3.</li>
+    <li class="key-concept"><strong>El comando de la fase F.</strong> Registrar no tiene comando. Hay que escribirlo antes de dar la fase por cerrada.</li>
+    <li class="key-concept"><strong>El modelo local.</strong> No está elegido qué modelo se pone detrás de 42 ni qué velocidad se da por buena.</li>
+  </ul>
+</section>
+
 <section class="sec" id="sin-comprobar" aria-labelledby="t-sin">
   <h2 id="t-sin">Sin comprobar</h2>
   <p class="txt">Lo que el plan afirma o supone y nadie ha medido. Va aquí y no al texto como si fuera cierto.</p>
   <ul class="dudas">
-    <li class="key-concept"><strong>Lo jurídico.</strong> Nada de lo jurídico ha pasado por una jurista: ni las zonas previstas para las cartas ni los textos del acuerdo. El juego lo dirá en su portada. Es un juego, no asesoramiento.</li>
-    <li class="key-concept"><strong>La ruta de publicación de los guiones originales.</strong> Los tres guiones del B.O.E. bajados de GitHub (publicar, recibir y sincronizar) publican en <code>http://localhost:3000/api/publish</code> y leen de <code>/api/status</code> y <code>/api/feed</code>. En esta máquina el puerto 3000 es de otro programa y la red P2P (p. ej. Oasis) vive en el 3002. Esa ruta no se ha visto en la versión de la red P2P que hay instalada. Por eso la fase C sube y baja solo contra el simulador.</li>
-    <li class="key-concept"><strong>Si está todo el material.</strong> El listado de ficheros del repo de GitHub puede venir cortado. Quizá haya más material del teatro y del B.O.E. que el que se ha bajado.</li>
+    <li class="key-concept"><strong>Lo jurídico.</strong> Nada de lo jurídico ha pasado por una jurista: ni las zonas de las cartas de hecho, ni las consecuencias que enseñan las cartas de decisión, ni los textos del acuerdo. El juego lo dirá en su portada. Es un juego, no asesoramiento.</li>
+    <li class="key-concept"><strong>La ruta de publicación de los guiones originales.</strong> Los tres guiones del B.O.E. bajados de GitHub (publicar, recibir y sincronizar) llaman a <code>http://localhost:3000</code>: publican en <code>/api/publish</code> y leen de <code>/api/status</code> y <code>/api/feed</code>. En esta máquina el puerto 3000 es de otro programa y la red P2P (p. ej. Oasis) vive en el 3002. Hoy se ha buscado <code>/api/publish</code> en el código de la copia local y no está. No se ha mirado en otras versiones ni con la red encendida. Por eso el plugin envía y recibe solo contra el simulador.</li>
+    <li class="key-concept"><strong>La herramienta de publicar que sí existe.</strong> <code>ssb-admin.js</code> tiene la orden <code>publish-json</code>. Se ha leído, no se ha ejecutado: publicar en una red P2P real no se puede deshacer.</li>
+    <li class="key-concept"><strong>Los campos de la red P2P, en marcha.</strong> Los campos de <code>document</code> y la regla de la lápida se han leído en el código. No se ha visto un mensaje real con ellos.</li>
+    <li class="key-concept"><strong>Si está todo el material.</strong> El guion de la fase A baja los ficheros que se llaman «boe» o «arrakis» y dos carpetas. Trajo 22. Quizá haya más material del teatro y del B.O.E. con otro nombre o en otra rama.</li>
+    <li class="key-concept"><strong>La carpeta con código de un proveedor.</strong> En la máquina hay una carpeta local con código de un proveedor de capa legal. Ni se abre ni se toca. Nada de lo que aquí se dice sale de ella, y lo que contiene queda sin comprobar. En el juego será una carta de decisión: quien juega decide qué hace con ella.</li>
     <li class="key-concept"><strong>42 con un modelo de verdad.</strong> Nunca probado con un Ollama real. Tampoco se ha medido si el modelo cabe en los 6 GB de la tarjeta.</li>
     <li class="key-concept"><strong>La capa legal de verdad.</strong> El puente con la capa legal (p. ej. TECOUS) solo se ha probado contra su simulador. El identificador que el acta guardaría de ella saldrá, por tanto, del simulador.</li>
     <li class="key-concept"><strong>Voz y gestos en el juego nuevo.</strong> El plan dice que servirán sin tocar nada, porque el juego usa las órdenes que el kit ya entiende. No está probado: en «Fabricando consenso» (el juego 2) tampoco lo está.</li>
-    <li class="key-concept"><strong>El peso.</strong> No se sabe si la página del juego 3 cabrá en 102 400 bytes. Nace con el mismo tope que las demás, y la de «Fabricando consenso» se queda a 478 de él.</li>
+    <li class="key-concept"><strong>El peso.</strong> No se sabe si la página del juego 3 cabrá en 102 400 bytes. Nace con el mismo tope que las demás, y la de «Fabricando consenso» se queda a 478 de él. Ahora, además, lleva montado el widget.</li>
   </ul>
 </section>
 
 <section class="sec" id="fuera" aria-labelledby="t-fuera">
   <h2 id="t-fuera">Qué queda fuera</h2>
   <p class="txt">Lo que estas comprobaciones no prueban, aunque todas salgan bien.</p>
-  <p class="txt">Todas las pruebas van contra simuladores: ninguna publica en una red P2P real (p. ej. Oasis) ni usa una clave real de la capa legal (p. ej. TECOUS). Guardar el <code>snapshotId</code> en el cierre se prueba, por tanto, solo contra el simulador. Tampoco prueban que el juego esté publicado, ni la validez jurídica del acuerdo: para eso hace falta una jurista. Qué pide permiso expreso y por qué está en <a href="construccion.html#permiso">Construcción</a>.</p>
+  <p class="txt">Todas las pruebas van contra simuladores: ninguna publica en una red P2P real (p. ej. Oasis) ni usa una clave real de la capa legal (p. ej. TECOUS). Guardar el <code>snapshotId</code> en el cierre se prueba, por tanto, solo contra el simulador.</p>
+  <p class="txt"><strong>La sincronización entre clientes queda fuera.</strong> El plugin es simple: envía y recibe. Que dos clientes de la red se pongan de acuerdo entre sí no se construye ni se prueba en esta vuelta.</p>
+  <p class="txt">El widget de verdad también queda fuera: pide una clave <code>pk_</code> y un dominio autorizado, y darse de alta como cliente solo se hace con permiso expreso. Tampoco se prueba que el juego esté publicado, ni la validez jurídica del acuerdo: para eso hace falta una jurista. Qué pide permiso expreso y por qué está en <a href="construccion.html#permiso">Construcción</a>.</p>
 </section>
 
 </main>
@@ -288,6 +405,7 @@ Puente con el widget TCU (cola simulada, según su documentación pública)
   <a href="../index.html">← Ñ_SDK</a>
   <a href="juego.html">Juego</a>
   <a href="construccion.html">Construcción</a>
+  <a href="acta.html">Acta</a>
   <a href="comprobaciones.html" aria-current="page">Comprobaciones</a>
 </nav>
 

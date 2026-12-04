@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licenciando el consenso · el acta</title>
+<meta name="description" content="Plan del juego 3 de Ñ_SDK, «Licenciando el consenso»: el acta. Qué mensajes hay y cómo muta la cadena: alta, reemplazo, lápida, fusión, conflicto, bajada y subida.">
+<link rel="stylesheet" href="../puesta-en-marcha/fanzine.css">
+<link rel="stylesheet" href="../puesta-en-marcha/esquemas.css">
+<link rel="stylesheet" href="licenciando.css">
+<style>
+/* Solo de esta página: las listas de cada operación y la figura de la cadena. Sin colores nuevos. */
+.lista { font-size: 0.8rem; margin: 6px 0 6px 22px; max-width: 70ch; }
+.lista li { margin: 4px 0; }
+.lista a { color: #000; text-underline-offset: 2px; }
+.lista a:hover { background: #000; color: #fff; }
+.sec h3 { margin-top: 18px; }
+/* La cadena: lo que es de una sola operación nace escondido y se enseña al elegirla. */
+#dibujo-cadena .solo { display: none; }
+#dibujo-cadena .solo.ver { display: inline; }
+#dibujo-cadena .caduco .caja { stroke-dasharray: 5 4; }
+#dibujo-cadena .caduco text { opacity: 0.55; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <span class="stamp"><span aria-hidden="true">● </span>PLAN</span>
+  <h1>Licenciando el consenso</h1>
+  <p class="sub">Ñ_SDK · juego 3 · el acta</p>
+  <p class="sub2">qué mensajes hay · cómo muta la cadena</p>
+  <span class="issue">4 dic 2026 · v.001</span>
+</header>
+
+<nav class="barra" aria-label="Licenciando el consenso">
+  <a href="../index.html">← Ñ_SDK</a>
+  <a href="juego.html">Juego</a>
+  <a href="construccion.html">Construcción</a>
+  <a href="acta.html" aria-current="page">Acta</a>
+  <a href="comprobaciones.html">Comprobaciones</a>
+</nav>
+
+<main>
+<p class="callout">Esto es un plan: el juego todavía no existe</p>
+<p class="key-concept"><strong>Dos avisos.</strong> Nada de lo que hay aquí está construido ni se ha jugado. Y nada de lo jurídico lo ha revisado una jurista: es un juego, no asesoramiento.</p>
+<p class="txt">Este documento es el cuarto de la familia. Como los otros tres, ordena un plan de trabajo previo que no está publicado. Lo que añade este documento se marca como <strong>propuesta</strong>.</p>
+<p class="txt">La partida deja escrito lo que pasa en un acta. El acta es un registro al que solo se añade. Tiene la forma del «B.O.E.» del Scriptorium, que es el boletín de su Teatro Arrakis y no el boletín del Estado. Sube a una red P2P y baja de ella.</p>
+<p class="txt">Aquí está solo qué mensajes hay y cómo cambia la cadena cuando llega uno. Sirve para entenderlo antes de construir nada. A qué se juega está en <a href="juego.html">Juego</a>. Los ficheros y las fases están en <a href="construccion.html">Construcción</a>. Lo que nadie ha comprobado todavía, en <a href="comprobaciones.html">Comprobaciones</a>.</p>
+<p class="txt"><strong>La regla que lo gobierna todo:</strong> solo se añade. Nada se borra y nada se pisa.</p>
+<div class="washi"></div>
+
+<section class="sec" id="glosario" aria-labelledby="t-glosario">
+  <h2 id="t-glosario">1 · Glosario</h2>
+  <p class="txt">Diez palabras, y dos de apoyo. Ninguna es de un producto: valen para cualquier registro de este tipo.</p>
+  <figure class="cutout tilt-r">
+    <span class="tape tape-tr"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Palabra</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Registro</th><td>La lista ordenada de todo lo que se ha dejado escrito. Solo se le añade.</td></tr>
+        <tr><th scope="row">Asiento</th><td>Cada cosa apuntada en el registro. Una vez escrito, no cambia.</td></tr>
+        <tr><th scope="row">Huella</th><td>Un número corto que se calcula del contenido de un asiento. Si el contenido cambia, la huella cambia.</td></tr>
+        <tr><th scope="row">Firma</th><td>La marca que dice quién escribió un asiento. Los demás pueden comprobarla.</td></tr>
+        <tr><th scope="row">Reemplazo</th><td>Un asiento nuevo que dice «valgo en lugar de aquel». El anterior sigue en el registro.</td></tr>
+        <tr><th scope="row">Lápida</th><td>Un asiento que dice «aquel ya no vale». Lo marca; no lo quita.</td></tr>
+        <tr><th scope="row">Fusión</th><td>Juntar dos copias del mismo registro en una sola, con todos los asientos de las dos.</td></tr>
+        <tr><th scope="row">Conflicto</th><td>Dos asientos que chocan entre sí. Se quedan los dos y el choque se apunta.</td></tr>
+        <tr><th scope="row">Bajada</th><td>Traer de la red los asientos que han publicado otros.</td></tr>
+        <tr><th scope="row">Subida</th><td>Publicar en la red los asientos propios que todavía no estaban allí.</td></tr>
+        <tr><th scope="row">Obra</th><td>El asunto del que trata un registro. Cada asiento dice de qué obra es, para no mezclar registros.</td></tr>
+        <tr><th scope="row">Vigente</th><td>El asiento que vale ahora: el último de una cadena de reemplazos, si no tiene lápida.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">«Cadena» es el registro visto como una fila de asientos, del primero al último.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="mensajes" aria-labelledby="t-mensajes">
+  <h2 id="t-mensajes">2 · Los mensajes</h2>
+  <p class="txt">Una partida escribe seis clases de asiento. Todas llevan los mismos campos comunes: de qué <strong>obra</strong> es, qué <strong>clase</strong> de asiento es, <strong>cuándo</strong> se escribe, <strong>quién</strong> lo escribe, su <strong>contenido</strong> y su <strong>huella</strong>. Al subir a la red, cada asiento lleva además la <strong>firma</strong> de quien lo publica.</p>
+  <figure class="cutout tilt-l">
+    <span class="tape tape-tl"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Clase de asiento</th><th>Cuándo se escribe</th><th>Campos mínimos propios</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Apertura</th><td>Al empezar la partida. Una sola vez</td><td>El identificador de la partida. La foto de partida: de qué versión del repositorio se parte y las huellas de sus piezas. Las reglas de la partida</td></tr>
+        <tr><th scope="row">Carta de hecho</th><td>Cada vez que se sella una carta de hecho</td><td>Qué carta es. En qué zona se sella</td></tr>
+        <tr><th scope="row">Carta de decisión</th><td>Cada vez que se sella una carta de decisión</td><td>Qué carta es. Qué se decide. El motivo</td></tr>
+        <tr><th scope="row">Elección</th><td>En el acto de la elección, después de sellar las cartas</td><td>Las opciones que había sobre la mesa. La opción elegida. El motivo</td></tr>
+        <tr><th scope="row">Acuerdo («papel»)</th><td>Al montar el papel</td><td>El texto del acuerdo, con sus capas</td></tr>
+        <tr><th scope="row">Cierre</th><td>Al acabar la partida. Una sola vez</td><td>El resumen de la partida. La huella del registro entero. Las firmas. El identificador que da la capa legal (p. ej. TECOUS) a la versión aceptada. Qué se pide hacer con el cierre en la red</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">Una carta de hecho tiene una zona cierta: se puede fallar. Una carta de decisión no tiene acierto ni fallo: elige quien juega, y por eso lleva motivo. Las reglas del juego están en <a href="juego.html">Juego</a>.</figcaption>
+  </figure>
+  <p class="txt">Además de estas seis, hay dos clases que no cuentan nada de la partida y solo hablan de otro asiento: el <strong>reemplazo</strong> y la <strong>lápida</strong>. Las dos apuntan al asiento del que hablan. Están en el apartado siguiente.</p>
+  <ul class="dudas">
+    <li class="key-concept"><strong>No está dicho.</strong> Las fuentes no dicen si el asiento de una carta de hecho apunta también si se acertó. Tampoco qué va en «quién»: está <a href="#sin-decidir">sin decidir</a>.</li>
+  </ul>
+</section>
+
+<section class="sec" id="cadena" aria-labelledby="t-cadena">
+  <h2 id="t-cadena">3 · Cómo muta la cadena</h2>
+  <p class="txt">La cadena cambia de siete maneras. En todas vale la misma regla: solo se añade; nada se borra ni se pisa. Elige una operación para ver qué asiento se añade y cuál queda vigente.</p>
+  <div class="fichas" role="group" aria-label="Operaciones sobre la cadena">
+    <button type="button" class="kw" data-op="cadena" aria-pressed="true">La cadena</button>
+    <button type="button" class="kw" data-op="alta" aria-pressed="false">Alta</button>
+    <button type="button" class="kw" data-op="reemplazo" aria-pressed="false">Reemplazo</button>
+    <button type="button" class="kw" data-op="lapida" aria-pressed="false">Lápida</button>
+    <button type="button" class="kw" data-op="fusion" aria-pressed="false">Fusión</button>
+    <button type="button" class="kw" data-op="conflicto" aria-pressed="false">Conflicto</button>
+    <button type="button" class="kw" data-op="bajada" aria-pressed="false">Bajada</button>
+    <button type="button" class="kw" data-op="subida" aria-pressed="false">Subida</button>
+  </div>
+  <p class="txt" id="lectura" role="status">La cadena de partida: una apertura y dos cartas selladas. Los tres asientos están vigentes.</p>
+  <figure class="cutout">
+    <span class="tape tape-tl"></span><span class="tape tape-br"></span>
+    <div class="lienzo">
+    <svg id="dibujo-cadena" viewBox="0 0 1000 330" role="img" aria-label="Una cadena de tres asientos: apertura, carta A y carta B. Cada operación le añade algo. El alta añade un asiento al final. El reemplazo añade un asiento que apunta al tercero, que deja de estar vigente. La lápida añade un asiento que marca al tercero. La fusión trae de otra copia el asiento que faltaba. El conflicto deja los dos asientos que chocan y añade uno que lo apunta. La bajada trae de la red solo el asiento nuevo, de la misma obra y con firma válida. La subida publica en la red el asiento que faltaba allí y no cambia la cadena.">
+      <defs>
+        <marker id="flecha-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker>
+      </defs>
+
+      <text class="menor solo ver" data-en="cadena" x="20" y="74">Aquí arriba aparece la red, o la otra copia, cuando la operación la necesita.</text>
+      <text class="rotulo solo" data-en="fusion conflicto" x="20" y="36">LA OTRA COPIA</text>
+      <text class="rotulo solo" data-en="bajada subida" x="20" y="36">LA RED P2P</text>
+      <text class="rotulo" x="20" y="186">EL REGISTRO PROPIO</text>
+
+      <g id="s1"><rect class="caja" x="20" y="200" width="140" height="56"/><text x="30" y="221" font-weight="bold">1 · Apertura</text><text class="menor" x="30" y="238">foto de partida</text></g>
+      <g id="s2"><rect class="caja" x="184" y="200" width="140" height="56"/><text x="194" y="221" font-weight="bold">2 · Carta A</text><text class="menor" x="194" y="238">sellada</text></g>
+      <g id="s3"><rect class="caja" x="348" y="200" width="140" height="56"/><text x="358" y="221" font-weight="bold">3 · Carta B</text><text class="menor" x="358" y="238">sellada</text></g>
+      <path class="hilo" d="M160 228 L180 228" marker-end="url(#flecha-c)"/>
+      <path class="hilo" d="M324 228 L344 228" marker-end="url(#flecha-c)"/>
+      <text class="menor" id="v-s1" x="24" y="272">vigente</text>
+      <text class="menor" id="v-s2" x="188" y="272">vigente</text>
+      <text class="menor" id="v-s3" x="352" y="272">vigente</text>
+
+      <g class="solo" data-en="alta reemplazo lapida fusion conflicto bajada">
+        <path class="hilo" d="M488 228 L508 228" marker-end="url(#flecha-c)"/>
+      </g>
+
+      <g class="solo" data-en="alta">
+        <rect class="negra" x="512" y="200" width="140" height="56"/>
+        <text class="en-negro" x="522" y="221" font-weight="bold">4 · Carta C</text><text class="en-negro menor" x="522" y="238">asiento nuevo</text>
+        <text class="menor" x="516" y="272">vigente</text>
+      </g>
+
+      <g class="solo" data-en="reemplazo">
+        <rect class="negra" x="512" y="200" width="140" height="56"/>
+        <text class="en-negro" x="522" y="221" font-weight="bold">4 · Carta B, bis</text><text class="en-negro menor" x="522" y="238">reemplaza al 3</text>
+        <text class="menor" x="516" y="272">vigente</text>
+        <path class="hilo" d="M620 256 L620 296 L470 296 L470 260" marker-end="url(#flecha-c)"/>
+        <text class="menor" x="478" y="312">reemplaza a</text>
+      </g>
+
+      <g class="solo" data-en="lapida">
+        <rect class="negra" x="512" y="200" width="140" height="56"/>
+        <text class="en-negro" x="522" y="221" font-weight="bold">4 · Lápida</text><text class="en-negro menor" x="522" y="238">marca al 3</text>
+        <text class="menor" x="516" y="272">no lo borra</text>
+        <path class="hilo" d="M620 256 L620 296 L470 296 L470 260" marker-end="url(#flecha-c)"/>
+        <text class="menor" x="478" y="312">marca a</text>
+      </g>
+
+      <g class="solo" data-en="fusion">
+        <rect class="caja" x="20" y="50" width="140" height="46"/>
+        <text x="30" y="69">1 · Apertura</text><text class="menor" x="30" y="85">misma huella</text>
+        <rect class="caja" x="184" y="50" width="140" height="46"/>
+        <text x="194" y="69">2 · Carta A</text><text class="menor" x="194" y="85">misma huella</text>
+        <rect class="caja" x="512" y="50" width="140" height="46"/>
+        <text x="522" y="69">Carta D</text><text class="menor" x="522" y="85">solo está allí</text>
+        <path class="hilo" d="M582 96 L582 196" marker-end="url(#flecha-c)"/>
+        <text class="menor" x="590" y="150">se añade lo que falta</text>
+        <rect class="negra" x="512" y="200" width="140" height="56"/>
+        <text class="en-negro" x="522" y="221" font-weight="bold">4 · Carta D</text><text class="en-negro menor" x="522" y="238">viene de la otra</text>
+        <text class="menor" x="516" y="272">vigente</text>
+      </g>
+
+      <g class="solo" data-en="conflicto">
+        <rect class="caja" x="512" y="50" width="140" height="46"/>
+        <text x="522" y="69">Otra carta B</text><text class="menor" x="522" y="85">misma fecha que la 3</text>
+        <path class="hilo" d="M582 96 L582 196" marker-end="url(#flecha-c)"/>
+        <text class="menor" x="590" y="150">choca con la 3</text>
+        <rect class="negra" x="512" y="200" width="140" height="56"/>
+        <text class="en-negro" x="522" y="221" font-weight="bold">4 · Otra carta B</text><text class="en-negro menor" x="522" y="238">se queda también</text>
+        <text class="menor" x="516" y="272">vigente</text>
+        <path class="hilo" d="M652 228 L672 228" marker-end="url(#flecha-c)"/>
+        <rect class="negra" x="676" y="200" width="140" height="56"/>
+        <text class="en-negro" x="686" y="221" font-weight="bold">5 · Conflicto</text><text class="en-negro menor" x="686" y="238">apunta al 3 y al 4</text>
+        <text class="menor" x="680" y="272">propuesta</text>
+        <path class="hilo" d="M780 256 L780 296 L470 296 L470 260" marker-end="url(#flecha-c)"/>
+        <path class="hilo" d="M620 296 L620 260" marker-end="url(#flecha-c)"/>
+        <text class="menor" x="478" y="312">apunta a los dos</text>
+      </g>
+
+      <g class="solo" data-en="bajada">
+        <rect class="caja" x="348" y="50" width="140" height="46"/>
+        <text x="358" y="69">Carta B</text><text class="menor" x="358" y="85">misma huella: la 3</text>
+        <rect class="caja" x="512" y="50" width="140" height="46"/>
+        <text x="522" y="69">Carta D</text><text class="menor" x="522" y="85">huella nueva</text>
+        <rect class="caja punteada" x="676" y="50" width="140" height="46"/>
+        <text x="686" y="69">Carta E</text><text class="menor" x="686" y="85">la firma no vale</text>
+        <rect class="caja punteada" x="840" y="50" width="140" height="46"/>
+        <text x="850" y="69">Carta F</text><text class="menor" x="850" y="85">es de otra obra</text>
+        <path class="hilo" d="M582 96 L582 196" marker-end="url(#flecha-c)"/>
+        <text class="menor" x="590" y="150">solo baja esta</text>
+        <rect class="negra" x="512" y="200" width="140" height="56"/>
+        <text class="en-negro" x="522" y="221" font-weight="bold">4 · Carta D</text><text class="en-negro menor" x="522" y="238">bajada de la red</text>
+        <text class="menor" x="516" y="272">vigente</text>
+      </g>
+
+      <g class="solo" data-en="subida">
+        <rect class="caja" x="20" y="50" width="140" height="46"/>
+        <text x="30" y="69">1 · Apertura</text><text class="menor" x="30" y="85">ya estaba subido</text>
+        <rect class="caja" x="184" y="50" width="140" height="46"/>
+        <text x="194" y="69">2 · Carta A</text><text class="menor" x="194" y="85">ya estaba subido</text>
+        <rect class="negra" x="348" y="50" width="140" height="46"/>
+        <text class="en-negro" x="358" y="69" font-weight="bold">3 · Carta B</text><text class="en-negro menor" x="358" y="85">sube ahora</text>
+        <path class="hilo" d="M418 200 L418 100" marker-end="url(#flecha-c)"/>
+        <text class="menor" x="426" y="150">un mensaje por asiento</text>
+      </g>
+    </svg>
+    </div>
+    <div class="leyenda" aria-hidden="true"><span class="kw-inv">se añade</span><span class="kw">ya estaba</span><span class="kw-trazo">ya no vigente, o no entra</span></div>
+    <figcaption class="pie">En negro, lo que la operación añade. A trazos, el asiento que deja de estar vigente o el mensaje que no entra. Debajo de cada asiento, si queda vigente. Sin botones, la figura enseña la cadena de partida; lo mismo está escrito en las siete listas de abajo.</figcaption>
+  </figure>
+
+  <h3 id="op-alta">Alta</h3>
+  <ul class="lista">
+    <li><strong>Qué la provoca.</strong> Pasa algo en la partida que hay que dejar escrito: se abre, se sella una carta, se elige, se monta el papel o se cierra.</li>
+    <li><strong>Qué se añade.</strong> Un asiento nuevo al final, con su huella.</li>
+    <li><strong>Qué queda vigente.</strong> El asiento nuevo y todos los que ya lo estaban.</li>
+    <li><strong>Qué no pasa.</strong> No se toca ningún asiento anterior. Y no entra un asiento con un identificador que ya existe: eso sería un reemplazo, no un alta.</li>
+  </ul>
+
+  <h3 id="op-reemplazo">Reemplazo</h3>
+  <ul class="lista">
+    <li><strong>Qué lo provoca.</strong> Un asiento ya escrito hay que corregirlo o ponerlo al día.</li>
+    <li><strong>Qué se añade.</strong> Un asiento nuevo, entero, que apunta al anterior y dice que vale en su lugar. Lo escribe quien escribió el anterior.</li>
+    <li><strong>Qué queda vigente.</strong> El nuevo. El anterior sigue en el registro, pero ya no está vigente.</li>
+    <li><strong>Qué no pasa.</strong> El anterior no se cambia ni se quita. Un reemplazo escrito por otro autor no cuenta.</li>
+  </ul>
+
+  <h3 id="op-lapida">Lápida</h3>
+  <ul class="lista">
+    <li><strong>Qué la provoca.</strong> Un asiento tiene que dejar de valer y no hay otro que ponga en su lugar.</li>
+    <li><strong>Qué se añade.</strong> Un asiento que apunta al que deja de valer. Lo firma quien escribió ese asiento.</li>
+    <li><strong>Qué queda vigente.</strong> De esa cadena de reemplazos, nada. El resto del registro sigue igual.</li>
+    <li><strong>Qué no pasa.</strong> El asiento marcado no se borra: sigue ahí y se puede leer. Una lápida firmada por otro no vale.</li>
+  </ul>
+
+  <h3 id="op-fusion">Fusión</h3>
+  <ul class="lista">
+    <li><strong>Qué la provoca.</strong> Hay dos copias del mismo registro y se quieren juntar. Pasa en cada bajada.</li>
+    <li><strong>Qué se añade.</strong> Los asientos de la otra copia que no se tenían. Se sabe cuáles son por la huella: misma huella, mismo asiento. Después se ordena todo por fecha y, si dos fechas empatan, por huella.</li>
+    <li><strong>Qué queda vigente.</strong> Se vuelve a mirar sobre el conjunto, con las mismas reglas del reemplazo y la lápida.</li>
+    <li><strong>Qué no pasa.</strong> No se pierde ningún asiento de ninguna de las dos copias. Ninguno se repite. Ninguno pisa a otro.</li>
+  </ul>
+  <p class="txt">Un asiento que llega con una fecha anterior queda colocado en medio de la cadena, no al final. Eso no rompe la regla: no se ha cambiado ningún asiento. Cambia el orden en que se leen.</p>
+
+  <h3 id="op-conflicto">Conflicto</h3>
+  <ul class="lista">
+    <li><strong>Qué lo provoca.</strong> Al fusionar, dos asientos chocan. Las fuentes dan tres casos: tienen la misma fecha, cambian lo mismo en el mismo segundo o piden cosas que no pueden pasar a la vez.</li>
+    <li><strong>Qué se añade.</strong> Los dos asientos se quedan. El choque se apunta. Los guiones de red lo apuntan en un fichero de estado, fuera del registro; la ficha del agente prevé además una disposición de conflicto. <strong>Propuesta:</strong> que sea un asiento más, que apunta a los dos.</li>
+    <li><strong>Qué queda vigente.</strong> Los dos, hasta que alguien lo resuelva con otro asiento.</li>
+    <li><strong>Qué no pasa.</strong> No gana ninguno de forma automática. No se descarta ninguno. La fusión no se para por un conflicto.</li>
+  </ul>
+
+  <h3 id="op-bajada">Bajada</h3>
+  <ul class="lista">
+    <li><strong>Qué la provoca.</strong> Se quiere tener lo que otros han publicado, por ejemplo antes de empezar una partida.</li>
+    <li><strong>Qué se añade.</strong> Se leen de la red los mensajes de esta clase de registro. Se apartan los de otra obra y los que tienen una firma que no vale. Con lo que queda se hace una fusión.</li>
+    <li><strong>Qué queda vigente.</strong> Lo que salga de la fusión.</li>
+    <li><strong>Qué no pasa.</strong> No se publica nada. No se borra nada de lo propio. Un mensaje con la firma mal no entra.</li>
+  </ul>
+
+  <h3 id="op-subida">Subida</h3>
+  <ul class="lista">
+    <li><strong>Qué la provoca.</strong> Hay asientos propios que todavía no están en la red, por ejemplo al cerrar una partida.</li>
+    <li><strong>Qué se añade.</strong> En la red, un mensaje por cada asiento que no se había subido. En el registro propio, nada: fuera de él se apunta qué huellas ya están subidas.</li>
+    <li><strong>Qué queda vigente.</strong> Lo mismo que antes.</li>
+    <li><strong>Qué no pasa.</strong> El mismo asiento no sube dos veces. Y no hay vuelta atrás: lo publicado no se borra. Si después sobra, solo cabe una lápida.</li>
+  </ul>
+</section>
+
+<section class="sec" id="red" aria-labelledby="t-red">
+  <h2 id="t-red">4 · En una red P2P (p. ej. Oasis)</h2>
+  <p class="txt">Así se llama cada cosa en Oasis. Está leído el 4 dic 2026 en la copia local de su código, <code>~/repos/aleph</code>, en el commit <code>0d5d5e98</code>. Esa copia puede ir por detrás de la publicada. Las rutas de la tabla cuelgan de esa carpeta.</p>
+  <figure class="cutout tilt-r">
+    <span class="tape tape-tr"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Término genérico</th><th>Término suyo</th><th>Fichero donde se ha leído</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Asiento</th><td>Un mensaje: tiene <code>key</code> y <code>value</code>, con <code>author</code>, <code>sequence</code>, <code>timestamp</code> y <code>content</code></td><td><code>src/backend/dedupe.js</code> (función <code>versionEntry</code>)</td></tr>
+        <tr><th scope="row">Clase de asiento</th><td><code>content.type</code>: <code>document</code>, <code>votes</code>, <code>tombstone</code>…</td><td><code>src/models/documents_model.js</code>, <code>src/models/votes_model.js</code></td></tr>
+        <tr><th scope="row">Quién lo escribe</th><td><code>value.author</code>. Los documentos repiten al autor dentro, en <code>content.author</code>; las votaciones, en <code>content.createdBy</code></td><td><code>src/models/documents_model.js</code>, <code>src/models/votes_model.js</code></td></tr>
+        <tr><th scope="row">Reemplazo</th><td>Otro mensaje del mismo tipo con <code>replaces: &lt;key del anterior&gt;</code></td><td><code>src/models/documents_model.js</code> (<code>updateDocumentById</code>), <code>src/models/votes_model.js</code> (<code>updateVoteById</code>)</td></tr>
+        <tr><th scope="row">Lápida</th><td>Mensaje <code>type: "tombstone"</code> con <code>target</code>, <code>deletedAt</code> y <code>author</code></td><td><code>src/models/documents_model.js</code> (<code>deleteDocumentById</code>), <code>src/models/tombstone_validator.js</code></td></tr>
+        <tr><th scope="row">Lápida que vale</th><td>La que devuelve <code>buildValidatedTombstoneSet</code>: su autor es el autor del mensaje al que apunta</td><td><code>src/models/tombstone_validator.js</code></td></tr>
+        <tr><th scope="row">Primer asiento de una cadena de reemplazos</th><td><code>rootOf</code>; en los documentos, <code>rootId</code></td><td><code>src/backend/dedupe.js</code> (función <code>versionGroups</code>)</td></tr>
+        <tr><th scope="row">Vigente</th><td><code>tipOf</code>: la última versión escrita por el autor de la primera. En los documentos, <code>resolveCurrentId</code></td><td><code>src/backend/dedupe.js</code> (<code>versionGroups</code>), <code>src/models/documents_model.js</code></td></tr>
+        <tr><th scope="row">Reemplazo de otro autor</th><td><code>isForeign</code>: está en el grupo, pero no puede ser la vigente</td><td><code>src/backend/dedupe.js</code> (<code>versionGroups</code>)</td></tr>
+        <tr><th scope="row">Subida</th><td><code>publish</code>. Desde la terminal, la orden <code>publish-json &lt;json&gt;</code>, que publica el objeto tal cual</td><td><code>pub/tools/ssb-admin.js</code></td></tr>
+        <tr><th scope="row">Bajada</th><td>No hay una orden de bajar. Cada modelo lee todos los mensajes de sus tipos con <code>readTyped</code> y calcula lo vigente cada vez</td><td><code>src/models/documents_model.js</code>, <code>src/models/votes_model.js</code></td></tr>
+        <tr><th scope="row">Un fichero entero publicado</th><td>Mensaje <code>document</code>: <code>url</code> (el fichero), <code>title</code>, <code>description</code>, <code>tags</code>, <code>author</code>, <code>createdAt</code> y, si se da, <code>license</code></td><td><code>src/models/documents_model.js</code> (<code>createDocument</code>)</td></tr>
+        <tr><th scope="row">Voto u opinión sobre un asiento</th><td><code>votesVote</code> con <code>target</code> y <code>choice</code>; <code>documentOpinion</code> con <code>target</code> y <code>category</code></td><td><code>src/models/votes_model.js</code>, <code>src/models/documents_model.js</code></td></tr>
+        <tr><th scope="row">Huella, firma, fusión y conflicto</th><td>No tienen un nombre propio en los ficheros leídos</td><td>Los cinco de esta tabla</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">Sobre la última fila: cada mensaje tiene su <code>key</code>, pero en estos ficheros no se ha leído cómo se calcula. Tampoco cómo se comprueba la firma: los modelos se fían de <code>value.author</code>.</figcaption>
+  </figure>
+  <p class="txt"><strong>Lo que hay que saber.</strong></p>
+  <ul class="lista">
+    <li><strong>Una versión nueva es otro mensaje.</strong> Lleva <code>replaces</code> con la clave de la anterior. En los documentos se publica además una lápida de la anterior, y va primero: lápida y después versión nueva. En las votaciones, <code>updateVoteById</code> publica solo la versión nueva.</li>
+    <li><strong>Solo cuentan las versiones del autor del original.</strong> La vigente se busca entre las que escribió el autor de la primera. Gana la de <code>sequence</code> más alto y, si empatan, la de <code>timestamp</code> más alto. Una versión de otro autor no puede ser la vigente.</li>
+    <li><strong>Una lápida solo vale si la firma ese autor.</strong> Si el autor de la lápida no es el autor del mensaje al que apunta, se ignora. Hay una excepción para los mensajes de tipo <code>feed</code>, que miran <code>content.author</code>.</li>
+    <li><strong>Un mensaje publicado no se borra: la lápida lo marca.</strong> «Borrar» un documento es publicar una lápida de su versión vigente. Desde entonces el documento deja de salir en las listas. El mensaje sigue en la red.</li>
+    <li><strong>Un documento con opiniones ya no admite versión nueva.</strong> El modelo lo rechaza.</li>
+    <li><strong>El acta no tiene modelo propio allí.</strong> <code>publish-json</code> publica cualquier objeto sin mirar su tipo. En <code>src/</code> no hay nada que lea mensajes <code>scriptorium-boe</code>: decidir cuál está vigente le tocaría al plugin.</li>
+  </ul>
+  <ul class="dudas">
+    <li class="key-concept"><strong>Sin comprobar.</strong> Todo esto está leído en el código. No se ha ejecutado nada: ni <code>publish-json</code>, ni una versión nueva, ni una lápida.</li>
+  </ul>
+</section>
+
+<section class="sec" id="boe" aria-labelledby="t-boe">
+  <h2 id="t-boe">5 · En el B.O.E. del Scriptorium</h2>
+  <p class="txt">El B.O.E. está escrito de tres formas. La <strong>gaceta</strong> es un fichero por día, <code>boe-AAAA-MM-DD.json</code>. El <strong>mensaje de red</strong> es <code>type: "scriptorium-boe"</code>, versión 1.0.0, uno por entrada. La <strong>sesión</strong> es <code>scriptorium-boe/0.1</code>: un bloque que abre y un resumen que cierra.</p>
+  <p class="txt">La gaceta y el mensaje de red están leídos en la copia de <code>~/repos/tablero/b-sdk/originales/</code>. Viene de <a href="https://github.com/escrivivir-co/aleph-scriptorium/tree/integration/beta/scriptorium">escrivivir-co/aleph-scriptorium</a>, rama <code>integration/beta/scriptorium</code>, commit <code>35fd75463fe3</code>; lo dice <code>b-sdk/PROCEDENCIA.md</code>. La sesión no está en esa copia: solo está en la página de la sala Parlament, <code>~/repos/aleph/pub/site/parlament/index.html</code>.</p>
+  <figure class="cutout tilt-l">
+    <span class="tape tape-tl"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Término genérico</th><th>En la gaceta</th><th>En el mensaje de red</th><th>En la sesión</th><th>Fichero donde se ha leído</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Registro</th><td>El fichero del día, con <code>fecha</code> y <code>numero</code></td><td>En local, <code>{obra_id, entradas[]}</code>. En la red, los mensajes de una obra</td><td>No lo nombra</td><td><code>…/arg-board/agents/boe.agent.md</code>, <code>…/network/prompts/publicar-boe.prompt.md</code></td></tr>
+        <tr><th scope="row">Asiento</th><td>Una disposición: su línea en <code>sumario</code> y su cuerpo en <code>secciones</code></td><td><code>entrada</code></td><td><code>boe.block#0</code> al abrir y <code>summary_out</code> al cerrar</td><td><code>…/arg-board/agents/boe.agent.md</code>, <code>…/network/prompts/publicar-boe.prompt.md</code>, la página de Parlament</td></tr>
+        <tr><th scope="row">Clase de asiento</th><td>El principio del <code>identificador</code> (<code>ARRAKIS-GENESIS-*</code>, <code>GIT-TURNO-*</code>, <code>DECO-CONFLICTO-*</code>) y la <code>seccion</code>, de la I a la V</td><td><code>entrada.tipo</code></td><td>El nombre del bloque</td><td><code>…/arg-board/agents/boe.agent.md</code>, <code>…/network/prompts/publicar-boe.prompt.md</code></td></tr>
+        <tr><th scope="row">Obra</th><td>No la lleva. La gaceta de ejemplo lleva <code>teatro</code></td><td><code>obra_id</code></td><td><code>obra_id</code>, y <code>session_id</code> para la sesión</td><td><code>ARCHIVO/PLUGINS/ARG_BOARD/BOE/boe-2025-12-20.json</code>, <code>…/network/prompts/publicar-boe.prompt.md</code></td></tr>
+        <tr><th scope="row">Cuándo</th><td><code>fecha</code> y <code>fecha_disposicion</code></td><td><code>entrada.timestamp</code></td><td>No lo lleva</td><td><code>…/arg-board/agents/boe.agent.md</code>, <code>…/network/prompts/publicar-boe.prompt.md</code></td></tr>
+        <tr><th scope="row">Quién</th><td><code>encabezado.organo</code></td><td><code>entrada.actor</code>, y en <code>origen</code>, <code>scriptorium_id</code></td><td>No lo lleva</td><td><code>…/arg-board/agents/boe.agent.md</code>, <code>…/network/prompts/publicar-boe.prompt.md</code></td></tr>
+        <tr><th scope="row">Huella</th><td>No la lleva</td><td><code>entrada.hash</code></td><td><code>snapshot_in.hash</code> al abrir y <code>summary_out.hash_boe</code> al cerrar, escritas <code>sha256:…</code></td><td><code>…/network/prompts/publicar-boe.prompt.md</code>, la página de Parlament</td></tr>
+        <tr><th scope="row">Firma</th><td><code>encabezado.firma</code>: un nombre escrito, como «Director Arrakis»</td><td><code>origen.autor_pubkey</code>. Al recibir se comprueba que la clave es válida y que el mensaje no se ha tocado</td><td><code>signatures</code>, una lista</td><td><code>…/arg-board/agents/boe.agent.md</code>, <code>…/network/prompts/recibir-boe.prompt.md</code>, la página de Parlament</td></tr>
+        <tr><th scope="row">Reemplazo</th><td>No existe. Si el <code>identificador</code> ya está, el guion manda «actualizar campos»: pisa</td><td>No existe</td><td>No existe</td><td><code>…/arg-board/prompts/boe-agregar.prompt.md</code></td></tr>
+        <tr><th scope="row">Lápida</th><td>No existe</td><td>No existe</td><td>No existe</td><td>Buscada en toda la copia, sin resultado</td></tr>
+        <tr><th scope="row">Fusión</th><td>No existe</td><td>«Fusionar con BOE local»: se añaden las entradas cuyo <code>hash</code> no se tenía y se ordena por <code>timestamp</code></td><td>No existe</td><td><code>…/network/prompts/recibir-boe.prompt.md</code></td></tr>
+        <tr><th scope="row">Conflicto</th><td>Disposiciones <code>DECO-CONFLICTO-*</code> y <code>DECO-RESOLUCION-*</code></td><td><code>conflictos_pendientes</code>, en <code>sync-state.json</code></td><td>No existe</td><td><code>…/arg-board/agents/boe.agent.md</code>, <code>…/network/prompts/sincronizar-boe.prompt.md</code></td></tr>
+        <tr><th scope="row">Bajada</th><td>No existe</td><td>El guion «recibir»</td><td><code>snapshot_in</code>: la foto que se toma de la red al abrir</td><td><code>…/network/prompts/recibir-boe.prompt.md</code>, la página de Parlament</td></tr>
+        <tr><th scope="row">Subida</th><td>No sube a la red. Tiene un campo <code>publicado</code></td><td>El guion «publicar»: un mensaje por entrada que no esté en <code>entradas_publicadas</code></td><td><code>summary_out</code>, con <code>target_main_action</code></td><td><code>…/arg-board/agents/boe.agent.md</code>, <code>…/network/prompts/publicar-boe.prompt.md</code>, la página de Parlament</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">Los puntos suspensivos de las rutas son <code>.github_V1/plugins</code>, bajo <code>b-sdk/originales/</code>. Esa carpeta empieza por punto: se ve con <code>ls -a</code>. «La página de Parlament» es <code>~/repos/aleph/pub/site/parlament/index.html</code>.</figcaption>
+  </figure>
+  <p class="txt">Leída la tabla por columnas: el B.O.E. del Scriptorium sabe dar de alta, fusionar, apuntar conflictos, bajar y subir. No tiene reemplazo ni lápida. Esas dos operaciones las pone la red P2P.</p>
+  <p class="txt">Cómo usa el juego cada una de las tres formas está en <a href="construccion.html">Construcción</a>.</p>
+</section>
+
+<section class="sec" id="no-cuadra" aria-labelledby="t-no-cuadra">
+  <h2 id="t-no-cuadra">6 · Lo que no cuadra en las fuentes</h2>
+  <p class="txt">Son cuatro puntos del material del B.O.E. que se contradicen o faltan. Están apuntados en <code>b-sdk/MAPEO.md</code>, que lista alguno más. Lo que sigue a cada uno es una propuesta de este documento: nadie la ha aprobado.</p>
+  <figure class="cutout tilt-r">
+    <span class="tape tape-bl"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Qué no cuadra</th><th>Qué dicen las fuentes</th><th>Propuesta</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Inmutable, pero «se actualiza»</th><td>La ficha del agente dice «nunca modifiques disposiciones publicadas». El guion de agregar dice que, si el identificador ya existe, se actualizan sus campos. No se dice cuándo una disposición pasa a estar publicada</td><td><strong>Propuesta.</strong> Actualizar es siempre un reemplazo: un asiento nuevo que apunta al anterior. Y en el acta no hay borrador: un asiento es definitivo desde su alta</td></tr>
+        <tr><th scope="row">Dos esquemas para el mismo fichero</th><td>El guion de publicar espera <code>{obra_id, entradas[]}</code>. La gaceta de ejemplo tiene <code>sumario</code> y <code>secciones</code>, y no lleva ni obra ni huella en cada entrada</td><td><strong>Propuesta.</strong> El registro es la lista de asientos. La gaceta se saca de él, para leer y para descargar. De la gaceta no se vuelve al registro</td></tr>
+        <tr><th scope="row">No se dice cómo se calcula la huella</th><td>El mensaje de red lleva <code>hash</code> y la sesión escribe <code>sha256:…</code>. Ningún fichero dice de qué se calcula</td><td><strong>Propuesta.</strong> SHA-256 del asiento escrito siempre de la misma manera, sin contar la propia huella ni la firma. Qué campos entran sigue <a href="#sin-decidir">sin decidir</a></td></tr>
+        <tr><th scope="row">La dirección de publicación</th><td>Los guiones llaman a <code>http://localhost:3000/api/publish</code> y a <code>/api/feed</code>. En la red P2P local (p. ej. Oasis) no se han encontrado esas rutas. Lo que sí hay es la orden <code>publish-json</code></td><td><strong>Propuesta.</strong> La definición genérica no fija ninguna dirección: dice qué es subir y qué es bajar. El cómo lo pone cada anfitrión en su carpeta, y primero contra un simulador</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </figure>
+</section>
+
+<section class="sec" id="sin-decidir" aria-labelledby="t-sin-decidir">
+  <h2 id="t-sin-decidir">7 · Sin decidir</h2>
+  <ul class="dudas">
+    <li class="key-concept"><strong>El ciclo «baja lo aprobado, sube lo sellado».</strong> Es un supuesto sin confirmar. Bajaría la gaceta anterior de la obra y lo que 42 tiene aprobado saber. Subirían los asientos nuevos y el cierre.</li>
+    <li class="key-concept"><strong>Los identificadores.</strong> La forma genérica <code>&lt;OBRA&gt;-&lt;TIPO&gt;-&lt;fecha&gt;</code> es otro supuesto sin confirmar. <code>ARRAKIS-GENESIS-20251220</code> vale solo como ejemplo. En el original lo primero es un órgano (<code>ARRAKIS</code>, <code>GIT</code>, <code>DECO</code>), no una obra. Y la fecha va escrita de dos maneras: <code>2025-10-15</code> en la ficha del agente y <code>20251220</code> en la gaceta de ejemplo.</li>
+    <li class="key-concept"><strong>Cómo se calcula la huella.</strong> De qué campos, escritos en qué orden. Tampoco está dicho cómo se calcula la huella del registro entero que va en el cierre. Después de una fusión, esa huella ya no es la misma.</li>
+    <li class="key-concept"><strong>Qué forma de gaceta se descarga.</strong> Hay dos: la de la ficha del agente y la de la gaceta de ejemplo. No está elegida.</li>
+    <li class="key-concept"><strong>Qué es «obra» en el juego.</strong> Puede ser el juego o cada partida. Las fuentes no lo dicen.</li>
+    <li class="key-concept"><strong>Qué va en «quién».</strong> <a href="juego.html">Juego</a> dice que el acta no nombra a nadie. El mensaje de red del Scriptorium lleva un actor y la clave pública del autor. Falta decir qué se escribe ahí.</li>
+    <li class="key-concept"><strong>El conflicto como asiento.</strong> Es una propuesta de este documento. Los guiones de red lo apuntan fuera del registro.</li>
+  </ul>
+</section>
+
+<section class="sec" id="fuera" aria-labelledby="t-fuera">
+  <h2 id="t-fuera">8 · Qué queda fuera</h2>
+  <ul class="lista">
+    <li><strong>La sincronización entre clientes.</strong> Aquí se define qué es bajar, subir y fusionar. Tener varios clientes al día entre sí, y cada cuánto, no entra.</li>
+    <li><strong>Publicar en una red real.</strong> Pide permiso expreso, cada vez: un mensaje publicado no se borra.</li>
+  </ul>
+  <p class="txt">Después de este documento viene un plugin simple, de enviar y recibir contra un simulador: está en <a href="construccion.html">Construcción</a>.</p>
+</section>
+</main>
+
+<nav class="barra" aria-label="Licenciando el consenso, al pie">
+  <a href="../index.html">← Ñ_SDK</a>
+  <a href="juego.html">Juego</a>
+  <a href="construccion.html">Construcción</a>
+  <a href="acta.html" aria-current="page">Acta</a>
+  <a href="comprobaciones.html">Comprobaciones</a>
+</nav>
+
+<p class="footer">Ñ_SDK · plan «Licenciando el consenso» · fuente: docs/licenciando/ · piel fanzine de la familia</p>
+
+<script>
+(function () {
+  'use strict';
+  // Cada operación: qué asientos de la cadena de partida dejan de estar vigentes y qué se lee debajo de los botones.
+  // Lo que cada una añade está dibujado en el SVG, en los grupos con data-en.
+  var OPS = {
+    cadena: { caduco: [], texto: 'La cadena de partida: una apertura y dos cartas selladas. Los tres asientos están vigentes.' },
+    alta: { caduco: [], texto: 'Alta: se añade el asiento 4 al final. Quedan vigentes los cuatro. No se toca ninguno de los anteriores.' },
+    reemplazo: { caduco: ['s3'], texto: 'Reemplazo: se añade el asiento 4, que apunta al 3. Queda vigente el 4. El 3 sigue en la cadena, pero ya no vale.' },
+    lapida: { caduco: ['s3'], texto: 'Lápida: se añade el asiento 4, que marca al 3. De la carta B no queda nada vigente. El 3 no se borra.' },
+    fusion: { caduco: [], texto: 'Fusión: la otra copia tiene un asiento que aquí faltaba. Se añade ese; los que tienen la misma huella no se repiten.' },
+    conflicto: { caduco: [], texto: 'Conflicto: llega otra carta B con la misma fecha que la 3. Se quedan las dos, vigentes, y se añade un asiento que apunta el choque.' },
+    bajada: { caduco: [], texto: 'Bajada: de cuatro mensajes de la red solo entra uno. Los otros ya se tenían, traen una firma que no vale o son de otra obra.' },
+    subida: { caduco: [], texto: 'Subida: sube a la red el asiento que faltaba allí, como un mensaje. La cadena propia no cambia. Lo publicado no se borra.' }
+  };
+  var BASE = ['s1', 's2', 's3'];
+  var dibujo = document.getElementById('dibujo-cadena');
+  var lectura = document.getElementById('lectura');
+  var botones = document.querySelectorAll('.fichas button');
+  function pinta(nombre) {
+    var op = OPS[nombre];
+    dibujo.querySelectorAll('.solo').forEach(function (n) {
+      n.classList.toggle('ver', n.getAttribute('data-en').split(' ').indexOf(nombre) !== -1);
+    });
+    BASE.forEach(function (id) {
+      var caduco = op.caduco.indexOf(id) !== -1;
+      document.getElementById(id).classList.toggle('caduco', caduco);
+      document.getElementById('v-' + id).textContent = caduco ? 'ya no vigente' : 'vigente';
+    });
+    lectura.textContent = op.texto;
+    botones.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.op === nombre)); });
+  }
+  botones.forEach(function (b) { b.addEventListener('click', function () { pinta(b.dataset.op); }); });
+})();
+</script>
+</body>
+</html>

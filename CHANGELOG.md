@@ -2,8 +2,8 @@
 
 ## Sin publicar
 
-- `docs/licenciando/`: el plan del juego 3, «Licenciando el consenso», en tres documentos (`juego`,
-  `construccion` y `comprobaciones`), cada uno en Markdown y en página con la piel fanzine. Puerta
+- `docs/licenciando/`: el plan del juego 3, «Licenciando el consenso», en cuatro documentos (`juego`,
+  `construccion`, `acta` y `comprobaciones`), cada uno en Markdown y en página con la piel fanzine. Puerta
   nueva en la portada. Es un plan: no hay nada construido, y nada de lo jurídico lo ha revisado una
   jurista.
 

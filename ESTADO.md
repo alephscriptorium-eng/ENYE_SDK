@@ -176,7 +176,7 @@ GitHub no admite la ñ en el nombre; en todo lo demás se escribe Ñ_SDK. Subido
 portal es esa carpeta: `docs/index.html` (portada), `docs/jugar/compila.html` (la página suelta, que
 `construir.mjs` copia ahí y una prueba vigila) y `docs/puesta-en-marcha/` (los esquemas).
 Desde el 4 de diciembre hay además `docs/licenciando/`, en la rama `docs/licenciando` y sin subir: el
-plan del juego 3, «Licenciando el consenso», en tres documentos (`juego`, `construccion` y
+plan del juego 3, «Licenciando el consenso», en cuatro documentos (`juego`, `construccion`, `acta` y
 `comprobaciones`, cada uno en `.md` y `.html`) y con una puerta en la portada. Es solo el plan: no hay
 nada construido, ni pack, ni tipo de juego, ni entrada en el catálogo.
 `docs/.nojekyll` evita que Pages lo pase por Jekyll. Está en
@@ -211,8 +211,8 @@ mecenas) y que el fichero mayor, el motor de manos, pesa 14,7 MB (GitHub admite 
 - **El permiso de «Fun With Computer Vision».** Consta por lo que cuenta quien mantiene el repo (un
   mensaje del autor en su Discord). Aquí no hay copia.
 
-- **El plan del juego 3.** `docs/licenciando/` es un plan sin construir. Sus tres páginas no se han
-  abierto en un navegador, y nada de lo jurídico lo ha revisado una jurista. Lo que el plan afirma y
+- **El plan del juego 3.** `docs/licenciando/` es un plan sin construir. Sus cuatro páginas se han mirado en captura (Firefox sin ventana), pero no se han
+  probado a mano en un navegador, y nada de lo jurídico lo ha revisado una jurista. Lo que el plan afirma y
   nadie ha medido está en `docs/licenciando/comprobaciones.md`, apartado «Sin comprobar».
 - **El plan del canvas de puesta en marcha.** Solo existen sus esquemas (`docs/puesta-en-marcha/`).
   No hay página que compruebe nada, ni catálogo, ni la ruta de servicios en `servir.mjs`.
@@ -282,9 +282,9 @@ Para una sesión nueva o un agente que no estuvo aquí.
 ## Bitácora
 
 - **2026-12-04 · El plan del juego 3, en `docs/licenciando/`.** Solo documentos, nada de código del
-  kit: `juego`, `construccion` y `comprobaciones`, en `.md` y `.html`, con `licenciando.css` y la piel
+  kit: `juego`, `construccion`, `acta` (qué mensajes hay y cómo muta la cadena) y `comprobaciones`, en `.md` y `.html`, con `licenciando.css` y la piel
   de `docs/puesta-en-marcha/`. Puerta nueva en `docs/index.html`; el catálogo no cambia porque el
-  juego no existe. `node probar.mjs` → 88 bien, 0 mal. Rama `docs/licenciando`, sin commit ni `push`.
+  juego no existe. `node probar.mjs` → 88 bien, 0 mal. Rama `docs/licenciando`, con commit local y sin `push`.
 
 - **2026-12-03 · El portal, en `docs/`.** Pages se activó desde `/docs`, no desde la raíz, y lo
   preparado estaba en la raíz: todo daba 404. Movidos `index.html` y `.nojekyll` a `docs/`, y
