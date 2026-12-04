@@ -77,6 +77,15 @@ todo en local) las eligió quien orquesta, por delegación de aleph, en la sesi�
 
 ### Sin comprobar
 
+- **Es la versión mínima, sin validar.** La revisión por quien no lo escribió (código y cotejo del texto con el
+  original) está aparcada por decisión de aleph: primero se juega y después se revisa lo que falle. Nadie ha
+  jugado una partida a mano.
+- **El elenco quedó corto por peso.** La decisión fue cinco con oficio; en el recorrido Glosa dice una línea,
+  Censo dice los números y Fiel y Nodo solo responden en la caja de preguntas. La página suelta está a 209
+  bytes del tope: darles voz pide antes aligerar.
+- **En la red P2P va como no puntuable** (`anfitriones/oasis/registro.json`): enviar la puntuación a una red
+  de verdad es publicar, y eso pide permiso expreso.
+
 - Nadie la ha jugado con ventana: solo Firefox sin ventana, conducido por teclas sintéticas. Sin probar:
   el ratón, la cámara (gestos y dedos), la voz, el modo claro u oscuro, el foco y el desplazamiento al
   cambiar de vista, otro navegador y un móvil. Las páginas de la red P2P y de la capa legal no se han

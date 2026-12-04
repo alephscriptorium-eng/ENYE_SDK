@@ -20,7 +20,7 @@
     },
     {
       "id": "laligagate",
-      "puntuable": true,
+      "puntuable": false,
       "altoIframe": "95vh",
       "claveI18n": { "titulo": "gamesLaligagateTitle", "desc": "gamesLaligagateDesc" },
       "i18n": {
