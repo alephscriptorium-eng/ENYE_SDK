@@ -1,6 +1,6 @@
 # Licenciando el consenso · el acta
 
-*Ñ_SDK · juego 3 · el acta · qué mensajes hay · cómo muta el registro · 4 dic 2026 · v.003*
+*Ñ_SDK · juego 3 · el acta · qué mensajes hay · cómo muta el registro · 4 dic 2026 · v.004*
 
 [← Ñ_SDK](../index.html) · [Juego](juego.md) · [Construcción](construccion.md) · **Acta** · [Comprobaciones](comprobaciones.md)
 
@@ -51,7 +51,7 @@ cada autor y su orden está escrito en cada mensaje. Lo que cambia con cada oper
 
 ## 2 · Los mensajes
 
-Una partida escribe seis clases de asiento. Todas llevan los mismos campos comunes: de qué **obra** es,
+Una partida escribe cinco clases de asiento. Todas llevan los mismos campos comunes: de qué **obra** es,
 qué **clase** de asiento es, **cuándo** se escribe, **quién** lo escribe, su **contenido** y su
 **huella**. Al subir a la red, cada asiento lleva además la **firma** de quien lo publica.
 
@@ -67,13 +67,18 @@ El acta tampoco nombra productos. Eso es lo que significa que el acta «no nombr
 |---|---|---|
 | Apertura | Al empezar la partida. Una sola vez | La obra: el repositorio que se deslinda. El identificador de la partida. La foto de partida: de qué versión del repositorio se parte y las huellas de sus piezas. Las reglas de la partida |
 | Carta de hecho | Cada vez que se sella una carta de hecho | Qué carta es. En qué zona se sella |
-| Carta de decisión | Cada vez que se sella una carta de decisión | Qué carta es. Qué se decide. El motivo |
-| Elección | En el acto de la elección, después de sellar las cartas. También al acabar el recorrido de una carta de hecho sellada en niebla | Las opciones que había sobre la mesa. La opción elegida. El motivo |
+| Elección | En el acto 3, cada vez que se elige en una carta de decisión. También en el acto 2, al acabar el recorrido de una carta de hecho sellada en niebla | De qué carta sale: una carta de decisión, o una carta de hecho sellada en niebla. Las opciones que había. La opción elegida. El motivo |
 | Acuerdo («papel») | Al montar el papel | El texto del acuerdo, con sus capas |
 | Cierre | Al acabar la partida. Una sola vez | El resumen de la partida. La huella del registro entero. Las firmas. El identificador que da la capa legal (p. ej. TECOUS) a la versión aceptada. Qué se pide hacer con el cierre en la red |
 
-Una carta de hecho tiene una zona cierta: se puede fallar. Una carta de decisión no tiene acierto ni
-fallo: elige quien juega, y por eso lleva motivo. Las reglas del juego están en [Juego](juego.md).
+Una carta de hecho tiene una zona cierta: se puede fallar, y deja su propio asiento. Una carta de
+decisión no tiene acierto ni fallo y no deja asiento propio: lo que queda escrito es la elección, con
+su motivo. Las reglas del juego están en [Juego](juego.md).
+
+**Decidido el 4 de diciembre de 2026.** Hay una sola clase «elección». No existe una clase de asiento
+«carta de decisión»: la carta de decisión es una clase de carta del juego, no de asiento. Toda
+elección dice de qué carta sale. Así se sabe si viene de una carta de decisión o de una carta de
+hecho sellada en niebla.
 
 **Decidido el 4 de diciembre de 2026.** La niebla es una zona, no una clase de carta. Una carta de
 hecho cuya zona es «niebla» se acierta sellándola en niebla; sellarla en otra zona cuesta cobertura.
@@ -84,10 +89,15 @@ acta deja dos asientos: la carta sellada en niebla y la elección.
 elección». Si quien juega saca una en el acto 2, 42 no la rechaza: la aparta a la vista y sigue.
 Apartarla no cuesta cobertura.
 
-Además de estas seis, hay dos clases que no cuentan nada de la partida y solo hablan de otro asiento:
+**Decidido el 4 de diciembre de 2026.** La carta apartada no deja asiento. Se ve en pantalla, pero no
+se escribe nada en el acta. La carta aparece en el acta cuando se elige en el acto 3, dentro del
+asiento de la elección.
+
+Además de estas cinco, hay dos clases que no cuentan nada de la partida y solo hablan de otro asiento:
 el **reemplazo** y la **lápida**. Las dos apuntan al asiento del que hablan. Están en el apartado
 siguiente. **Decidido el 4 de diciembre de 2026:** la apertura y el cierre no admiten ni reemplazo
-ni lápida.
+ni lápida. Y solo el mismo papel que escribió un asiento puede reemplazarlo o ponerle lápida: está
+en [Quién puede enmendar](#quién-puede-enmendar).
 
 > **No está dicho.** Las fuentes no dicen si el asiento de una carta de hecho apunta también si se
 > acertó.
@@ -146,18 +156,21 @@ Cada rama que sale del asiento 3 es una operación distinta: se leen de una en u
 
 - **Qué lo provoca.** Un asiento ya escrito hay que corregirlo o ponerlo al día.
 - **Qué se añade.** Un asiento nuevo, entero, que apunta al anterior y dice que vale en su lugar. Lo
-  escribe quien escribió el anterior.
+  escribe el mismo papel que escribió el anterior.
 - **Qué queda vigente.** El nuevo. El anterior sigue en el registro, pero ya no está vigente.
-- **Qué no pasa.** El anterior no se cambia ni se quita. Un reemplazo escrito por otro autor no cuenta.
+- **Qué no pasa.** El anterior no se cambia ni se quita. Un reemplazo escrito por otro papel no cuenta.
+  En local se mira el papel, no la persona: está en [Quién puede enmendar](#quién-puede-enmendar).
   Hay asientos que no admiten reemplazo: están en [Lo que no se enmienda](#lo-que-no-se-enmienda).
 
 ### Lápida
 
 - **Qué la provoca.** Un asiento tiene que dejar de valer y no hay otro que ponga en su lugar.
-- **Qué se añade.** Un asiento que apunta al que deja de valer. Lo firma quien escribió ese asiento.
+- **Qué se añade.** Un asiento que apunta al que deja de valer. Lo escribe el mismo papel que escribió
+  ese asiento.
 - **Qué queda vigente.** De esa serie de reemplazos, nada. El resto del registro sigue igual.
-- **Qué no pasa.** El asiento marcado no se borra: sigue ahí y se puede leer. Una lápida firmada por
-  otro no vale. Hay asientos que no admiten lápida: están en
+- **Qué no pasa.** El asiento marcado no se borra: sigue ahí y se puede leer. Una lápida escrita por
+  otro papel no vale. En local se mira el papel, no la persona: está en
+  [Quién puede enmendar](#quién-puede-enmendar). Hay asientos que no admiten lápida: están en
   [Lo que no se enmienda](#lo-que-no-se-enmienda).
 
 ### Fusión
@@ -214,6 +227,20 @@ lo añadió, y nadie ha intercalado nada.
 - **Qué no pasa.** El mismo asiento no sube dos veces. Y no hay vuelta atrás: lo publicado no se
   borra. Si después sobra, solo cabe una lápida; para la apertura y el cierre, ni eso.
 
+### Quién puede enmendar
+
+**Decidido el 4 de diciembre de 2026.** En el asiento, «quién» es solo un papel. Por eso en local no
+hay identidad que comprobar.
+
+- **En local se comprueba por papel.** Solo el mismo papel que escribió un asiento puede reemplazarlo
+  o ponerle lápida. Un reemplazo o una lápida de otro papel no cuenta.
+- **En la red se comprueba por firma.** La identidad de verdad aparece con la firma, al subir.
+  Comprobar que quien enmienda es quien firmó el original es cosa del anfitrión. La definición
+  genérica del acta no lo hace.
+- **Es un límite conocido.** En local, la regla no distingue a dos personas que juegan con el mismo
+  papel. Se acepta así: jugar en local no deja rastro personal. La garantía de identidad empieza al
+  publicar.
+
 ### Lo que no se enmienda
 
 Son dos reglas. La primera está decidida. La segunda sigue siendo **propuesta**.
@@ -265,7 +292,8 @@ solo se ha leído lo que dice la fila «Cadena del autor».
   nueva. En las votaciones, `updateVoteById` publica solo la versión nueva.
 - **Solo cuentan las versiones del autor del original.** La vigente se busca entre las que escribió el
   autor de la primera. Gana la de `sequence` más alto y, si empatan, la de `timestamp` más alto. Una
-  versión de otro autor no puede ser la vigente.
+  versión de otro autor no puede ser la vigente. Aquí «autor» es quien firma el mensaje, no el papel
+  del asiento.
 - **Una lápida solo vale si la firma ese autor.** Si el autor de la lápida no es el autor del mensaje
   al que apunta, se ignora. Hay una excepción para los mensajes de tipo `feed`, que miran
   `content.author`.

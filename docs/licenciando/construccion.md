@@ -1,6 +1,6 @@
 # Licenciando el consenso · construcción
 
-*Ñ_SDK · juego 3 · piezas · dónde vive cada una · fases · permisos · 4 dic 2026 · v.002*
+*Ñ_SDK · juego 3 · piezas · dónde vive cada una · fases · permisos · 4 dic 2026 · v.003*
 
 [← Ñ_SDK](../index.html) · [Juego](juego.md) · **Construcción** · [Acta](acta.md) · [Comprobaciones](comprobaciones.md)
 
@@ -41,7 +41,7 @@ flowchart TB
   end
   acta["EL ACTA · nucleo/acta.mjs<br>registro que solo crece · cada anotación con su huella SHA-256 · no nombra a nadie"]
   p1 -->|"apertura: commit y huellas"| acta
-  p2 -->|"deslinde: una anotación por carta"| acta
+  p2 -->|"carta sellada, y elección si cae en niebla"| acta
   p3 -->|"elección: lo elegido y su motivo"| acta
   p4 -->|"acuerdo: las tres capas"| acta
   p5 -->|"cierre: las firmas"| acta
@@ -62,7 +62,7 @@ entra sin permiso expreso. Qué pasa en cada acto está en [Juego](juego.md). El
 anotación, y qué le pasa a la cadena cuando se añade, se reemplaza o se retira una, está en
 [Acta](acta.md).
 
-Decidido el 4 de diciembre de 2026: tres cosas del acta. El detalle está en [Acta](acta.md).
+Decidido el 4 de diciembre de 2026: cuatro cosas del acta. El detalle está en [Acta](acta.md).
 
 - **Obra y partida.** Cada repositorio que se deslinda es una obra. La partida es la sesión. Varias
   partidas sobre el mismo repositorio escriben en el mismo registro.
@@ -72,6 +72,9 @@ Decidido el 4 de diciembre de 2026: tres cosas del acta. El detalle está en [Ac
   jugar en local no deja rastro personal, y publicar es un acto consciente.
 - **La apertura y el cierre no se enmiendan.** No admiten reemplazo ni lápida: una partida mal
   cerrada se cierra con otra partida.
+- **Quién puede enmendar.** En local se comprueba por papel: solo el mismo papel que escribió un
+  asiento puede reemplazarlo o ponerle lápida; la identidad de verdad se comprueba en la red, con la
+  firma, y es cosa del anfitrión.
 
 ## 2 · Las tres formas del B.O.E.
 
@@ -151,8 +154,9 @@ Las rutas sin carpeta delante son de ñ: primero en el clon, después en este re
 ### El tipo «deslinde» y las dos clases de carta
 
 El pack tiene dos clases de carta y un acto más, «La elección». Las reglas están en
-[Juego](juego.md). Lo que aquí se dice de la niebla y de la carta de decisión que sale antes de
-tiempo está decidido el 4 de diciembre de 2026. Para construir, esto es lo que cambia:
+[Juego](juego.md). Lo que aquí se dice de la niebla, de la carta de decisión que sale antes de
+tiempo y de la clase «elección» está decidido el 4 de diciembre de 2026. Para construir, esto es lo
+que cambia:
 
 - **La revisión del contenido** (`nucleo/contenido.mjs`) tiene que conocer las dos clases. A una
   carta de hecho le exige su zona cierta. A una carta de decisión no le exige ninguna: le exige las
@@ -161,10 +165,12 @@ tiempo está decidido el 4 de diciembre de 2026. Para construir, esto es lo que 
 - **El motor** (`nucleo/deslinde.mjs`) puntúa solo las cartas de hecho. Una carta de decisión no
   tiene acierto ni fallo. Sellar en niebla una carta cuya zona es la niebla es acertar; sellarla en
   otra zona cuesta cobertura. Si en el acto 2 sale una carta de decisión, el motor no la rechaza: la
-  aparta a la vista para el acto 3, y la cobertura no cambia.
+  aparta a la vista para el acto 3, y la cobertura no cambia. La carta apartada no deja asiento en
+  el acta.
 - **La pantalla** tiene un paso más, el de «La elección».
-- **El acta** recibe una anotación por cada elección, con su motivo. Una carta de hecho sellada en
-  niebla deja dos: la carta y la elección de su recorrido.
+- **El acta** tiene una sola clase «elección». Dice de qué carta sale, las opciones que había, la
+  elegida y el motivo. Una carta de decisión no deja asiento propio: deja su elección, en el acto 3.
+  Una carta de hecho sellada en niebla deja dos asientos: la carta y la elección de su recorrido.
 - **`construir.mjs`** hoy distingue dos tipos, `juego` y `recorridos`. Hay que añadir el tercero en
   `POR_TIPO` y en `tipoDe`, la función que decide el tipo de un pack.
 

@@ -29,7 +29,7 @@
   <h1>Licenciando el consenso</h1>
   <p class="sub">Ñ_SDK · juego 3 · el acta</p>
   <p class="sub2">qué mensajes hay · cómo muta el registro</p>
-  <span class="issue">4 dic 2026 · v.003</span>
+  <span class="issue">4 dic 2026 · v.004</span>
 </header>
 
 <nav class="barra" aria-label="Licenciando el consenso">
@@ -81,7 +81,7 @@
 
 <section class="sec" id="mensajes" aria-labelledby="t-mensajes">
   <h2 id="t-mensajes">2 · Los mensajes</h2>
-  <p class="txt">Una partida escribe seis clases de asiento. Todas llevan los mismos campos comunes: de qué <strong>obra</strong> es, qué <strong>clase</strong> de asiento es, <strong>cuándo</strong> se escribe, <strong>quién</strong> lo escribe, su <strong>contenido</strong> y su <strong>huella</strong>. Al subir a la red, cada asiento lleva además la <strong>firma</strong> de quien lo publica.</p>
+  <p class="txt">Una partida escribe cinco clases de asiento. Todas llevan los mismos campos comunes: de qué <strong>obra</strong> es, qué <strong>clase</strong> de asiento es, <strong>cuándo</strong> se escribe, <strong>quién</strong> lo escribe, su <strong>contenido</strong> y su <strong>huella</strong>. Al subir a la red, cada asiento lleva además la <strong>firma</strong> de quien lo publica.</p>
   <p class="txt"><strong>Decidido el 4 de diciembre de 2026.</strong> En «quién» va solo un papel (jugador, 42, Glosa…). No va el nombre de una persona ni una clave pública. La identidad real aparece únicamente en la firma, al subir a la red. El motivo: el registro no se borra. Jugar en local no debe dejar rastro personal, y publicar tiene que ser un acto consciente.</p>
   <p class="txt">El acta tampoco nombra productos. Eso es lo que significa que el acta «no nombra a nadie», como dice <a href="construccion.html">Construcción</a>: ni productos, ni personas (solo papeles).</p>
   <figure class="cutout tilt-l">
@@ -92,18 +92,19 @@
       <tbody>
         <tr><th scope="row">Apertura</th><td>Al empezar la partida. Una sola vez</td><td>La obra: el repositorio que se deslinda. El identificador de la partida. La foto de partida: de qué versión del repositorio se parte y las huellas de sus piezas. Las reglas de la partida</td></tr>
         <tr><th scope="row">Carta de hecho</th><td>Cada vez que se sella una carta de hecho</td><td>Qué carta es. En qué zona se sella</td></tr>
-        <tr><th scope="row">Carta de decisión</th><td>Cada vez que se sella una carta de decisión</td><td>Qué carta es. Qué se decide. El motivo</td></tr>
-        <tr><th scope="row">Elección</th><td>En el acto de la elección, después de sellar las cartas. También al acabar el recorrido de una carta de hecho sellada en niebla</td><td>Las opciones que había sobre la mesa. La opción elegida. El motivo</td></tr>
+        <tr><th scope="row">Elección</th><td>En el acto 3, cada vez que se elige en una carta de decisión. También en el acto 2, al acabar el recorrido de una carta de hecho sellada en niebla</td><td>De qué carta sale: una carta de decisión, o una carta de hecho sellada en niebla. Las opciones que había. La opción elegida. El motivo</td></tr>
         <tr><th scope="row">Acuerdo («papel»)</th><td>Al montar el papel</td><td>El texto del acuerdo, con sus capas</td></tr>
         <tr><th scope="row">Cierre</th><td>Al acabar la partida. Una sola vez</td><td>El resumen de la partida. La huella del registro entero. Las firmas. El identificador que da la capa legal (p. ej. TECOUS) a la versión aceptada. Qué se pide hacer con el cierre en la red</td></tr>
       </tbody>
     </table>
     </div>
-    <figcaption class="pie">Una carta de hecho tiene una zona cierta: se puede fallar. Una carta de decisión no tiene acierto ni fallo: elige quien juega, y por eso lleva motivo. Las reglas del juego están en <a href="juego.html">Juego</a>.</figcaption>
+    <figcaption class="pie">Una carta de hecho tiene una zona cierta: se puede fallar, y deja su propio asiento. Una carta de decisión no tiene acierto ni fallo y no deja asiento propio: lo que queda escrito es la elección, con su motivo. Las reglas del juego están en <a href="juego.html">Juego</a>.</figcaption>
   </figure>
+  <p class="txt"><strong>Decidido el 4 de diciembre de 2026.</strong> Hay una sola clase «elección». No existe una clase de asiento «carta de decisión»: la carta de decisión es una clase de carta del juego, no de asiento. Toda elección dice de qué carta sale. Así se sabe si viene de una carta de decisión o de una carta de hecho sellada en niebla.</p>
   <p class="txt"><strong>Decidido el 4 de diciembre de 2026.</strong> La niebla es una zona, no una clase de carta. Una carta de hecho cuya zona es «niebla» se acierta sellándola en niebla; sellarla en otra zona cuesta cobertura. Al sellarla abre un recorrido corto, que acaba en una elección de quien juega, con su motivo. En el acta deja dos asientos: la carta sellada en niebla y la elección.</p>
   <p class="txt"><strong>Decidido el 4 de diciembre de 2026.</strong> Las cartas de decisión se juegan en el acto 3, «La elección». Si quien juega saca una en el acto 2, 42 no la rechaza: la aparta a la vista y sigue. Apartarla no cuesta cobertura.</p>
-  <p class="txt">Además de estas seis, hay dos clases que no cuentan nada de la partida y solo hablan de otro asiento: el <strong>reemplazo</strong> y la <strong>lápida</strong>. Las dos apuntan al asiento del que hablan. Están en el apartado siguiente. <strong>Decidido el 4 de diciembre de 2026:</strong> la apertura y el cierre no admiten ni reemplazo ni lápida.</p>
+  <p class="txt"><strong>Decidido el 4 de diciembre de 2026.</strong> La carta apartada no deja asiento. Se ve en pantalla, pero no se escribe nada en el acta. La carta aparece en el acta cuando se elige en el acto 3, dentro del asiento de la elección.</p>
+  <p class="txt">Además de estas cinco, hay dos clases que no cuentan nada de la partida y solo hablan de otro asiento: el <strong>reemplazo</strong> y la <strong>lápida</strong>. Las dos apuntan al asiento del que hablan. Están en el apartado siguiente. <strong>Decidido el 4 de diciembre de 2026:</strong> la apertura y el cierre no admiten ni reemplazo ni lápida. Y solo el mismo papel que escribió un asiento puede reemplazarlo o ponerle lápida: está en <a href="#op-quien-enmienda">Quién puede enmendar</a>.</p>
   <ul class="dudas">
     <li class="key-concept"><strong>No está dicho.</strong> Las fuentes no dicen si el asiento de una carta de hecho apunta también si se acertó.</li>
   </ul>
@@ -246,17 +247,17 @@
   <h3 id="op-reemplazo">Reemplazo</h3>
   <ul class="lista">
     <li><strong>Qué lo provoca.</strong> Un asiento ya escrito hay que corregirlo o ponerlo al día.</li>
-    <li><strong>Qué se añade.</strong> Un asiento nuevo, entero, que apunta al anterior y dice que vale en su lugar. Lo escribe quien escribió el anterior.</li>
+    <li><strong>Qué se añade.</strong> Un asiento nuevo, entero, que apunta al anterior y dice que vale en su lugar. Lo escribe el mismo papel que escribió el anterior.</li>
     <li><strong>Qué queda vigente.</strong> El nuevo. El anterior sigue en el registro, pero ya no está vigente.</li>
-    <li><strong>Qué no pasa.</strong> El anterior no se cambia ni se quita. Un reemplazo escrito por otro autor no cuenta. Hay asientos que no admiten reemplazo: están en <a href="#op-no-enmienda">Lo que no se enmienda</a>.</li>
+    <li><strong>Qué no pasa.</strong> El anterior no se cambia ni se quita. Un reemplazo escrito por otro papel no cuenta. En local se mira el papel, no la persona: está en <a href="#op-quien-enmienda">Quién puede enmendar</a>. Hay asientos que no admiten reemplazo: están en <a href="#op-no-enmienda">Lo que no se enmienda</a>.</li>
   </ul>
 
   <h3 id="op-lapida">Lápida</h3>
   <ul class="lista">
     <li><strong>Qué la provoca.</strong> Un asiento tiene que dejar de valer y no hay otro que ponga en su lugar.</li>
-    <li><strong>Qué se añade.</strong> Un asiento que apunta al que deja de valer. Lo firma quien escribió ese asiento.</li>
+    <li><strong>Qué se añade.</strong> Un asiento que apunta al que deja de valer. Lo escribe el mismo papel que escribió ese asiento.</li>
     <li><strong>Qué queda vigente.</strong> De esa serie de reemplazos, nada. El resto del registro sigue igual.</li>
-    <li><strong>Qué no pasa.</strong> El asiento marcado no se borra: sigue ahí y se puede leer. Una lápida firmada por otro no vale. Hay asientos que no admiten lápida: están en <a href="#op-no-enmienda">Lo que no se enmienda</a>.</li>
+    <li><strong>Qué no pasa.</strong> El asiento marcado no se borra: sigue ahí y se puede leer. Una lápida escrita por otro papel no vale. En local se mira el papel, no la persona: está en <a href="#op-quien-enmienda">Quién puede enmendar</a>. Hay asientos que no admiten lápida: están en <a href="#op-no-enmienda">Lo que no se enmienda</a>.</li>
   </ul>
 
   <h3 id="op-fusion">Fusión</h3>
@@ -291,6 +292,14 @@
     <li><strong>Qué se añade.</strong> En la red, un mensaje por cada asiento que no se había subido. Cada mensaje va al final de la cadena de quien lo publica. En el registro propio, nada: fuera de él se apunta qué huellas ya están subidas.</li>
     <li><strong>Qué queda vigente.</strong> Lo mismo que antes.</li>
     <li><strong>Qué no pasa.</strong> El mismo asiento no sube dos veces. Y no hay vuelta atrás: lo publicado no se borra. Si después sobra, solo cabe una lápida; para la apertura y el cierre, ni eso.</li>
+  </ul>
+
+  <h3 id="op-quien-enmienda">Quién puede enmendar</h3>
+  <p class="txt"><strong>Decidido el 4 de diciembre de 2026.</strong> En el asiento, «quién» es solo un papel. Por eso en local no hay identidad que comprobar.</p>
+  <ul class="lista">
+    <li><strong>En local se comprueba por papel.</strong> Solo el mismo papel que escribió un asiento puede reemplazarlo o ponerle lápida. Un reemplazo o una lápida de otro papel no cuenta.</li>
+    <li><strong>En la red se comprueba por firma.</strong> La identidad de verdad aparece con la firma, al subir. Comprobar que quien enmienda es quien firmó el original es cosa del anfitrión. La definición genérica del acta no lo hace.</li>
+    <li><strong>Es un límite conocido.</strong> En local, la regla no distingue a dos personas que juegan con el mismo papel. Se acepta así: jugar en local no deja rastro personal. La garantía de identidad empieza al publicar.</li>
   </ul>
 
   <h3 id="op-no-enmienda">Lo que no se enmienda</h3>
@@ -334,7 +343,7 @@
   <ul class="lista">
     <li><strong>Cada autor tiene su cadena, y no se puede intercalar nada en ella.</strong> Un mensaje solo entra si su <code>previous</code> es el último mensaje de ese autor y su <code>sequence</code> es la siguiente. El registro del acta no es esa cadena: se monta leyendo mensajes de varios autores y ordenándolos.</li>
     <li><strong>Una versión nueva es otro mensaje.</strong> Lleva <code>replaces</code> con la clave de la anterior. En los documentos se publica además una lápida de la anterior, y va primero: lápida y después versión nueva. En las votaciones, <code>updateVoteById</code> publica solo la versión nueva.</li>
-    <li><strong>Solo cuentan las versiones del autor del original.</strong> La vigente se busca entre las que escribió el autor de la primera. Gana la de <code>sequence</code> más alto y, si empatan, la de <code>timestamp</code> más alto. Una versión de otro autor no puede ser la vigente.</li>
+    <li><strong>Solo cuentan las versiones del autor del original.</strong> La vigente se busca entre las que escribió el autor de la primera. Gana la de <code>sequence</code> más alto y, si empatan, la de <code>timestamp</code> más alto. Una versión de otro autor no puede ser la vigente. Aquí «autor» es quien firma el mensaje, no el papel del asiento.</li>
     <li><strong>Una lápida solo vale si la firma ese autor.</strong> Si el autor de la lápida no es el autor del mensaje al que apunta, se ignora. Hay una excepción para los mensajes de tipo <code>feed</code>, que miran <code>content.author</code>.</li>
     <li><strong>Un mensaje publicado no se borra: la lápida lo marca.</strong> «Borrar» un documento es publicar una lápida de su versión vigente. Desde entonces el documento deja de salir en las listas. El mensaje sigue en la red.</li>
     <li><strong>Un documento con opiniones ya no admite versión nueva.</strong> El modelo lo rechaza (<code>updateDocumentById</code>).</li>

@@ -1,6 +1,6 @@
 # Licenciando el consenso · el juego
 
-*Ñ_SDK · juego 3 · qué es libre, qué es de otro y dónde se tocan · 4 dic 2026 · v.002*
+*Ñ_SDK · juego 3 · qué es libre, qué es de otro y dónde se tocan · 4 dic 2026 · v.003*
 
 [← Ñ_SDK](../index.html) · **Juego** · [Construcción](construccion.md) · [Acta](acta.md) · [Comprobaciones](comprobaciones.md)
 
@@ -118,7 +118,7 @@ flowchart LR
   a3 --> a4["4 · Papel<br>Glosa, Llana y Trazo montan<br>el acuerdo en tres capas"]
   a4 --> a5["5 · Sello<br>Nodo publica y Censo cierra<br>el marcador de cobertura"]
   a1 -.-> b1["Apertura<br>el commit y sus huellas"]
-  a2 -.-> b2["Deslinde<br>una anotación por carta sellada"]
+  a2 -.-> b2["Carta sellada<br>elección (si cae en niebla)"]
   a3 -.-> b3["Elección<br>lo elegido y su motivo"]
   a4 -.-> b4["Acuerdo<br>el papel montado"]
   a5 -.-> b5["Cierre<br>resumen, firmas y subida"]
@@ -126,8 +126,12 @@ flowchart LR
 ```
 
 A trazos, lo que cada acto deja escrito. El acta es un boletín al que solo se añade: lo escrito no se
-corrige ni se borra. «Elección» es el nombre que este documento le da a lo que deja el acto 3; el plan
-solo dice que la elección queda en el acta con su motivo.
+corrige ni se borra. El acto 2 deja un asiento por cada carta sellada y, si la carta cae en niebla,
+también la elección de su recorrido. El acto 3 deja una elección por cada carta de decisión.
+
+**Hay una sola clase «elección».** Decidido el 4 de diciembre de 2026. Una elección lleva de qué
+carta sale (una carta de decisión, o una carta de hecho sellada en niebla), las opciones que había,
+la elegida y el motivo. La carta de decisión no deja un asiento propio.
 
 En el acto 2 se juegan las cartas de hecho: fallar cuesta cobertura. Una carta de hecho sellada en
 niebla abre ahí mismo su recorrido corto, que acaba en una elección con su motivo.
@@ -135,6 +139,9 @@ niebla abre ahí mismo su recorrido corto, que acaba en una elección con su mot
 **Las cartas de decisión se juegan en el acto 3, «La elección»**, donde no se puede fallar. Decidido
 el 4 de diciembre de 2026. Si quien juega saca una carta de decisión en el acto 2, 42 no la rechaza:
 la aparta a la vista («esta la guardo para la elección») y sigue. Apartarla no cuesta cobertura.
+
+**La carta apartada no deja asiento.** Decidido el 4 de diciembre de 2026. Se ve en pantalla, pero no
+se escribe en el acta. La carta aparece en el acta cuando se elige en el acto 3.
 
 ## 4 · La elección y la protesta
 
