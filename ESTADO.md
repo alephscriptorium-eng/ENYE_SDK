@@ -6,6 +6,51 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+
+## Raíles: lo que dijo la revisión, sin aplicar (rama `fondo`, 4 de diciembre de 2026)
+
+Dos revisores que no escribieron el código ni el pack miraron `main` (`b1f4942`, lo publicado). Por decisión de
+aleph no se arregla ahora: queda aquí, ordenado, para hacerlo después. Cada punto dice si la rama `fondo` ya lo
+cubre. El motor no dio ningún estado imposible en un fuzz de partidas al azar (lo dice el revisor; no se ha
+vuelto a pasar).
+
+**Importantes**
+
+1. **Formulario de puntuación en la red P2P** aunque el juego no sea puntuable; enviarlo da «invalid game».
+   *En `fondo` está hecho* (`c2bc4ba`); en lo publicado sigue saliendo.
+2. **`docs/catalogo.html` (líneas 16 y 24)** dice «3 juegos» y que el cuarto es una página suelta. Va «4 juegos» y
+   «cada juego es un pack, uno de cada tipo». *Sin hacer; está publicado así.*
+3. **`docs/index.html` (línea 74, tabla Estado)** contradice a la tabla de tipos de la misma página y da un
+   número de pruebas viejo. Va «cuatro tipos de pack y cuatro juegos» y el número que dé `node probar.mjs`.
+   *Sin hacer; está publicado así.*
+4. **Texto del original recortado por peso** en los cruces: la escena de «Quién mueve la historia» y de «Qué
+   puerta» y el dato de la súplica. Este documento los llamaba «líneas del borrador»; son texto del original,
+   y la decisión era no tocarlo. Con los 966 bytes de margen de `fondo` hay que ver cuánto vuelve. *Sin hacer.*
+
+**Menores**
+
+5. El aviso «estimaciones, no datos» solo sale en el primer cruce; el original lo ponía en los tres. Una línea
+   corta de Censo en los otros dos.
+6. La burbuja de «Tú» repite el porcentaje («… · 97 %»), porque el pronóstico va pegado al texto de la opción y
+   el motor de recorridos guarda ese texto como lo dicho. Salida: pintarlo solo en la lista de opciones.
+7. El fin del recorrido ofrece «Otro perfil» y en tramos ese botón lleva al gran final. El original decía «Ver
+   el gran final». Salida: que quien aloja el escenario dé el rótulo.
+8. El `porque` nuevo de la ronda 6 afirma más que su opción («declara la vulneración»). Va: «Si hay
+   vulneración, la declara; no anula sentencias.»
+9. El `porque` nuevo de la ronda 4 hace regla general de este caso. Va: «No eras parte: aquí quedó la nulidad,
+   no el recurso.»
+10. El rótulo «Hechos: …» de la portada se lee como si el comunicado no llevara enlace, y lo lleva. El aviso
+    nuevo perdió «Esto explica una resolución».
+11. «Pendiente de revisar», tabla 1: faltan las frases falsas a propósito de las rondas 2 y 5, la conducta del
+    fiscal y del TC en la rama de la súplica y el motivo del juzgado.
+12. «Pendiente de revisar», listas 2 y 3: lo de BNG y ERC sí lo sostiene el comunicado; la cita del comunicado
+    sobre el fiscal está mal copiada; el comunicado nombra los artículos 18 y 20 de la Constitución.
+13. Peso: lo publicado está a 209 bytes del tope; `fondo`, a 966. Cualquier línea nueva en el núcleo pide
+    aligerar antes.
+
+**Sin revisar por nadie**: las tres líneas nuevas de Fiel y Nodo y los cuatro intercambios recuperados en
+`fondo` (punto 5 de «Pendiente de revisar»). El agente de arreglos no llegó a correr.
+
 ## Rama local `fondo`: laligagate a fondo (4 de diciembre de 2026, sin publicar)
 
 Rama `fondo`, sacada de `main` (`b1f4942`), sin `push`. No está en `main` ni en el portal. Tres cambios,
