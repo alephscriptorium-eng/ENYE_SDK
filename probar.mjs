@@ -747,6 +747,14 @@ await prueba('la página de tramos pinta la réplica, la rejilla y su cartel, el
   p.pulsa(p.pantalla.querySelectorAll('.accion').find((b) => b.textContent === 'Volver a jugar'));
   igual(m.E.vista, 'portada'); igual(m.E.puntos, 0); igual(p.pantalla.querySelector('h1').textContent, 'Mini tramos'); igual(letra(p.marcador), '');
 });
+await prueba('en tramos, la burbuja de «Tú» va sin el pronóstico y el fin lleva a «Ver el gran final»; en recorridos sigue «Otro perfil»', () => {
+  const p = abrirPagina(paginaT, { azar: () => 0.999 });
+  ['Enter', 'Enter', '3', 'Enter', '1', 'Enter', 'Enter', 'Enter', 'Enter', '1'].forEach((t) => p.tecla(t));
+  igual(letra(p.pantalla.querySelector('.burbuja.tu')), 'túTúIr por b'); igual(p.ventana.juego.motor.E.ruta[0].texto, 'Ir por b · 97 %', 'tu ruta, como estaba');
+  p.tecla('1'); p.tecla('Enter'); cierto(p.pantalla.querySelectorAll('.accion').some((b) => b.textContent === 'Ver el gran final'));
+  const r = abrirPagina(montar({ contenido: MINI_R }, 'suelto').html); ['1', 'Enter', 'Enter', 'Enter', '1', '1', 'Enter'].forEach((t) => r.tecla(t));
+  igual(r.ventana.juego.motor.E.vista, 'fin'); cierto(r.pantalla.querySelectorAll('.accion').some((b) => b.textContent === 'Otro perfil'));
+});
 // Lo nuevo que va pegado en una página de tramos: el motor que encadena, su pantalla y sus estilos.
 await prueba('lo nuevo de los tramos cabe en 6 000 bytes pegados, no choca en nombres en ningún destino y su motor no toca el DOM', () => {
   for (const destino of Object.keys(DESTINOS)) empaquetar(modulosDe(destino, 'tramos'));

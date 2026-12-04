@@ -14,7 +14,7 @@
 //     puntos, la suma de los tramos que los tienen): los anfitriones leen E.puntos y E.vista.
 //   · E.ruta son las opciones elegidas en el recorrido; E.fin, el paso donde acabó.
 //   · El pronóstico de una opción (0–100) se pinta dentro de su texto, «… · 97 %»: así la pantalla
-//     de los recorridos lo enseña sin saber que existe.
+//     de los recorridos lo enseña sin saber que existe. Lo dicho (la burbuja de «Tú», opcion.dicho) va sin él.
 //   · R es el motor del último tramo de recorridos: el gran final pinta sus finales.
 //   · fachadas[i] es el motor del tramo i para su pantalla: no le llegan las vistas que no se pintan
 //     («final» en un juego, «portada» en un recorrido), y en un recorrido «reiniciar» no acaba el tramo.
@@ -25,7 +25,7 @@ import { crearMotorRecorridos } from './recorrido.mjs';
 export function crearMotorTramos(C, opciones) {
   const { tramos, ...comun } = C;
   const juego = tramos.map((t) => t.tipo === 'juego');
-  const conPronostico = (o) => (o.pronostico == null ? o : { ...o, texto: o.texto + ' · ' + o.pronostico + ' %' });
+  const conPronostico = (o) => (o.pronostico == null ? o : { ...o, dicho: o.texto, texto: o.texto + ' · ' + o.pronostico + ' %' });
   const deRecorridos = (t) => ({ ...t, recorridos: t.recorridos.map((r) => ({ ...r, pasos: r.pasos.map((p) => ({ ...p, opciones: p.opciones && p.opciones.map(conPronostico) })) })) });
   const subs = tramos.map((t, i) => (juego[i] ? crearMotor({ ...comun, ...t }, opciones) : crearMotorRecorridos({ ...comun, ...deRecorridos(t) })));
   const acaba = (i) => (juego[i] ? 'final' : 'portada');

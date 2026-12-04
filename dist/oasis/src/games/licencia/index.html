@@ -152,7 +152,7 @@ return s;
 }
 const opcion = paso().opciones[pos];
 const s = avisa({ tipo: 'eleccion', pos, opcion });
-entrarEn(opcion.va, opcion.texto);
+entrarEn(opcion.va, opcion.dicho || opcion.texto);
 return s;
 }
 function marcar(pos) {

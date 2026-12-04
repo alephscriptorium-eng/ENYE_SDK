@@ -108,7 +108,8 @@ export function crearEscenario({ motor, intenciones, anfitrion }) {
 
     if (anfitrion.voces && anfitrion.voces.length) hoja.append(charla.cajaElenco(anfitrion.voces, r.sugerencias));
     hoja.append(parrafo(C.avisoGuion, 'tenue'));
-    hoja.append(el('div', { class: 'acciones' }, boton('Otro perfil', 'accion', seguir),
+    // En un pack de tramos (trae su gran final en C.final), seguir tras el fin lleva allí, no a otro perfil.
+    hoja.append(el('div', { class: 'acciones' }, boton(C.final ? 'Ver el gran final' : 'Otro perfil', 'accion', seguir),
       boton('Repetir este recorrido', 'accion secundaria', () => { const k = E.k; motor.reiniciar(); intenciones.elegir(k + 1); })));
   }
 

@@ -147,7 +147,7 @@ return s;
 }
 const opcion = paso().opciones[pos];
 const s = avisa({ tipo: 'eleccion', pos, opcion });
-entrarEn(opcion.va, opcion.texto);
+entrarEn(opcion.va, opcion.dicho || opcion.texto);
 return s;
 }
 function marcar(pos) {
@@ -435,7 +435,7 @@ if (cuaderno.length) hoja.append(el('h3', { class: 'separado' }, 'Tu cuaderno: '
 hoja.append(charla.fuentesDe(r.fuentes, 'Fuentes de este recorrido (a ' + C.corte + ')'));
 if (anfitrion.voces && anfitrion.voces.length) hoja.append(charla.cajaElenco(anfitrion.voces, r.sugerencias));
 hoja.append(parrafo(C.avisoGuion, 'tenue'));
-hoja.append(el('div', { class: 'acciones' }, boton('Otro perfil', 'accion', seguir),
+hoja.append(el('div', { class: 'acciones' }, boton(C.final ? 'Ver el gran final' : 'Otro perfil', 'accion', seguir),
 boton('Repetir este recorrido', 'accion secundaria', () => { const k = E.k; motor.reiniciar(); intenciones.elegir(k + 1); })));
 }
 motor.suscribir((s) => {

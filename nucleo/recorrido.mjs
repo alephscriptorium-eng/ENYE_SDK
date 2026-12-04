@@ -53,7 +53,7 @@ export function crearMotorRecorridos(C) {
     }
     const opcion = paso().opciones[pos];
     const s = avisa({ tipo: 'eleccion', pos, opcion });
-    entrarEn(opcion.va, opcion.texto);
+    entrarEn(opcion.va, opcion.dicho || opcion.texto); // «dicho»: lo que dices al elegirla, si no es su texto
     return s;
   }
 
