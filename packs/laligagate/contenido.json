@@ -307,7 +307,9 @@
             "nota": "Hasta aquí, hechos. A partir de aquí, futuro. Tú eliges por dónde va y cada camino lleva su probabilidad."
           },
           "sugerencias": [
-            "¿Quién puede recurrir la inadmisión?"
+            "¿Quién puede recurrir la inadmisión?",
+            "¿Ha dicho el Constitucional que los bloqueos son legales?",
+            "¿Qué es la especial trascendencia constitucional?"
           ],
           "fuentes": [
             {
@@ -373,6 +375,10 @@
                   "dice": "Leo el art. 50.3: es el único que puede pedir al Constitucional que se lo piense otra vez."
                 },
                 {
+                  "quien": "fiel",
+                  "dice": "Leo dos plazos: tres días para la súplica; después, cuatro meses para Estrasburgo desde la decisión interna definitiva."
+                },
+                {
                   "quien": "censo",
                   "dice": "Porcentajes: estimaciones de quien escribió el nivel, no datos."
                 },
@@ -426,6 +432,10 @@
                   "dice": "2027 y 2028. La vía española está cerrada."
                 },
                 {
+                  "quien": "nodo",
+                  "dice": "Una IP compartida es un portal: cada bloqueo lo tapia entero. Afinar la puntería es dejar de tapiarlo."
+                },
+                {
                   "quien": "42",
                   "dice": "¿Quién se mueve primero?"
                 }
@@ -458,6 +468,10 @@
                 {
                   "quien": "42",
                   "dice": "2027. Tres despachos, tres estrategias."
+                },
+                {
+                  "quien": "fiel",
+                  "dice": "Leo dos precedentes: Yıldırım contra Turquía (2012) y Kharitonov contra Rusia (2020). En los dos, Estrasburgo vio violado el art. 10."
                 },
                 {
                   "quien": "42",
@@ -583,7 +597,9 @@
             }
           ],
           "sugerencias": [
+            "¿Qué pasa si el fiscal no recurre?",
             "¿Cuánto tiempo hay para ir a Estrasburgo?",
+            "¿Qué casos de bloqueo ha visto Estrasburgo?",
             "¿Por qué una IP bloquea webs que no son piratas?",
             "¿De dónde salen los porcentajes?"
           ],

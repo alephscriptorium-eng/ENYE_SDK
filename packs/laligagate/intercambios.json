@@ -40,6 +40,46 @@
       ],
       "rating": 5,
       "lang": "es"
+    },
+    {
+      "question": "¿Qué pasa si el fiscal no recurre?",
+      "answer": "Pasan los tres días y el amparo se archiva. Desde la decisión interna definitiva, el art. 35.1 del Convenio da cuatro meses para Estrasburgo.",
+      "quien": "fiel",
+      "tags": [
+        "laligagate"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué casos de bloqueo ha visto Estrasburgo?",
+      "answer": "Leo dos: Yıldırım contra Turquía (2012) y Kharitonov contra Rusia (2020). En los dos vio violado el art. 10; en Kharitonov, por una IP compartida.",
+      "quien": "fiel",
+      "tags": [
+        "laligagate"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Ha dicho el Constitucional que los bloqueos son legales?",
+      "answer": "Leo que no: inadmitió el amparo sin entrar a valorar el fondo.",
+      "quien": "glosa",
+      "tags": [
+        "laligagate"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué es la especial trascendencia constitucional?",
+      "answer": "Leo el art. 50.1.b: el amparo pasa si su contenido justifica una decisión sobre el fondo. Mide si el caso sirve para fijar doctrina, no si hubo daño.",
+      "quien": "glosa",
+      "tags": [
+        "laligagate"
+      ],
+      "rating": 5,
+      "lang": "es"
     }
   ]
 }
