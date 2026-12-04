@@ -1,8 +1,25 @@
 # Changelog — Ñ_SDK
 
-## Sin publicar
+## 0.3.0 — 2026-12-04
 
-- «Licenciando el consenso», rebanada jugable: pack `licencia` con tres cartas de las once (una de
+Cuatro juegos, tres tipos de pack y una guía para montar el puesto.
+
+- Portal: la portada dice qué es ñ («juegos multimedia y con simuladores de inteligencia»), trae el estado
+  del día y enlaza cada concepto con su sitio. Nombra funciones («red P2P», «capa legal», «modelo local»)
+  y deja los productos, como ejemplo, para la guía.
+- Puesta en marcha (`docs/puesta-en-marcha/`): pasa de esquemas de un plan a guía de periféricos,
+  conexiones, voces de 42 y presets. El mapa se elige por tipo de juego y por preset, con cuatro presets
+  nuevos para el deslinde. Protocolo de seis pasos para montar un puesto desde un clon, y la lista de
+  piezas por pedir. `capturar.mjs` usa Firefox si no hay Chrome; 21 figuras.
+- «Licenciando el consenso», pack entero: doce cartas (la 7 se desdobla en 7 y 7b), ocho de hecho y
+  cuatro de decisión, con cuatro voces por carta de decisión. `dist/licencia.html` pesa 102 027 bytes de
+  102 400.
+- Capa legal junto a 42, simulada: destino propio (`anfitriones/tecous/destino.mjs`), una página más por
+  pack en `dist/tecous/`, franja con el documento cargado y su identificador en el cierre del acta.
+- Los cuatro documentos de `docs/licenciando/` avisan en cabecera de que se escribieron como plan y esperan
+  su puesta al día.
+- Conocido: al final de «Licenciando el consenso», el tabulador se queda antes de «Otra partida».
+- «Licenciando el consenso», primera rebanada: pack `licencia` con tres cartas (una de
   hecho, una en la niebla y una de decisión), la pantalla del deslinde (`nucleo/mesa.mjs`), el acta en
   la página con su botón de descarga (`nucleo/libro.mjs`) y 42 con la voz de guion. En el catálogo y en
   la portada. Lo que la pantalla de recorridos y la de la mesa comparten pasa a `nucleo/charla.mjs`.
@@ -12,11 +29,9 @@
 - El contrato del juego 3, sin pack ni pantalla: tipo de pack «deslinde» (`revisarDeslinde`), su motor
   (`nucleo/deslinde.mjs`, cinco actos; la niebla la anda el motor de recorridos) y el acta
   (`nucleo/acta.mjs`, un registro al que solo se añade, con huellas SHA-256). `construir.mjs` reconoce
-  el tipo y todavía no lo construye. `ARQUITECTURA.md` cuenta las tres dinámicas como una línea.
+  el tipo. `ARQUITECTURA.md` cuenta las tres dinámicas como una línea.
 - `docs/licenciando/`: el plan del juego 3, «Licenciando el consenso», en cuatro documentos (`juego`,
-  `construccion`, `acta` y `comprobaciones`), cada uno en Markdown y en página con la piel fanzine. Puerta
-  nueva en la portada. Es un plan: no hay nada construido, y nada de lo jurídico lo ha revisado una
-  jurista.
+  `construccion`, `acta` y `comprobaciones`), cada uno en Markdown y en página con la piel fanzine. Nada de lo jurídico lo ha revisado una jurista.
 
 ## 0.2.0 — 2026-12-03
 

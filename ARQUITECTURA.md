@@ -12,10 +12,10 @@ cosas para que cambiar una no obligue a tocar las otras.
 
 | Pieza | Pregunta que responde | Hoy hay |
 |---|---|---|
-| **Pack** | ¿A qué se juega? | «¿Compila?» (`packs/compila/`) |
+| **Pack** | ¿A qué se juega? | Tres tipos: test («¿Compila?», `packs/compila/`), recorridos («Fabricando consenso», `packs/consenso/`) y deslinde («Licenciando el consenso», `packs/licencia/`) |
 | **Entradas** | ¿Quién lo maneja? | Teclado y ratón · agitar ante la cámara · dedos · voz |
 | **Voces de 42** | ¿Quién responde? | Guion en la página · modelo local (Ollama) |
-| **Anfitriones** | ¿Dónde corre? | Suelto (doble clic o web) · Red P2P (p. ej. Oasis) |
+| **Anfitriones** | ¿Dónde corre? | Suelto (doble clic o web) · Red P2P (p. ej. Oasis) · junto a una capa legal (p. ej. TECOUS), simulada |
 
 En medio está el **núcleo**: el motor que lleva la partida y los puntos, las pantallas que la pintan y
 el contrato por el que todo lo demás le habla.

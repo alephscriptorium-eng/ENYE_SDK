@@ -4,7 +4,9 @@
 
 [← Ñ_SDK](../index.html) · **Juego** · [Construcción](construccion.md) · [Acta](acta.md) · [Comprobaciones](comprobaciones.md)
 
-> **Esto es un plan: el juego todavía no existe.** Nada de lo que hay aquí está construido ni se ha
+> **Escrito como plan el 4 de diciembre de 2026, antes de construir. El juego ya existe y se juega en
+> [el portal](https://alephscriptorium-eng.github.io/ENYE_SDK/jugar/licencia.html) (versión 0.3.0). Lo que
+> sigue espera su puesta al día: donde dice que algo falta, compruébalo en `ESTADO.md`.** Decía entonces: Nada de lo que hay aquí está construido ni se ha
 > jugado. Y nada de lo jurídico lo ha revisado una jurista: es un juego, no asesoramiento.
 
 Estos documentos ordenan un plan de trabajo previo que no está publicado, con las decisiones que se

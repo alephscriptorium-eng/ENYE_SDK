@@ -1,11 +1,30 @@
 # Estado · Ñ_SDK
 
-Puesto al día el **3 de diciembre de 2026**, con el paso 3 escrito y a falta de su prueba con cámara,
-y con Oasis apartado en su carpeta (ver «Oasis, aparte»).
-Lo que dice este fichero es lo que había ese día. Antes de tocar, mídelo.
+Puesto al día el **4 de diciembre de 2026**, con la 0.3.0 publicada. Los apartados de más abajo llevan
+su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídelo.
 
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
+
+## Publicado: la 0.3.0 (4 de diciembre de 2026)
+
+`main` en GitHub y el portal en Pages (`https://alephscriptorium-eng.github.io/ENYE_SDK/`) llevan desde hoy:
+
+- **Cuatro juegos y tres tipos de pack**: test («¿Compila?»), recorridos («Fabricando consenso») y deslinde
+  («Licenciando el consenso», doce cartas, con acta descargable). Más el suelto #LaLigaGate.
+- **Portal nuevo**: portada con el estado del día y sin nombres de producto; catálogo; y la puesta en marcha
+  convertida en guía (periféricos, conexiones, voces de 42, presets por tipo de juego, protocolo y «por pedir»).
+- **Medido antes de subir**: `node probar.mjs` → 119 bien, 0 mal. Las ocho páginas principales del portal
+  responden. Partida entera de «Licenciando» con teclado en Firefox sin ventana (dos veces, por otra sesión).
+- **Subido sin comprobar a mano**: «¿Compila?» y «Fabricando consenso» tras el nuevo empaquetado (comparados
+  solo con un DOM de mentira: mismas pantallas). Nadie ha jugado ninguno de los tres con ventana. Si algo
+  falla en los dos primeros, lo publicado antes es `d678578`.
+- **Sigue abierto**: el tabulador al final de «Licenciando»; 42 con modelo local afirma de más y, medido hoy,
+  se apoya en el intercambio equivocado («¿Qué licencia me recomiendas?» → respondió sobre los tutoriales) y no
+  tiene intercambio para «¿De quién es lo que escribe una IA?»; la sala limpia del puente; los cuatro documentos
+  de `docs/licenciando/`, con aviso en cabecera y sin poner al día; quedan 373 bytes en `dist/licencia.html`.
+- **Por pedir** (lista en `docs/puesta-en-marcha/esquemas.md`, apartado 7): el mando de preset, la página de
+  comprobación, la skill del agente dentro del repo, el plugin del acta y la capa legal con el producto real.
 
 ## La rebanada jugable del juego 3 (4 de diciembre de 2026)
 
@@ -67,8 +86,8 @@ Rama `licencia`. Se juega de principio a fin: `dist/licencia.html` (doble clic) 
   opciones de una decisión entre partidas (la tecla 1 es la más fácil de pulsar). Que el «original» del
   papel lleve las cláusulas elegidas en su sitio, y no debajo como lista. En el pack entero, cuatro
   personajes por carta de decisión en vez de siete, por peso y porque se lee mejor.
-- **Faltan.** Ocho cartas; el peso con las once irá justo (unos 101 KB estimados). La capa legal
-  montada, el plugin de enviar y recibir, y el modelo local detrás de 42 en esta página.
+- **Faltan.** (Las ocho cartas que faltaban aquí ya están: ver «El pack entero», más arriba.) La capa
+  legal de verdad, el plugin de enviar y recibir, y ver con ventana el modelo local detrás de 42.
 
 ## El contrato del juego 3, «Licenciando el consenso» (4 de diciembre de 2026)
 
@@ -137,11 +156,14 @@ Rama `licencia`. Está **solo el contrato**, para que lo revise otra persona ant
 | 2 | Movimiento sin modelo | Hecho. Falta probarlo con una mano de verdad |
 | 3 | Manos y voz | Escrito y probado sin cámara. **Falta la prueba de verdad**: `pruebas/MANUAL.md` |
 | 4 | Artefacto con Claude detrás | Pendiente. No espera a nadie |
-| 5 | Repo y Pages | Repo público y portada lista para Pages sin compilar. Falta activar Pages y medirlo |
+| 5 | Repo y Pages | Hecho: repo público y portal en Pages desde `/docs` (0.3.0 el 4 de diciembre) |
 
 Qué es cada paso y cuándo se da por hecho: [`PLAN.md`](PLAN.md), apartado 6.
 
 ## Qué hay aquí hoy
+
+Desde la 0.2.0 y la 0.3.0 hay además dos tipos de pack más (recorridos y deslinde), el acta y la capa legal
+simulada: están en los apartados de arriba. Lo que sigue describe el primer juego y la base del kit.
 
 El juego «¿Compila?» separado en núcleo, entradas, voces de 42 y anfitriones, y construido para dos
 sitios: `dist/compila.html` (se abre con doble clic) y `dist/oasis/src/games/compila/` (lo que iría
@@ -378,6 +400,10 @@ Para una sesión nueva o un agente que no estuvo aquí.
 4. Al cerrar: pruebas en verde, una línea en la bitácora con el comando y su salida, y la tabla al día.
 
 ## Bitácora
+
+- **2026-12-04 · 0.3.0 publicada.** Portal nuevo, puesta en marcha como guía, pack `licencia` entero y capa
+  legal simulada, en `main` y en Pages. `node probar.mjs` → 119 bien, 0 mal. Subido sin partida a mano de los
+  dos juegos anteriores: ver «Publicado: la 0.3.0».
 
 - **2026-12-04 · El plan del juego 3, en `docs/licenciando/`.** Solo documentos, nada de código del
   kit: `juego`, `construccion`, `acta` (qué mensajes hay y cómo muta la cadena) y `comprobaciones`, en `.md` y `.html`, con `licenciando.css` y la piel
