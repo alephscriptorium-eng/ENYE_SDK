@@ -26,6 +26,11 @@ Rama `licencia`. Se juega de principio a fin: `dist/licencia.html` (doble clic) 
   portada. No cubre foco, desplazamiento, voz ni gestos. Riesgo estimado de que algo visible haya
   cambiado en los dos juegos publicados: bajo (menos de un 3 %), y de haberlo estaría en el orden de
   foco al cambiar de paso. No está publicado: nada sube sin `push`.
+- **42 con un modelo local, una pregunta.** `OLLAMA_MODEL=qwen3.5:4b node servir.mjs --puerto 3011` y
+  `POST /42` con el pack `licencia`: responde el modelo (`source: model`), con el intercambio más
+  cercano como contexto, y devuelve la pregunta en vez de elegir (la `presentacion` del pack). Pendiente:
+  verlo desde el botón de la página, con ventana. Y dos frases de esa respuesta dicen de más («lleva una
+  protesta», «la sección 7 permite quitarlas»): un modelo pequeño resume y afirma; no está corregido.
 - **Lo jurídico.** Los textos los escribió una IA generativa. Las frases sobre la GPL (§7), SPDX y el
   artículo 5 de la Ley de Propiedad Intelectual se contrastaron con sus textos, no con una jurista.
 - **Pendiente, anotado en la revisión.** Cargar al empezar un acta descargada (`cargarRegistro` ya
