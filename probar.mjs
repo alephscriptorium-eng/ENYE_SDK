@@ -28,7 +28,7 @@ import { MOVIMIENTO, ZONAS, luminancia, cambioPorZona, crearLector } from './ent
 import { MANOS, dedosEnAlto, leerMano, crearLectorDeManos } from './entradas/manos.mjs';
 import { interpretar } from './entradas/voz.mjs';
 import { motivoDeCamara, SIN_CAMARA } from './entradas/camara.mjs';
-import { empaquetar, construir, montar, comoDatos, modulosDe, DESTINOS, contenidoDe, listaPacks, leerPack, tipoDe } from './construir.mjs';
+import { empaquetar, apretarCss, construir, montar, comoDatos, modulosDe, DESTINOS, contenidoDe, listaPacks, leerPack, tipoDe } from './construir.mjs';
 import { crearLibro } from './nucleo/libro.mjs';
 import { abrirPagina } from './pruebas/dom-de-mentira.mjs';
 import { MINI_T } from './pruebas/mini-tramos.mjs';
@@ -755,6 +755,16 @@ await prueba('lo nuevo de los tramos cabe en 6 000 bytes pegados, no choca en no
   cierto(!/\bdocument\b|\bwindow\b|Date\.now|new Date|\bfetch\b/.test(empaquetar(['nucleo/tramos.mjs'])), 'el motor de tramos usa el DOM, el reloj o la red');
   cierto(paginaT.includes('.casillas {') && !leePagina('compila', 'suelto').includes('.casillas {'), 'los estilos de los tramos van solo en sus páginas');
   for (const destino of Object.keys(DESTINOS)) { const r = montar({ contenido: MINI_T }, destino); cierto(r.bytes < 102400, `${destino}: ${r.bytes} bytes`); }
+});
+// Los estilos de la plantilla van apretados; lo que va entre comillas y el espacio de un descendiente, no.
+await prueba('los estilos de la plantilla se pegan sin comentarios ni espacios, y sin cambiar lo que dicen', () => {
+  igual(apretarCss("/* nota */\n.a > p { content: '> '; color: #fff; }\n.b :hover, .c[x=\"a b\"] { margin: 0 auto; }\n"), ".a>p{content:'> ';color:#fff}.b :hover,.c[x=\"a b\"]{margin:0 auto}");
+  igual(apretarCss('.x { a: 1; }\n/*__ESTILO__*/\n.y { b: 2; }'), '.x{a:1}/*__ESTILO__*/ .y{b:2}');
+  for (const id of listaPacks()) {
+    const html = leePagina(id, 'suelto');
+    cierto(html.includes(".pregunta::before{content:'> ';color:#FFA500}") && html.includes(".cita q{font-size:16px;quotes:'«' '»'}"), `${id}: lo entrecomillado de los estilos ha cambiado`);
+    cierto(!html.includes('Dos voces, dos materiales') && !html.includes('#pantalla { '), `${id}: los estilos de la plantilla van sin apretar`);
+  }
 });
 
 console.log('Movimiento ante la cámara (sin cámara: fotogramas y tiempos de mentira)');

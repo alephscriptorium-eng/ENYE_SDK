@@ -120,6 +120,14 @@ export function empaquetar(rutas, leer = leeTexto) {
   }).join('\n');
 }
 
+// Los estilos de la plantilla se pegan sin comentarios ni espacios de sobra: unos 2,4 KB por página.
+// Lo que va entre comillas no se toca («content: '> '» se queda igual); el espacio que separa un
+// selector de lo que contiene se queda, así que «.a :hover» sigue siendo «.a :hover». Solo se aplica a
+// la plantilla: los estilos de cada tipo y de cada anfitrión van como están en su fichero.
+export const apretarCss = (css) => css.replace(/\/\*(?!__)[\s\S]*?\*\//g, '').split(/('[^'\n]*'|"[^"\n]*")/)
+  .map((t, i) => (i % 2 ? t : t.replace(/\s*([{};,>])\s*/g, '$1').replace(/:\s+/g, ':').replace(/\s+/g, ' ').replace(/;}/g, '}')))
+  .join('').trim();
+
 const escapaHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // «<» va escapado para que ningún texto pueda cerrar la etiqueta <script> que lo contiene.
 export const comoDatos = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
@@ -174,7 +182,7 @@ export function montar({ contenido: delPack, intercambios = { intercambios: [] }
     ['/*__INTERCAMBIOS__*/', comoDatos(intercambios)],
     ['/*__CODIGO__*/', codigo],
   ];
-  let html = leeTexto('nucleo/plantilla.html');
+  let html = leeTexto('nucleo/plantilla.html').replace(/<style>\n([\s\S]*?)<\/style>/, (_, css) => `<style>\n${apretarCss(css)}\n</style>`);
   for (const [marca, valor] of piezas) {
     if (html.split(marca).length !== 2) throw new Error(`nucleo/plantilla.html debe contener ${marca} una sola vez`);
     html = html.replace(marca, () => valor);
