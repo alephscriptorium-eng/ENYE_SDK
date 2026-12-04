@@ -7,46 +7,57 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
 
-## Raíles: lo que dijo la revisión, sin aplicar (rama `fondo`, 4 de diciembre de 2026)
+## Raíles: lo que dijo la revisión, aplicados los mínimos (rama `fondo`, 4 de diciembre de 2026)
 
 Dos revisores que no escribieron el código ni el pack miraron `main` (`b1f4942`, lo publicado). Por decisión de
-aleph no se arregla ahora: queda aquí, ordenado, para hacerlo después. Cada punto dice si la rama `fondo` ya lo
-cubre. El motor no dio ningún estado imposible en un fuzz de partidas al azar (lo dice el revisor; no se ha
+aleph se aplica lo mínimo para publicar `fondo`: los importantes y los menores que eran un cambio de texto ya
+redactado. Lo demás se publica como está, y el portal lo avisa en la ficha de #LaLigaGate («Versión mínima,
+publicada sin validar: nadie la ha jugado entera a mano y ninguna jurista ha revisado el texto.»). Cada punto
+dice en qué quedó. El motor no dio ningún estado imposible en un fuzz de partidas al azar (lo dice el revisor; no se ha
 vuelto a pasar).
 
 **Importantes**
 
 1. **Formulario de puntuación en la red P2P** aunque el juego no sea puntuable; enviarlo da «invalid game».
-   *En `fondo` está hecho* (`c2bc4ba`); en lo publicado sigue saliendo.
+   **Hecho en `fondo`** (`c2bc4ba`); en lo publicado sigue saliendo.
 2. **`docs/catalogo.html` (líneas 16 y 24)** dice «3 juegos» y que el cuarto es una página suelta. Va «4 juegos» y
-   «cada juego es un pack, uno de cada tipo». *Sin hacer; está publicado así.*
+   «cada juego es un pack, uno de cada tipo». **Hecho en `fondo`** (`2e0bd1c`).
 3. **`docs/index.html` (línea 74, tabla Estado)** contradice a la tabla de tipos de la misma página y da un
    número de pruebas viejo. Va «cuatro tipos de pack y cuatro juegos» y el número que dé `node probar.mjs`.
-   *Sin hacer; está publicado así.*
+   **Hecho en `fondo`** (`2e0bd1c`): «Cuatro tipos de pack y cuatro juegos…», 128 pruebas.
 4. **Texto del original recortado por peso** en los cruces: la escena de «Quién mueve la historia» y de «Qué
    puerta» y el dato de la súplica. Este documento los llamaba «líneas del borrador»; son texto del original,
-   y la decisión era no tocarlo. Con los 966 bytes de margen de `fondo` hay que ver cuánto vuelve. *Sin hacer.*
+   y la decisión era no tocarlo. **Hecho en `fondo`** (`08f7520`), entero: 42 dice las dos escenas a
+   continuación de su primera línea en `motor` y `juristas`, y Censo dice el dato en `suplica` («Mismo
+   destino. Las súplicas del fiscal son escasas y prosperan pocas. Has gastado un mes y vuelves al mismo
+   cruce.»). Costó 303 bytes.
 
 **Menores**
 
 5. El aviso «estimaciones, no datos» solo sale en el primer cruce; el original lo ponía en los tres. Una línea
-   corta de Censo en los otros dos.
+   corta de Censo en los otros dos. **Hecho en `fondo`**: «Estimaciones, no datos.» antes de la pregunta.
 6. La burbuja de «Tú» repite el porcentaje («… · 97 %»), porque el pronóstico va pegado al texto de la opción y
    el motor de recorridos guarda ese texto como lo dicho. Salida: pintarlo solo en la lista de opciones.
+   **Sin hacer, se publica así** (es código).
 7. El fin del recorrido ofrece «Otro perfil» y en tramos ese botón lleva al gran final. El original decía «Ver
-   el gran final». Salida: que quien aloja el escenario dé el rótulo.
+   el gran final». Salida: que quien aloja el escenario dé el rótulo. **Sin hacer, se publica así** (es
+   código).
 8. El `porque` nuevo de la ronda 6 afirma más que su opción («declara la vulneración»). Va: «Si hay
-   vulneración, la declara; no anula sentencias.»
+   vulneración, la declara; no anula sentencias.» **Hecho en `fondo`.**
 9. El `porque` nuevo de la ronda 4 hace regla general de este caso. Va: «No eras parte: aquí quedó la nulidad,
-   no el recurso.»
+   no el recurso.» **Hecho en `fondo`.**
 10. El rótulo «Hechos: …» de la portada se lee como si el comunicado no llevara enlace, y lo lleva. El aviso
-    nuevo perdió «Esto explica una resolución».
+    nuevo perdió «Esto explica una resolución». **A medias:** el rótulo dice «Hechos: comunicado de
+    RootedCON; prensa del 3 dic 2026, sin enlace.»; «Esto explica una resolución» no vuelve.
 11. «Pendiente de revisar», tabla 1: faltan las frases falsas a propósito de las rondas 2 y 5, la conducta del
-    fiscal y del TC en la rama de la súplica y el motivo del juzgado.
+    fiscal y del TC en la rama de la súplica y el motivo del juzgado. **Hecho en `fondo`** (filas añadidas;
+    nadie las ha cotejado).
 12. «Pendiente de revisar», listas 2 y 3: lo de BNG y ERC sí lo sostiene el comunicado; la cita del comunicado
     sobre el fiscal está mal copiada; el comunicado nombra los artículos 18 y 20 de la Constitución.
+    **A medias:** BNG y ERC pasan a la lista 3 y los artículos 18 y 20 se apuntan allí, según la revisión
+    (sin cotejar con el comunicado aquí). La cita del fiscal, **sin hacer, se publica así**.
 13. Peso: lo publicado está a 209 bytes del tope; `fondo`, a 966. Cualquier línea nueva en el núcleo pide
-    aligerar antes.
+    aligerar antes. **Sin hacer, se publica así**: con lo devuelto, `fondo` queda a 547 bytes del tope.
 
 **Sin revisar por nadie**: las tres líneas nuevas de Fiel y Nodo y los cuatro intercambios recuperados en
 `fondo` (punto 5 de «Pendiente de revisar»). El agente de arreglos no llegó a correr.
@@ -96,7 +107,8 @@ un commit cada uno, y este documento.
 
 ### Medido
 
-- `node probar.mjs` → **128 pruebas bien, 0 mal** (126 de `main` y las dos nuevas).
+- `node probar.mjs` → **128 pruebas bien, 0 mal** (126 de `main` y las dos nuevas). Igual tras aplicar
+  los mínimos de la revisión.
 - La prueba nueva del formulario falla con el `anfitrion.mjs` de `main` («en el gran final no hay
   formulario») y pasa con el nuevo. La página real `dist/oasis/src/games/laligagate/index.html`, en el
   DOM de mentira y alojada (`http://localhost:3000/game-assets/laligagate/index.html`), jugada hasta el
@@ -126,6 +138,11 @@ un commit cada uno, y este documento.
   En la página suelta de laligagate: −2 454 de los estilos y +1 697 del pack (tres líneas, cuatro
   intercambios, cuatro sugerencias).
 
+  Tras aplicar los mínimos de la revisión (texto devuelto, dos líneas de Censo y los menores):
+  `dist/laligagate.html` (y `docs/jugar/`), **101 853** (margen **547**);
+  `dist/oasis/src/games/laligagate/index.html`, 86 827; `dist/tecous/laligagate.html`, 95 686. Las
+  demás páginas no cambian.
+
 ### Sin comprobar
 
 - **Los estilos apretados no se han visto en un navegador.** Sin Playwright en esta máquina
@@ -136,9 +153,9 @@ un commit cada uno, y este documento.
   van a la lista «Pendiente de revisar» de abajo. Ninguna atribuye motivos o incentivos a una parte con
   nombre.
 - El formulario, solo en el DOM de mentira: ni en el simulador de la red P2P ni en un navegador.
-- Las líneas de 42 del original que no están en el pack siguen fuera («Los bloqueos siguen cada
-  jornada. Algo tiene que cambiar…» en «Quién mueve la historia» y la escena de «Qué puerta»): no era el
-  encargo.
+- Las líneas de 42 del original que faltaban («Los bloqueos siguen cada jornada. Algo tiene que
+  cambiar…» y la escena de «Qué puerta») ya están en el pack (raíl 4). No se ha vuelto a jugar la
+  partida en el DOM de mentira ni en un navegador tras devolverlas; solo `node probar.mjs`.
 
 ## El pack «laligagate», de tipo tramos (publicado el 4 de diciembre de 2026)
 
@@ -262,9 +279,11 @@ R = `tramos[1].recorridos[0]`).
 | «Sin súplica. Archivo.» y «Deja pasar el plazo. Archivo. · 97 %» | C.final.calendario[0]; R, paso `fiscal`, opción 1 | Predicen la conducta del Ministerio Fiscal |
 | «Creo que la demanda se presenta: 60 %.» | C.final.calendario[1] | Predice la conducta de RootedCON |
 | «Ya está. El Constitucional ha avalado los bloqueos de LaLiga.» | N.rondas[0].dice | Falsa a propósito (42 se equivoca); se corrige en la misma ronda |
-
-Retirada del pack al recortar: la línea de Fiel «la asociación perdió por no acreditar daño y por no
-importar lo bastante» (atribuía a RootedCON la causa de perder). Sigue en el borrador, fuera del repo.
+| «Bueno, pero si no lo admite será porque no se vulneró ningún derecho.» | N.rondas[1].dice | Falsa a propósito: atribuye al TC un motivo que no dio |
+| «Tranquilos. RootedCON recurre la inadmisión y a otra cosa.» | N.rondas[4].dice | Falsa a propósito: atribuye a RootedCON una conducta que no puede tener |
+| «El fiscal recurre. El Constitucional contesta con un auto breve y mantiene la inadmisión.» | R, paso `suplica`, 42 | Conducta hipotética del Ministerio Fiscal y del TC |
+| «porque no vio acreditado el daño a terceros» | N.rondas[3].leccion (y C.final.dato) | Al juzgado: el motivo del auto de marzo de 2025 |
+| «La asociación perdió por no acreditar daño y por no importar lo bastante.» | R, paso `juristas`, 42 | A RootedCON: la causa de perder. Texto del original, devuelto al pack en `fondo` (raíl 4) |
 
 **2. Afirmaciones jurídicas o de hecho que ninguna fuente comprobada sostiene** (vienen de la prensa
 del 3 dic 2026, sin enlace, o son juicio de quien escribió el nivel)
@@ -282,25 +301,25 @@ del 3 dic 2026, sin enlace, o son juicio de quien escribió el nivel)
   (N.rondas[1].leccion). Sin fuente estadística.
 - «Compila, pero solo para el artículo 18» / «No distinguió entre artículos» (N.rondas[1], opción 4).
 - «Se puede, y se hace cada jornada» (N.rondas[2], opción 4, porqué). Prensa.
-- La vía de la nulidad para quien no fue parte (N.rondas[3], opción correcta y su porqué nuevo, «Quien
-  no fue parte pide la nulidad, no recurre»).
+- La vía de la nulidad para quien no fue parte (N.rondas[3], opción correcta y su porqué nuevo, en
+  `fondo` «No eras parte: aquí quedó la nulidad, no el recurso.»).
 - «El Supremo no revisa al Constitucional» y «A Luxemburgo le pregunta un juez, no un particular»
   (N.rondas[4], opciones 3 y 4).
 - «Dentro de España, el camino termina aquí» (N.rondas[4].leccion) y «Dentro de España ya no queda juez
   al que preguntar por esta vía» (N.cierre.bloques[1]). Inferencia del art. 50.3; la fuente no lo dice así.
 - «No es una cuarta instancia», «puede condenar a España, pero no anula la sentencia» y el porqué nuevo
-  «Declara la vulneración; no anula sentencias» (N.rondas[5]). Doctrina general del TEDH; ninguna fuente
+  «Si hay vulneración, la declara; no anula sentencias» (N.rondas[5], en `fondo`). Doctrina general del TEDH; ninguna fuente
   comprobada lo dice.
 - «Hace falta agotar la vía interna, y ya está agotada» (N.rondas[5], opción 4, porqué). El art. 35.1
   CEDH sostiene el requisito; «ya está agotada» depende de que el amparo se archive.
 - «Hay que llegar como víctima directa» (N.rondas[5].leccion). Probablemente art. 34 CEDH; no está en
   lo que sostiene la fuente comprobada.
-- «Las iniciativas parlamentarias de BNG y ERC no han dado fruto hasta ahora» (R fin `norma` llevas[0]).
 - «Estrasburgo inadmite la mayoría de lo que recibe y tarda años» (R fin `estrasburgo` llevas[0]).
 - Todos los porcentajes (97/3, 40/30/30, 15/10/5, 60 %, 45 %, 6 de cada 10, 15 %): juicio de quien
-  escribió el nivel. El pack lo dice (Censo en el primer cruce, el intercambio «¿De dónde salen los
+  escribió el nivel. El pack lo dice (Censo en los tres cruces, el intercambio «¿De dónde salen los
   porcentajes?» y la nota del gran final).
-- (Retirada al recortar: «Las súplicas del fiscal son escasas y prosperan pocas».)
+- «Las súplicas del fiscal son escasas y prosperan pocas» (R, paso `suplica`, Censo). Texto del original,
+  devuelto en `fondo`; sin fuente estadística.
 
 **3. Lo que las fuentes matizan**
 
@@ -315,6 +334,10 @@ del 3 dic 2026, sin enlace, o son juicio de quien escribió el nivel)
 - Calendario «mar 2027: vence el plazo de cuatro meses para Estrasburgo» (C.final.calendario[1]): el
   art. 35.1 cuenta cuatro meses «desde la decisión interna definitiva». Si es la providencia de 27 nov
   2026, vence hacia el 27 mar 2027; si es el archivo tras la súplica, en abril de 2027. Sin comprobar.
+- «Las iniciativas parlamentarias de BNG y ERC no han dado fruto hasta ahora» (R fin `norma` llevas[0]):
+  según la revisión, lo sostiene el comunicado. No se ha vuelto a cotejar aquí.
+- Según la revisión, el comunicado nombra los artículos 18 y 20 de la Constitución (cuenta para
+  «Compila, pero solo para el artículo 18», N.rondas[1]). No se ha vuelto a cotejar aquí.
 - El comunicado no menciona plazo para Estrasburgo, ni Yıldırım, ni Kharitonov, ni el Mercantil 6, ni
   la reforma de 2007: eso se apoya en las otras fuentes o en la prensa.
 
@@ -332,7 +355,7 @@ del 3 dic 2026, sin enlace, o son juicio de quien escribió el nivel)
   las hacen innecesarias.
 
 **5. Lo nuevo de la rama `fondo`** (sin revisar; ver el primer apartado). Ninguna frase atribuye motivos
-o incentivos a una parte con nombre, así que la tabla 1 no crece. Lo que hay que cotejar:
+o incentivos a una parte con nombre; la tabla 1 solo crece con el texto del original devuelto (raíl 4). Lo que hay que cotejar:
 
 - «Leo dos plazos: tres días para la súplica; después, cuatro meses para Estrasburgo desde la decisión
   interna definitiva.» (R, paso `fiscal`, Fiel). Los tres días, art. 50.3 LOTC; los cuatro meses y «desde
