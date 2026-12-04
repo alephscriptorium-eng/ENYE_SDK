@@ -36,7 +36,9 @@ const POR_TIPO = {
     llamada: ', { crearMotor: crearMotorRecorridos, crearPantallas: crearEscenario }',
   },
 };
-export const tipoDe = (contenido) => (contenido && contenido.tipo === 'recorridos' ? 'recorridos' : 'juego');
+// «deslinde» (nucleo/deslinde.mjs y nucleo/acta.mjs) se reconoce, pero aún no tiene pantalla: su
+// entrada en POR_TIPO va aquí arriba cuando la tenga. Hasta entonces, construir un pack así se niega.
+export const tipoDe = (contenido) => (contenido && ['recorridos', 'deslinde'].includes(contenido.tipo) ? contenido.tipo : 'juego');
 const CON_CAMARA = new Set(['movimiento', 'manos']);
 
 // Cada destino lleva su anfitrión y las entradas que caben en él, además del teclado. Si su
@@ -113,6 +115,7 @@ export function construir(id, destino) {
   if (!d) throw new Error(`destino desconocido: ${destino}. Valen: ${Object.keys(DESTINOS).join(', ')}.`);
   const { dir, contenido: delPack, intercambios } = leerPack(id);
   const contenido = contenidoDe(destino, delPack);
+  if (!POR_TIPO[tipoDe(contenido)]) throw new Error(`packs/${id}: el tipo «${tipoDe(contenido)}» todavía no tiene pantalla y no se puede construir`);
 
   // Lo que el anfitrión añade a la página: sus estilos, lo que pone en la barra y lo que deja al pie.
   let estilo = ''; let barra = ''; let pie = '';

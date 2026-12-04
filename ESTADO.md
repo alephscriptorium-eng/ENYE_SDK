@@ -7,6 +7,41 @@ Lo que dice este fichero es lo que había ese día. Antes de tocar, mídelo.
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+## El contrato del juego 3, «Licenciando el consenso» (4 de diciembre de 2026)
+
+Rama `licencia`. Está **solo el contrato**, para que lo revise otra persona antes de seguir.
+
+- **Qué hay.** Tres piezas sin DOM, probadas:
+  - El tipo de pack `"tipo": "deslinde"` como datos: `revisarDeslinde` en `nucleo/contenido.mjs` (el
+    esquema, campo a campo, está en su comentario) y `tipoDe` en `construir.mjs`, que lo reconoce.
+  - El motor, `nucleo/deslinde.mjs`: cinco actos (Inventario, Deslinde, La elección, Papel, Sello), con
+    las intenciones de siempre. La niebla la anda `nucleo/recorrido.mjs`, sin tocarlo. Por cada hecho
+    que hay que dejar escrito avisa con un asiento; no escribe en el acta.
+  - El acta, `nucleo/acta.mjs`: registro al que solo se añade, con alta, reemplazo, lápida, fusión,
+    conflictos, lo vigente, exportar y cargar. Huellas SHA-256 con WebCrypto. No nombra productos ni
+    identidades, y vale también para un test o un recorrido.
+  - Cómo encajan las tres dinámicas y cuánto pesa cada cosa: `ARQUITECTURA.md`, «Las tres dinámicas,
+    una línea».
+- **Qué no hay.** Ni pack (`packs/licencia/`), ni pantalla, ni montaje del motor con el acta, ni la
+  entrada en `POR_TIPO`: `construir.mjs` se niega a construir un pack de deslinde. Tampoco nada de
+  redes, firmas, subir o bajar. `dist/`, `docs/jugar/` y el catálogo están como estaban.
+- **Comprobado.** `node probar.mjs`: «105 pruebas bien, 0 mal» (las 88 de antes y 17 nuevas).
+  `node construir.mjs` deja `dist/` igual, byte a byte (`git status` no enseña cambios allí).
+- **Sin comprobar.**
+  - Nada se ha jugado: no hay pantalla. Teclado, gestos y voz sobre el deslinde solo se han probado
+    llamando a las intenciones.
+  - WebCrypto en un navegador. Las huellas se han calculado en Node 24. `crypto.subtle` pide un
+    contexto seguro: falta ver que existe al abrir la página con doble clic (`file://`).
+  - Que el pack de once cartas quepa. Con una pantalla como las que hay, le quedarían unos 21 000
+    bytes en la página suelta (ver los pesos en `ARQUITECTURA.md`).
+  - El pack de ejemplo de las pruebas tiene tres cartas. Con más de cuatro en el mazo solo se ven las
+    cuatro primeras: probado por construcción, no con un pack real.
+  - Encadenar tramos de tipos distintos en un pack (lo que pediría convertir `sueltos/laligagate.html`)
+    es una propuesta escrita en `ARQUITECTURA.md`, sin código. `pantallas.mjs` y `escenario.mjs` no se
+    han leído enteros para ese análisis: que puedan convivir en una página está sin mirar.
+  - Decisiones que tomó quien escribió el contrato y nadie ha confirmado: están en el informe de
+    entrega y, las de datos, en los comentarios de cada módulo.
+
 ## Novedades de la 0.2.0 (3 de diciembre de 2026)
 
 - **Tipo de pack nuevo, `"tipo": "recorridos"`**: no hay aciertos ni puntos. Se elige un perfil, un

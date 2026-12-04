@@ -159,6 +159,143 @@ El `id` es el nombre de la carpeta: minúsculas y cifras. Lo que exige cada camp
 «¿Compila?» es la demostración: dos niveles, uno sobre validar con Lean y otro sobre el euro digital.
 Quien traiga otro pack no necesita nada de él.
 
+## Las tres dinámicas, una línea
+
+Para quien mantenga el motor. ñ tiene tres maneras de jugar y son una progresión, no tres motores
+sueltos: cada una añade una cosa a la anterior.
+
+| Dinámica | Motor | Qué se hace | Qué añade |
+|---|---|---|---|
+| Test | `nucleo/motor.mjs` | Responder una ronda hasta acertar; fallar cuesta | El acierto, el fallo y el marcador |
+| Recorrido | `nucleo/recorrido.mjs` | Avanzar por pasos y elegir camino; no se falla | Los pasos, el elenco y la elección sin acierto |
+| Deslinde | `nucleo/deslinde.mjs` | Llevar cada carta a su zona y decidir lo que no tiene zona | La mesa, la carta de decisión y el acta |
+
+Los tres hablan igual con las intenciones (`responder`, `marcar`, `soltar`, `sellar`, `seguir` y
+`E.marcada`) y avisan igual (`suscribir`), así que entradas y voces no distinguen uno de otro.
+
+**El contrato del deslinde está escrito y probado; no tiene todavía pack, pantalla ni montaje.** El
+tipo se reconoce (`tipoDe`), pero no está en `POR_TIPO`: `construir.mjs` se niega a construirlo.
+
+### Qué toma el deslinde de cada motor
+
+- **De `recorrido.mjs`, todo: lo carga y lo usa sin tocarlo.** Una carta en la niebla trae un
+  recorrido con la forma de siempre (pasos, líneas, opciones, fin). El deslinde crea un motor de
+  recorridos con las nieblas del pack y, mientras dura una, le pasa las intenciones y reenvía sus
+  avisos. Solo se salta su portada y su pantalla de elenco. La revisión del pack hace lo mismo:
+  `revisarDeslinde` pasa cada niebla por `revisarRecorridos`. La elección que queda escrita es la
+  última opción tomada, la que lleva al fin, con su motivo.
+- **De `motor.mjs`, la regla, no el fichero.** Una carta de hecho se juega como una ronda: se responde
+  hasta acertar, cada fallo cuesta, lo fallado no se repite, y los avisos se llaman igual (`acierto`,
+  `fallo`, `marca`). No se carga `motor.mjs` porque de sus 3 255 bytes solo valdría la respuesta
+  (unos 900): su marcador sube con racha y la cobertura baja; baraja las opciones y las zonas no se
+  mueven de su tecla; y recorre niveles en orden, mientras que aquí las cartas las saca quien juega.
+  Usarlo pediría engañarlo (un azar fijo, puntos que no se miran, vistas que se saltan) y pesaría más.
+- **Nuevo de verdad:** la mesa (un mazo, una mano de hasta cuatro cartas y cuatro zonas), la carta de
+  decisión (consecuencias del elenco y opciones con motivo, sin acierto), el papel en tres capas y los
+  asientos que se emiten para el acta.
+
+### El acta vale para las tres
+
+`nucleo/acta.mjs` no sabe a qué se juega. La clase de un asiento es una palabra abierta; solo cuatro
+tienen regla (`apertura`, `cierre`, `reemplazo`, `lapida`). El deslinde usa `hecho`, `eleccion` y
+`acuerdo`. El motor no escribe en el acta: avisa con `{ tipo: 'asiento', asiento }` y quien lo monta
+le pone partida y fecha y lo da de alta.
+
+Los dos motores viejos no emiten asientos, y **no hace falta cambiarlos para que dejen acta**: ya
+avisan de todo lo que habría que escribir. Bastaría un oído en el montaje, o tres líneas en cada uno:
+
+| Motor | Momento (ya avisa) | Asiento |
+|---|---|---|
+| `motor.mjs` | `seguir` en la portada (vista `nivel`, la primera vez) | `apertura`: el pack y sus reglas de puntos |
+| | `responder` con acierto (aviso `acierto`; `E.n`, `E.r` y `E.fallos` dicen cuál y con cuántos fallos) | `ronda`: nivel, ronda, fallos y puntos |
+| | `seguir` en el último cierre (vista `final`) | `cierre`: puntos y mejor racha |
+| `recorrido.mjs` | `responder` en la portada (aviso `eleccion` con `recorrido`) | `apertura`: el perfil elegido |
+| | `responder` en un paso (aviso `eleccion` con `opcion`; `E.paso` aún es el paso de salida) | `eleccion`: paso, opciones y la elegida. Para llevar motivo, la opción tendría que traerlo, como en la niebla |
+| | `seguir` al acabar (vista `fin`) | `cierre`: el camino y lo que te llevas |
+
+En un test o un recorrido los asientos no llevarían `sobre`: ese campo nombra una pieza de la obra,
+y dos partidas no pueden dar de alta la misma. Dos personas sí pueden responder la misma ronda.
+
+### Los pesos, medidos
+
+Bytes el 4 de diciembre de 2026. «Pegado» es lo que llega a la página: sin las líneas de comentario.
+
+| Módulo | En el repo | Pegado |
+|---|---|---|
+| `nucleo/motor.mjs` | 4 017 | 3 255 |
+| `nucleo/recorrido.mjs` | 4 716 | 3 398 |
+| `nucleo/deslinde.mjs` | 8 871 | 5 830 |
+| `nucleo/acta.mjs` | 10 414 | 6 173 |
+
+Una página suelta lleva 54 581 bytes que no dependen del juego (plantilla, guion, intenciones, entradas,
+anfitrión y arranque). Una de deslinde sumaría el motor de recorridos, el deslinde y el acta: 15 401
+bytes, 69 982 en total. Hasta el tope de 102 400 quedan **32 418 bytes para la pantalla, el pack y
+sus intercambios**. Las dos pantallas que hay pesan unos 11 300 cada una; con una así, al pack le
+quedarían unos 21 000, menos que lo que ocupa «Fabricando consenso» (32 581 con sus intercambios).
+Cargar también `motor.mjs` quitaría otros 3 255.
+
+Hay una prueba que vigila que el deslinde y el acta no pasen de 12 KB pegados entre los dos (hoy,
+12 003 bytes: quedan 285). Y el acta no cabe hoy en la página suelta de «Fabricando consenso», que está
+a 478 bytes del tope: darle acta a ese pack pide antes aligerarlo.
+
+### Encadenar tramos: el otro caso que pide lo mismo
+
+`sueltos/laligagate.html` es un test y un recorrido en una sola partida: seis rondas con el esquema
+del pack de test y, detrás, un «elige tu aventura» de nodos con opciones, cada una con su pronóstico.
+Hoy no puede ser un pack, porque hay un tipo por pack. Es lo mismo que necesita el deslinde (carta de
+hecho ≈ ronda, niebla ≈ recorrido), y la respuesta es una sola. **Es una propuesta: no hay nada
+construido ni convertido.**
+
+- **Qué hay ya.** El deslinde es un motor que aloja a otro: crea un motor de recorridos, le pasa las
+  cinco intenciones mientras dura una niebla, copia su `marcada`, reenvía sus avisos y traduce sus
+  vistas. Son unas doce líneas, y están dentro de `deslinde.mjs`, no aparte.
+- **Si sirve para «preguntas y luego recorrido», sin mesa.** La técnica sí; el fichero no:
+  `deslinde.mjs` es la mesa. Y en ese pack `motor.mjs` se cargaría entero y con provecho, porque ahí
+  sí valen su marcador, su racha y su orden de rondas.
+- **Qué faltaría.** Una pieza que gobierne, p. ej. `nucleo/tramos.mjs`: un motor de fuera con las
+  mismas cinco intenciones, que crea el motor de cada tramo, delega en el que toca, avisa de lo que
+  este avise y pasa al siguiente cuando acaba. En los datos, `"tipo": "tramos"` y una lista
+  `tramos: [{ tipo: "juego", niveles, puntos }, { tipo: "recorridos", recorridos }]`, con lo común
+  (id, título, elenco, fuentes) arriba; la revisión pasaría cada tramo por la que ya existe, como
+  hace `revisarDeslinde` con la niebla. El deslinde podría entonces dejar sus doce líneas y usar esa
+  pieza para la niebla.
+- **Lo que hay que resolver antes.** Cada motor acaba a su manera (`motor.mjs` se queda en `final`;
+  `recorrido.mjs` vuelve a su portada) y los dos empiezan por una portada propia: la pieza tiene que
+  saberlo. El segundo tramo necesita leer lo que dejó el primero (el suelto enseña los puntos en el
+  gran final). Y las pantallas: `pantallas.mjs` y `escenario.mjs` se suscriben cada una a un motor y
+  pintan la página entera; alojar las dos en una pide abrirlas, que es el cambio de diseño aparcado
+  en `PLAN.md`. En peso cabría: 54 581 de base, los dos motores (6 653) y las dos pantallas (22 628)
+  dejan unos 18 500 bytes para el pack y la pieza nueva.
+
+**El pronóstico cabe como campo opcional de una opción de recorrido.** `revisarRecorridos` solo mira
+`texto` y `va` de cada opción y deja pasar lo demás; el motor entrega la opción entera en
+`opciones()` y en el aviso `eleccion`. Así viaja ya el `motivo` de la niebla. Añadir `pronostico` no
+rompe nada de lo que hay. Habría que tocar: una línea en la revisión (si viene, un número de 0 a
+100) y la pantalla que lo pinte, que es `escenario.mjs` y hoy está a 478 bytes del tope con
+«Fabricando consenso». El pronóstico de cada final (`fin.pronostico`) cabe igual; la pantalla que
+los compara todos en barras no existe.
+
+**Qué habría que salvar para convertir ese suelto en pack** (sin hacerlo):
+
+- Opciones de ronda: `t` → `texto`, `ok` → `correcta`, `r` → `porque`. La opción correcta no trae `r`
+  y el pack pide un porqué en las cuatro: hay que escribir seis.
+- `sello: ['no', 'No compila']` → `{ tono, texto }`. Los puntos ya coinciden (100, 50, 20, 0 y racha 20).
+- `contexto` y `replica` no tienen campo en una ronda. `extra` es HTML, y en una ronda llama a una
+  función que cambia la página (el portal tapiado): un pack son datos, sin marcado ni código.
+- El nivel pide `nombre`, `caso` y `fuentes` con `https`; el suelto solo cita fuentes al final.
+- Los nodos son funciones enlazadas con `ir: function`; en un pack son pasos con `id` y opciones con
+  `va`. `cuando`, `escena` y `pregunta` pasan a `titulo` y `lineas`, y cada línea la dice alguien de
+  un elenco que el suelto no tiene.
+- `corto` (el nombre de la opción en «tu ruta») y `torcido` no tienen campo.
+- Los cinco finales (`nombre`, `texto`, `porque`, `sello`, `p`) pasan a pasos con
+  `fin: { titulo, texto, llevas }`: `llevas` es obligatorio y no existe allí; `porque`, `sello` y `p`
+  no tienen sitio.
+- Un recorrido pide además `perfil`, `necesidad`, `persona` y `sostiene` en cada fuente, y el pack,
+  `lema`, `avisoGuion` y `portada`.
+- Dos pantallas sin equivalente: el recuento entre los dos tramos y el gran final (barras, calendario
+  y apuesta). «Probar otro camino» vuelve al primer nodo conservando los puntos.
+- No trae intercambios para 42.
+
 ## La frontera: lo nuestro y lo de otros
 
 ñ nació dentro del simulador de un producto ajeno, una red P2P llamada Oasis, y ya no depende de él. Para que siga siendo

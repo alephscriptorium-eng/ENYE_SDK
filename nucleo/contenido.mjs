@@ -8,6 +8,7 @@ const OPCIONES_POR_RONDA = 4; // las que caben en las teclas 1–4 y las que pid
 
 export function revisar(c) {
   if (c && c.tipo === 'recorridos') return revisarRecorridos(c);
+  if (c && c.tipo === 'deslinde') return revisarDeslinde(c);
   const fallos = [];
   const pide = (cond, msg) => { if (!cond) fallos.push(msg); };
   const texto = (t, donde) => {
@@ -96,5 +97,107 @@ export function revisarRecorridos(c) {
     while (crece) { crece = false; pasos.forEach((p, id) => { if (!conFin.has(id) && (p.opciones || []).some((o) => conFin.has(o.va))) { conFin.add(id); crece = true; } }); }
     pasos.forEach((_, id) => pide(conFin.has(id), `${dr}: desde «${id}» no se llega a ningún fin`));
   });
+  return fallos;
+}
+
+// ---------- packs de deslinde (nucleo/deslinde.mjs): una mesa con cuatro zonas y un mazo de cartas.
+//
+// Cada pieza de un repositorio es una carta, y jugar es decidir en qué zona cae. Hay dos clases de
+// carta: las de hecho tienen una zona cierta (fallarla cuesta cobertura) y las de decisión no tienen
+// acierto ni fallo (el elenco enseña consecuencias y elige quien juega, con su motivo). El esquema:
+//
+//   id, titulo, lema   como en los demás packs. «tipo» es «deslinde».
+//   elenco             quién habla: { id, nombre, rol, hace, color }, igual que en los recorridos.
+//   conduce            el id del elenco que lleva la partida. Firma con su papel lo que no hace quien
+//                      juega (apertura, acuerdo y cierre) y es el único que no enseña consecuencia.
+//   zonas              las cuatro, cada una una vez: «privativo», «comun», «libre» y «niebla», con
+//                      { id, nombre, es }. Su orden es el de las teclas 1 a 4. La niebla es una zona
+//                      más: no es una clase de carta.
+//   cobertura          { inicial, fallo }: los puntos con los que se empieza y los que cuesta sellar
+//                      una carta de hecho en la zona que no es. Qué mide la cobertura no está decidido:
+//                      por eso es un número simple que pone el pack.
+//   cartas             { id, titulo, origen, clase } y, según la clase:
+//     «hecho»          zona (la cierta; puede ser «niebla») y frases: lo que dice el elenco al sellarla,
+//                      [{ quien, dice }]. Si la zona es «niebla», además niebla: { inicio, pasos }, un
+//                      recorrido como los de un pack de recorridos (pasos con líneas, opciones y fin),
+//                      que lo anda el mismo motor. Tiene que haber al menos una elección, y la opción
+//                      que lleva a un fin dice su motivo: esa es la elección que queda escrita.
+//     «decision»       pregunta (qué se decide), consecuencias: [{ quien, dice }], una por cada miembro
+//                      del elenco salvo quien conduce, y de 2 a 4 opciones. No lleva zona, ni opción
+//                      correcta.
+//   opciones           { texto, motivo }: cada opción lleva su motivo, porque el kit no tiene una
+//                      intención de texto libre. La misma salida por otro motivo es otra opción.
+//   papel              el acuerdo en tres capas: { icono, resumen, original }.
+//   fuentes            [{ nombre, url (https), sostiene }], como en los recorridos.
+const ZONAS_DE_DESLINDE = ['privativo', 'comun', 'libre', 'niebla'];
+
+export function revisarDeslinde(c) {
+  const fallos = [];
+  const pide = (cond, msg) => { if (!cond) fallos.push(msg); };
+  const texto = (t, donde) => pide(typeof t === 'string' && t.trim().length > 0, `${donde}: texto vacío`);
+  const lista = (l) => (Array.isArray(l) ? l : []);
+  pide(/^[a-z0-9]+$/.test(c.id || ''), 'id: solo minúsculas y cifras');
+  texto(c.titulo, 'título'); texto(c.lema, 'lema');
+  const elenco = new Set();
+  pide(lista(c.elenco).length > 0, 'falta el elenco');
+  lista(c.elenco).forEach((a, i) => {
+    pide(/^[a-z0-9]+$/.test(a.id || '') && a.id !== 'tu', `elenco ${i + 1}: id no válido`);
+    pide(!elenco.has(a.id), `elenco: «${a.id}» repetido`);
+    elenco.add(a.id);
+    texto(a.nombre, `elenco ${a.id} nombre`); texto(a.rol, `elenco ${a.id} rol`); texto(a.hace, `elenco ${a.id} hace`);
+    pide(/^#[0-9a-f]{6}$/i.test(a.color || ''), `elenco ${a.id}: color #rrggbb`);
+  });
+  pide(elenco.has(c.conduce), `conduce: «${c.conduce}» no está en el elenco`);
+  const zonas = lista(c.zonas).map((z) => z.id);
+  pide(zonas.length === ZONAS_DE_DESLINDE.length && ZONAS_DE_DESLINDE.every((z) => zonas.includes(z)), `zonas: deben ser ${ZONAS_DE_DESLINDE.join(', ')}, cada una una vez`);
+  lista(c.zonas).forEach((z) => { texto(z.nombre, `zona ${z.id} nombre`); texto(z.es, `zona ${z.id} «es»`); });
+  const entero = (n) => Number.isInteger(n) && n >= 0;
+  pide(c.cobertura && entero(c.cobertura.inicial) && c.cobertura.inicial > 0 && entero(c.cobertura.fallo), 'cobertura: «inicial» (mayor que cero) y «fallo» deben ser números enteros');
+  const hablan = (lineas, donde) => {
+    pide(lista(lineas).length > 0, `${donde}: nadie dice nada`);
+    lista(lineas).forEach((l, li) => { pide(elenco.has(l.quien), `${donde} ${li + 1}: «${l.quien}» no está en el elenco`); texto(l.dice, `${donde} ${li + 1}`); });
+  };
+  const cartas = new Set();
+  pide(lista(c.cartas).length > 0, 'faltan las cartas');
+  lista(c.cartas).forEach((k, ki) => {
+    const dk = `carta ${k.id || ki + 1}`;
+    pide(/^[a-z0-9]+$/.test(k.id || ''), `${dk}: id no válido`);
+    pide(!cartas.has(k.id), `${dk}: repetida`);
+    cartas.add(k.id);
+    texto(k.titulo, `${dk} título`); texto(k.origen, `${dk} origen`);
+    if (k.clase === 'hecho') {
+      pide(ZONAS_DE_DESLINDE.includes(k.zona), `${dk}: una carta de hecho necesita su zona cierta (${ZONAS_DE_DESLINDE.join(', ')})`);
+      hablan(k.frases, `${dk} frase`);
+      pide((k.zona === 'niebla') === Boolean(k.niebla), `${dk}: el recorrido de la niebla lo llevan las cartas cuya zona es «niebla», y solo ellas`);
+      if (k.niebla) {
+        // El recorrido de la niebla es un recorrido de los de siempre: lo revisa la misma revisión.
+        // Lo que un pack de recorridos pide y aquí no hace falta (perfil, persona…) va de relleno.
+        const como = { id: 'x', titulo: '-', lema: '-', avisoGuion: '-', portada: ['-'], elenco: lista(c.elenco),
+          recorridos: [{ ...k.niebla, id: 'x', perfil: '-', necesidad: '-', persona: { nombre: '-', quien: '-' }, elenco: [...elenco], fuentes: [{ url: 'https://-', sostiene: '-' }] }] };
+        revisarRecorridos(como).filter((f) => f.startsWith('recorrido x')).forEach((f) => fallos.push(f.replace('recorrido x', `${dk} niebla`)));
+        const pasos = lista(k.niebla.pasos);
+        const esFin = (id) => pasos.some((p) => p.id === id && p.fin);
+        pide(!esFin(k.niebla.inicio), `${dk} niebla: tiene que haber al menos una elección antes del fin`);
+        pasos.forEach((p) => lista(p.opciones).forEach((o, oi) => { if (esFin(o.va)) texto(o.motivo, `${dk} niebla paso ${p.id} opción ${oi + 1}: lleva a un fin y necesita su motivo`); }));
+      }
+    } else if (k.clase === 'decision') {
+      pide(!('zona' in k), `${dk}: una carta de decisión no tiene zona: no se acierta ni se falla`);
+      texto(k.pregunta, `${dk} pregunta`);
+      hablan(k.consecuencias, `${dk} consecuencia`);
+      const quienes = lista(k.consecuencias).map((x) => x.quien);
+      pide(new Set(quienes).size === quienes.length && !quienes.includes(c.conduce), `${dk}: una consecuencia por personaje, y quien conduce no enseña ninguna`);
+      elenco.forEach((id) => pide(id === c.conduce || quienes.includes(id), `${dk}: falta la consecuencia que enseña «${id}»`));
+      const ops = lista(k.opciones);
+      pide(ops.length >= 2 && ops.length <= MAX_ELEGIBLES, `${dk}: entre 2 y ${MAX_ELEGIBLES} opciones`);
+      ops.forEach((o, oi) => {
+        texto(o.texto, `${dk} opción ${oi + 1}`); texto(o.motivo, `${dk} opción ${oi + 1} motivo`);
+        pide(!('correcta' in o), `${dk} opción ${oi + 1}: una decisión no tiene opción correcta`);
+      });
+    } else pide(false, `${dk}: la clase debe ser «hecho» o «decision»`);
+  });
+  pide(c.papel && typeof c.papel === 'object', 'falta el papel');
+  ['icono', 'resumen', 'original'].forEach((capa) => texto((c.papel || {})[capa], `papel, capa ${capa}`));
+  pide(lista(c.fuentes).length > 0, 'sin fuentes');
+  lista(c.fuentes).forEach((f, fi) => pide(/^https:\/\//.test(f.url || '') && typeof f.sostiene === 'string', `fuente ${fi + 1}: url no https o sin «sostiene»`));
   return fallos;
 }

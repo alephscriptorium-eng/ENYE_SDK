@@ -17,6 +17,8 @@ import { cuenta, igual, cierto, lanza, prueba, pide, escucha, cierra } from './p
 import { crear42, ordenar } from './ia/cuarentaydos.mjs';
 import { crearMotor } from './nucleo/motor.mjs';
 import { crearMotorRecorridos } from './nucleo/recorrido.mjs';
+import { crearMotorDeslinde } from './nucleo/deslinde.mjs';
+import { nuevoRegistro, huellaDe, huellaDeRegistro, alta, reemplazo, lapida, vigentes, conflictos, fusionar, exportarRegistro, cargarRegistro } from './nucleo/acta.mjs';
 import { revisar } from './nucleo/contenido.mjs';
 import { crearIntenciones, INTENCIONES } from './nucleo/intenciones.mjs';
 import { responderConGuion, crearGuion } from './ia/guion.mjs';
@@ -25,7 +27,7 @@ import { MOVIMIENTO, ZONAS, luminancia, cambioPorZona, crearLector } from './ent
 import { MANOS, dedosEnAlto, leerMano, crearLectorDeManos } from './entradas/manos.mjs';
 import { interpretar } from './entradas/voz.mjs';
 import { motivoDeCamara, SIN_CAMARA } from './entradas/camara.mjs';
-import { empaquetar, construir, comoDatos, modulosDe, DESTINOS, contenidoDe, listaPacks, leerPack } from './construir.mjs';
+import { empaquetar, construir, comoDatos, modulosDe, DESTINOS, contenidoDe, listaPacks, leerPack, tipoDe } from './construir.mjs';
 import { crearServidor } from './servir.mjs';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
@@ -171,6 +173,297 @@ await prueba('«verlo todo» dice de golpe lo que falta del paso', () => {
   const m = crearMotorRecorridos(MINI_R); const i = crearIntenciones(m);
   m.ir('portada'); i.elegir(1); i.seguir();
   cierto(m.todo()); cierto(m.entero()); igual(m.todo(), false);
+});
+
+console.log('Deslinde (packs de «tipo»: «deslinde»: una mesa con cuatro zonas, cartas de hecho y de decisión)');
+// Un pack mínimo de tres cartas, en este orden: una de decisión, una de hecho y una de hecho en la niebla.
+const MINI_D = {
+  id: 'minid', tipo: 'deslinde', titulo: 'm', lema: 'l', conduce: '42',
+  elenco: [{ id: '42', nombre: '42', rol: 'guía', hace: 'h', color: '#ffa500' }, { id: 'glosa', nombre: 'Glosa', rol: 'jurista', hace: 'h', color: '#444444' }, { id: 'censo', nombre: 'Censo', rol: 'recuento', hace: 'h', color: '#225522' }],
+  zonas: ['privativo', 'comun', 'libre', 'niebla'].map((id) => ({ id, nombre: id, es: 'e' })),
+  cobertura: { inicial: 100, fallo: 10 },
+  cartas: [
+    { id: 'licencia', titulo: 'La licencia', origen: 'LICENSE.md', clase: 'decision', pregunta: '¿Qué licencia?',
+      consecuencias: [linea('glosa'), linea('censo')], opciones: [{ texto: 'La GPL sola', motivo: 'Es la que todos conocen' }, { texto: 'La GPL con capa', motivo: 'Lleva la protesta dentro' }] },
+    { id: 'paquete', titulo: 'El paquete', origen: 'package.json', clase: 'hecho', zona: 'libre', frases: [linea('glosa')] },
+    { id: 'ia', titulo: 'Lo que escribe una IA', origen: 'los commits', clase: 'hecho', zona: 'niebla', frases: [linea('censo')],
+      niebla: { inicio: 'a', pasos: [
+        { id: 'a', titulo: 'A', lineas: [linea('42'), linea('glosa')], opciones: [{ texto: 'Declararlo', va: 'z', motivo: 'Que conste' }, { texto: 'Mirarlo más', va: 'b' }] },
+        { id: 'b', titulo: 'B', lineas: [linea('glosa')], opciones: [{ texto: 'Callar', va: 'z', motivo: 'Ninguna norma lo pide' }] },
+        { id: 'z', titulo: 'Z', lineas: [linea('42')], fin: { titulo: 'f', texto: 't', llevas: ['x'] } },
+      ] } },
+  ],
+  papel: { icono: 'i', resumen: 'r', original: 'o' },
+  fuentes: [{ nombre: 'f', url: 'https://x', sostiene: 's' }],
+};
+// Un motor con sus intenciones y un oído que apunta los asientos que emite.
+const enMesa = () => {
+  const m = crearMotorDeslinde(MINI_D); const i = crearIntenciones(m); const asientos = [];
+  m.suscribir((s) => { if (s.tipo === 'asiento') asientos.push(s.asiento); });
+  i.seguir();
+  return { m, i, asientos };
+};
+await prueba('el pack de deslinde mínimo pasa la revisión y construir.mjs reconoce su tipo', () => {
+  igual(revisar(MINI_D).join(' | '), '');
+  igual(tipoDe(MINI_D), 'deslinde'); igual(tipoDe(MINI_R), 'recorridos'); igual(tipoDe(MINI), 'juego'); igual(tipoDe({ tipo: 'otro' }), 'juego');
+});
+await prueba('la revisión caza un deslinde mal formado y dice dónde', () => {
+  const roto = (f) => { const c = copia(MINI_D); f(c); return revisar(c).join(' | '); };
+  cierto(/carta paquete: una carta de hecho necesita su zona cierta/.test(roto((c) => { delete c.cartas[1].zona; })));
+  cierto(/carta paquete: una carta de hecho necesita su zona cierta/.test(roto((c) => { c.cartas[1].zona = 'limbo'; })));
+  cierto(/carta licencia: una carta de decisión no tiene zona/.test(roto((c) => { c.cartas[0].zona = 'libre'; })));
+  cierto(/carta licencia opción 1: una decisión no tiene opción correcta/.test(roto((c) => { c.cartas[0].opciones[0].correcta = true; })));
+  cierto(/carta licencia opción 2 motivo: texto vacío/.test(roto((c) => { delete c.cartas[0].opciones[1].motivo; })));
+  cierto(/carta licencia: entre 2 y 4 opciones/.test(roto((c) => { c.cartas[0].opciones.pop(); })));
+  cierto(/carta licencia: falta la consecuencia que enseña «censo»/.test(roto((c) => { c.cartas[0].consecuencias.pop(); })));
+  cierto(/carta licencia: una consecuencia por personaje/.test(roto((c) => { c.cartas[0].consecuencias.push(linea('42')); })));
+  cierto(/carta ia: el recorrido de la niebla lo llevan/.test(roto((c) => { delete c.cartas[2].niebla; })));
+  cierto(/carta paquete: el recorrido de la niebla lo llevan/.test(roto((c) => { c.cartas[1].niebla = c.cartas[2].niebla; })));
+  cierto(/carta ia niebla paso a opción 2: lleva a «nada», que no existe/.test(roto((c) => { c.cartas[2].niebla.pasos[0].opciones[1].va = 'nada'; })));
+  cierto(/carta ia niebla paso b opción 1: lleva a un fin y necesita su motivo/.test(roto((c) => { delete c.cartas[2].niebla.pasos[1].opciones[0].motivo; })));
+  cierto(/carta ia niebla: tiene que haber al menos una elección antes del fin/.test(roto((c) => { c.cartas[2].niebla.inicio = 'z'; })));
+  cierto(/carta paquete frase 1: «intruso» no está en el elenco/.test(roto((c) => { c.cartas[1].frases[0].quien = 'intruso'; })));
+  cierto(/carta paquete: la clase debe ser «hecho» o «decision»/.test(roto((c) => { c.cartas[1].clase = 'duda'; })));
+  cierto(/carta paquete: repetida/.test(roto((c) => { c.cartas.push(c.cartas[1]); })));
+  cierto(/zonas: deben ser privativo, comun, libre, niebla/.test(roto((c) => { c.zonas.pop(); })));
+  cierto(/cobertura: «inicial»/.test(roto((c) => { c.cobertura = { inicial: 'mucha' }; })));
+  cierto(/conduce: «nadie» no está en el elenco/.test(roto((c) => { c.conduce = 'nadie'; })));
+  cierto(/papel, capa resumen: texto vacío/.test(roto((c) => { delete c.papel.resumen; })));
+  cierto(/fuente 1: url no https/.test(roto((c) => { c.fuentes[0].url = 'http://x'; })));
+});
+await prueba('una partida entera recorre los cinco actos con las intenciones de siempre y deja siete asientos', () => {
+  const m = crearMotorDeslinde(MINI_D); const i = crearIntenciones(m); const asientos = []; const vistas = [];
+  m.suscribir((s) => { if (s.tipo === 'asiento') asientos.push(s.asiento); if (s.tipo === 'vista') vistas.push(s.vista); });
+  igual(m.E.vista, 'inventario'); igual(m.E.acto, 1); igual(i.elegir(1), null, 'en el inventario no hay nada que elegir');
+  cierto(i.seguir()); igual(m.E.acto, 2); igual(m.mano().map((c) => c.id).join(), 'licencia,paquete,ia');
+  cierto(i.elegir(1)); igual(m.E.apartadas.join(), 'licencia');
+  cierto(i.elegir(1)); igual(m.E.vista, 'carta'); igual(m.carta().id, 'paquete');
+  igual(i.seguir(), false, 'una carta hay que llevarla a una zona');
+  igual(i.elegir(3).tipo, 'acierto'); igual(m.E.vista, 'sellada');
+  cierto(i.seguir()); igual(m.E.vista, 'mesa');
+  cierto(i.seguir(), 'sin elegir, la primera del mazo'); igual(m.carta().id, 'ia');
+  cierto(i.marcar(4)); igual(i.sellar().tipo, 'acierto');
+  cierto(i.seguir()); igual(m.E.vista, 'niebla'); igual(m.niebla.paso().id, 'a');
+  igual(i.elegir(1), null, 'no se elige hasta que han hablado todos');
+  cierto(i.seguir()); igual(i.seguir(), false, 'con el paso entero, seguir no elige por ti');
+  cierto(i.elegir(1)); cierto(i.seguir()); igual(m.E.vista, 'niebla', 'el fin de la niebla se enseña'); cierto(i.seguir());
+  igual(m.E.vista, 'decision'); igual(m.E.acto, 3); igual(m.carta().id, 'licencia');
+  igual(i.seguir(), false, 'una decisión hay que tomarla');
+  cierto(i.marcar(2)); igual(i.marcada(), 2); igual(i.sellar().elegida, 'La GPL con capa');
+  igual(m.E.vista, 'papel'); igual(m.E.acto, 4); igual(m.E.capa, 1);
+  cierto(i.seguir()); cierto(i.seguir()); igual(m.E.capa, 3);
+  cierto(i.seguir()); igual(m.E.vista, 'sello'); igual(m.E.acto, 5);
+  cierto(i.seguir()); igual(m.E.vista, 'fin'); igual(i.seguir(), false, 'en el fin no hay acción principal');
+  igual(vistas.join(' '), 'mesa mesa carta sellada mesa carta sellada niebla decision papel sello fin');
+  igual(asientos.map((a) => a.clase).join(' '), 'apertura hecho hecho eleccion eleccion acuerdo cierre');
+  igual(asientos.map((a) => a.quien).join(' '), '42 jugador jugador jugador jugador 42 42');
+  igual(JSON.stringify(asientos[0].contenido), '{"cartas":["licencia","paquete","ia"],"cobertura":{"inicial":100,"fallo":10}}');
+  igual(JSON.stringify(asientos[1]), '{"clase":"hecho","quien":"jugador","sobre":"paquete","contenido":{"carta":"paquete","zona":"libre","fallos":0}}');
+  igual(JSON.stringify(asientos[4].contenido), '{"carta":"licencia","opciones":["La GPL sola","La GPL con capa"],"elegida":"La GPL con capa","motivo":"Lleva la protesta dentro"}');
+  igual(JSON.stringify(asientos[5].contenido), '{"icono":"i","resumen":"r","original":"o","elecciones":[{"carta":"ia","elegida":"Declararlo","motivo":"Que conste"},{"carta":"licencia","elegida":"La GPL con capa","motivo":"Lleva la protesta dentro"}]}');
+  igual(JSON.stringify(asientos[6].contenido), '{"cobertura":100,"selladas":2,"fallos":0,"elegidas":2}');
+  m.reiniciar(); igual(m.E.vista, 'inventario'); igual(m.E.cobertura, 100); igual(m.E.selladas.length, 0);
+});
+await prueba('sellar una carta de hecho en la zona que no es cuesta cobertura, y lo fallado no se repite', () => {
+  const { m, i, asientos } = enMesa();
+  i.elegir(2); igual(m.carta().id, 'paquete');
+  const f = i.elegir(1); igual(f.tipo, 'fallo'); igual(f.zona, 'privativo'); igual(m.E.cobertura, 90); igual(m.E.vista, 'carta');
+  igual(i.elegir(1), null); igual(i.marcar(1), false, 'lo fallado no se vuelve a marcar'); igual(m.E.cobertura, 90);
+  i.marcar(4); igual(i.sellar().tipo, 'fallo'); igual(m.E.cobertura, 80, 'la niebla es una zona más: aquí también se falla');
+  igual(asientos.length, 1, 'un fallo no deja asiento: lo deja la carta al quedar sellada');
+  igual(i.elegir(3).tipo, 'acierto'); igual(m.E.cobertura, 80);
+  igual(JSON.stringify(asientos[1].contenido), '{"carta":"paquete","zona":"libre","fallos":2}');
+  const pobre = crearMotorDeslinde({ ...MINI_D, cobertura: { inicial: 15, fallo: 10 } }); pobre.seguir(); pobre.responder(1);
+  pobre.responder(0); pobre.responder(1); igual(pobre.E.cobertura, 0, 'la cobertura no baja de cero');
+});
+await prueba('una carta de decisión sacada en el acto 2 se aparta a la vista: ni cuesta ni deja asiento', () => {
+  const { m, i, asientos } = enMesa();
+  const s = i.elegir(1); igual(s.tipo, 'apartada'); igual(s.carta.id, 'licencia');
+  igual(m.E.apartadas.join(), 'licencia'); igual(m.E.cobertura, 100); igual(m.E.fallos, 0); igual(m.E.vista, 'mesa'); igual(m.E.acto, 2);
+  igual(m.mano().map((c) => c.id).join(), 'paquete,ia', 'ya no está en el mazo');
+  igual(asientos.map((a) => a.clase).join(), 'apertura', 'apartar no escribe nada');
+  // Y si nadie la saca, llega igual al acto 3; elegir en ella tampoco cuesta.
+  const otra = enMesa();
+  otra.i.elegir(2); otra.i.elegir(3); otra.i.seguir(); otra.i.elegir(2); otra.i.elegir(4); otra.i.seguir();
+  otra.i.seguir(); otra.i.elegir(1); otra.i.seguir(); otra.i.seguir();
+  igual(otra.m.E.vista, 'decision'); igual(otra.m.E.apartadas.length, 0);
+  otra.i.elegir(1); igual(otra.m.E.cobertura, 100); igual(otra.m.E.fallos, 0);
+});
+await prueba('una carta en la niebla deja dos asientos: la carta sellada en niebla y la elección, con su motivo', () => {
+  const { m, i, asientos } = enMesa();
+  i.elegir(3); igual(m.carta().id, 'ia');
+  igual(i.elegir(3).tipo, 'fallo', 'sellarla fuera de la niebla cuesta'); igual(m.E.cobertura, 90);
+  igual(i.elegir(4).tipo, 'acierto'); i.seguir(); igual(m.E.vista, 'niebla');
+  i.seguir(); i.elegir(2); igual(m.niebla.paso().id, 'b'); i.elegir(1); i.seguir();
+  const mios = asientos.filter((a) => a.sobre === 'ia');
+  igual(mios.map((a) => a.clase).join(), 'hecho,eleccion');
+  igual(JSON.stringify(mios[0].contenido), '{"carta":"ia","zona":"niebla","fallos":1}');
+  igual(JSON.stringify(mios[1].contenido), '{"carta":"ia","opciones":["Callar"],"elegida":"Callar","motivo":"Ninguna norma lo pide"}');
+  igual(m.niebla.E.camino.join('>'), 'a>b>z', 'el camino lo lleva el motor de recorridos');
+  i.seguir(); igual(m.E.vista, 'mesa', 'queda una carta de hecho'); igual(m.mano().map((c) => c.id).join(), 'licencia,paquete');
+});
+await prueba('marcar sin sellar no cambia nada: ni saca carta, ni la sella, ni elige', () => {
+  const { m, i, asientos } = enMesa();
+  const foto = () => JSON.stringify({ ...m.E, marcada: null });
+  let antes = foto();
+  cierto(i.marcar(2)); igual(i.marcada(), 2); igual(foto(), antes, 'en la mesa');
+  cierto(i.soltar()); igual(i.marcada(), null); igual(i.sellar(), null, 'sin marca no hay nada que sellar');
+  i.marcar(2); i.sellar(); igual(m.E.vista, 'carta'); antes = foto();
+  cierto(i.marcar(1)); cierto(i.marcar(4)); igual(foto(), antes, 'ante una carta'); igual(m.E.cobertura, 100); igual(asientos.length, 1);
+  i.marcar(3); i.sellar(); i.seguir(); i.elegir(2); i.elegir(4); i.seguir(); i.seguir();
+  cierto(i.marcar(1)); igual(i.marcada(), 1, 'en la niebla marca el motor de recorridos'); igual(m.niebla.paso().id, 'a'); cierto(i.soltar()); igual(i.marcada(), null);
+  i.elegir(1); i.seguir(); i.seguir(); igual(m.E.vista, 'decision'); antes = foto();
+  cierto(i.marcar(1)); igual(foto(), antes, 'ante una decisión'); igual(asientos.length, 4);
+});
+
+console.log('Acta (un registro al que solo se añade; las fechas se dan desde fuera)');
+const dia = (seg) => new Date(Date.UTC(2026, 11, 4, 10, 0, seg)).toISOString();
+const hecho = (carta, zona) => ({ partida: 'p1', clase: 'hecho', quien: 'jugador', sobre: carta, contenido: { carta, zona } });
+// Un registro con apertura y una carta: de él salen las copias que luego se juntan.
+const actaBase = async () => {
+  let r = (await alta(nuevoRegistro('obra'), { partida: 'p1', clase: 'apertura', quien: '42', contenido: { cartas: ['paquete', 'ia'] } }, dia(0))).registro;
+  r = (await alta(r, hecho('paquete', 'libre'), dia(1))).registro;
+  return r;
+};
+const clases = (lista) => lista.map((a) => a.clase).join(' ');
+await prueba('alta: el asiento entra con su huella y el registro de antes no cambia; lo que choca no entra', async () => {
+  const vacio = nuevoRegistro('obra');
+  const { registro, asiento, fallo } = await alta(vacio, { partida: 'p1', clase: 'apertura', quien: '42', contenido: { n: 1 } }, dia(0));
+  igual(fallo, null); igual(vacio.asientos.length, 0); igual(registro.asientos.length, 1);
+  cierto(/^sha256:[0-9a-f]{64}$/.test(asiento.huella)); igual(asiento.huella, await huellaDe(asiento));
+  igual(asiento.id, `obra-p1-apertura-${dia(0)}`); igual(asiento.obra, 'obra'); igual(asiento.fecha, dia(0));
+  igual(await huellaDe({ b: 1, a: { d: [1, 2], c: 'x' } }), await huellaDe({ a: { c: 'x', d: [1, 2] }, b: 1, huella: 'la que sea' }), 'la huella no depende del orden de las claves ni de sí misma');
+  const r = await actaBase();
+  cierto(/el identificador mio: eso sería un reemplazo, no un alta/.test((await alta((await alta(r, { ...hecho('ia', 'niebla'), id: 'mio' }, dia(2))).registro, { partida: 'p1', clase: 'acuerdo', quien: '42', id: 'mio' }, dia(3))).fallo));
+  cierto(/hecho sobre paquete: eso sería un reemplazo/.test((await alta(r, { ...hecho('paquete', 'privativo'), partida: 'p2' }, dia(2))).fallo));
+  igual((await alta(r, { partida: 'p1', clase: 'eleccion', quien: 'jugador', sobre: 'paquete' }, dia(2))).fallo, null, 'otra clase sobre la misma carta no choca');
+  igual((await alta(r, { partida: 'p1', clase: 'ronda', quien: 'jugador', contenido: { ronda: 3 } }, dia(2))).fallo, null, 'la clase es abierta: vale para un test');
+  cierto(/no se da de alta/.test((await alta(r, { partida: 'p1', clase: 'lapida', quien: 'jugador' }, dia(2))).fallo));
+  cierto(/solo un papel/.test((await alta(r, { ...hecho('ia', 'niebla'), quien: '@clave=.ed25519' }, dia(2))).fallo));
+  cierto(/solo un papel/.test((await alta(r, { ...hecho('ia', 'niebla'), quien: 'a'.repeat(64) }, dia(2))).fallo));
+  cierto(/la fecha se da desde fuera/.test((await alta(r, hecho('ia', 'niebla'), '4 de diciembre')).fallo));
+  cierto(/falta la partida/.test((await alta(r, { clase: 'hecho', quien: 'jugador' }, dia(2))).fallo));
+});
+await prueba('reemplazo: vale el nuevo y el anterior sigue en el registro; solo lo escribe el mismo papel', async () => {
+  const r = await actaBase(); const viejo = r.asientos[1];
+  cierto(/solo «jugador», que escribió el asiento/.test((await reemplazo(r, viejo.huella, { partida: 'p1', quien: 'glosa', sobre: 'paquete', contenido: {} }, dia(2))).fallo));
+  cierto(/no hay ningún asiento con esa huella/.test((await reemplazo(r, 'sha256:nada', { partida: 'p1', quien: 'jugador' }, dia(2))).fallo));
+  const { registro, asiento, fallo } = await reemplazo(r, viejo.huella, { partida: 'p2', quien: 'jugador', sobre: 'paquete', contenido: { carta: 'paquete', zona: 'comun' } }, dia(2));
+  igual(fallo, null); igual(asiento.de, viejo.huella); igual(asiento.id, viejo.id, 'habla de lo mismo');
+  igual(clases(registro.asientos), 'apertura hecho reemplazo'); cierto(registro.asientos.includes(viejo), 'el anterior no se quita');
+  igual(clases(vigentes(registro)), 'apertura reemplazo'); igual(conflictos(registro).length, 0);
+  cierto(/ya no está vigente/.test((await reemplazo(registro, viejo.huella, { partida: 'p2', quien: 'jugador' }, dia(3))).fallo));
+  cierto(/hecho sobre paquete/.test((await alta(registro, { ...hecho('paquete', 'libre'), partida: 'p3' }, dia(3))).fallo), 'la cadena sigue hablando de la misma carta');
+  const bis = await reemplazo(registro, asiento.huella, { partida: 'p3', quien: 'jugador', sobre: 'paquete', contenido: { carta: 'paquete', zona: 'libre' } }, dia(3));
+  igual(clases(vigentes(bis.registro)), 'apertura reemplazo'); igual(vigentes(bis.registro)[1], bis.asiento, 'vale el último de la cadena');
+});
+await prueba('lápida: el asiento deja de valer y no se borra; una de otro papel no entra', async () => {
+  const r = await actaBase(); const carta = r.asientos[1];
+  cierto(/solo «jugador»/.test((await lapida(r, carta.huella, { partida: 'p1', quien: 'censo' }, dia(2))).fallo));
+  const { registro, asiento } = await lapida(r, carta.huella, { partida: 'p1', quien: 'jugador', motivo: 'sobraba' }, dia(2));
+  igual(clases(registro.asientos), 'apertura hecho lapida'); igual(asiento.contenido.motivo, 'sobraba');
+  igual(clases(vigentes(registro)), 'apertura'); cierto(registro.asientos.includes(carta));
+  cierto(/no admite reemplazo ni lápida/.test((await lapida(registro, asiento.huella, { partida: 'p1', quien: 'jugador' }, dia(3))).fallo), 'una lápida no se enmienda');
+  igual((await alta(registro, hecho('paquete', 'comun'), dia(3))).fallo, null, 'de esa carta ya no habla nadie: se puede dar de alta otra vez');
+});
+await prueba('apertura y cierre no se dejan enmendar; el cierre lleva la huella del registro entero', async () => {
+  const r = await actaBase(); const apertura = r.asientos[0];
+  const { registro, asiento: cierre, fallo } = await alta(r, { partida: 'p1', clase: 'cierre', quien: '42', contenido: { cobertura: 90 } }, dia(5));
+  igual(fallo, null); igual(cierre.contenido.registro, await huellaDeRegistro(r)); igual(cierre.contenido.cobertura, 90);
+  cierto(cierre.contenido.registro !== await huellaDeRegistro(registro), 'con un asiento más, la huella del registro es otra');
+  for (const a of [apertura, cierre]) {
+    cierto(/no admite reemplazo ni lápida/.test((await reemplazo(registro, a.huella, { partida: 'p1', quien: '42' }, dia(6))).fallo), a.clase);
+    cierto(/no admite reemplazo ni lápida/.test((await lapida(registro, a.huella, { partida: 'p1', quien: '42' }, dia(6))).fallo), a.clase);
+  }
+  cierto(/apertura de la partida p1/.test((await alta(registro, { partida: 'p1', clase: 'apertura', quien: '42' }, dia(6))).fallo), 'una sola apertura');
+  cierto(/cierre de la partida p1/.test((await alta(registro, { partida: 'p1', clase: 'cierre', quien: '42' }, dia(6))).fallo), 'un solo cierre');
+  // Una partida mal cerrada se cierra con otra partida.
+  let otra = (await alta(registro, { partida: 'p2', clase: 'apertura', quien: '42' }, dia(7))).registro;
+  otra = (await alta(otra, { partida: 'p2', clase: 'cierre', quien: '42' }, dia(8))).registro;
+  igual(clases(vigentes(otra)), 'apertura hecho cierre apertura cierre');
+});
+await prueba('fusión: no pierde nada, no repite, da igual el orden y repetirla no cambia nada', async () => {
+  const base = await actaBase();
+  const a = (await alta(base, hecho('ia', 'niebla'), dia(4))).registro;
+  // La otra copia trae un asiento de fecha anterior: queda en medio, no al final.
+  const b = (await alta(base, { partida: 'p1', clase: 'eleccion', quien: 'jugador', sobre: 'ia', contenido: { elegida: 'x' } }, dia(3))).registro;
+  const ab = fusionar(a, b).registro; const ba = fusionar(b, a).registro;
+  igual(JSON.stringify(ab), JSON.stringify(ba), 'conmutativa');
+  igual(clases(ab.asientos), 'apertura hecho eleccion hecho'); igual(ab.asientos.length, 4);
+  for (const x of [...a.asientos, ...b.asientos]) cierto(ab.asientos.some((y) => y.huella === x.huella), 'se ha perdido un asiento');
+  igual(JSON.stringify(fusionar(ab, ab).registro), JSON.stringify(ab), 'idempotente');
+  igual(JSON.stringify(fusionar(ab, a).registro), JSON.stringify(ab)); igual(JSON.stringify(fusionar(b, ab).registro), JSON.stringify(ab));
+  igual(a.asientos.length, 3, 'las copias no se tocan'); igual(conflictos(ab).length, 0);
+  cierto(/obras distintas/.test(fusionar(a, nuevoRegistro('otra')).fallo));
+  // Si empatan en fecha, manda la huella: el orden no depende de qué copia va primero.
+  const c = (await alta(base, hecho('ia', 'libre'), dia(4))).registro;
+  igual(JSON.stringify(fusionar(a, c).registro), JSON.stringify(fusionar(c, a).registro));
+});
+await prueba('conflicto: dos vigentes que hablan de lo mismo sin reemplazarse chocan; la misma fecha sola, no', async () => {
+  const base = await actaBase();
+  // Dos copias sellan la misma carta, cada una en una zona.
+  const a = await alta(base, hecho('ia', 'niebla'), dia(4)); const b = await alta(base, { ...hecho('ia', 'libre'), partida: 'p2' }, dia(5));
+  const junto = fusionar(a.registro, b.registro).registro;
+  const choques = conflictos(junto);
+  igual(choques.length, 1); igual(choques[0].sobre, 'hecho sobre ia'); igual(choques[0].huellas.join(), [a.asiento.huella, b.asiento.huella].join());
+  igual(vigentes(junto).filter((x) => x.sobre === 'ia').length, 2, 'se quedan los dos: no gana ninguno');
+  igual(JSON.stringify(conflictos(fusionar(b.registro, a.registro).registro)), JSON.stringify(choques));
+  // Se resuelve con otro asiento: una lápida sobre uno de los dos.
+  igual(conflictos((await lapida(junto, b.asiento.huella, { partida: 'p2', quien: 'jugador' }, dia(6))).registro).length, 0);
+  // El mismo identificador en dos copias también choca, aunque hablen de cartas distintas.
+  const c = await alta(base, { ...hecho('ia', 'niebla'), id: 'uno' }, dia(4)); const d = await alta(base, { ...hecho('otra', 'libre'), id: 'uno' }, dia(5));
+  igual(conflictos(fusionar(c.registro, d.registro).registro)[0].sobre, 'el identificador uno');
+  // La misma fecha, sobre cartas distintas: no es un choque.
+  const e = await alta(base, hecho('ia', 'niebla'), dia(4)); const f = await alta(base, hecho('otra', 'libre'), dia(4));
+  const mismaFecha = fusionar(e.registro, f.registro).registro;
+  igual(e.asiento.fecha, f.asiento.fecha); igual(conflictos(mismaFecha).length, 0); igual(vigentes(mismaFecha).length, 4);
+});
+await prueba('un reemplazo o una lápida de otro papel que llegan en una fusión no cuentan', async () => {
+  const base = await actaBase(); const carta = base.asientos[1];
+  // En local no entrarían; se escriben a mano, con su huella bien calculada, como llegarían de otra copia.
+  const ajeno = async (clase, quien, seg) => { const x = { obra: 'obra', partida: 'p9', clase, quien, id: carta.id, de: carta.huella, fecha: dia(seg), sobre: 'paquete', contenido: {} }; return { ...x, huella: await huellaDe(x) }; };
+  const intrusos = { obra: 'obra', asientos: [await ajeno('reemplazo', 'glosa', 7), await ajeno('lapida', 'censo', 8)] };
+  const junto = fusionar(base, intrusos).registro;
+  igual(junto.asientos.length, 4, 'se quedan en el registro');
+  igual(clases(vigentes(junto)), 'apertura hecho', 'pero el original sigue vigente y ellos no valen'); igual(conflictos(junto).length, 0);
+  const propio = fusionar(base, { obra: 'obra', asientos: [await ajeno('lapida', 'jugador', 8)] }).registro;
+  igual(clases(vigentes(propio)), 'apertura', 'la del mismo papel sí cuenta');
+});
+await prueba('exportar y volver a cargar deja el mismo registro; una huella manipulada se detecta y no carga', async () => {
+  let r = await actaBase();
+  r = (await reemplazo(r, r.asientos[1].huella, { partida: 'p1', quien: 'jugador', sobre: 'paquete', contenido: { carta: 'paquete', zona: 'comun' } }, dia(2))).registro;
+  r = (await alta(r, { partida: 'p1', clase: 'cierre', quien: '42', contenido: { cobertura: 90 } }, dia(3))).registro;
+  const fuera = JSON.parse(JSON.stringify(exportarRegistro(r)));
+  igual(fuera.formato, 'acta/1'); igual(fuera.asientos.length, 4);
+  const vuelta = await cargarRegistro(fuera);
+  igual(vuelta.fallos.length, 0); igual(JSON.stringify(vuelta.registro), JSON.stringify(r)); igual(clases(vigentes(vuelta.registro)), 'apertura reemplazo cierre');
+  igual(JSON.stringify((await cargarRegistro({ ...fuera, asientos: [...fuera.asientos].reverse() })).registro), JSON.stringify(r), 'el orden se calcula al cargar');
+  const tocado = copia(fuera); tocado.asientos[2].contenido.zona = 'libre';
+  const mal = await cargarRegistro(tocado);
+  igual(mal.registro, null); igual(mal.fallos.length, 1); cierto(/asiento 3 \(.*\): la huella no cuadra con el contenido/.test(mal.fallos[0]), mal.fallos[0]);
+  const fechado = copia(fuera); fechado.asientos[0].fecha = dia(9);
+  cierto(/asiento 1 .*la huella no cuadra/.test((await cargarRegistro(fechado)).fallos.join()), 'cambiar la fecha también se nota');
+  const colado = copia(fuera); colado.asientos[1].obra = 'otra';
+  cierto(/es de otra obra/.test((await cargarRegistro(colado)).fallos.join()));
+  cierto(/no es un registro/.test((await cargarRegistro({ asientos: [] })).fallos.join())); igual((await cargarRegistro(null)).registro, null);
+});
+await prueba('las dos piezas juntas: lo que emite una partida de deslinde entra entero en el acta', async () => {
+  const { m, i, asientos } = enMesa();
+  i.elegir(1); i.elegir(1); i.elegir(3); i.seguir(); i.seguir(); i.elegir(4); i.seguir(); i.seguir(); i.elegir(1); i.seguir(); i.seguir();
+  i.elegir(1); i.seguir(); i.seguir(); i.seguir(); i.seguir(); igual(m.E.vista, 'fin');
+  let r = nuevoRegistro('repo');
+  for (const [n, a] of asientos.entries()) { const x = await alta(r, { ...a, partida: 'p1' }, dia(n)); igual(x.fallo, null, a.clase); r = x.registro; }
+  igual(clases(r.asientos), 'apertura hecho hecho eleccion eleccion acuerdo cierre'); igual(vigentes(r).length, 7); igual(conflictos(r).length, 0);
+  igual(r.asientos.filter((a) => a.sobre === 'ia').map((a) => a.clase).join(), 'hecho,eleccion', 'la carta en la niebla, dos asientos que no chocan');
+  igual((await cargarRegistro(exportarRegistro(r))).fallos.length, 0);
+});
+await prueba('el deslinde y el acta caben: menos de 12 KB pegados entre los dos, y sin chocar en nombres con el resto', () => {
+  const pegado = (m) => Buffer.byteLength(empaquetar([m]));
+  const nuevos = pegado('nucleo/deslinde.mjs') + pegado('nucleo/acta.mjs');
+  cierto(nuevos <= 12 * 1024, `deslinde y acta pesan ${nuevos} bytes pegados: el presupuesto son ${12 * 1024}`);
+  // Una página de deslinde llevará, además de lo común, el motor de recorridos, que es quien anda la niebla.
+  for (const destino of Object.keys(DESTINOS)) empaquetar([...modulosDe(destino, 'recorridos'), 'nucleo/deslinde.mjs', 'nucleo/acta.mjs']);
+  for (const m of ['nucleo/deslinde.mjs', 'nucleo/acta.mjs']) cierto(!/\bdocument\b|\bwindow\b|Date\.now|new Date|Math\.random|\bfetch\b/.test(empaquetar([m])), `${m}: usa el DOM, el reloj, el azar o la red`);
 });
 
 console.log('Movimiento ante la cámara (sin cámara: fotogramas y tiempos de mentira)');

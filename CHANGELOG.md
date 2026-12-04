@@ -2,6 +2,10 @@
 
 ## Sin publicar
 
+- El contrato del juego 3, sin pack ni pantalla: tipo de pack «deslinde» (`revisarDeslinde`), su motor
+  (`nucleo/deslinde.mjs`, cinco actos; la niebla la anda el motor de recorridos) y el acta
+  (`nucleo/acta.mjs`, un registro al que solo se añade, con huellas SHA-256). `construir.mjs` reconoce
+  el tipo y todavía no lo construye. `ARQUITECTURA.md` cuenta las tres dinámicas como una línea.
 - `docs/licenciando/`: el plan del juego 3, «Licenciando el consenso», en cuatro documentos (`juego`,
   `construccion`, `acta` y `comprobaciones`), cada uno en Markdown y en página con la piel fanzine. Puerta
   nueva en la portada. Es un plan: no hay nada construido, y nada de lo jurídico lo ha revisado una
