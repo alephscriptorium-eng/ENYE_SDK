@@ -50,7 +50,7 @@ Rama `licencia`. Se juega de principio a fin: `dist/licencia.html` (doble clic) 
 - **Comprobado el 4 de diciembre:** el alojamiento de código marca este repositorio como licencia no
   declarada (`NOASSERTION`), y `LICENSE.md` no contiene el texto de la GPL: remite a él.
 - **El pack entero: doce cartas (la 7 se desdobla en 7 y 7b).** Cuatro voces por carta de decisión;
-  la revisión acepta de 1 a 4 consecuencias. `dist/licencia.html` pesa 101 871 bytes: 529 de margen
+  la revisión acepta de 1 a 4 consecuencias. `dist/licencia.html` pesa 102 027 bytes: 373 de margen
   bajo el tope. Cualquier frase más obliga a recortar. 10 intercambios (de 21).
 - **Pendiente: el tabulador en «Partida cerrada».** Con teclado, Tab se queda entre «Descargar el acta»
   y «Fuentes»: no se llega a la caja de preguntas ni a «Otra partida». Con ratón funciona. Visto con

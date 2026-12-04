@@ -226,7 +226,7 @@
       "frases": [
         {
           "quien": "glosa",
-          "dice": "Sin licencia en su raíz, no hay permiso escrito para copiar sus ficheros."
+          "dice": "Sin licencia en su raíz, no consta permiso para copiar sus ficheros."
         },
         {
           "quien": "eco",
@@ -244,7 +244,7 @@
       "frases": [
         {
           "quien": "glosa",
-          "dice": "Un texto no es código: puede llevar otra licencia."
+          "dice": "Hoy van con la licencia del repo. Un texto no es código: puede llevar otra."
         },
         {
           "quien": "llana",
@@ -586,11 +586,11 @@
         },
         {
           "quien": "trazo",
-          "dice": "Borrada: hueco. Sin abrir: caja cerrada. Con permiso: llave prestada. Apuntada: caja con etiqueta."
+          "dice": "Borrada: hueco. Sin abrir: caja cerrada. Con permiso: llave prestada. Apuntada: caja con la lista de lo mirado."
         },
         {
           "quien": "censo",
-          "dice": "Borrada, nada que contar. Con permiso, cuentan el permiso y su fecha. Apuntada, cuenta como dicha."
+          "dice": "Borrada, nada que contar. Con permiso, cuentan el permiso y su fecha. Apuntada, cuenta qué se miró y quién escribe."
         }
       ],
       "opciones": [
@@ -610,9 +610,9 @@
           "clausula": "La copia no se abre sin permiso escrito del proveedor."
         },
         {
-          "texto": "Apuntar que existe y no usarla",
-          "motivo": "Que conste, aunque no se use.",
-          "clausula": "Consta que hay una copia fuera del repo, sin usar."
+          "texto": "Apuntar qué se miró, y que lo escriba quien no la haya visto",
+          "motivo": "Si no puedo demostrar que no miré, que conste y que escriba otro.",
+          "clausula": "Consta qué se consultó de la copia; lo compatible lo escribe quien no la ha visto."
         }
       ]
     }
