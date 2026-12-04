@@ -38,6 +38,28 @@ Rama `licencia`. Se juega de principio a fin: `dist/licencia.html` (doble clic) 
   consenso deben tener página aquí (sin acta, la capa no llega a ningún sitio). La prueba de sintaxis de
   las páginas construidas no mira `dist/tecous/`. El presupuesto de pantalla y montaje (16 896) está a
   10 bytes del tope.
+- **Pendiente de decisión de quien lleva el proyecto: la «sala limpia».** `anfitriones/tecous/LEEME.md`
+  dice que el puente se escribió sin mirar el código del proveedor. Solo consta por esa nota. Los
+  metadatos dicen que una copia de lo que publica ese proveedor se guardó en el disco, fuera del repo,
+  minutos antes de que el puente entrara en git (3 de diciembre: copia a las 23:13–23:19, puente a las
+  23:29). Eso no prueba que se mirase, pero tampoco deja demostrar que no. Por eso el pack ya no lo
+  afirma como hecho: dice «la nota de esa carpeta dice que…». La carta 11 del juego es este caso real.
+  Riesgo estimado de que el puente contenga algo tomado del código ajeno: bajo (en torno a un 5 %): su
+  forma coincide con la documentación pública citada en el LEEME. Lo que lo cerraría es que una
+  persona lea las notas de esa copia (no el código) y diga qué se examinó.
+- **Comprobado el 4 de diciembre:** el alojamiento de código marca este repositorio como licencia no
+  declarada (`NOASSERTION`), y `LICENSE.md` no contiene el texto de la GPL: remite a él.
+- **El pack entero: doce cartas (la 7 se desdobla en 7 y 7b).** Cuatro voces por carta de decisión;
+  la revisión acepta de 1 a 4 consecuencias. `dist/licencia.html` pesa 101 871 bytes: 529 de margen
+  bajo el tope. Cualquier frase más obliga a recortar. 10 intercambios (de 21).
+- **Pendiente: el tabulador en «Partida cerrada».** Con teclado, Tab se queda entre «Descargar el acta»
+  y «Fuentes»: no se llega a la caja de preguntas ni a «Otra partida». Con ratón funciona. Visto con
+  Firefox sin ventana y teclas de verdad; en «Fabricando consenso» el mismo final tabula bien. Causa sin
+  encontrar en `nucleo/mesa.mjs`.
+- **Pendiente: en `dist/tecous/` no sale el interruptor «Dedos»** (se quitó para caber).
+- **Pendiente de una persona: contenido de las cartas nuevas.** Zona de la carta 7 (los textos aún no
+  tienen licencia escrita: ¿libre o niebla?); frases que se acercan a dictamen (Glosa en la 6 y en la
+  11; Eco en la 10, sin comprobar); que ninguna opción de la 10 suene a la buena.
 - **Lo jurídico.** Los textos los escribió una IA generativa. Las frases sobre la GPL (§7), SPDX y el
   artículo 5 de la Ley de Propiedad Intelectual se contrastaron con sus textos, no con una jurista.
 - **Pendiente, anotado en la revisión.** Cargar al empezar un acta descargada (`cargarRegistro` ya

@@ -217,7 +217,7 @@ await prueba('la revisión caza un deslinde mal formado y dice dónde', () => {
   cierto(/carta licencia opción 1: una decisión no tiene opción correcta/.test(roto((c) => { c.cartas[0].opciones[0].correcta = true; })));
   cierto(/carta licencia opción 2 motivo: texto vacío/.test(roto((c) => { delete c.cartas[0].opciones[1].motivo; })));
   cierto(/carta licencia: entre 2 y 4 opciones/.test(roto((c) => { c.cartas[0].opciones.pop(); })));
-  cierto(/carta licencia: falta la consecuencia que enseña «censo»/.test(roto((c) => { c.cartas[0].consecuencias.pop(); })));
+  cierto(/carta licencia: entre 1 y 4 consecuencias/.test(roto((c) => { c.cartas[0].consecuencias = []; })));
   cierto(/carta licencia: una consecuencia por personaje/.test(roto((c) => { c.cartas[0].consecuencias.push(linea('42')); })));
   cierto(/carta ia: el recorrido de la niebla lo llevan/.test(roto((c) => { delete c.cartas[2].niebla; })));
   cierto(/carta paquete: el recorrido de la niebla lo llevan/.test(roto((c) => { c.cartas[1].niebla = c.cartas[2].niebla; })));

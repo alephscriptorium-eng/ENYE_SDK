@@ -127,8 +127,8 @@ export function revisarRecorridos(c) {
 //                      recorrido como los de un pack de recorridos (pasos con líneas, opciones y fin),
 //                      que lo anda el mismo motor. Tiene que haber al menos una elección, y la opción
 //                      que lleva a un fin dice su motivo: esa es la elección que queda escrita.
-//     «decision»       pregunta (qué se decide), consecuencias: [{ quien, dice }], una por cada miembro
-//                      del elenco salvo quien conduce, y de 2 a 4 opciones. No lleva zona, ni opción
+//     «decision»       pregunta (qué se decide), consecuencias: [{ quien, dice }], de 1 a 4, cada una de
+//                      un miembro distinto del elenco y nunca de quien conduce, y de 2 a 4 opciones. No lleva zona, ni opción
 //                      correcta.
 //   opciones           { texto, motivo }: cada opción lleva su motivo, porque el kit no tiene una
 //                      intención de texto libre. La misma salida por otro motivo es otra opción.
@@ -192,7 +192,7 @@ export function revisarDeslinde(c) {
       hablan(k.consecuencias, `${dk} consecuencia`);
       const quienes = lista(k.consecuencias).map((x) => x.quien);
       pide(new Set(quienes).size === quienes.length && !quienes.includes(c.conduce), `${dk}: una consecuencia por personaje, y quien conduce no enseña ninguna`);
-      elenco.forEach((id) => pide(id === c.conduce || quienes.includes(id), `${dk}: falta la consecuencia que enseña «${id}»`));
+      pide(quienes.length >= 1 && quienes.length <= 4, `${dk}: entre 1 y 4 consecuencias`);
       const ops = lista(k.opciones);
       pide(ops.length >= 2 && ops.length <= MAX_ELEGIBLES, `${dk}: entre 2 y ${MAX_ELEGIBLES} opciones`);
       ops.forEach((o, oi) => {

@@ -2,46 +2,6 @@
   "nota": "Lo que sabe el elenco de guion. Cada intercambio lleva «quien»: el agente que lo responde. Escritos por una IA generativa como maqueta; fecha de corte 2026-12-04. Es un juego: para decidir de verdad, consulta a una jurista.",
   "intercambios": [
     {
-      "question": "¿Qué es deslindar?",
-      "answer": "Poner lindes: decidir, pieza a pieza, qué es libre, qué es de otro y dónde se tocan. Cada pieza del repo es una carta y tú la llevas a su zona.",
-      "quien": "42",
-      "tags": [
-        "juego"
-      ],
-      "rating": 5,
-      "lang": "es"
-    },
-    {
-      "question": "¿Qué es la niebla?",
-      "answer": "Una zona más: la de lo que todavía no se sabe. Una carta de niebla se acierta sellándola ahí, y abre un recorrido corto que acaba en tu elección.",
-      "quien": "trazo",
-      "tags": [
-        "juego"
-      ],
-      "rating": 5,
-      "lang": "es"
-    },
-    {
-      "question": "¿Por qué una carta de decisión no tiene acierto?",
-      "answer": "Porque no pregunta qué es, sino qué quieres. El elenco enseña consecuencias, eliges tú y queda escrito con tu motivo.",
-      "quien": "llana",
-      "tags": [
-        "juego"
-      ],
-      "rating": 5,
-      "lang": "es"
-    },
-    {
-      "question": "¿Qué es el acta?",
-      "answer": "El boletín de la partida. Solo se le añade: la apertura, cada carta sellada, cada elección, el acuerdo y el cierre.",
-      "quien": "nodo",
-      "tags": [
-        "juego"
-      ],
-      "rating": 5,
-      "lang": "es"
-    },
-    {
       "question": "¿Qué diferencia hay entre la GPL sola y la GPL con la capa Animus Iocandi?",
       "answer": "La base es la misma, GPL-3.0-or-later. La capa añade condiciones propias y lleva una protesta. La sección 7 de la GPL-3.0 dice qué condiciones caben y deja quitar las demás.",
       "quien": "glosa",
@@ -72,16 +32,6 @@
       "lang": "es"
     },
     {
-      "question": "¿Qué denuncia la protesta?",
-      "answer": "Dos cosas, como mínimo: que se entrenen modelos con código copyleft sin respetar su licencia, y que haya obra generada sin autor. La lista sigue abierta.",
-      "quien": "eco",
-      "tags": [
-        "ia"
-      ],
-      "rating": 5,
-      "lang": "es"
-    },
-    {
       "question": "¿Esto es asesoramiento jurídico?",
       "answer": "No. Es un juego con guion y ninguna jurista lo ha revisado. Lo que vayas a publicar, llévalo antes a una.",
       "quien": "42",
@@ -92,42 +42,61 @@
       "lang": "es"
     },
     {
-      "question": "¿Puedo licenciar lo que genera una IA?",
-      "answer": "Puedes licenciar tu mano, no la suya. Tu mano es lo que tú eliges, ordenas y corriges: eso sí es tuyo y sí se puede licenciar.",
-      "quien": "llana",
+      "question": "¿Qué licencia debería elegir?",
+      "answer": "El juego no receta una licencia: ayuda a elegirla. El elenco enseña las consecuencias de cada opción y decide quien juega, con su motivo.",
+      "quien": "42",
       "tags": [
-        "ia"
+        "licencia"
       ],
       "rating": 5,
       "lang": "es"
     },
     {
-      "question": "¿Qué pasa con el código copyleft con el que se entrenó el modelo?",
-      "answer": "El modelo aprendió de código copyleft. Si lo que escribe se le parece demasiado, la linde que cruzó no la ves tú.",
-      "quien": "nodo",
+      "question": "¿Qué pide la Apache-2.0?",
+      "answer": "Deja copiar, cambiar y repartir. Pide guardar sus avisos, dar su licencia con lo que repartas y decir qué cambiaste.",
+      "quien": "glosa",
       "tags": [
-        "ia",
+        "licencia"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Por qué los tutoriales caen en privativo?",
+      "answer": "No tienen licencia en su raíz: no hay permiso escrito para copiar sus ficheros. El repo solo guarda notas propias, publicadas con permiso de su autor.",
+      "quien": "glosa",
+      "tags": [
+        "licencia"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Dónde vive la protesta?",
+      "answer": "Hoy quiere ir en la capa. Las salidas son cuatro y ninguna es la buena: cláusula en la licencia, manifiesto aparte, las dos o ninguna.",
+      "quien": "42",
+      "tags": [
         "protesta"
       ],
       "rating": 5,
       "lang": "es"
     },
     {
-      "question": "¿Qué opciones tengo con la carta de la IA?",
-      "answer": "Cuatro, y ninguna es la buena: declararlo con un fichero de procedencia y las firmas; decir que todo es tuyo y va bajo la licencia del repositorio; dejar lo de la máquina en terreno común; o dejarlo en la niebla y decirlo.",
-      "quien": "42",
+      "question": "¿Qué es NOASSERTION?",
+      "answer": "La palabra de SPDX para «no lo afirmo». El alojamiento de código la pone cuando no reconoce la licencia; no dice que no haya ninguna.",
+      "quien": "fiel",
       "tags": [
-        "ia"
+        "licencia"
       ],
       "rating": 5,
       "lang": "es"
     },
     {
-      "question": "¿Qué licencia debería elegir?",
-      "answer": "El juego no receta una licencia: ayuda a elegirla. El elenco enseña las consecuencias de cada opción y decide quien juega, con su motivo.",
+      "question": "¿Qué hago con el código de un proveedor que tengo en el disco?",
+      "answer": "Eso lo decides tú, en la carta 11. El elenco te enseña qué pasa con cada salida: borrarla, guardarla sin abrir, pedir permiso o apuntar que existe.",
       "quien": "42",
       "tags": [
-        "licencia"
+        "juego"
       ],
       "rating": 5,
       "lang": "es"
