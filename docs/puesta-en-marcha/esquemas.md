@@ -135,6 +135,25 @@ puesto hay que abrir la página en el propio puesto.
 
 El informe del último paso es la evidencia: fecha, preset y resultado de cada punto.
 
+## 6 · El tercer juego y sus conexiones (4 de diciembre de 2026)
+
+> **Pendiente de poner al día:** las figuras 1 a 5 y la página `esquemas.html` son anteriores al
+> tercer tipo de pack. Este apartado solo está en el Markdown.
+
+Desde la rebanada de «Licenciando el consenso» hay tres tipos de pack: test (`juego`), recorridos y
+deslinde. El tercero deja además un **acta**: un registro al que solo se añade, que se descarga al
+cerrar. Lo que pide cada forma de abrirlo:
+
+| Cómo se abre | Qué hace falta arrancar | Qué conecta | Estado |
+|---|---|---|---|
+| Doble clic en `dist/licencia.html` | Nada | 42 con su guion; el acta vive en la página | Hecho |
+| `node servir.mjs --puerto 3011` | `servir.mjs` | Lo mismo, servido | Hecho |
+| `OLLAMA_MODEL=qwen3.5:4b node servir.mjs --puerto 3011` | `servir.mjs`, Ollama | 42 con un modelo local en un botón más, con la `presentacion` del pack | Una pregunta respondida por `POST /42`; el botón, sin ver con ventana |
+| Página del destino de la capa legal (p. ej. TECOUS) | Nada: la cola es simulada | Franja con el documento cargado; su `snapshotId` va al cierre del acta | En construcción |
+| Una red P2P (p. ej. Oasis) | Su simulador, o la red | Subir y bajar el acta | Sin hacer: no hay plugin |
+
+Las conexiones con productos de otros viven en `anfitriones/<suyo>/` y están en `externos.json`.
+
 ## Por confirmar antes de construir
 
 - **«Carácter».** Se lee como 42 con un modelo detrás y una presentación de personaje. Si era otra
