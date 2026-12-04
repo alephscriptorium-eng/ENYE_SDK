@@ -16,9 +16,17 @@ Este documento existe en tres formatos:
 |---|---|---|
 | Markdown | `esquemas.md` (este) | Leerlo en el repo o pegarlo en un texto |
 | Página | `esquemas.html` + `fanzine.css` + `esquemas.css` | Verlo con su piel y tocar el mapa |
-| Imágenes | `img/*.png` | Adjuntarlo en un correo. **Por pedir:** las que hay son del 3 de diciembre; se rehacen con `node docs/puesta-en-marcha/capturar.mjs` |
+| Imágenes | `img/*.png` | Adjuntarlo en un correo. Se rehacen con `node docs/puesta-en-marcha/capturar.mjs` (Chrome o Firefox) |
 
 ## 1 · El mapa del puesto
+
+![Mapa del puesto](img/1-mapa.png)
+
+El mapa con cada preset elegido (lo que exige, en negro; lo opcional, a trazos; lo demás, apagado):
+[solo chat](img/1-mapa-chat.png) · [carácter](img/1-mapa-caracter.png) · [audio](img/1-mapa-audio.png) ·
+[modal](img/1-mapa-modal.png) · [gestual básico](img/1-mapa-gestual.png) · [gestual completo](img/1-mapa-dedos.png) ·
+[con acta](img/1-mapa-acta.png) · [agente en la terminal](img/1-mapa-agente.png) · [capa legal](img/1-mapa-legal.png) ·
+[acta en la red](img/1-mapa-red.png).
 
 Quien juega, delante del navegador. A un lado, lo que se enchufa. Al otro, lo que se arranca. En el
 centro, lo que el juego deja. En la página se elige un tipo de juego y un preset y el mapa enciende lo
@@ -74,6 +82,8 @@ servidor local: con doble clic, esa mitad queda fuera.
 
 ## 2 · Periféricos: lo multimedia
 
+![Periféricos](img/2-perifericos.png)
+
 Cada forma de manejar el juego es una entrada que se enciende desde la barra de la página. Todas
 mandan las mismas órdenes al juego, así que se combinan y se cambian en mitad de la partida.
 
@@ -89,6 +99,8 @@ Para saber si tu equipo está listo para «Dedos»: `npm run modelo` baja el mod
 `npm run listo` dice qué falta.
 
 ## 3 · Servicios y conexiones
+
+![Servicios y conexiones](img/3-conexiones.png)
 
 Lo que se arranca fuera de la página. El producto de cada función vive en su carpeta,
 `anfitriones/<suyo>/`, y se declara en `externos.json`. Así el juego funciona entero sin ninguno y cada
@@ -109,6 +121,8 @@ pesados: conviene que arranquen cuando hacen falta y se apaguen después.
 
 ## 4 · Las voces de 42
 
+![Las voces de 42](img/4-voces.png)
+
 42 es la anfitriona de los juegos y tiene tres voces. Las tres beben del mismo conocimiento aprobado,
 los intercambios del pack, y se distinguen por dónde corren y por lo que cuestan.
 
@@ -122,6 +136,8 @@ Las cifras son de un solo puesto y de una tarde: sirven para entender qué cuest
 velocidad se apunta en caliente, con el modelo ya cargado.
 
 ## 5 · Qué pide cada preset
+
+![Qué pide cada preset](img/5-presets.png)
 
 Un preset es una combinación con nombre: periféricos, servicios y voz. Los seis primeros valen para
 cualquier tipo de juego; los cuatro últimos nacen con el deslinde.
@@ -148,6 +164,8 @@ Cómo se juega, se construye y se comprueba el deslinde está en sus cuatro docu
 
 ## 6 · Protocolo para tu puesto
 
+![Protocolo para tu puesto](img/6-protocolo.png)
+
 Seis pasos, del `git clone` a un puesto propio. Cada paso funciona solo y deja el siguiente a tu
 criterio: los arrancadores y los presets de tu equipo los escribes tú.
 
@@ -173,6 +191,8 @@ son de ese equipo; aquí sirve su forma.
 
 ## 7 · Por pedir
 
+![Por pedir](img/7-por-pedir.png)
+
 - **El mando de preset.** Una orden que, dado un preset, arranca lo que pide, comprueba periféricos y
   servicios y abre el juego: `puesto <preset> on | off | status`, con los presets como datos.
 - **La página de comprobación.** Un HTML autónomo que prueba cada periférico y pregunta a cada servicio.
@@ -184,11 +204,12 @@ son de ese equipo; aquí sirve su forma.
 - **La capa legal de verdad.** Probar el puente con el producto real: pide ser cliente, con clave y dominio.
 - **Dos lecturas por confirmar.** «Carácter» se lee como 42 con un modelo detrás y una presentación de
   personaje. «Modal», como el juego incrustado en el marco de un anfitrión.
-- **Las imágenes.** Las de `img/` son del 3 de diciembre.
 
 ## Anexo · la página de comprobación, en plan
 
 ### A · De dónde saldría la página
+
+![De dónde saldría la página](img/a-fabrica.png)
 
 El mismo método que el juego: datos y módulos entran en `construir.mjs` y sale un HTML que se abre
 solo. El catálogo es la unidad documental; el canvas y los documentos se generan de él.
@@ -211,6 +232,8 @@ siguen `destino.mjs` y `probar.mjs`.
 
 ### B · Qué se puede medir en cada sitio
 
+![Qué se puede medir en cada sitio](img/b-donde.png)
+
 | Dónde se abre | Periféricos | Capacidades del navegador | Servicios |
 |---|---|---|---|
 | Doble clic | En vivo | En vivo | A mano |
@@ -221,6 +244,8 @@ El artefacto sirve para enseñar el mapa y repasar la lista en una reunión. Par
 puesto hay que abrir la página en el propio puesto.
 
 ### C · La comprobación, paso a paso
+
+![La comprobación, paso a paso](img/c-guia.png)
 
 1. **Elige el preset.** El mapa apaga lo que sobra y la lista se queda en lo que pide.
 2. **Prueba lo enchufado.** Un botón por periférico. La cámara enseña su imagen; los altavoces dan un

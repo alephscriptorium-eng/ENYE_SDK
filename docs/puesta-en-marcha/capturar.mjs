@@ -5,13 +5,17 @@
 // Abre la página con un Chrome o Chromium sin ventana: primero le pregunta la altura de cada sección
 // (la página la apunta en data-alto) y luego la fotografía a ese tamaño. No instala ni baja nada.
 //
+// Sin Chrome, usa Firefox: lo conduce por WebDriver BiDi (Node 22 o superior, que trae WebSocket) y
+// fotografía el documento entero, sin preguntar la altura.
+//
 // Uso:  node docs/puesta-en-marcha/capturar.mjs          → docs/puesta-en-marcha/img/*.png
 //       CHROME=/ruta/al/navegador node docs/puesta-en-marcha/capturar.mjs
-// Requiere: Node 18 o superior y un Chrome, Chromium, Edge o Brave instalado.
+//       FIREFOX=/ruta/a/firefox node docs/puesta-en-marcha/capturar.mjs
+// Requiere: Node 18 o superior y un Chrome, Chromium, Edge o Brave; o Node 22 y Firefox.
 
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -70,10 +74,66 @@ function imagenQuieta(png) {
   return () => { if (!existsSync(png)) return false; const t = statSync(png).size; const quieta = t > 0 && t === antes; antes = t; return quieta; };
 }
 
+function firefox() {
+  const candidatos = [process.env.FIREFOX, '/Applications/Firefox.app/Contents/MacOS/firefox', '/snap/bin/firefox', '/usr/bin/firefox'].filter(Boolean);
+  return candidatos.find((c) => existsSync(c)) || null;
+}
+
+// Firefox por WebDriver BiDi: una sesión, una pestaña con la ventana de ANCHO y la densidad de ESCALA, y
+// una foto del documento entero por toma. El perfil va donde Firefox pueda leerlo: el de snap no ve /tmp.
+async function conFirefox(binario) {
+  if (typeof WebSocket === 'undefined') { console.error('Para Firefox hace falta Node 22 o superior (WebSocket).'); process.exit(2); }
+  const base = existsSync(join(homedir(), 'snap/firefox/common')) ? join(homedir(), 'snap/firefox/common') : tmpdir();
+  const perfil = mkdtempSync(join(base, 'capturar-'));
+  const puerto = 9400 + Math.floor(Math.random() * 400);
+  const hijo = spawn(binario, ['--headless', '--no-remote', '--profile', perfil, `--remote-debugging-port=${puerto}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let mal = 0;
+  try {
+    await new Promise((ok, ko) => {
+      let err = '';
+      hijo.stderr.on('data', (c) => { err += c; if (err.includes('WebDriver BiDi listening')) ok(); });
+      hijo.on('exit', () => ko(new Error('Firefox se ha cerrado al arrancar')));
+      setTimeout(() => ko(new Error('Firefox no abre WebDriver BiDi')), 30000);
+    });
+    const ws = new WebSocket(`ws://127.0.0.1:${puerto}/session`);
+    await new Promise((ok, ko) => { ws.onopen = ok; ws.onerror = ko; });
+    let n = 0; const esperan = new Map();
+    ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && esperan.has(d.id)) { const [ok, ko] = esperan.get(d.id); esperan.delete(d.id); d.type === 'error' ? ko(new Error(d.message || d.error)) : ok(d.result); } };
+    const pide = (method, params) => new Promise((ok, ko) => { n += 1; esperan.set(n, [ok, ko]); ws.send(JSON.stringify({ id: n, method, params })); });
+    await pide('session.new', { capabilities: {} });
+    const { contexts } = await pide('browsingContext.getTree', {});
+    const context = contexts[0].context;
+    await pide('browsingContext.setViewport', { context, viewport: { width: ANCHO, height: 800 }, devicePixelRatio: ESCALA });
+    for (const t of TOMAS) {
+      const png = join(SALIDA, `${t.nombre}.png`);
+      try {
+        await pide('browsingContext.navigate', { context, url: PAGINA + t.consulta, wait: 'complete' });
+        await new Promise((ok) => { setTimeout(ok, 500); });   // el mapa apaga sus cajas con una transición de 0,2 s
+        const { data } = await pide('browsingContext.captureScreenshot', { context, origin: 'document' });
+        writeFileSync(png, Buffer.from(data, 'base64'));
+        console.log(`  sí  img/${t.nombre}.png · ${(statSync(png).size / 1024).toFixed(0)} KB`);
+      } catch (e) { mal += 1; console.log(`  NO  ${t.nombre}: ${e.message}`); }
+    }
+    try { await pide('session.end', {}); } catch { /* se cierra igual */ }
+    ws.close();
+  } finally {
+    try { hijo.kill('SIGKILL'); } catch { /* ya no está */ }
+    try { rmSync(perfil, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* se queda una carpeta de perfil */ }
+  }
+  return mal;
+}
+
 const esPrincipal = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (esPrincipal) {
   const chrome = navegador();
-  if (!chrome) { console.error('No encuentro un Chrome o Chromium. Dime dónde está: CHROME=/ruta node docs/puesta-en-marcha/capturar.mjs'); process.exit(2); }
+  const zorro = !chrome && firefox();
+  if (!chrome && !zorro) { console.error('No encuentro Chrome, Chromium ni Firefox. Dime dónde está: CHROME=/ruta o FIREFOX=/ruta node docs/puesta-en-marcha/capturar.mjs'); process.exit(2); }
+  mkdirSync(SALIDA, { recursive: true });
+  if (zorro) {
+    const mal = await conFirefox(zorro);
+    console.log(`\n${TOMAS.length - mal} imágenes, ${mal} sin salir.`);
+    process.exit(mal ? 1 : 0);
+  }
   mkdirSync(SALIDA, { recursive: true });
   const perfil = mkdtempSync(join(tmpdir(), 'capturar-'));
   const comunes = ['--headless', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', `--user-data-dir=${perfil}`];
