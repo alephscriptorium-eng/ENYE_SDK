@@ -1,6 +1,6 @@
 # Estado · Ñ_SDK
 
-Puesto al día el **4 de diciembre de 2026**, con la 0.4.0 en la rama `pulido` (publicada, la 0.3.0). Los apartados de más abajo llevan
+Puesto al día el **4 de diciembre de 2026**, con la 0.4.0 publicada. Los apartados de más abajo llevan
 su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídelo.
 
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
@@ -38,10 +38,10 @@ vuelto a pasar).
    corta de Censo en los otros dos. **Hecho en `fondo`**: «Estimaciones, no datos.» antes de la pregunta.
 6. La burbuja de «Tú» repite el porcentaje («… · 97 %»), porque el pronóstico va pegado al texto de la opción y
    el motor de recorridos guarda ese texto como lo dicho. Salida: pintarlo solo en la lista de opciones.
-   **Hecho en `pulido`**: la opción con pronóstico guarda su texto limpio en `dicho` (`nucleo/tramos.mjs`) y
+   **Hecho**: la opción con pronóstico guarda su texto limpio en `dicho` (`nucleo/tramos.mjs`) y
    `nucleo/recorrido.mjs` dice `opcion.dicho` si lo hay. Tu ruta y las barras, igual; `charla.mjs`, sin tocar.
 7. El fin del recorrido ofrece «Otro perfil» y en tramos ese botón lleva al gran final. El original decía «Ver
-   el gran final». Salida: que quien aloja el escenario dé el rótulo. **Hecho en `pulido`**, por el campo que ya
+   el gran final». Salida: que quien aloja el escenario dé el rótulo. **Hecho**, por el campo que ya
    llega: si el contenido trae gran final (`C.final`), `nucleo/escenario.mjs` pone «Ver el gran final»; en
    recorridos sigue «Otro perfil». Por la opción de `crearEscenario` no cabía: el presupuesto de tramos
    (6 000 bytes pegados) se pasaba. Supone que el tramo de recorridos es el último, como en laligagate.
@@ -61,7 +61,7 @@ vuelto a pasar).
     (sin cotejar con el comunicado aquí). La cita del fiscal, **sin hacer, se publica así**.
 13. Peso: lo publicado está a 209 bytes del tope; `fondo`, a 966. Cualquier línea nueva en el núcleo pide
     aligerar antes. **Sin hacer, se publica así**: con lo devuelto, `fondo` queda a 547 bytes del tope.
-    En `pulido`, tras 6 y 7: `dist/laligagate.html` 101 917 (quedan 483); `consenso` 95 551 (+48), `licencia`
+    Tras 6 y 7: `dist/laligagate.html` 101 917 (quedan 483); `consenso` 95 551 (+48), `licencia`
     99 589 (+16), `compila` 84 797 (igual). Tramos pegado: 5 978 de 6 000; charla + mesa + libro: 16 886 de 16 896.
 
 **Sin revisar por nadie**: las tres líneas nuevas de Fiel y Nodo y los cuatro intercambios recuperados en
@@ -384,7 +384,7 @@ o incentivos a una parte con nombre; la tabla 1 solo crece con el texto del orig
 
 ## Publicado: la 0.4.0 (4 de diciembre de 2026)
 
-Preparada en la rama local `pulido` (sin `push`): versión en `package.json`, `CHANGELOG.md` y el sello del
+Pasó a `main` el 4 de diciembre de 2026 desde la rama local `pulido`: versión en `package.json`, `CHANGELOG.md` y el sello del
 portal. Lo que trae sobre la 0.3.0:
 
 - **Cuarto tipo de pack, `tramos`**: un juego de preguntas y, detrás, un recorrido, en una partida.
