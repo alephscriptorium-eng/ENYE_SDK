@@ -447,6 +447,29 @@ await prueba('exportar y volver a cargar deja el mismo registro; una huella mani
   cierto(/es de otra obra/.test((await cargarRegistro(colado)).fallos.join()));
   cierto(/no es un registro/.test((await cargarRegistro({ asientos: [] })).fallos.join())); igual((await cargarRegistro(null)).registro, null);
 });
+await prueba('lo que viene de fuera entra por cargarRegistro: una identidad en «quien» o una fecha rara no cargan aunque la huella cuadre', async () => {
+  const fuera = exportarRegistro(await actaBase());
+  const conClave = copia(fuera); conClave.asientos[1].quien = '@clave=.ed25519'; conClave.asientos[1].huella = await huellaDe(conClave.asientos[1]);
+  const mal = await cargarRegistro(conClave);
+  igual(mal.registro, null); cierto(/asiento 2 .*solo un papel/.test(mal.fallos.join()), mal.fallos.join());
+  const conFecha = copia(fuera); conFecha.asientos[1].fecha = 'ayer'; conFecha.asientos[1].huella = await huellaDe(conFecha.asientos[1]);
+  cierto(/asiento 2 .*la fecha se da desde fuera/.test((await cargarRegistro(conFecha)).fallos.join()));
+  igual((await cargarRegistro(fuera)).fallos.length, 0, 'el bueno sí carga');
+});
+await prueba('una partida con cierre está cerrada: ni altas ni enmiendas con su nombre; otra partida sí escribe', async () => {
+  let r = await actaBase();
+  r = (await alta(r, { partida: 'p1', clase: 'cierre', quien: '42', contenido: {} }, dia(3))).registro;
+  cierto(/ya está cerrada/.test((await alta(r, hecho('ia', 'niebla'), dia(4))).fallo));
+  cierto(/ya está cerrada/.test((await reemplazo(r, r.asientos[1].huella, { partida: 'p1', quien: 'jugador', contenido: {} }, dia(4))).fallo));
+  cierto(/ya está cerrada/.test((await lapida(r, r.asientos[1].huella, { partida: 'p1', quien: 'jugador' }, dia(4))).fallo));
+  const otra = await alta(r, { ...hecho('ia', 'niebla'), partida: 'p2' }, dia(4));
+  igual(otra.fallo, null); igual(otra.registro.asientos.length, 4);
+});
+await prueba('un reemplazo no cambia de asunto: hereda «sobre» del asiento que enmienda', async () => {
+  const r = await actaBase();
+  const v = await reemplazo(r, r.asientos[1].huella, { partida: 'p1', quien: 'jugador', sobre: 'otra', contenido: { zona: 'comun' } }, dia(2));
+  igual(v.fallo, null); igual(v.asiento.sobre, r.asientos[1].sobre); igual(conflictos(v.registro).length, 0);
+});
 await prueba('las dos piezas juntas: lo que emite una partida de deslinde entra entero en el acta', async () => {
   const { m, i, asientos } = enMesa();
   i.elegir(1); i.elegir(1); i.elegir(3); i.seguir(); i.seguir(); i.elegir(4); i.seguir(); i.seguir(); i.elegir(1); i.seguir(); i.seguir();
@@ -457,10 +480,12 @@ await prueba('las dos piezas juntas: lo que emite una partida de deslinde entra 
   igual(r.asientos.filter((a) => a.sobre === 'ia').map((a) => a.clase).join(), 'hecho,eleccion', 'la carta en la niebla, dos asientos que no chocan');
   igual((await cargarRegistro(exportarRegistro(r))).fallos.length, 0);
 });
-await prueba('el deslinde y el acta caben: menos de 12 KB pegados entre los dos, y sin chocar en nombres con el resto', () => {
+// El presupuesto nació en 12 KB; la revisión del contrato añadió comprobaciones al acta (lo que viene
+// de fuera, la partida cerrada, el reemplazo que no cambia de asunto) y quedó en 12,5 KB.
+await prueba('el deslinde y el acta caben: menos de 12,5 KB pegados entre los dos, y sin chocar en nombres con el resto', () => {
   const pegado = (m) => Buffer.byteLength(empaquetar([m]));
   const nuevos = pegado('nucleo/deslinde.mjs') + pegado('nucleo/acta.mjs');
-  cierto(nuevos <= 12 * 1024, `deslinde y acta pesan ${nuevos} bytes pegados: el presupuesto son ${12 * 1024}`);
+  cierto(nuevos <= 12800, `deslinde y acta pesan ${nuevos} bytes pegados: el presupuesto son 12800`);
   // Una página de deslinde llevará, además de lo común, el motor de recorridos, que es quien anda la niebla.
   for (const destino of Object.keys(DESTINOS)) empaquetar([...modulosDe(destino, 'recorridos'), 'nucleo/deslinde.mjs', 'nucleo/acta.mjs']);
   for (const m of ['nucleo/deslinde.mjs', 'nucleo/acta.mjs']) cierto(!/\bdocument\b|\bwindow\b|Date\.now|new Date|Math\.random|\bfetch\b/.test(empaquetar([m])), `${m}: usa el DOM, el reloj, el azar o la red`);

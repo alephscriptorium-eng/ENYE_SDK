@@ -17,6 +17,8 @@
 //   · Sellar una carta de hecho en la zona que no es cuesta cobertura. Una de decisión, nunca.
 //   · Marcar no sella. Gestos y voz marcan y luego sellan; el teclado responde de un golpe, como en
 //     todo el kit.
+//   · Una opción puede traer «clausula»: lo que su elección añade al papel. Viaja en la elección y
+//     en el acuerdo, para que el papel se lea distinto según lo elegido. Si no la trae, no pasa nada.
 //   · Toda decisión se guarda con su motivo. Límite: no hay intención de texto libre, así que el
 //     motivo es el que trae la opción elegida.
 // La cobertura es un número: empieza en C.cobertura.inicial y baja C.cobertura.fallo por fallo, sin
@@ -84,7 +86,7 @@ export function crearMotorDeslinde(C) {
   niebla.suscribir((s) => {
     if (E.vista !== 'niebla') return;
     E.marcada = niebla.E.marcada;
-    if (s.tipo === 'eleccion') ultima = { opciones: niebla.paso().opciones.map((o) => o.texto), elegida: s.opcion.texto, motivo: s.opcion.motivo };
+    if (s.tipo === 'eleccion') ultima = { opciones: niebla.paso().opciones.map((o) => o.texto), elegida: s.opcion.texto, motivo: s.opcion.motivo, clausula: s.opcion.clausula };
     if (s.tipo !== 'vista') avisa(s);
     else if (s.vista === 'paso') avisa({ tipo: 'paso', paso: niebla.paso() });
     else if (s.vista === 'fin') { guarda({ carta: E.carta, ...ultima }); avisa({ tipo: 'fin', fin: niebla.paso().fin }); } else trasCarta();
@@ -105,7 +107,7 @@ export function crearMotorDeslinde(C) {
     const c = carta();
     if (E.vista === 'decision') {
       const o = c.opciones[pos];
-      const s = guarda({ carta: c.id, opciones: c.opciones.map((x) => x.texto), elegida: o.texto, motivo: o.motivo });
+      const s = guarda({ carta: c.id, opciones: c.opciones.map((x) => x.texto), elegida: o.texto, motivo: o.motivo, clausula: o.clausula });
       trasCarta();
       return s;
     }
@@ -152,7 +154,7 @@ export function crearMotorDeslinde(C) {
       case 'niebla': return niebla.seguir();
       case 'papel':
         if (E.capa < 3) { E.capa += 1; avisa({ tipo: 'capa', i: E.capa }); return true; }
-        asienta('acuerdo', C.conduce, { ...C.papel, elecciones: E.elegidas.map((x) => ({ carta: x.carta, elegida: x.elegida, motivo: x.motivo })) });
+        asienta('acuerdo', C.conduce, { ...C.papel, elecciones: E.elegidas.map((x) => ({ carta: x.carta, elegida: x.elegida, motivo: x.motivo, clausula: x.clausula })) });
         ir('sello'); return true;
       case 'sello': asienta('cierre', C.conduce, resumen()); ir('fin'); return true;
       default: return false; // una carta o una decisión hay que responderlas; en el fin no hay más

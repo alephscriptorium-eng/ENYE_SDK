@@ -28,6 +28,10 @@
 //
 // Aquí no hay redes, ni firmas, ni subir o bajar: eso es de la carpeta de cada anfitrión.
 //
+// Lo que viene de fuera (un fichero descargado, la copia de otro) entra SIEMPRE por cargarRegistro,
+// que recalcula cada huella y mira papel y fecha. fusionar se fía de lo que le dan: solo junta.
+// Una partida con cierre está cerrada: no admite más asientos ni enmiendas con su nombre.
+//
 // Las operaciones devuelven { registro, asiento, fallo }. Si hay fallo, el registro es el de antes.
 
 export const CLASES_CON_REGLA = ['apertura', 'cierre', 'reemplazo', 'lapida'];
@@ -96,11 +100,15 @@ export function conflictos(registro) {
   return [...grupos].filter(([, hs]) => hs.length > 1 && !vistos.has(hs.join()) && vistos.add(hs.join())).map(([sobre, huellas]) => ({ sobre, huellas }));
 }
 
+// Lo que se le pide a todo asiento, lo escriba este módulo o venga en un registro de fuera.
+const pega = (a) => (!FECHA_ISO.test(a.fecha) && 'la fecha se da desde fuera y como la escribe toISOString()')
+  || (!UN_PAPEL.test(a.quien || '') && '«quien» es solo un papel: ni identidad ni clave')
+  || ((typeof a.partida !== 'string' || !a.partida) && 'falta la partida') || null;
+
 async function anota(registro, campos, fecha) {
   const a = { ...campos, obra: registro.obra, fecha };
-  if (!FECHA_ISO.test(fecha)) return niega(registro, 'la fecha se da desde fuera y como la escribe toISOString()');
-  if (!UN_PAPEL.test(a.quien || '')) return niega(registro, '«quien» es solo un papel: una palabra corta, nunca una identidad ni una clave');
-  if (typeof a.partida !== 'string' || !a.partida) return niega(registro, 'falta la partida');
+  const fallo = pega(a) || (registro.asientos.some((x) => x.clase === 'cierre' && x.partida === a.partida) && `la partida ${a.partida} ya está cerrada`);
+  if (fallo) return niega(registro, fallo);
   a.huella = await huellaDe(a);
   return { registro: { obra: registro.obra, asientos: enOrden([...registro.asientos, a]) }, asiento: a, fallo: null };
 }
@@ -123,11 +131,12 @@ async function enmienda(registro, clase, de, campos, fecha) {
   if (SIN_ENMIENDA.includes(t.clase)) return niega(registro, `un asiento de ${t.clase} no admite reemplazo ni lápida`);
   if (t.quien !== campos.quien) return niega(registro, `solo «${t.quien}», que escribió el asiento, puede enmendarlo`);
   if (!vigentes(registro).includes(t)) return niega(registro, 'ese asiento ya no está vigente');
-  return anota(registro, { ...campos, clase, id: t.id, de }, fecha);
+  return anota(registro, { ...campos, clase, id: t.id, de, sobre: clase === 'reemplazo' ? t.sobre : undefined }, fecha);
 }
-// Reemplazo: un asiento entero que vale en lugar de otro. El anterior sigue en el registro.
-export async function reemplazo(registro, huella, { partida, quien, sobre, contenido = {} }, fecha) {
-  return enmienda(registro, 'reemplazo', huella, { partida, quien, sobre, contenido }, fecha);
+// Reemplazo: un asiento entero que vale en lugar de otro. El anterior sigue en el registro. Habla de
+// la misma pieza que aquel: un reemplazo no cambia de asunto.
+export async function reemplazo(registro, huella, { partida, quien, contenido = {} }, fecha) {
+  return enmienda(registro, 'reemplazo', huella, { partida, quien, contenido }, fecha);
 }
 // Lápida: aquel asiento ya no vale, y nada ocupa su lugar. Lo marca; no lo quita.
 export async function lapida(registro, huella, { partida, quien, motivo = '' }, fecha) {
@@ -154,6 +163,7 @@ export async function cargarRegistro(objeto) {
   for (const [i, a] of o.asientos.entries()) {
     if (a.obra !== o.obra) fallos.push(`asiento ${i + 1} (${a.id}): es de otra obra`);
     if (a.huella !== await huellaDe(a)) fallos.push(`asiento ${i + 1} (${a.id}): la huella no cuadra con el contenido`);
+    if (pega(a)) fallos.push(`asiento ${i + 1} (${a.id}): ${pega(a)}`);
   }
   return fallos.length ? { registro: null, fallos } : { registro: fusionar(nuevoRegistro(o.obra), o).registro, fallos };
 }

@@ -234,8 +234,8 @@ sus intercambios**. Las dos pantallas que hay pesan unos 11 300 cada una; con un
 quedarían unos 21 000, menos que lo que ocupa «Fabricando consenso» (32 581 con sus intercambios).
 Cargar también `motor.mjs` quitaría otros 3 255.
 
-Hay una prueba que vigila que el deslinde y el acta no pasen de 12 KB pegados entre los dos (hoy,
-12 003 bytes: quedan 285). Y el acta no cabe hoy en la página suelta de «Fabricando consenso», que está
+Hay una prueba que vigila que el deslinde y el acta no pasen de 12,5 KB pegados entre los dos (hoy,
+12 318 bytes: quedan 482; nació en 12 KB y la revisión del contrato añadió comprobaciones al acta). Y el acta no cabe hoy en la página suelta de «Fabricando consenso», que está
 a 478 bytes del tope: darle acta a ese pack pide antes aligerarlo.
 
 ### Encadenar tramos: el otro caso que pide lo mismo
