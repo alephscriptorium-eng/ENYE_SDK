@@ -47,8 +47,15 @@ const POR_TIPO = {
     estilo: 'nucleo/mesa.css',
     piezas: 'cartas', cuenta: (c) => c.cartas.length,
   },
+  // Los tramos llevan los dos motores y las dos pantallas de siempre; tramos.mjs y su pantalla los encadenan.
+  tramos: {
+    modulos: en({ 'nucleo/motor.mjs': ['nucleo/motor.mjs', 'nucleo/recorrido.mjs', 'nucleo/tramos.mjs'], 'nucleo/pantallas.mjs': ['nucleo/pantallas.mjs', 'nucleo/charla.mjs', 'nucleo/escenario.mjs', 'nucleo/tramos-pantalla.mjs'] }),
+    llamada: ', { crearMotor: crearMotorTramos, crearPantallas: crearPantallasTramos }',
+    estilo: 'nucleo/tramos.css',
+    piezas: 'rondas y pasos', cuenta: (c) => c.tramos.reduce((n, t) => n + (t.niveles ? POR_TIPO.juego.cuenta(t) : POR_TIPO.recorridos.cuenta(t)), 0),
+  },
 };
-export const tipoDe = (contenido) => (contenido && ['recorridos', 'deslinde'].includes(contenido.tipo) ? contenido.tipo : 'juego');
+export const tipoDe = (contenido) => (contenido && ['recorridos', 'deslinde', 'tramos'].includes(contenido.tipo) ? contenido.tipo : 'juego');
 const CON_CAMARA = new Set(['movimiento', 'manos']);
 
 // Cada destino lleva su anfitrión y las entradas que caben en él, además del teclado. Si su

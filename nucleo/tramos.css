@@ -1,0 +1,9 @@
+/* Tramos: la rejilla de una ronda y las barras del final */
+.casillas { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
+.casilla { border: 1px solid #999; padding: 2px 6px; font-size: 13px; }
+.senalada, .cartel { border-color: #b3261e; color: #b3261e; font-weight: bold; }
+.barra { display: grid; grid-template-columns: 2fr 3fr 4em; gap: 8px; align-items: center; }
+.pista { background: #333; height: 10px; }
+.pista i { display: block; height: 100%; background: #FFA500; }
+.elegida { font-weight: bold; }
+.elegida i { background: #fff; }

@@ -124,10 +124,13 @@ export function crearDocumento() {
 // Abre una página construida: saca de su HTML los datos y el guion, monta el esqueleto de la
 // plantilla (barra, marcador y pantalla) y ejecuta el guion en un mundo aparte.
 //   { ventana, documento, pantalla, marcador, tecla(k), pulsa(selector | nodo), descargas }
-export function abrirPagina(html, { direccion = 'file:///juego.html', azar = null } = {}) {
+// «ids» son nodos vacíos que se añaden al cuerpo antes de arrancar: lo que un anfitrión espera
+// encontrar en su marcado (su barra y su pie), que aquí no se lee del HTML.
+export function abrirPagina(html, { direccion = 'file:///juego.html', azar = null, ids = [] } = {}) {
   const documento = crearDocumento();
   const pon = (tag, id, padre = documento.body) => { const n = documento.createElement(tag); n.id = id; padre.append(n); return n; };
   const barra = pon('div', 'topbar'); const marcador = pon('span', 'marcador', barra); const pantalla = pon('main', 'pantalla');
+  for (const id of ids) pon('div', id);
   for (const m of html.matchAll(/<script type="application\/json" id="(\w+)">([\s\S]*?)<\/script>/g)) pon('script', m[1]).textContent = m[2];
   const guion = html.match(/<script>\n([\s\S]*)\n<\/script>\s*<\/body>/);
   if (!guion) throw new Error('dom de mentira: la página no trae su guion');
@@ -141,7 +144,7 @@ export function abrirPagina(html, { direccion = 'file:///juego.html', azar = nul
       createObjectURL: (b) => { const u = `blob:${bultos.size + 1}`; bultos.set(u, b); return u; }, revokeObjectURL: () => {},
     }),
     URLSearchParams, Blob, TextEncoder, crypto: globalThis.crypto, setTimeout, clearTimeout,
-    location: { href: url.href, search: url.search, protocol: url.protocol, hostname: url.hostname },
+    location: { href: url.href, search: url.search, protocol: url.protocol, hostname: url.hostname, pathname: url.pathname },
     navigator: {},
     localStorage: { getItem: (k) => (almacen.has(k) ? almacen.get(k) : null), setItem: (k, v) => { almacen.set(k, String(v)); } },
     fetch: () => Promise.reject(new Error('dom de mentira: la página ha pedido algo a la red')),

@@ -26,6 +26,28 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 - **Por pedir** (lista en `docs/puesta-en-marcha/esquemas.md`, apartado 7): el mando de preset, la página de
   comprobación, la skill del agente dentro del repo, el plugin del acta y la capa legal con el producto real.
 
+## El cuarto tipo de pack, «tramos» (rama `tramos`, 4 de diciembre de 2026)
+
+Sin publicar: rama local `tramos`. Un pack `"tipo": "tramos"` encadena en una partida un juego de
+preguntas y un recorrido (cualquier lista de tramos `juego` y `recorridos`). Aún no hay pack: el de
+#LaLigaGate va aparte.
+
+- **Qué hay.** Motor `nucleo/tramos.mjs` (crea `motor.mjs` y `recorrido.mjs` sin tocarlos, delega y
+  reenvía avisos), pantalla `nucleo/tramos-pantalla.mjs` (monta `pantallas.mjs` y `escenario.mjs`,
+  cada una con la fachada de su motor; pinta la rejilla de una ronda, los puntos en el marcador del
+  recorrido y el gran final), estilos `nucleo/tramos.css`, `revisarTramos` en `nucleo/contenido.mjs`
+  y el tipo en `construir.mjs`. Nuevo en el juego de preguntas: `ronda.replica` (cuesta 89 bytes a
+  cada página de «¿Compila?»). Pack de prueba en `pruebas/mini-tramos.mjs`.
+- **Medido.** `node probar.mjs` → 126 bien, 0 mal (seis pruebas nuevas en «Tramos» y una en las de la
+  red P2P: el formulario de puntuación sale en el gran final y no antes). Lo nuevo pegado pesa 5 962
+  bytes (presupuesto 6 000). Una página suelta de tramos sin pack pesa 84 612: quedan 17 788 bytes
+  para contenido e intercambios.
+- **Sin comprobar.** Nadie la ha abierto en un navegador: solo el DOM de mentira (destinos suelto y
+  red P2P) y el análisis de sintaxis de las tres páginas. Voz y gestos, sin probar en un recorrido
+  alojado. Lo que se sabe que se lee raro: el botón del último recuento dice «Ver mi puntuación» y
+  lleva al recorrido; el fin del recorrido ofrece «Otro perfil» y lleva al gran final; lo que dices
+  en un paso («Tú») lleva el pronóstico pegado, «… · 97 %».
+
 ## La rebanada jugable del juego 3 (4 de diciembre de 2026)
 
 Rama `licencia`. Se juega de principio a fin: `dist/licencia.html` (doble clic) o `node servir.mjs`.

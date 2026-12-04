@@ -246,8 +246,13 @@ a 478 bytes del tope: darle acta a ese pack pide antes aligerarlo.
 `sueltos/laligagate.html` es un test y un recorrido en una sola partida: seis rondas con el esquema
 del pack de test y, detrás, un «elige tu aventura» de nodos con opciones, cada una con su pronóstico.
 Hoy no puede ser un pack, porque hay un tipo por pack. Es lo mismo que necesita el deslinde (carta de
-hecho ≈ ronda, niebla ≈ recorrido), y la respuesta es una sola. **Es una propuesta: no hay nada
-construido ni convertido.**
+hecho ≈ ronda, niebla ≈ recorrido), y la respuesta es una sola. **Construido en la rama `tramos`
+(`nucleo/tramos.mjs`, `nucleo/tramos-pantalla.mjs`, `revisarTramos`; ver `ESTADO.md`); el suelto aún no
+está convertido.** Lo que sigue es la propuesta tal como se escribió; lo que se decidió al construirlo:
+las pantallas no se abren (cada una recibe una fachada de su motor que no le avisa de la vista con la
+que su tramo acaba), el recuento es el cierre del último nivel, el recorrido entra por su vista
+`elenco`, el pronóstico se pinta dentro del texto de la opción y el gran final es la vista `final` del
+motor de tramos.
 
 - **Qué hay ya.** El deslinde es un motor que aloja a otro: crea un motor de recorridos, le pasa las
   cinco intenciones mientras dura una niebla, copia su `marcada`, reenvía sus avisos y traduce sus

@@ -18,6 +18,7 @@ import { crear42, ordenar } from './ia/cuarentaydos.mjs';
 import { crearMotor } from './nucleo/motor.mjs';
 import { crearMotorRecorridos } from './nucleo/recorrido.mjs';
 import { crearMotorDeslinde } from './nucleo/deslinde.mjs';
+import { crearMotorTramos } from './nucleo/tramos.mjs';
 import { nuevoRegistro, huellaDe, huellaDeRegistro, alta, reemplazo, lapida, vigentes, conflictos, fusionar, exportarRegistro, cargarRegistro } from './nucleo/acta.mjs';
 import { revisar } from './nucleo/contenido.mjs';
 import { crearIntenciones, INTENCIONES } from './nucleo/intenciones.mjs';
@@ -30,6 +31,7 @@ import { motivoDeCamara, SIN_CAMARA } from './entradas/camara.mjs';
 import { empaquetar, construir, montar, comoDatos, modulosDe, DESTINOS, contenidoDe, listaPacks, leerPack, tipoDe } from './construir.mjs';
 import { crearLibro } from './nucleo/libro.mjs';
 import { abrirPagina } from './pruebas/dom-de-mentira.mjs';
+import { MINI_T } from './pruebas/mini-tramos.mjs';
 import { crearServidor } from './servir.mjs';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
@@ -651,6 +653,108 @@ await prueba('la página de recorridos sigue pintando lo mismo con la charla com
   igual(m.E.vista, 'fin'); cierto(p.pantalla.querySelector('.llevas') && p.pantalla.querySelector('details') && p.pantalla.querySelector('.caja42'), 'el fin trae lo que te llevas, las fuentes y la caja de preguntas');
   cierto(p.ventana.juego.intenciones.preguntar(m.recorrido().sugerencias[0])); await unInstante();
   cierto(p.pantalla.querySelector('.respuesta42').querySelector('.burbuja'), 'responde alguien del elenco');
+});
+
+console.log('Tramos (packs de «tipo»: «tramos»: un juego de preguntas y, detrás, un recorrido, en una partida)');
+// El pack mínimo está en pruebas/mini-tramos.mjs: MINI en un nivel de dos rondas (la segunda con réplica
+// y rejilla) y el primer recorrido de MINI_R con pronósticos. Así lo pueden abrir también los anfitriones.
+const elegidas = (m) => m.E.ruta.map((o) => o.corto || o.texto).join(' > ');
+// La partida entera por intenciones: dos aciertos (100 y 100 + 20 de racha), el recuento y el camino a → b → z.
+function partidaTramos(m, i) {
+  i.seguir(); i.seguir(); i.elegir(3); i.seguir();
+  i.marcar(1); i.sellar(); i.seguir(); i.seguir();
+  i.seguir(); i.seguir(); i.elegir(1); i.elegir(1); i.seguir(); i.seguir();
+}
+await prueba('el pack de tramos mínimo pasa la revisión, tipoDe lo reconoce y se cuenta en rondas y pasos', () => {
+  igual(revisar(MINI_T).join(' | '), '');
+  igual(tipoDe(MINI_T), 'tramos');
+  const r = montar({ contenido: MINI_T }, 'suelto'); igual(r.tipo, 'tramos'); igual(r.rondas, 6); igual(r.piezas, 'rondas y pasos');
+});
+await prueba('la revisión de tramos pasa cada tramo por la de su tipo y dice en qué tramo está cada fallo', () => {
+  const roto = (f) => { const c = copia(MINI_T); f(c); return revisar(c).join(' | '); };
+  cierto(/tramo 1: nivel 1 ronda 1: deben ser 4 opciones/.test(roto((c) => { c.tramos[0].niveles[0].rondas[0].opciones.pop(); })));
+  cierto(/tramo 2: recorrido uno paso a opción 1: lleva a «nada», que no existe/.test(roto((c) => { c.tramos[1].recorridos[0].pasos[0].opciones[0].va = 'nada'; })));
+  cierto(/tramo 2: recorrido uno paso a opción 2: el pronóstico es un número de 0 a 100/.test(roto((c) => { c.tramos[1].recorridos[0].pasos[0].opciones[1].pronostico = 140; })));
+  cierto(/tramo 2: recorrido uno paso z fin: el pronóstico/.test(roto((c) => { c.tramos[1].recorridos[0].pasos[3].fin.pronostico = '97'; })));
+  cierto(/tramo 1: nivel 1 ronda 2 rejilla: la señalada tiene que ser una de las casillas/.test(roto((c) => { c.tramos[0].niveles[0].rondas[1].rejilla.senalada = 3; })));
+  cierto(/tramo 1: nivel 1 ronda 2 réplica: texto vacío/.test(roto((c) => { c.tramos[0].niveles[0].rondas[1].replica = ' '; })));
+  cierto(/tramo 3: el tipo debe ser juego o recorridos/.test(roto((c) => { c.tramos.push({ tipo: 'deslinde' }); })));
+  cierto(/final: el calendario está vacío/.test(roto((c) => { c.final.calendario = []; })));
+  cierto(/puntos: «intentos»/.test(roto((c) => { delete c.puntos; })));
+  const comun = roto((c) => { c.id = 'Mal'; }); igual(comun, 'id: solo minúsculas y cifras', 'lo común se dice una vez y sin tramo');
+});
+await prueba('una partida de tramos se juega entera por intenciones: portada, rondas, recuento, elenco, pasos, fin y gran final', () => {
+  const m = crearMotorTramos(MINI_T, sinBarajar); const i = crearIntenciones(m);
+  const vistas = []; m.suscribir((s) => { if (s.tipo === 'vista') vistas.push(s.vista); });
+  m.ir('portada'); igual(m.E.vista, 'portada'); igual(m.E.tramo, 0);
+  i.seguir(); i.seguir(); igual(i.elegir(3).tipo, 'acierto'); i.seguir();
+  cierto(i.marcar(1)); igual(m.E.marcada, 0, 'la marca es la del motor activo'); igual(i.marcada(), 1);
+  igual(i.sellar().tipo, 'acierto'); igual(m.E.puntos, 220, 'los puntos son espejo de los del juego');
+  i.seguir(); igual(m.E.vista, 'cierre', 'el cierre del nivel es el recuento');
+  i.seguir(); igual(m.E.vista, 'elenco', 'del recuento al recorrido, sin su portada'); igual(m.E.tramo, 1); igual(m.E.puntos, 220);
+  i.seguir(); i.seguir(); cierto(i.marcar(2)); igual(m.E.marcada, 1); i.soltar();
+  igual(m.subs[1].opciones()[0].texto, 'Ir por b · 97 %', 'el pronóstico va dentro del texto de la opción');
+  i.elegir(1); i.elegir(1); i.seguir(); igual(m.E.vista, 'fin');
+  cierto(i.seguir()); igual(m.E.vista, 'final'); igual(m.E.puntos, 220); igual(m.E.marcada, null);
+  igual(elegidas(m), 'por b > Acabar'); igual(m.E.fin, 'z');
+  igual(i.seguir(), false, 'en el gran final no hay acción principal'); igual(i.elegir(1), null); igual(i.marcar(1), false);
+  igual(vistas.join(' '), 'portada nivel ronda ronda cierre elenco paso paso paso fin final');
+});
+await prueba('«probar otro camino» vuelve al recorrido con los puntos; «volver a jugar» los pone a cero', () => {
+  const m = crearMotorTramos(MINI_T, sinBarajar); const i = crearIntenciones(m);
+  m.ir('portada'); partidaTramos(m, i); igual(m.E.vista, 'final');
+  m.otroCamino(); igual(m.E.vista, 'elenco'); igual(m.E.tramo, 1); igual(m.E.puntos, 220); igual(m.E.ruta.length, 0);
+  i.seguir(); i.seguir(); i.elegir(2); i.seguir(); i.seguir();
+  igual(m.E.vista, 'final'); igual(m.E.fin, 'y'); igual(elegidas(m), 'por y'); igual(m.E.puntos, 220);
+  m.reiniciar(); igual(m.E.vista, 'portada'); igual(m.E.tramo, 0); igual(m.E.puntos, 0);
+  partidaTramos(m, i); igual(m.E.vista, 'final'); igual(m.E.puntos, 220, 'la partida de nuevo, igual que la primera');
+});
+const paginaT = montar({ contenido: MINI_T, intercambios: GUION_D }, 'suelto').html;
+await prueba('la página de tramos pinta la réplica, la rejilla y su cartel, el pronóstico y el gran final, y pintaFinal se llama una vez y solo allí', async () => {
+  const p = abrirPagina(paginaT, { azar: () => 0.999 }); const m = p.ventana.juego.motor; const i = p.ventana.juego.intenciones;
+  const anf = p.ventana.juego.anfitrion; const deSerie = anf.pintaFinal; let finales = 0; anf.pintaFinal = (h) => { finales += 1; deSerie(h); };
+  igual(p.pantalla.querySelector('h1').textContent, 'Mini tramos');
+  p.tecla('Enter'); p.tecla('Enter'); p.tecla('3'); cierto(!p.pantalla.querySelector('.rejilla'), 'la primera ronda no trae rejilla'); p.tecla('Enter');
+  const rejilla = p.pantalla.querySelector('.rejilla');
+  cierto(rejilla && p.pantalla.querySelector('.papel').contains(rejilla), 'la rejilla va en el papel de la ronda');
+  igual(p.pantalla.querySelectorAll('.casilla').length, 3); igual(p.pantalla.querySelector('.casilla.senalada').textContent, 'p2');
+  cierto(!p.pantalla.querySelector('.cartel'), 'el cartel sale al acertar, no antes');
+  p.tecla('2'); cierto(!p.pantalla.querySelector('.cartel') && !p.pantalla.querySelector('.replica'), 'fallar no lo enseña');
+  p.tecla('1'); igual(p.pantalla.querySelector('.cartel').textContent, 'Portal tapiado'); igual(p.pantalla.querySelector('.replica').textContent, '42: Eso es.');
+  cierto(p.ventana.juego.intenciones !== null && letra(p.marcador).includes('puntos 150'));
+  p.tecla('Enter'); igual(p.pantalla.querySelector('h2').textContent, 'Recuento'); cierto(i.preguntar('hola'), 'en el recuento, la caja de 42 del juego');
+  p.tecla('Enter'); igual(m.E.vista, 'elenco'); igual(letra(p.marcador), 'Uno paso 0 cuaderno 0 puntos 150', 'los puntos siguen en el marcador');
+  p.tecla('Enter'); p.tecla('Enter');
+  igual(p.pantalla.querySelectorAll('.opcion').map(letra).join(' | '), '[1]Ir por b · 97 % | [2]Ir por y · 40 %');
+  igual(letra(p.marcador), 'Uno paso 1 cuaderno 0 puntos 150');
+  p.tecla('1'); p.tecla('1'); p.tecla('Enter');
+  cierto(i.preguntar('hola'), 'en el fin, la caja del elenco'); igual(finales, 0, 'pintaFinal, solo en el gran final');
+  cierto(!p.pantalla.querySelector('.marca-local'));
+  p.tecla('Enter');
+  igual(m.E.vista, 'final'); igual(finales, 1); igual(p.pantalla.querySelectorAll('.marca-local').length, 1);
+  igual(p.pantalla.querySelector('h2').textContent, 'Gran final'); igual(p.pantalla.querySelector('.puntuacion').textContent, '150');
+  const visto = letra(p.pantalla);
+  for (const t of ['Antes del final', 'Lema del final', 'La apuesta', 'No compila', 'Un dato', 'Tu ruta', 'Cómo acaba cada camino', 'Lo que viene', 'La lección', 'Una nota']) cierto(visto.includes(t), `en el gran final falta «${t}»`);
+  igual(p.pantalla.querySelector('.camino').querySelectorAll('li').map(letra).join(' > '), 'por b > Acabar');
+  igual(p.pantalla.querySelectorAll('.barra').map(letra).join(' | '), 'Final Y40 % | Final Z97 %'); igual(letra(p.pantalla.querySelector('.barra.elegida')), 'Final Z97 %');
+  igual(p.pantalla.querySelector('.barra.elegida').querySelector('i').style.width, '97%');
+  igual(p.pantalla.querySelector('.calendario').querySelectorAll('li').map(letra).join(' | '), 'enero una cosa | mayo otra');
+  igual(letra(p.marcador), 'puntos 150'); igual(i.preguntar('hola'), false, 'en el gran final no hay caja');
+  p.pulsa(p.pantalla.querySelectorAll('.accion').find((b) => b.textContent === 'Probar otro camino'));
+  igual(m.E.vista, 'elenco'); igual(m.E.puntos, 150); igual(finales, 1); igual(p.pantalla.querySelector('h2').textContent, 'Uno');
+  p.tecla('Enter'); p.tecla('Enter'); p.tecla('2'); p.tecla('Enter'); p.tecla('Enter');
+  igual(finales, 2); igual(letra(p.pantalla.querySelector('.barra.elegida')), 'Final Y40 %'); igual(p.pantalla.querySelector('.camino').querySelectorAll('li').map(letra).join(), 'por y');
+  p.pulsa(p.pantalla.querySelectorAll('.accion').find((b) => b.textContent === 'Volver a jugar'));
+  igual(m.E.vista, 'portada'); igual(m.E.puntos, 0); igual(p.pantalla.querySelector('h1').textContent, 'Mini tramos'); igual(letra(p.marcador), '');
+});
+// Lo nuevo que va pegado en una página de tramos: el motor que encadena, su pantalla y sus estilos.
+await prueba('lo nuevo de los tramos cabe en 6 000 bytes pegados, no choca en nombres en ningún destino y su motor no toca el DOM', () => {
+  for (const destino of Object.keys(DESTINOS)) empaquetar(modulosDe(destino, 'tramos'));
+  const nuevo = Buffer.byteLength(empaquetar(['nucleo/tramos.mjs'])) + Buffer.byteLength(empaquetar(['nucleo/tramos-pantalla.mjs'])) + statSync(join(RAIZ, 'nucleo', 'tramos.css')).size;
+  cierto(nuevo <= 6000, `tramos, su pantalla y sus estilos pesan ${nuevo} bytes pegados: el presupuesto son 6000`);
+  cierto(!/\bdocument\b|\bwindow\b|Date\.now|new Date|\bfetch\b/.test(empaquetar(['nucleo/tramos.mjs'])), 'el motor de tramos usa el DOM, el reloj o la red');
+  cierto(paginaT.includes('.casillas {') && !leePagina('compila', 'suelto').includes('.casillas {'), 'los estilos de los tramos van solo en sus páginas');
+  for (const destino of Object.keys(DESTINOS)) { const r = montar({ contenido: MINI_T }, destino); cierto(r.bytes < 102400, `${destino}: ${r.bytes} bytes`); }
 });
 
 console.log('Movimiento ante la cámara (sin cámara: fotogramas y tiempos de mentira)');

@@ -16,6 +16,9 @@ import { crearSimulador } from './simulador/servidor.mjs';
 import { PERFILES, guardia, ID_DE_JUEGO } from './perfiles.mjs';
 import { validarPuntuacion, salonDeLaFama } from './juegos.mjs';
 import oasis from './destino.mjs';
+import { montar } from '../../construir.mjs';
+import { abrirPagina } from '../../pruebas/dom-de-mentira.mjs';
+import { MINI_T } from '../../pruebas/mini-tramos.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = resolve(AQUI, '..', '..');
@@ -124,6 +127,20 @@ export default async function probarOasis() {
     const pack = JSON.parse(readFileSync(join(RAIZ, 'packs', 'compila', 'contenido.json'), 'utf8'));
     cierto(!/oasis/i.test(pack.avisoGuion), 'el pack nombra a Oasis');
     cierto(readFileSync(join(RAIZ, 'dist', 'oasis', 'src', 'games', 'compila', 'index.html'), 'utf8').includes('"avisoGuion":"42 es la IA de Oasis.'), 'falta el aviso de Oasis');
+  });
+
+  await prueba('un pack de tramos: el formulario de puntuación sale en el gran final, con los puntos de toda la partida, y no antes', () => {
+    // Fuera de /game-assets/ la página no está alojada: el formulario se pinta, oculto, igual que dentro.
+    const p = abrirPagina(montar({ contenido: MINI_T }, 'oasis').html, { azar: () => 0.999, ids: ['volver', 'scoreSubmit', 'scoreInput'] });
+    const caja = p.documento.getElementById('scoreSubmit'); const m = p.ventana.juego.motor;
+    for (const k of ['Enter', 'Enter', '3', 'Enter', '1', 'Enter']) { p.tecla(k); cierto(!p.pantalla.contains(caja), `en «${m.E.vista}» no hay formulario`); }
+    igual(m.E.vista, 'cierre', 'el recuento del juego no es el final');
+    for (const k of ['Enter', 'Enter', 'Enter', '1', '1', 'Enter']) { p.tecla(k); cierto(!p.pantalla.contains(caja), `en «${m.E.vista}» no hay formulario`); }
+    igual(m.E.vista, 'fin', 'el fin del recorrido tampoco');
+    p.tecla('Enter'); igual(m.E.vista, 'final');
+    cierto(p.pantalla.contains(caja), 'en el gran final, el formulario'); igual(p.documento.getElementById('scoreInput').value, '220');
+    p.pulsa(p.pantalla.querySelectorAll('.accion').find((b) => b.textContent === 'Volver a jugar'));
+    cierto(!p.pantalla.contains(caja) && caja.hidden, 'al volver a jugar se guarda');
   });
 
   console.log('Servidor, perfil a perfil');

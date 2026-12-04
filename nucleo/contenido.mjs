@@ -9,6 +9,7 @@ const OPCIONES_POR_RONDA = 4; // las que caben en las teclas 1–4 y las que pid
 export function revisar(c) {
   if (c && c.tipo === 'recorridos') return revisarRecorridos(c);
   if (c && c.tipo === 'deslinde') return revisarDeslinde(c);
+  if (c && c.tipo === 'tramos') return revisarTramos(c);
   const fallos = [];
   const pide = (cond, msg) => { if (!cond) fallos.push(msg); };
   const texto = (t, donde) => {
@@ -206,4 +207,61 @@ export function revisarDeslinde(c) {
   pide(lista(c.fuentes).length > 0, 'sin fuentes');
   lista(c.fuentes).forEach((f, fi) => pide(/^https:\/\//.test(f.url || '') && typeof f.sostiene === 'string', `fuente ${fi + 1}: url no https o sin «sostiene»`));
   return fallos;
+}
+
+// ---------- packs de tramos (nucleo/tramos.mjs): varios tramos en una partida, cada uno de un tipo
+// que ya existe (hoy, «juego» y «recorridos»).
+//
+//   id, titulo, lema, corte (AAAA-MM-DD), avisoGuion, portada, reglas, puntos, preguntas, elenco:
+//                      lo común, arriba. Cada tramo se revisa con lo común y lo suyo, con la misma
+//                      revisión que un pack de su tipo, y cada fallo dice en qué tramo está.
+//   tramos             [{ tipo: «juego», niveles } | { tipo: «recorridos», recorridos }].
+//   Campos opcionales nuevos, que solo mira esta revisión:
+//     ronda.replica    lo que contesta 42 al acertar (texto).
+//     ronda.rejilla    { placa?, nota?, casillas: [textos], senalada (su índice), cartel }.
+//     opción y fin     pronostico: un número de 0 a 100. La opción puede traer «corto» (su nombre en «tu ruta»).
+//   final              el gran final: { antetitulo?, titulo, lema?, apuesta, dato?, sello? { tono, texto },
+//                      barras, calendarioTitulo, calendario: [{ cuando, que }], leccion, nota? }.
+const TIPOS_DE_TRAMO = ['juego', 'recorridos'];
+
+export function revisarTramos(c) {
+  const fallos = new Set();
+  const pide = (cond, msg) => { if (!cond) fallos.add(msg); };
+  const texto = (t, donde) => pide(typeof t === 'string' && t.trim().length > 0, `${donde}: texto vacío`);
+  const lista = (l) => (Array.isArray(l) ? l : []);
+  const pronostico = (n, donde) => pide(n == null || (typeof n === 'number' && n >= 0 && n <= 100), `${donde}: el pronóstico es un número de 0 a 100`);
+  const { tramos, ...comun } = c;
+  pide(/^\d{4}-\d{2}-\d{2}$/.test(c.corte || ''), 'corte: fecha AAAA-MM-DD');
+  pide(lista(tramos).length > 0, 'faltan los tramos');
+  lista(tramos).forEach((t, i) => {
+    const dt = `tramo ${i + 1}`;
+    if (!TIPOS_DE_TRAMO.includes(t.tipo)) return pide(false, `${dt}: el tipo debe ser ${TIPOS_DE_TRAMO.join(' o ')}`);
+    // Lo común falla igual en todos los tramos: se dice una vez y sin tramo.
+    (t.tipo === 'juego' ? revisar : revisarRecorridos)({ ...comun, ...t }).forEach((f) => fallos.add(/^(id|título|lema|avisoGuion|falta|elenco)\b/.test(f) ? f : `${dt}: ${f}`));
+    if (t.tipo === 'juego') {
+      pide(c.puntos && lista(c.puntos.intentos).length > 0 && c.puntos.intentos.every(Number.isFinite) && Number.isFinite(c.puntos.racha), 'puntos: «intentos» (lista de números) y «racha» (número)');
+      lista(t.niveles).forEach((n, ni) => lista(n.rondas).forEach((r, ri) => {
+        const dr = `${dt}: nivel ${ni + 1} ronda ${ri + 1}`;
+        if ('replica' in r) texto(r.replica, `${dr} réplica`);
+        if (!r.rejilla) return;
+        const k = lista(r.rejilla.casillas);
+        pide(k.length > 0 && k.every((x) => typeof x === 'string'), `${dr} rejilla: las casillas son una lista de textos`);
+        pide(Number.isInteger(r.rejilla.senalada) && r.rejilla.senalada >= 0 && r.rejilla.senalada < k.length, `${dr} rejilla: la señalada tiene que ser una de las casillas`);
+        texto(r.rejilla.cartel, `${dr} rejilla cartel`);
+      }));
+    } else {
+      lista(t.recorridos).forEach((r) => lista(r.pasos).forEach((p) => {
+        const dp = `${dt}: recorrido ${r.id} paso ${p.id}`;
+        lista(p.opciones).forEach((o, oi) => pronostico(o.pronostico, `${dp} opción ${oi + 1}`));
+        if (p.fin) pronostico(p.fin.pronostico, `${dp} fin`);
+      }));
+    }
+  });
+  const F = c.final || {};
+  pide(c.final && typeof c.final === 'object', 'falta el final');
+  ['titulo', 'apuesta', 'barras', 'calendarioTitulo', 'leccion'].forEach((k) => texto(F[k], `final ${k}`));
+  pide(lista(F.calendario).length > 0, 'final: el calendario está vacío');
+  lista(F.calendario).forEach((x, xi) => { texto(x.cuando, `final calendario ${xi + 1} cuándo`); texto(x.que, `final calendario ${xi + 1} qué`); });
+  if (F.sello) pide(TONOS.has(F.sello.tono) && typeof F.sello.texto === 'string', 'final: sello sin tono válido o sin texto');
+  return [...fallos];
 }

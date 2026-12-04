@@ -136,6 +136,7 @@ export function crearPantallas({ motor, intenciones, anfitrion }) {
     const suma = '+' + s.base + (s.extra ? ' y +' + s.extra + ' por la racha' : '');
     enRonda.veredicto.textContent = '';
     enRonda.veredicto.append(el('p', { class: 'linea bien' }, '✓ Se sostiene. ' + suma + '.'), parrafo(s.opcion.porque), parrafo(ronda.leccion, 'leccion'));
+    if (ronda.replica) enRonda.veredicto.append(parrafo('42: ' + ronda.replica, 'replica'));
     const sig = boton(s.ultima ? 'Ver el resumen del nivel' : 'Siguiente ronda', 'accion', seguir);
     enRonda.veredicto.append(sig);
     pintaMarcador();
