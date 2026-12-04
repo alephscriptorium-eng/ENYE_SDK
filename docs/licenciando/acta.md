@@ -1,20 +1,21 @@
 # Licenciando el consenso · el acta
 
-*Ñ_SDK · juego 3 · el acta · qué mensajes hay · cómo muta la cadena · 4 dic 2026 · v.001*
+*Ñ_SDK · juego 3 · el acta · qué mensajes hay · cómo muta el registro · 4 dic 2026 · v.003*
 
 [← Ñ_SDK](../index.html) · [Juego](juego.md) · [Construcción](construccion.md) · **Acta** · [Comprobaciones](comprobaciones.md)
 
 > **Esto es un plan: el juego todavía no existe.** Nada de lo que hay aquí está construido ni se ha
 > jugado. Y nada de lo jurídico lo ha revisado una jurista: es un juego, no asesoramiento.
 
-Este documento es el cuarto de la familia. Como los otros tres, ordena un plan de trabajo previo que no
-está publicado. Lo que añade este documento se marca como **propuesta**.
+Este documento es el cuarto de la familia. Como los otros tres, ordena un plan de trabajo previo que
+no está publicado. Lo que añade este documento se marca como **propuesta**. Lo que ya está decidido
+lleva la fecha: «Decidido el 4 de diciembre de 2026».
 
 La partida deja escrito lo que pasa en un acta. El acta es un registro al que solo se añade. Tiene la
 forma del «B.O.E.» del Scriptorium, que es el boletín de su Teatro Arrakis y no el boletín del Estado.
 Sube a una red P2P y baja de ella.
 
-Aquí está solo qué mensajes hay y cómo cambia la cadena cuando llega uno. Sirve para entenderlo antes
+Aquí está solo qué mensajes hay y cómo cambia el registro cuando llega uno. Sirve para entenderlo antes
 de construir nada. A qué se juega está en [Juego](juego.md). Los ficheros y las fases están en
 [Construcción](construccion.md). Lo que nadie ha comprobado todavía, en
 [Comprobaciones](comprobaciones.md).
@@ -26,24 +27,27 @@ piel de `../puesta-en-marcha/`.
 
 ## 1 · Glosario
 
-Diez palabras, y dos de apoyo. Ninguna es de un producto: valen para cualquier registro de este tipo.
+Catorce palabras. Ninguna es de un producto: valen para cualquier registro de este tipo.
 
 | Palabra | Qué es |
 |---|---|
-| Registro | La lista ordenada de todo lo que se ha dejado escrito. Solo se le añade. |
+| Registro | El conjunto de asientos de una obra, de todos sus autores. Solo se le añade. Se lee ordenado por fecha y, si dos fechas empatan, por huella. Ese orden se calcula: no está escrito en los asientos. Por eso una fusión puede colocar un asiento «en medio». |
+| Cadena de un autor | En la red, la fila de mensajes de un mismo autor. Cada mensaje enlaza con el anterior de ese autor y lleva su número de orden. Ahí no se puede intercalar nada: cada autor solo añade al final de la suya. |
 | Asiento | Cada cosa apuntada en el registro. Una vez escrito, no cambia. |
 | Huella | Un número corto que se calcula del contenido de un asiento. Si el contenido cambia, la huella cambia. |
-| Firma | La marca que dice quién escribió un asiento. Los demás pueden comprobarla. |
+| Firma | La marca de quien publica un asiento en la red. Los demás pueden comprobarla. Es el único sitio donde aparece una identidad real. |
 | Reemplazo | Un asiento nuevo que dice «valgo en lugar de aquel». El anterior sigue en el registro. |
 | Lápida | Un asiento que dice «aquel ya no vale». Lo marca; no lo quita. |
-| Fusión | Juntar dos copias del mismo registro en una sola, con todos los asientos de las dos. |
-| Conflicto | Dos asientos que chocan entre sí. Se quedan los dos y el choque se apunta. |
+| Fusión | Juntar dos copias del registro de una obra en una sola, con todos los asientos de las dos. |
+| Conflicto | **Propuesta.** Dos asientos vigentes que hablan de lo mismo (la misma carta o el mismo identificador) y no están unidos por un reemplazo. Se quedan los dos y el choque se apunta. |
 | Bajada | Traer de la red los asientos que han publicado otros. |
 | Subida | Publicar en la red los asientos propios que todavía no estaban allí. |
-| Obra | El asunto del que trata un registro. Cada asiento dice de qué obra es, para no mezclar registros. |
-| Vigente | El asiento que vale ahora: el último de una cadena de reemplazos, si no tiene lápida. |
+| Obra | **Decidido el 4 de diciembre de 2026.** Cada repositorio que se deslinda es una obra. Cada asiento dice de qué obra es, para no mezclar registros. |
+| Partida | **Decidido el 4 de diciembre de 2026.** La partida es la sesión de juego sobre una obra. Varias partidas sobre el mismo repositorio escriben en el mismo registro, el de esa obra. |
+| Vigente | El asiento que vale ahora: el último de una serie de reemplazos, si no tiene lápida. |
 
-«Cadena» es el registro visto como una fila de asientos, del primero al último.
+Registro y cadena no son lo mismo. El registro es de la obra y su orden se calcula. La cadena es de
+cada autor y su orden está escrito en cada mensaje. Lo que cambia con cada operación es el registro.
 
 ## 2 · Los mensajes
 
@@ -51,32 +55,51 @@ Una partida escribe seis clases de asiento. Todas llevan los mismos campos comun
 qué **clase** de asiento es, **cuándo** se escribe, **quién** lo escribe, su **contenido** y su
 **huella**. Al subir a la red, cada asiento lleva además la **firma** de quien lo publica.
 
+**Decidido el 4 de diciembre de 2026.** En «quién» va solo un papel (jugador, 42, Glosa…). No va el
+nombre de una persona ni una clave pública. La identidad real aparece únicamente en la firma, al
+subir a la red. El motivo: el registro no se borra. Jugar en local no debe dejar rastro personal, y
+publicar tiene que ser un acto consciente.
+
+El acta tampoco nombra productos. Eso es lo que significa que el acta «no nombra a nadie», como dice
+[Construcción](construccion.md): ni productos, ni personas (solo papeles).
+
 | Clase de asiento | Cuándo se escribe | Campos mínimos propios |
 |---|---|---|
-| Apertura | Al empezar la partida. Una sola vez | El identificador de la partida. La foto de partida: de qué versión del repositorio se parte y las huellas de sus piezas. Las reglas de la partida |
+| Apertura | Al empezar la partida. Una sola vez | La obra: el repositorio que se deslinda. El identificador de la partida. La foto de partida: de qué versión del repositorio se parte y las huellas de sus piezas. Las reglas de la partida |
 | Carta de hecho | Cada vez que se sella una carta de hecho | Qué carta es. En qué zona se sella |
 | Carta de decisión | Cada vez que se sella una carta de decisión | Qué carta es. Qué se decide. El motivo |
-| Elección | En el acto de la elección, después de sellar las cartas | Las opciones que había sobre la mesa. La opción elegida. El motivo |
+| Elección | En el acto de la elección, después de sellar las cartas. También al acabar el recorrido de una carta de hecho sellada en niebla | Las opciones que había sobre la mesa. La opción elegida. El motivo |
 | Acuerdo («papel») | Al montar el papel | El texto del acuerdo, con sus capas |
 | Cierre | Al acabar la partida. Una sola vez | El resumen de la partida. La huella del registro entero. Las firmas. El identificador que da la capa legal (p. ej. TECOUS) a la versión aceptada. Qué se pide hacer con el cierre en la red |
 
 Una carta de hecho tiene una zona cierta: se puede fallar. Una carta de decisión no tiene acierto ni
 fallo: elige quien juega, y por eso lleva motivo. Las reglas del juego están en [Juego](juego.md).
 
+**Decidido el 4 de diciembre de 2026.** La niebla es una zona, no una clase de carta. Una carta de
+hecho cuya zona es «niebla» se acierta sellándola en niebla; sellarla en otra zona cuesta cobertura.
+Al sellarla abre un recorrido corto, que acaba en una elección de quien juega, con su motivo. En el
+acta deja dos asientos: la carta sellada en niebla y la elección.
+
+**Decidido el 4 de diciembre de 2026.** Las cartas de decisión se juegan en el acto 3, «La
+elección». Si quien juega saca una en el acto 2, 42 no la rechaza: la aparta a la vista y sigue.
+Apartarla no cuesta cobertura.
+
 Además de estas seis, hay dos clases que no cuentan nada de la partida y solo hablan de otro asiento:
 el **reemplazo** y la **lápida**. Las dos apuntan al asiento del que hablan. Están en el apartado
-siguiente.
+siguiente. **Decidido el 4 de diciembre de 2026:** la apertura y el cierre no admiten ni reemplazo
+ni lápida.
 
 > **No está dicho.** Las fuentes no dicen si el asiento de una carta de hecho apunta también si se
-> acertó. Tampoco qué va en «quién»: está [sin decidir](#7--sin-decidir).
+> acertó.
 
-## 3 · Cómo muta la cadena
+## 3 · Cómo muta el registro
 
-La cadena cambia de siete maneras. En todas vale la misma regla: solo se añade; nada se borra ni se
-pisa.
+El registro cambia de siete maneras. En todas vale la misma regla: solo se añade; nada se borra ni se
+pisa. Lo que muta es el registro. Cada autor, por su parte, solo añade al final de su cadena.
 
-La figura parte de una cadena de tres asientos (apertura, carta A y carta B) y enseña qué le añade
-cada operación. En `acta.html` se elige la operación con un botón.
+La figura parte de un registro de tres asientos, ya ordenados (apertura, carta A y carta B), y enseña
+qué le añade cada operación. Las flechas entre asientos son el orden de lectura, no un enlace escrito
+en ellos. En `acta.html` se elige la operación con un botón.
 
 ```mermaid
 flowchart LR
@@ -86,7 +109,7 @@ flowchart LR
     s3 --> reemplazo["REEMPLAZO<br>Carta B, bis"]
     s3 --> lapida["LÁPIDA"]
     s3 --> fusion["FUSIÓN o BAJADA<br>Carta D, la que faltaba"]
-    s3 --> otra["CONFLICTO<br>otra carta B, misma fecha"]
+    s3 --> otra["CONFLICTO<br>otra versión de la carta B, sin reemplazo"]
     otra --> conflicto["asiento de conflicto<br>(propuesta)"]
   end
   reemplazo -. "reemplaza a: la 3 ya no está vigente" .-> s3
@@ -99,21 +122,22 @@ flowchart LR
 
 Cada rama que sale del asiento 3 es una operación distinta: se leen de una en una, no todas a la vez.
 
-| Operación | Qué se añade a la cadena de partida | Qué queda vigente |
+| Operación | Qué se añade al registro de partida | Qué queda vigente |
 |---|---|---|
 | Alta | El asiento 4, carta C, al final | Los cuatro |
-| Reemplazo | El asiento 4, «carta B, bis», que apunta al 3 | El 1, el 2 y el 4. El 3 sigue en la cadena, pero ya no vale |
+| Reemplazo | El asiento 4, «carta B, bis», que apunta al 3 | El 1, el 2 y el 4. El 3 sigue en el registro, pero ya no vale |
 | Lápida | El asiento 4, una lápida que marca al 3 | El 1 y el 2. El 3 no se borra |
 | Fusión | El asiento 4, carta D, que solo estaba en la otra copia. Los de la misma huella no se repiten | Los cuatro |
-| Conflicto | Otra carta B con la misma fecha que la 3, y un asiento que apunta el choque (propuesta) | Las dos cartas B, además del 1 y el 2 |
+| Conflicto | Otra versión de la carta B, que no reemplaza a la 3, y un asiento que apunta el choque (propuesta) | Las dos cartas B, además del 1 y el 2 |
 | Bajada | De cuatro mensajes de la red, solo la carta D. Los otros ya se tenían, traen una firma que no vale o son de otra obra | Los cuatro |
-| Subida | Nada en la cadena propia. En la red, el asiento 3, que faltaba allí | Lo mismo que antes |
+| Subida | Nada en el registro propio. En la red, el asiento 3, que faltaba allí | Lo mismo que antes |
 
 ### Alta
 
 - **Qué la provoca.** Pasa algo en la partida que hay que dejar escrito: se abre, se sella una carta,
   se elige, se monta el papel o se cierra.
-- **Qué se añade.** Un asiento nuevo al final, con su huella.
+- **Qué se añade.** Un asiento nuevo, con su huella. Lleva la fecha más reciente y por eso se lee el
+  último.
 - **Qué queda vigente.** El asiento nuevo y todos los que ya lo estaban.
 - **Qué no pasa.** No se toca ningún asiento anterior. Y no entra un asiento con un identificador que
   ya existe: eso sería un reemplazo, no un alta.
@@ -125,34 +149,46 @@ Cada rama que sale del asiento 3 es una operación distinta: se leen de una en u
   escribe quien escribió el anterior.
 - **Qué queda vigente.** El nuevo. El anterior sigue en el registro, pero ya no está vigente.
 - **Qué no pasa.** El anterior no se cambia ni se quita. Un reemplazo escrito por otro autor no cuenta.
+  Hay asientos que no admiten reemplazo: están en [Lo que no se enmienda](#lo-que-no-se-enmienda).
 
 ### Lápida
 
 - **Qué la provoca.** Un asiento tiene que dejar de valer y no hay otro que ponga en su lugar.
 - **Qué se añade.** Un asiento que apunta al que deja de valer. Lo firma quien escribió ese asiento.
-- **Qué queda vigente.** De esa cadena de reemplazos, nada. El resto del registro sigue igual.
+- **Qué queda vigente.** De esa serie de reemplazos, nada. El resto del registro sigue igual.
 - **Qué no pasa.** El asiento marcado no se borra: sigue ahí y se puede leer. Una lápida firmada por
-  otro no vale.
+  otro no vale. Hay asientos que no admiten lápida: están en
+  [Lo que no se enmienda](#lo-que-no-se-enmienda).
 
 ### Fusión
 
-- **Qué la provoca.** Hay dos copias del mismo registro y se quieren juntar. Pasa en cada bajada.
+- **Qué la provoca.** Hay dos copias del registro de la misma obra y se quieren juntar. Pasa en cada
+  bajada. Pasa también cuando dos partidas sobre el mismo repositorio han escrito cada una en su
+  copia.
 - **Qué se añade.** Los asientos de la otra copia que no se tenían. Se sabe cuáles son por la huella:
-  misma huella, mismo asiento. Después se ordena todo por fecha y, si dos fechas empatan, por huella.
+  misma huella, mismo asiento. Después se vuelve a calcular el orden: por fecha y, si dos fechas
+  empatan, por huella.
 - **Qué queda vigente.** Se vuelve a mirar sobre el conjunto, con las mismas reglas del reemplazo y la
   lápida.
 - **Qué no pasa.** No se pierde ningún asiento de ninguna de las dos copias. Ninguno se repite.
   Ninguno pisa a otro.
 
-Un asiento que llega con una fecha anterior queda colocado en medio de la cadena, no al final. Eso no
-rompe la regla: no se ha cambiado ningún asiento. Cambia el orden en que se leen.
+Un asiento que llega con una fecha anterior queda colocado en medio del registro, no al final. Eso no
+rompe la regla: no se ha cambiado ningún asiento. El orden del registro no está escrito en ningún
+sitio: se calcula cada vez. La cadena de cada autor no se toca: ahí ese asiento sigue donde su autor
+lo añadió, y nadie ha intercalado nada.
 
 ### Conflicto
 
-- **Qué lo provoca.** Al fusionar, dos asientos chocan. Las fuentes dan tres casos: tienen la misma
-  fecha, cambian lo mismo en el mismo segundo o piden cosas que no pueden pasar a la vez.
-- **Qué se añade.** Los dos asientos se quedan. El choque se apunta. Los guiones de red lo apuntan en un fichero de estado, fuera del registro; la ficha del agente prevé además una disposición de conflicto. **Propuesta:** que sea un asiento más, que apunta a
-  los dos.
+- **Qué lo provoca.** Al fusionar, dos asientos chocan. **Propuesta para el juego:** chocan dos
+  asientos vigentes que hablan de lo mismo (la misma carta o el mismo identificador) y no están unidos
+  por un reemplazo. Tener la misma fecha no basta: dos cartas distintas selladas en el mismo segundo
+  no chocan.
+- **Lo que dicen las fuentes.** Dan tres casos: dos asientos con la misma fecha, dos que cambian el
+  mismo campo en el mismo segundo y dos que piden acciones que no pueden pasar a la vez.
+- **Qué se añade.** Los dos asientos se quedan. El choque se apunta. Los guiones de red lo apuntan en
+  un fichero de estado, fuera del registro; la ficha del agente prevé además una disposición de
+  conflicto. **Propuesta:** que sea un asiento más, que apunta a los dos.
 - **Qué queda vigente.** Los dos, hasta que alguien lo resuelva con otro asiento.
 - **Qué no pasa.** No gana ninguno de forma automática. No se descarta ninguno. La fusión no se para
   por un conflicto.
@@ -171,40 +207,59 @@ rompe la regla: no se ha cambiado ningún asiento. Cambia el orden en que se lee
 
 - **Qué la provoca.** Hay asientos propios que todavía no están en la red, por ejemplo al cerrar una
   partida.
-- **Qué se añade.** En la red, un mensaje por cada asiento que no se había subido. En el registro
-  propio, nada: fuera de él se apunta qué huellas ya están subidas.
+- **Qué se añade.** En la red, un mensaje por cada asiento que no se había subido. Cada mensaje va al
+  final de la cadena de quien lo publica. En el registro propio, nada: fuera de él se apunta qué
+  huellas ya están subidas.
 - **Qué queda vigente.** Lo mismo que antes.
 - **Qué no pasa.** El mismo asiento no sube dos veces. Y no hay vuelta atrás: lo publicado no se
-  borra. Si después sobra, solo cabe una lápida.
+  borra. Si después sobra, solo cabe una lápida; para la apertura y el cierre, ni eso.
+
+### Lo que no se enmienda
+
+Son dos reglas. La primera está decidida. La segunda sigue siendo **propuesta**.
+
+- **La apertura y el cierre. Decidido el 4 de diciembre de 2026.** No admiten reemplazo ni lápida.
+  Una partida mal cerrada no se corrige: se cierra con otra partida. El motivo: el cierre lleva la
+  huella del registro y las firmas.
+- **Lo que ya tiene votos u opiniones. Propuesta.** No se enmienda: se escribe otro asiento. La
+  regla está tomada de la red P2P de ejemplo (p. ej. Oasis). Allí un documento con opiniones no
+  admite versión nueva, y una votación con votos u opiniones no admite ni versión nueva ni lápida.
+  Está en el [apartado 4](#4--en-una-red-p2p-p-ej-oasis).
 
 ## 4 · En una red P2P (p. ej. Oasis)
 
 Así se llama cada cosa en Oasis. Está leído el 4 dic 2026 en la copia local de su código,
 `~/repos/aleph`, en el commit `0d5d5e98`. Esa copia puede ir por detrás de la publicada. Las rutas de
-la tabla cuelgan de esa carpeta.
+la tabla cuelgan de esa carpeta. Una de ellas está en `node_modules`: es una dependencia instalada y
+no forma parte de ese commit.
 
 | Término genérico | Término suyo | Fichero donde se ha leído |
 |---|---|---|
 | Asiento | Un mensaje: tiene `key` y `value`, con `author`, `sequence`, `timestamp` y `content` | `src/backend/dedupe.js` (función `versionEntry`) |
+| Cadena del autor | `previous` y `sequence` de cada mensaje. `previous` es la primera clave y lleva el identificador del mensaje anterior del mismo autor. `sequence` es la del anterior más uno. El primer mensaje lleva `previous: null` y `sequence: 1` | `src/server/node_modules/ssb-validate/index.js`. Se usa en `src/models/typed_log.js`: al ordenar, entre dos mensajes del mismo autor con la misma fecha decide `value.sequence` |
 | Clase de asiento | `content.type`: `document`, `votes`, `tombstone`… | `src/models/documents_model.js`, `src/models/votes_model.js` |
-| Quién lo escribe | `value.author`. Los documentos repiten al autor dentro, en `content.author`; las votaciones, en `content.createdBy` | `src/models/documents_model.js`, `src/models/votes_model.js` |
+| Quién publica el mensaje | `value.author`. Los documentos repiten al autor dentro, en `content.author`; las votaciones, en `content.createdBy`. No es el «quién» del asiento, que es solo un papel | `src/models/documents_model.js`, `src/models/votes_model.js` |
 | Reemplazo | Otro mensaje del mismo tipo con `replaces: <key del anterior>` | `src/models/documents_model.js` (`updateDocumentById`), `src/models/votes_model.js` (`updateVoteById`) |
 | Lápida | Mensaje `type: "tombstone"` con `target`, `deletedAt` y `author` | `src/models/documents_model.js` (`deleteDocumentById`), `src/models/tombstone_validator.js` |
 | Lápida que vale | La que devuelve `buildValidatedTombstoneSet`: su autor es el autor del mensaje al que apunta | `src/models/tombstone_validator.js` |
-| Primer asiento de una cadena de reemplazos | `rootOf`; en los documentos, `rootId` | `src/backend/dedupe.js` (función `versionGroups`) |
+| Primer asiento de una serie de reemplazos | `rootOf`; en los documentos, `rootId` | `src/backend/dedupe.js` (función `versionGroups`) |
 | Vigente | `tipOf`: la última versión escrita por el autor de la primera. En los documentos, `resolveCurrentId` | `src/backend/dedupe.js` (`versionGroups`), `src/models/documents_model.js` |
 | Reemplazo de otro autor | `isForeign`: está en el grupo, pero no puede ser la vigente | `src/backend/dedupe.js` (`versionGroups`) |
 | Subida | `publish`. Desde la terminal, la orden `publish-json <json>`, que publica el objeto tal cual | `pub/tools/ssb-admin.js` |
 | Bajada | No hay una orden de bajar. Cada modelo lee todos los mensajes de sus tipos con `readTyped` y calcula lo vigente cada vez | `src/models/documents_model.js`, `src/models/votes_model.js` |
 | Un fichero entero publicado | Mensaje `document`: `url` (el fichero), `title`, `description`, `tags`, `author`, `createdAt` y, si se da, `license` | `src/models/documents_model.js` (`createDocument`) |
 | Voto u opinión sobre un asiento | `votesVote` con `target` y `choice`; `documentOpinion` con `target` y `category` | `src/models/votes_model.js`, `src/models/documents_model.js` |
-| Huella, firma, fusión y conflicto | No tienen un nombre propio en los ficheros leídos | Los cinco de esta tabla |
+| Huella, firma, fusión y conflicto | No tienen un nombre propio en lo leído | Todos los de esta tabla |
 
-Sobre la última fila: cada mensaje tiene su `key`, pero en estos ficheros no se ha leído cómo se
-calcula. Tampoco cómo se comprueba la firma: los modelos se fían de `value.author`.
+Sobre la última fila: cada mensaje tiene su `key`, pero no se ha leído cómo se calcula. Tampoco cómo
+se comprueba la firma: los modelos se fían de `value.author`. De `ssb-validate` y de `typed_log.js`
+solo se ha leído lo que dice la fila «Cadena del autor».
 
 **Lo que hay que saber.**
 
+- **Cada autor tiene su cadena, y no se puede intercalar nada en ella.** Un mensaje solo entra si su
+  `previous` es el último mensaje de ese autor y su `sequence` es la siguiente. El registro del acta
+  no es esa cadena: se monta leyendo mensajes de varios autores y ordenándolos.
 - **Una versión nueva es otro mensaje.** Lleva `replaces` con la clave de la anterior. En los
   documentos se publica además una lápida de la anterior, y va primero: lápida y después versión
   nueva. En las votaciones, `updateVoteById` publica solo la versión nueva.
@@ -217,7 +272,10 @@ calcula. Tampoco cómo se comprueba la firma: los modelos se fían de `value.aut
 - **Un mensaje publicado no se borra: la lápida lo marca.** «Borrar» un documento es publicar una
   lápida de su versión vigente. Desde entonces el documento deja de salir en las listas. El mensaje
   sigue en la red.
-- **Un documento con opiniones ya no admite versión nueva.** El modelo lo rechaza.
+- **Un documento con opiniones ya no admite versión nueva.** El modelo lo rechaza
+  (`updateDocumentById`).
+- **Una votación con votos u opiniones queda cerrada.** No admite ni versión nueva ni lápida: el
+  modelo responde `VOTE_LOCKED` (`isVoteLocked`, en `updateVoteById` y `deleteVoteById`).
 - **El acta no tiene modelo propio allí.** `publish-json` publica cualquier objeto sin mirar su tipo.
   En `src/` no hay nada que lea mensajes `scriptorium-boe`: decidir cuál está vigente le tocaría al
   plugin.
@@ -281,18 +339,23 @@ nadie la ha aprobado.
 - **El ciclo «baja lo aprobado, sube lo sellado».** Es un supuesto sin confirmar. Bajaría la gaceta
   anterior de la obra y lo que 42 tiene aprobado saber. Subirían los asientos nuevos y el cierre.
 - **Los identificadores.** La forma genérica `<OBRA>-<TIPO>-<fecha>` es otro supuesto sin confirmar.
-  `ARRAKIS-GENESIS-20251220` vale solo como ejemplo. En el original lo primero es un órgano (`ARRAKIS`,
-  `GIT`, `DECO`), no una obra. Y la fecha va escrita de dos maneras: `2025-10-15` en la ficha del
-  agente y `20251220` en la gaceta de ejemplo.
+  `ARRAKIS-GENESIS-20251220` vale solo como ejemplo. En el original lo primero es un órgano
+  (`ARRAKIS`, `GIT`, `DECO`), no una obra. Y la fecha va escrita de dos maneras: `2025-10-15` en la
+  ficha del agente y `20251220` en la gaceta de ejemplo. Tampoco está dicho cómo se escribe el
+  identificador de una obra, es decir, de un repositorio.
 - **Cómo se calcula la huella.** De qué campos, escritos en qué orden. Tampoco está dicho cómo se
   calcula la huella del registro entero que va en el cierre. Después de una fusión, esa huella ya no
   es la misma.
 - **Qué forma de gaceta se descarga.** Hay dos: la de la ficha del agente y la de la gaceta de
   ejemplo. No está elegida.
-- **Qué es «obra» en el juego.** Puede ser el juego o cada partida. Las fuentes no lo dicen.
-- **Qué va en «quién».** [Juego](juego.md) dice que el acta no nombra a nadie. El mensaje de red del
-  Scriptorium lleva un actor y la clave pública del autor. Falta decir qué se escribe ahí.
-- **El conflicto como asiento.** Es una propuesta de este documento. Los guiones de red lo apuntan fuera del registro.
+- **El conflicto.** Son dos propuestas de este documento. Una, qué cuenta como choque: dos asientos
+  vigentes que hablan de lo mismo y no están unidos por un reemplazo. Otra, que el choque se apunte
+  como un asiento más. Los guiones de red lo apuntan fuera del registro.
+- **Lo que ya tiene votos u opiniones.** Es una propuesta más: que no se enmiende y se escriba otro
+  asiento.
+- **Cómo viaja el Acuerdo a la red.** Una opción es que el Acuerdo viaje además como mensaje de
+  documento. En la red P2P de ejemplo (p. ej. Oasis) ese mensaje ya trae reemplazo, lápida y un campo
+  de licencia, donde iría lo elegido. El resto subiría como asientos del boletín. No está decidido.
 
 ## 8 · Qué queda fuera
 

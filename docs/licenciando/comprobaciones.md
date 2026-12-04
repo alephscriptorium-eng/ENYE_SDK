@@ -1,15 +1,15 @@
 # Licenciando el consenso · comprobaciones
 
-*Ñ_SDK · juego 3 · qué se mide antes · qué se espera de cada fase · qué queda sin comprobar · 4 dic 2026 · v.001*
+*Ñ_SDK · juego 3 · qué se mide antes · qué se espera de cada fase · qué queda sin comprobar · 4 dic 2026 · v.002*
 
 [← Ñ_SDK](../index.html) · [Juego](juego.md) · [Construcción](construccion.md) · [Acta](acta.md) · **Comprobaciones**
 
 > **Esto es un plan: el juego todavía no existe.** Nada de lo que hay aquí está construido ni se ha
 > jugado. Y nada de lo jurídico lo ha revisado una jurista: es un juego, no asesoramiento.
 
-Estos documentos ordenan un plan de trabajo previo que no está publicado. Cuando aquí se lee «el plan
-dice», es ese plan. El 4 de diciembre de 2026, quien encarga el juego tomó varias decisiones que
-cambian ese plan: donde chocan, mandan las decisiones, y aquí se avisa.
+Estos documentos ordenan un plan de trabajo previo que no está publicado. Cuando aquí se lee «el
+plan dice», es ese plan. El 4 de diciembre de 2026 se tomaron varias decisiones que cambian ese
+plan: donde chocan, mandan las decisiones, y aquí se avisa.
 
 Cómo se sabrá que cada parte del juego 3 funciona. Cada comprobación es un comando y la salida que se
 espera de él. Hoy hay dos cosas medidas: el punto de partida y la única fase hecha, que trae a la
@@ -180,13 +180,17 @@ escrita: se escribe con la pieza y entra en el comando de su fila.
 | A · Traer el B.O.E. | `ls ~/repos/tablero/b-sdk` | La carpeta existe, con los ficheros originales, su procedencia, el mapa de las tres formas y su léeme. Salió: `MAPEO.md`, `originales` (22 ficheros), `PROCEDENCIA.md` y `README.md` | Hecha · 4 dic |
 | A | `bash ~/repos/ox/scripts/13-tablero-boe.sh`, dos veces seguidas, con `md5sum PROCEDENCIA.md` antes y después | La segunda pasada no cambia nada. Salió: la huella es `897a7b31a87e1ea9617078df283ac25d` las tres veces. La salida entera está en el [apartado 1](#la-fase-a-hecha-y-vuelta-a-medir) | Hecha · 4 dic |
 | B · Jugar en directo | Una partida entera en la sesión (a ojo) | La partida se abre, se juega y se cierra. Lo que salga queda apuntado para el caso de ejemplo del pack | Sin hacer |
-| B | Leer lo apuntado al cerrar (a ojo) | Cada carta de decisión tiene apuntada la opción elegida y su motivo. Está también la lista de lo que denuncia la protesta, que se trabaja jugando | Sin hacer |
+| B | Leer lo apuntado al cerrar (a ojo) | Cada carta de decisión tiene apuntada la opción elegida y su motivo. Cada carta sellada en niebla tiene apuntada además la elección de su recorrido. Está también la lista de lo que denuncia la protesta, que se trabaja jugando | Sin hacer |
 | Documento del acta | `ls docs/licenciando/acta.md docs/licenciando/acta.html` | Existen los dos formatos, con el mismo contenido | Sin hacer |
 | Documento del acta | `grep -ciE 'alta\|reemplazo\|lápida\|fusión\|conflicto\|bajada\|subida' docs/licenciando/acta.md` y leerlo (a ojo) | Cuenta los mensajes del acta y cómo cambia la cadena en esos siete casos, con palabras que valen para cualquier red P2P. Lo que es solo de la red de ejemplo (p. ej. Oasis) va en un apartado propio | Sin hacer |
 | C · Construir, en el clon | `git status` y `git log --oneline -1`, en el clon y después de fusionar | Árbol limpio y `main` de Ñ_SDK fusionada | Sin hacer |
 | C | `node probar.mjs` | En verde: las 88 de hoy, más las del tipo «deslinde», las del acta, las del widget montado y las de enviar y recibir. 0 mal | Sin hacer |
-| C | `node probar.mjs`, prueba nueva del tipo «deslinde»: cartas de decisión | Elegir cualquier opción de una carta de decisión deja la cobertura como estaba. Fallar una carta de hecho sí la baja | Sin hacer |
-| C | `node probar.mjs`, prueba nueva del acta | Tras una carta de decisión, el acta tiene una entrada con la opción elegida y su motivo | Sin hacer |
+| C | `node probar.mjs`, prueba nueva del tipo «deslinde»: cartas de decisión | Elegir cualquier opción de una carta de decisión deja la cobertura como estaba. Fallar una carta de hecho sí la baja. Sacar una carta de decisión en el acto 2 tampoco la cambia: 42 la aparta a la vista para el acto 3 y sigue | Sin hacer |
+| C | `node probar.mjs`, prueba nueva del tipo «deslinde»: la niebla | Sellar en niebla una carta de hecho cuya zona es la niebla cuenta como acierto y abre su recorrido. Sellarla en otra zona baja la cobertura | Sin hacer |
+| C | `node probar.mjs`, prueba nueva del acta | Tras una carta de decisión, el acta tiene una entrada con la opción elegida y su motivo. Tras una carta de hecho sellada en niebla tiene dos: la carta y la elección de su recorrido | Sin hacer |
+| C | `node probar.mjs`, prueba nueva del acta: quién | En todos los asientos, «quién» es un papel (jugador, 42, Glosa…). Ninguno lleva el nombre de una persona ni una clave pública | Sin hacer |
+| C | `node probar.mjs`, prueba nueva del acta: obra y partida | Dos partidas sobre el mismo repositorio escriben en el mismo registro: los asientos de las dos llevan la misma obra | Sin hacer |
+| C | `node probar.mjs`, prueba nueva del acta: apertura y cierre | Un reemplazo o una lápida que apunta a una apertura o a un cierre no entra en el registro | Sin hacer |
 | C | `node anfitriones/tecous/probar.mjs`, prueba nueva: la página de 42 con el widget de la capa legal montado, contra el simulador | El puente recibe `ready` | Sin hacer |
 | C | `node anfitriones/tecous/probar.mjs`, prueba nueva: la misma página sin el widget | La página de 42 sigue funcionando. Hoy solo está probado el puente suelto («sin widget en la página, el puente no hace nada y no rompe») | Sin hacer |
 | C | `node anfitriones/oasis/probar.mjs`, prueba nueva: el plugin de enviar y recibir, contra el simulador | Lo que se envía se recibe igual | Sin hacer |
@@ -202,6 +206,10 @@ escrita: se escribe con la pieza y entra en el comando de su fila.
 La fase F no tiene comando en el plan: habrá que escribirlo antes de darla por cerrada. El plan tampoco
 dice con qué herramienta se recalculan las huellas de la gaceta. Para la fase A el plan no decía cómo
 ver que la segunda pasada «no cambia nada»: se ha hecho con `md5sum`.
+
+Las filas de la niebla, de la carta de decisión que sale en el acto 2, de «quién», de obra y partida
+y de la apertura y el cierre comprueban reglas ya fijadas. Decidido el 4 de diciembre de 2026. Las
+reglas están en [Juego](juego.md) y en [Acta](acta.md).
 
 Las pruebas del widget van siempre contra el simulador de la capa legal. Montar el widget de verdad
 pide una clave `pk_` y un dominio autorizado: queda fuera, y solo se haría con permiso expreso.

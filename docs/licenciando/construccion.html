@@ -25,7 +25,7 @@ svg .marca { stroke: #fff; stroke-width: 2.5; fill: none; }
   <h1>Licenciando el consenso</h1>
   <p class="sub">Ñ_SDK · juego 3 · construcción</p>
   <p class="sub2">piezas · dónde vive cada una · fases · permisos</p>
-  <span class="issue">4 dic 2026 · v.001</span>
+  <span class="issue">4 dic 2026 · v.002</span>
 </header>
 
 <nav class="barra" aria-label="Licenciando el consenso">
@@ -134,6 +134,12 @@ svg .marca { stroke: #fff; stroke-width: 2.5; fill: none; }
     </div>
     <figcaption class="pie">Línea continua: lo que se construye o ya existe en este repo. A trazos: lo ajeno de verdad, que no entra sin permiso expreso. Qué pasa en cada acto está en <a href="juego.html">Juego</a>. El nombre exacto de cada anotación, y qué le pasa a la cadena cuando se añade, se reemplaza o se retira una, está en <a href="acta.html">Acta</a>.</figcaption>
   </figure>
+  <p class="txt">Decidido el 4 de diciembre de 2026: tres cosas del acta. El detalle está en <a href="acta.html">Acta</a>.</p>
+  <ul class="lista">
+    <li><strong>Obra y partida.</strong> Cada repositorio que se deslinda es una obra. La partida es la sesión. Varias partidas sobre el mismo repositorio escriben en el mismo registro.</li>
+    <li><strong>«No nombra a nadie» significa dos cosas.</strong> El acta no nombra productos y no nombra personas. En cada anotación, «quién» es solo un papel (jugador, 42, Glosa…): no lleva el nombre de una persona ni una clave pública. La identidad real aparece únicamente en la firma, al subir a la red. Así, jugar en local no deja rastro personal, y publicar es un acto consciente.</li>
+    <li><strong>La apertura y el cierre no se enmiendan.</strong> No admiten reemplazo ni lápida: una partida mal cerrada se cierra con otra partida.</li>
+  </ul>
 </section>
 
 <section class="sec" id="formas" aria-labelledby="t-formas">
@@ -154,7 +160,7 @@ svg .marca { stroke: #fff; stroke-width: 2.5; fill: none; }
   </figure>
   <p class="txt">Para construir basta con esto:</p>
   <ul class="lista">
-    <li><strong>ñ no copia ninguna de las tres tal cual.</strong> Sigue su propia separación. La definición genérica del acta va en el kit, en <code>nucleo/acta.mjs</code>, y no nombra a nadie. Lo que es propio de una red P2P (p. ej. Oasis) va en <code>anfitriones/oasis/</code>.</li>
+    <li><strong>ñ no copia ninguna de las tres tal cual.</strong> Sigue su propia separación. La definición genérica del acta va en el kit, en <code>nucleo/acta.mjs</code>, y no nombra a nadie: ni productos, ni personas (solo papeles). Lo que es propio de una red P2P (p. ej. Oasis) va en <code>anfitriones/oasis/</code>.</li>
     <li><strong>Primero el documento, después el código.</strong> Los tipos de mensaje y cómo cambia la cadena se escriben antes en <a href="acta.html">Acta</a>. <code>nucleo/acta.mjs</code> se escribe siguiendo ese documento.</li>
     <li><strong>El original deja huecos que el documento tiene que cerrar.</strong> No dice cómo se calcula la huella (<code>hash</code>) ni de qué. Dice que una disposición publicada no se modifica, y en otro guion, que se actualiza si su identificador ya existe. Y el guion de publicar espera un fichero con otra forma que la gaceta de ejemplo. El detalle está en el <code>MAPEO.md</code> de la copia.</li>
   </ul>
@@ -202,7 +208,7 @@ svg .marca { stroke: #fff; stroke-width: 2.5; fill: none; }
         <tr><th scope="row">Skill</th><td><code>ox/.claude/skills/licenciando/SKILL.md</code></td><td>La orden <code>/licenciando</code>: conduce una partida en la terminal leyendo el pack como datos. Es también la tercera voz de 42. Está por escribir</td><td class="c">B</td></tr>
         <tr><th scope="row">Documento del acta</th><td><code>docs/licenciando/acta.md</code>, <code>acta.html</code></td><td>Los tipos de mensaje y cómo cambia la cadena. Se escribe antes que el código</td><td class="c">antes de C</td></tr>
         <tr><th scope="row">Tipo de pack «deslinde»</th><td><code>nucleo/contenido.mjs</code>, <code>construir.mjs</code>, <code>nucleo/deslinde.mjs</code></td><td>La revisión del contenido, con las dos clases de carta; la entrada del tipo en <code>POR_TIPO</code>, que está en <code>construir.mjs</code>; y el motor con su pantalla, junto a <code>recorrido.mjs</code></td><td class="c">C</td></tr>
-        <tr><th scope="row">Acta</th><td><code>nucleo/acta.mjs</code></td><td>La definición genérica del registro que solo crece, con huellas SHA-256 hechas con WebCrypto. No nombra a nadie</td><td class="c">C</td></tr>
+        <tr><th scope="row">Acta</th><td><code>nucleo/acta.mjs</code></td><td>La definición genérica del registro que solo crece, con huellas SHA-256 hechas con WebCrypto. No nombra a nadie: ni productos, ni personas (solo papeles)</td><td class="c">C</td></tr>
         <tr><th scope="row">Pack</th><td><code>packs/licencia/</code></td><td><code>contenido.json</code> (elenco, cartas de las dos clases, capas y fuentes), <code>intercambios.json</code> (lo que 42 tiene aprobado saber) y <code>thumbnail.svg</code></td><td class="c">C</td></tr>
         <tr><th scope="row">Capa legal montada</th><td><code>anfitriones/tecous/destino.mjs</code></td><td>Pieza nueva. Le dice a <code>construir.mjs</code> cómo sacar la página de 42 con la capa legal dentro, usando <code>puente.mjs</code> contra <code>simulador.mjs</code></td><td class="c">C</td></tr>
         <tr><th scope="row">Plugin de enviar y recibir</th><td><code>anfitriones/oasis/boe.mjs</code></td><td>Convierte el acta en mensajes de red y los envía y recibe contra el simulador</td><td class="c">C</td></tr>
@@ -217,12 +223,12 @@ svg .marca { stroke: #fff; stroke-width: 2.5; fill: none; }
   </figure>
 
   <h3 id="clases">El tipo «deslinde» y las dos clases de carta</h3>
-  <p class="txt">El pack tiene dos clases de carta y un acto más, «La elección». Las reglas están en <a href="juego.html">Juego</a>. Para construir, esto es lo que cambia:</p>
+  <p class="txt">El pack tiene dos clases de carta y un acto más, «La elección». Las reglas están en <a href="juego.html">Juego</a>. Lo que aquí se dice de la niebla y de la carta de decisión que sale antes de tiempo está decidido el 4 de diciembre de 2026. Para construir, esto es lo que cambia:</p>
   <ul class="lista">
-    <li><strong>La revisión del contenido</strong> (<code>nucleo/contenido.mjs</code>) tiene que conocer las dos clases. A una carta de hecho le exige su zona cierta. A una carta de decisión no le exige ninguna: le exige las opciones y lo que dice de cada una el elenco.</li>
-    <li><strong>El motor</strong> (<code>nucleo/deslinde.mjs</code>) puntúa solo las cartas de hecho. Una carta de decisión no tiene acierto ni fallo.</li>
+    <li><strong>La revisión del contenido</strong> (<code>nucleo/contenido.mjs</code>) tiene que conocer las dos clases. A una carta de hecho le exige su zona cierta. A una carta de decisión no le exige ninguna: le exige las opciones y lo que dice de cada una el elenco. La niebla es una zona más, no una clase de carta: una carta de hecho con zona «niebla» lleva además su recorrido corto, que acaba en una elección.</li>
+    <li><strong>El motor</strong> (<code>nucleo/deslinde.mjs</code>) puntúa solo las cartas de hecho. Una carta de decisión no tiene acierto ni fallo. Sellar en niebla una carta cuya zona es la niebla es acertar; sellarla en otra zona cuesta cobertura. Si en el acto 2 sale una carta de decisión, el motor no la rechaza: la aparta a la vista para el acto 3, y la cobertura no cambia.</li>
     <li><strong>La pantalla</strong> tiene un paso más, el de «La elección».</li>
-    <li><strong>El acta</strong> recibe una anotación por cada elección, con su motivo.</li>
+    <li><strong>El acta</strong> recibe una anotación por cada elección, con su motivo. Una carta de hecho sellada en niebla deja dos: la carta y la elección de su recorrido.</li>
     <li><strong><code>construir.mjs</code></strong> hoy distingue dos tipos, <code>juego</code> y <code>recorridos</code>. Hay que añadir el tercero en <code>POR_TIPO</code> y en <code>tipoDe</code>, la función que decide el tipo de un pack.</li>
   </ul>
 
