@@ -1,61 +1,52 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>¿Compila? #LaLigaGate</title>
 <style>
-/* Un solo mundo visual, el del kit Ñ: negro de comprobador, papel blanco pegado con celo, naranja de terminal.
-   Disposición: barra fija arriba, una hoja central que cambia de pantalla. */
-:root {
-  color-scheme: dark;
-  --negro: #000;
-  --tinta: #eee;
-  --naranja: #FFA500;
-  --papel: #fff;
-  --gris: #aaa;
-  --raya: #333;
-  --verde: #4CAF50;
-  --rojo: #ff7b6e;
-  --mono: 'Courier New', Courier, monospace;
-}
+/* Dos voces, dos materiales: lo que 42 afirma va en papel blanco; el comprobador habla en negro. */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; overflow: hidden; }
-body { background: var(--negro); color: var(--tinta); font-family: var(--mono); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; }
-a { color: var(--naranja); }
+body { background: #000; color: #eee; font-family: 'Courier New', Courier, monospace; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; }
+code { font: inherit; font-weight: bold; }
+a { color: #FFA500; }
 
-#topbar { flex: none; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; background: #111; border-bottom: 1px solid var(--raya); font-size: 14px; }
-#topbar .marca { color: var(--naranja); font-weight: bold; }
-#topbar .nivel { color: var(--gris); }
-#marcador { margin-left: auto; color: var(--gris); }
-#marcador b { color: var(--naranja); }
+#topbar { flex: none; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; background: #111; border-bottom: 1px solid #333; font-size: 14px; }
+#topbar a { text-decoration: none; }
+#topbar a:hover { text-decoration: underline; }
+#topbar .marca { color: #FFA500; font-weight: bold; }
+#marcador { margin-left: auto; color: #aaa; }
+#marcador b { color: #FFA500; font-weight: bold; }
 
-#pantalla { flex: 1; overflow-y: auto; padding: 24px 16px 56px; outline: none;
-  background-image: radial-gradient(#1c1c1c 1px, transparent 1px); background-size: 14px 14px; }
+#pantalla { flex: 1; overflow-y: auto; padding: 24px 16px 48px; outline: none; }
 .hoja { max-width: 46rem; margin: 0 auto; }
 
-h1 { color: var(--naranja); font-size: clamp(2.2rem, 9vw, 3.6rem); line-height: 1; letter-spacing: -1px; text-wrap: balance; }
-h2 { color: #fff; font-size: 1.45rem; line-height: 1.2; text-wrap: balance; }
-h3 { color: var(--naranja); font-size: 1rem; }
-h1:focus, h2:focus { outline: none; }
+h1 { color: #FFA500; font-size: clamp(2.2rem, 9vw, 3.6rem); line-height: 1; letter-spacing: -1px; }
+h2 { color: #fff; font-size: 1.45rem; line-height: 1.2; }
+h3 { color: #FFA500; font-size: 1rem; }
 .lema { font-size: 1.25rem; color: #fff; margin: 10px 0 18px; }
 .hoja > p { margin-top: 10px; }
-.tenue { color: var(--gris); font-size: 14px; }
-.caso { color: var(--naranja); margin-top: 4px; }
+.tenue { color: #aaa; font-size: 14px; }
+.caso { color: #FFA500; margin-top: 4px; }
+
+.niveles { list-style: none; margin: 18px 0; border-top: 1px solid #333; }
+.niveles li { padding: 10px 0; border-bottom: 1px solid #333; }
+.niveles b { color: #fff; }
 
 .marcas { color: #777; font-size: 14px; letter-spacing: 3px; margin-bottom: 6px; }
-.marcas .hecha { color: var(--naranja); }
-.marcas .fallos { color: #bbb; }
+.marcas .primera { color: #FFA500; }
+.marcas .conFallos { color: #bbb; }
 .marcas .actual { color: #fff; }
+.marcas .corte { margin-right: 10px; }
 
 /* El papel: lo que 42 afirma */
-.papel { position: relative; background: var(--papel); color: #000; border: 2.5px solid #000; outline: 1.5px dashed #fff; outline-offset: 4px; padding: 16px 18px 20px; margin: 22px 6px 30px; transform: rotate(-0.4deg); }
+.papel { position: relative; background: #fff; color: #000; border: 2.5px solid #000; outline: 1.5px dashed #fff; outline-offset: 4px; padding: 16px 18px 20px; margin: 22px 6px 30px; transform: rotate(-0.4deg); }
 .papel::before { content: ''; position: absolute; top: -11px; left: 22px; width: 62px; height: 18px; background: #d6d6d6; border: 1px solid #000; transform: rotate(-3deg); }
-.papel.torcido { transform: rotate(0.5deg); }
-.papel.torcido::before { left: auto; right: 26px; transform: rotate(4deg); }
 .quien { font-size: 13px; color: #444; margin-bottom: 6px; }
 .dice { font-size: 17px; font-weight: bold; }
 .contexto { font-size: 14px; border-left: 4px solid #000; padding-left: 10px; margin-bottom: 12px; }
+pre.codigo { background: #000; color: #fff; padding: 12px; margin-top: 12px; overflow-x: auto; font: inherit; font-size: 14px; line-height: 1.45; }
 .cita { margin-top: 12px; border: 1.5px solid #000; padding: 10px 12px; }
 .cita q { font-size: 16px; quotes: '«' '»'; }
 .cita cite { display: block; font-size: 12.5px; font-style: normal; color: #444; margin-top: 4px; }
@@ -65,479 +56,1718 @@ h1:focus, h2:focus { outline: none; }
 .sello.no { color: #b3261e; }
 .sello.ojo { color: #7a4f00; }
 @keyframes sellar { from { transform: rotate(-5deg) scale(1.9); opacity: 0; } to { transform: rotate(-5deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sello { animation: none; } }
 
 /* El comprobador: tu veredicto */
 .pregunta { font-size: 17px; font-weight: bold; color: #fff; margin-bottom: 12px; }
-.pregunta::before { content: '> '; color: var(--naranja); }
+.pregunta::before { content: '> '; color: #FFA500; }
 .opciones { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.opcion { width: 100%; text-align: left; font: inherit; color: var(--tinta); background: #111; border: 1px solid #444; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; min-height: 44px; }
-.opcion .tecla { color: var(--naranja); flex: none; }
-.opcion .prob { margin-left: auto; flex: none; color: var(--naranja); font-weight: bold; font-variant-numeric: tabular-nums; padding-left: 10px; }
-.opcion:hover:not(:disabled) { border-color: var(--naranja); background: #1a1200; }
+.opcion { width: 100%; text-align: left; font: inherit; color: #eee; background: #111; border: 1px solid #444; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; min-height: 44px; }
+.opcion .tecla { color: #FFA500; flex: none; }
+.opcion:hover:not(:disabled) { border-color: #FFA500; background: #1a1200; }
 .opcion:disabled { cursor: default; }
 .opcion.fallada { color: #999; border-style: dashed; }
-.opcion.fallada .tecla { color: var(--rojo); }
-.opcion.acertada { border-color: var(--verde); color: #fff; }
-.opcion.acertada .tecla { color: var(--verde); }
-:focus-visible { outline: 2px solid var(--naranja); outline-offset: 2px; }
+.opcion.fallada .tecla { color: #ff7b6e; }
+.opcion.acertada { border-color: #4CAF50; color: #fff; }
+.opcion.acertada .tecla { color: #4CAF50; }
+/* Marcada: un gesto o la voz la han señalado, pero todavía no se ha respondido. */
+.opcion.marcada { border-color: #FFA500; background: #1a1200; box-shadow: inset 4px 0 0 #FFA500; }
+:focus-visible { outline: 2px solid #FFA500; outline-offset: 2px; }
+/* Los títulos reciben el foco al cambiar de pantalla, para lectores de pantalla; no son controles. */
+h1:focus, h2:focus { outline: none; }
 
 .veredicto { margin-top: 14px; min-height: 1.5em; }
 .veredicto p { margin-top: 8px; }
 .linea { font-weight: bold; }
-.linea.bien { color: var(--verde); }
-.linea.mal { color: var(--rojo); }
-.leccion { margin-top: 12px; border: 1px solid var(--naranja); padding: 10px 12px; color: #fff; }
+.linea.bien { color: #4CAF50; }
+.linea.mal { color: #ff7b6e; }
+.leccion { margin-top: 12px; border: 1px solid #FFA500; padding: 10px 12px; color: #fff; }
 
-.accion { margin-top: 18px; font: inherit; font-weight: bold; font-size: 16px; background: var(--naranja); color: #000; border: 1px solid var(--naranja); padding: 11px 22px; cursor: pointer; min-height: 44px; }
+.accion { margin-top: 18px; font: inherit; font-weight: bold; font-size: 16px; background: #FFA500; color: #000; border: 1px solid #FFA500; padding: 11px 22px; cursor: pointer; min-height: 44px; }
 .accion:hover { background: #ffb700; }
-.accion.secundaria { background: #000; color: var(--naranja); }
+.accion.secundaria { background: #000; color: #FFA500; }
 .accion.secundaria:hover { background: #1a1200; }
 .acciones { display: flex; flex-wrap: wrap; gap: 0 12px; }
 
-.nota { margin-top: 18px; border-left: 4px solid #777; padding-left: 12px; color: #ccc; font-size: 14px; }
-.puntuacion { font-size: clamp(2.6rem, 12vw, 4.4rem); font-weight: bold; color: var(--naranja); line-height: 1; margin-top: 14px; font-variant-numeric: tabular-nums; }
+/* Entradas y cierres de nivel */
+.equivalencias { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+.equivalencias th, .equivalencias td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top; }
+.equivalencias th { color: #FFA500; }
+.tres { margin: 14px 0 0 1.6em; }
+.tres li { margin-top: 6px; color: #fff; }
+.bloques { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 22px; margin-top: 20px; }
+.bloque { border-top: 2px solid #FFA500; padding-top: 8px; }
+.bloque p { margin-top: 4px; }
+.nota { margin-top: 18px; border-left: 4px solid #777; padding-left: 12px; color: #ccc; }
+details { margin-top: 20px; border: 1px solid #333; }
+summary { cursor: pointer; padding: 8px 12px; color: #FFA500; }
+details ul { list-style: none; padding: 4px 12px 12px; font-size: 14px; }
+details li { margin-top: 8px; }
+details li span { color: #aaa; }
 
-/* Portada: tira de expediente */
-.tira { list-style: none; margin: 22px 0 6px; border-top: 1px solid var(--raya); }
-.tira li { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--raya); }
-.tira time { flex: none; width: 7.2em; color: var(--naranja); font-variant-numeric: tabular-nums; }
-.tira li.hoy { color: #fff; font-weight: bold; }
-.titular { display: inline-block; background: var(--papel); color: #000; font-weight: bold; padding: 2px 10px; margin: 14px 0 2px; transform: rotate(-1.2deg); border: 2px solid #000; outline: 1.5px dashed #fff; outline-offset: 3px; }
+/* 42 en directo */
+.caja42 { margin-top: 24px; border: 1px dashed #777; padding: 14px; }
+.caja42 p { margin-top: 8px; }
+.caja42 form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.caja42 input { flex: 1 1 240px; font: inherit; background: #000; color: #eee; border: 1px solid #777; padding: 9px 10px; min-height: 44px; }
+.caja42 .accion { margin-top: 0; }
+.sugerencias { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sugerencia { font: inherit; font-size: 13px; background: #000; color: #ccc; border: 1px solid #444; padding: 6px 8px; cursor: pointer; text-align: left; }
+.sugerencia:hover { border-color: #FFA500; color: #fff; }
+.respuesta42 { margin-top: 12px; }
+.respuesta42 .texto { color: #fff; border-left: 3px solid #FFA500; padding-left: 10px; }
+.respuesta42 .fuente { color: #aaa; font-size: 13px; }
 
-/* Ronda 3: el portal de cartón */
-.portal { margin-top: 14px; border: 2.5px solid #000; background: #f4f4f4; position: relative; }
-.portal .placa { background: #000; color: #fff; font-size: 13px; padding: 4px 10px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.ventanas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 10px; }
-.ventana { border: 1.5px solid #000; background: #fff; font-size: 10.5px; line-height: 1.15; text-align: center; padding: 6px 2px; min-height: 38px; display: flex; align-items: center; justify-content: center; overflow-wrap: anywhere; }
-.ventana.pirata { background: #000; color: var(--naranja); font-weight: bold; }
-.portal.tapiado .ventana:not(.pirata) { background: repeating-linear-gradient(45deg, #fff 0 5px, #c9c9c9 5px 7px); color: #777; }
-.portal .cartel { display: none; position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%) rotate(-7deg); background: #fff; color: #b3261e; border: 3px solid #b3261e; font-weight: bold; letter-spacing: 2px; padding: 4px 14px; white-space: nowrap; }
-.portal.tapiado .cartel { display: block; animation: sellar 0.18s ease-out; }
-@media (max-width: 460px) { .ventanas { grid-template-columns: repeat(4, 1fr); } }
+/* Final */
+.puntuacion { font-size: clamp(2.6rem, 12vw, 4.4rem); font-weight: bold; color: #FFA500; line-height: 1; margin-top: 14px; }
+.resumen { list-style: none; margin-top: 14px; }
+.resumen li { margin-top: 4px; }
+/* Recorridos: el elenco habla en burbujas; el texto legal, en tres capas */
+.separado { margin-top: 22px; }
+.elenco { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 18px; margin-top: 10px; font-size: 14px; }
+.ficha { display: flex; gap: 10px; align-items: flex-start; }
+.avatar { flex: none; min-width: 34px; height: 34px; padding: 0 4px; border: 2px solid #777; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; background: #111; }
+.charla { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.burbuja { display: flex; gap: 12px; align-items: flex-start; background: #fff; color: #000; border: 2px solid #000; border-left: 8px solid #777; padding: 10px 12px; }
+.burbuja .avatar { color: #000; background: #fff; }
+.burbuja .dice { font-size: 16px; }
+.burbuja.tu { background: #111; color: #eee; border-color: #444; border-left-color: #FFA500; margin-left: 12%; }
+.burbuja.tu .quien { color: #aaa; }
+.burbuja.tu .avatar { background: #000; color: #FFA500; border-color: #FFA500; font-size: 12px; }
+.cola { margin-top: 6px; }
+.capas { margin-top: 18px; border: 2px solid #FFA500; padding: 12px 14px; }
+.capa-icono { display: flex; gap: 12px; align-items: center; font-weight: bold; color: #fff; }
+.capa-icono .simbolo { font-size: 1.5rem; border: 2px solid #FFA500; padding: 2px 10px; color: #FFA500; white-space: nowrap; }
+.capa-resumen { margin-top: 10px; color: #fff; }
+.capas details { margin-top: 10px; }
+.capa-original { padding: 8px 12px 12px; font-size: 13.5px; color: #ccc; }
+.aprendes { margin-top: 8px; font-size: 14px; }
+.aprendes dt { color: #FFA500; font-weight: bold; margin-top: 8px; }
+.aprendes dd { margin-left: 1.2em; }
+.llevas { margin: 10px 0 0 1.4em; }
+.llevas li { margin-top: 6px; color: #fff; }
+.camino { margin: 6px 0 0 1.4em; font-size: 14px; }
+.respuesta42 .burbuja { margin-top: 4px; }
+/* Tramos: la rejilla de una ronda y las barras del final */
+.casillas { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
+.casilla { border: 1px solid #999; padding: 2px 6px; font-size: 13px; }
+.senalada, .cartel { border-color: #b3261e; color: #b3261e; font-weight: bold; }
+.barra { display: grid; grid-template-columns: 2fr 3fr 4em; gap: 8px; align-items: center; }
+.pista { background: #333; height: 10px; }
+.pista i { display: block; height: 100%; background: #FFA500; }
+.elegida { font-weight: bold; }
+.elegida i { background: #fff; }
+.aviso { margin-top: 12px; border-left: 4px solid #ff7b6e; padding-left: 12px; color: #fff; }
 
-/* Aventura y final */
-.ruta { color: var(--gris); font-size: 13px; margin-bottom: 8px; }
-.ruta b { color: var(--naranja); }
-.barras { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
-.barras .rotulo { display: flex; justify-content: space-between; gap: 12px; color: #fff; }
-.barras .rotulo span:last-child { color: var(--naranja); font-weight: bold; font-variant-numeric: tabular-nums; }
-.barras .pista { height: 14px; border: 1px solid #555; margin-top: 3px; background: #0c0c0c; }
-.barras .relleno { height: 100%; background: repeating-linear-gradient(90deg, var(--naranja) 0 6px, #c47f00 6px 8px); }
-.barras li.elegido .pista { border-color: #fff; }
-.calendario { list-style: none; margin-top: 8px; }
-.calendario li { display: flex; gap: 12px; padding: 5px 0; border-bottom: 1px dotted #444; }
-.calendario b { flex: none; width: 7.5em; color: var(--naranja); }
-.fuentes { margin-top: 26px; border-top: 1px solid var(--raya); padding-top: 10px; font-size: 13px; color: var(--gris); }
-.fuentes a { overflow-wrap: anywhere; }
+/* La cámara: un interruptor en la barra y un visor en la esquina */
+.interruptor { font: inherit; font-size: 13px; background: #000; color: #ccc; border: 1px solid #555; padding: 3px 10px; cursor: pointer; }
+.interruptor:hover { border-color: #FFA500; color: #fff; }
+.interruptor[aria-pressed="true"] { background: #FFA500; border-color: #FFA500; color: #000; font-weight: bold; }
+.visor { position: fixed; right: 12px; bottom: 12px; width: 184px; background: #000; border: 2px solid #555; padding: 6px; font-size: 12px; line-height: 1.35; z-index: 5; }
+.entradas { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.entradas-rotulo { color: #888; font-size: 13px; }
+.visor-imagen { position: relative; aspect-ratio: 4 / 3; background: #111; overflow: hidden; }
+.visor-capa { position: absolute; inset: 0; }
+.visor-puntos { position: absolute; inset: 0; width: 100%; height: 100%; }
+.visor-cifra { position: absolute; right: 6px; top: 2px; color: #FFA500; font-size: 30px; font-weight: bold; line-height: 1; text-shadow: 0 0 3px #000; }
+.visor-datos { margin-top: 5px; color: #9f9; font: inherit; font-size: 10.5px; white-space: pre-wrap; }
+.visor-boton, .oido-boton { font: inherit; margin-top: 5px; background: #000; color: #FFA500; border: 1px solid #FFA500; padding: 3px 8px; cursor: pointer; }
+.visor-copia { width: 100%; margin-top: 5px; font: inherit; font-size: 10px; background: #111; color: #ccc; border: 1px solid #444; }
+/* La voz: una franja al pie, que ocupa su sitio y no tapa nada */
+.oido { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; background: #111; border-top: 2px solid #555; padding: 6px 16px; font-size: 13px; line-height: 1.4; }
+.oido-estado { color: #fff; }
+.oido-frase { color: #FFA500; }
+.oido-acciones { display: flex; gap: 6px; }
+.oido-acciones .oido-boton { margin-top: 0; }
+.oido-ordenes { color: #999; flex-basis: 100%; }
+body.con-camara .oido { padding-right: 212px; }
+.oido.fase-escuchando { border-color: #4CAF50; }
+.oido.fase-fallo { border-color: #ff7b6e; }
+.visor video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.zona { position: absolute; width: 30%; height: 36%; border: 1px dashed #fff; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.35); }
+.zona.z1 { left: 0; top: 0; }
+.zona.z2 { right: 0; top: 0; }
+.zona.z3 { left: 0; bottom: 0; }
+.zona.z4 { right: 0; bottom: 0; }
+.zona.activa { background: rgba(255, 165, 0, 0.78); color: #000; border-style: solid; border-color: #FFA500; }
+.visor-progreso { height: 5px; background: #222; margin-top: 5px; }
+.visor-progreso span { display: block; height: 100%; width: 0; background: #FFA500; }
+.visor-estado { margin-top: 5px; color: #fff; min-height: 2.7em; }
+.visor-nota { color: #999; }
+.visor.fase-apuntando, .visor.fase-siguiendo, .visor.fase-viendo { border-color: #fff; }
+.visor.fase-marcada, .visor.fase-sellando { border-color: #FFA500; }
+.visor.fase-pausa { border-color: #4CAF50; }
+.visor.fase-rearmando { border-color: #777; }
+.visor.fase-sin-camara { border-color: #ff7b6e; }
+/* Con el visor abierto, el juego le hace sitio: nada queda debajo. */
+body.con-camara #pantalla { padding-right: 212px; }
+@media (max-width: 700px) {
+  .visor { width: 150px; }
+  body.con-camara #pantalla { padding-right: 10px; padding-bottom: 240px; }
+}
 
-@media (prefers-reduced-motion: reduce) { .sello, .portal.tapiado .cartel { animation: none; } }
+@media (max-width: 520px) {
+  body { font-size: 14px; }
+  #pantalla { padding: 16px 10px 40px; }
+  .papel { margin: 20px 4px 30px; padding: 14px 12px 20px; }
+  .dice, .pregunta { font-size: 16px; }
+}
 </style>
 </head>
 <body>
 <div id="topbar">
-  <span class="marca">Ñ · ¿Compila?</span>
-  <span class="nivel">Nivel 3 · #LaLigaGate</span>
+  
+  <span class="marca">¿COMPILA? #LALIGAGATE</span>
   <span id="marcador"></span>
 </div>
 <main id="pantalla" tabindex="-1"></main>
 
+<script type="application/json" id="contenido">{"id":"laligagate","tipo":"tramos","titulo":"¿Compila? #LaLigaGate","lema":"42 afirma. Tú compruebas.","corte":"2026-12-03","avisoGuion":"Guion escrito de antemano por una IA generativa. No es asesoramiento jurídico.","portada":["EL CONSTITUCIONAL INADMITE EL AMPARO DE ROOTEDCON.","Los bloqueos de IP contra el fútbol pirata tumban cada jornada webs que no tienen nada que ver. Una asociación de ciberseguridad lo llevó hasta el Tribunal Constitucional. El tribunal ha contestado. O no.","18 dic 2024. Un juzgado mercantil de Barcelona autoriza a LaLiga y Telefónica a pedir bloqueos de IP.","feb 2025. Empiezan los bloqueos de día de partido. Caen webs ajenas.","mar 2025. El juzgado rechaza las nulidades de Cloudflare y RootedCON.","may 2025. RootedCON anuncia recurso de amparo.","27 nov 2026. El Constitucional no lo admite a trámite.","Hechos: comunicado de RootedCON y prensa del 3 dic 2026, sin enlace."],"reglas":"Teclas 1 a 4 para responder, Intro para seguir. A la primera, 100 puntos.","puntos":{"intentos":[100,50,20,0],"racha":20},"elenco":[{"id":"42","nombre":"42","rol":"la anfitriona","inicial":"42","color":"#ffa500","hace":"Da los turnos."},{"id":"glosa","nombre":"Glosa","rol":"jurista","color":"#4a4a4a","hace":"Lee la providencia: quién tiene la llave."},{"id":"fiel","nombre":"Fiel","rol":"el fiel de la balanza","color":"#2e8b3e","hace":"Lee plazos y precedentes."},{"id":"nodo","nombre":"Nodo","rol":"publicación","color":"#6a4fc7","hace":"Habla por los ingenieros."},{"id":"censo","nombre":"Censo","rol":"recuento","color":"#d2552d","hace":"Lleva los porcentajes."}],"tramos":[{"tipo":"juego","niveles":[{"id":"laligagate","nombre":"#LaLigaGate","caso":"el amparo de RootedCON","entradilla":["Seis afirmaciones de 42 sobre lo que acaba de pasar. Después eliges cómo sigue la historia y ves el pronóstico."],"rondas":[{"titulo":"El sobre sin abrir","contexto":"27 nov 2026. Llega una providencia del Tribunal Constitucional sobre el amparo de RootedCON.","dice":"Ya está. El Constitucional ha avalado los bloqueos de LaLiga.","dato":"La providencia, tal como la recoge la prensa del 3 dic 2026 (sin enlace): «no apreciar en el mismo la especial trascendencia constitucional».","pregunta":"¿Compila?","opciones":[{"texto":"Compila. Si el TC no lo tumba, lo avala.","porque":"Falta un paso: no tumbar no es lo mismo que mirar."},{"texto":"No compila. El TC no abrió el sobre: inadmitir no da la razón a nadie.","correcta":true,"porque":"Inadmitir no es desestimar: no hubo fondo."},{"texto":"A medias. Avaló la proporcionalidad, no la legalidad.","porque":"No valoró ninguna de las dos."},{"texto":"No compila. El TC anuló los bloqueos.","porque":"Los bloqueos siguen. La sentencia de Barcelona está viva."}],"sello":{"tono":"no","texto":"No compila"},"replica":"Me he colado. No hay fallo: hay una puerta que no se abre.","leccion":"Inadmitir es no abrir el sobre. Desestimar es abrirlo y decir que no. Aquí pasó lo primero, así que nadie ha dicho que los bloqueos estén bien ni mal."},{"titulo":"El filtro","contexto":"Artículo 50.1.b de la Ley Orgánica del Tribunal Constitucional.","dice":"Bueno, pero si no lo admite será porque no se vulneró ningún derecho.","dato":"El recurso solo pasa si su contenido justifica una decisión de fondo por su especial trascendencia constitucional.","pregunta":"¿Qué mide ese filtro?","opciones":[{"texto":"Compila. Sin vulneración no hay amparo.","porque":"El filtro va antes que esa pregunta."},{"texto":"No compila. El TC dijo que sí hubo vulneración.","porque":"Tampoco dijo eso."},{"texto":"No compila. Mide si el caso sirve para fijar doctrina, no si te han hecho daño.","correcta":true,"porque":"Mide la especial trascendencia, no el daño."},{"texto":"Compila, pero solo para el artículo 18.","porque":"No distinguió entre artículos."}],"sello":{"tono":"no","texto":"No compila"},"replica":"Cierto. El portero no pregunta si te duele, pregunta si tu caso le importa a todos.","leccion":"Desde la reforma de 2007 puedes tener razón y quedarte fuera. El TC inadmite la inmensa mayoría de los amparos por este motivo, y lo hace sin explicar más."},{"titulo":"El portal","contexto":"La sentencia ordena bloquear direcciones IP. Esta es de ejemplo.","dice":"Bloquear una IP es bloquear una web pirata. Cirugía pura.","rejilla":{"placa":"IP 203.0.113.7","nota":"18 webs, 1 pirata","casillas":["clínica dental","tienda de vinilos","API de pagos","blog de recetas","ayto. pequeño","academia","FÚTBOL GRATIS","ferretería","repo de código","ONG","podcast","reservas hostal","startup","peña ciclista","foro técnico","fotógrafa","asesoría","tu web"],"senalada":6,"cartel":"PORTAL TAPIADO"},"pregunta":"¿Compila?","opciones":[{"texto":"Compila. Una IP, una web.","porque":"Mira el edificio y cuenta las ventanas."},{"texto":"No compila. Una IP compartida es un portal: detrás viven muchas webs.","correcta":true,"porque":"Una IP, muchas webs: caen todas."},{"texto":"Compila si la IP es de un proveedor grande.","porque":"Al revés: cuanto más grande, más vecinos."},{"texto":"No compila. Una IP no se puede bloquear.","porque":"Se puede, y se hace cada jornada."}],"sello":{"tono":"no","texto":"No compila"},"replica":"Tapié el portal para echar a un vecino. La dentista del tercero tampoco entra.","leccion":"La orden habla de direcciones y el daño ocurre en webs. Esa diferencia de categoría es todo el caso."},{"titulo":"La puerta del tercero","contexto":"Sentencia firme del Juzgado Mercantil 6 de Barcelona, 18 dic 2024. Demandan LaLiga y Telefónica. Enfrente, las operadoras, que cumplen sin pelear.","dice":"Si un bloqueo te tumba la web, recurres la sentencia y listo.","pregunta":"¿Compila?","opciones":[{"texto":"Compila.","porque":"¿Quién recurre? Tú no estabas en el pleito."},{"texto":"Compila, con abogado y procurador.","porque":"Ni con ellos: no eras parte."},{"texto":"No compila. No existe ninguna vía.","porque":"Existe una, estrecha."},{"texto":"No compila. No fuiste parte: te queda pedir la nulidad al mismo juzgado.","correcta":true,"porque":"Quien no fue parte pide la nulidad, no recurre."}],"sello":{"tono":"no","texto":"No compila"},"replica":"Un pleito entre dos que están de acuerdo, con efectos sobre millones que no estaban en la sala.","leccion":"Esa puerta ya se probó. En marzo de 2025 el juzgado rechazó las nulidades de Cloudflare y RootedCON porque no vio acreditado el daño a terceros."},{"titulo":"La llave","contexto":"3 dic 2026. RootedCON publica la inadmisión.","dice":"Tranquilos. RootedCON recurre la inadmisión y a otra cosa.","pregunta":"¿Quién puede recurrirla?","opciones":[{"texto":"Compila. Recurre quien presentó el amparo.","porque":"No tiene esa llave."},{"texto":"No compila. Solo el Ministerio Fiscal, en súplica.","correcta":true,"porque":"Lo dice el art. 50.3 de la ley del TC."},{"texto":"Compila, ante el Tribunal Supremo.","porque":"El Supremo no revisa al Constitucional."},{"texto":"Compila, ante el Tribunal de Justicia de la UE.","porque":"A Luxemburgo le pregunta un juez, no un particular."}],"sello":{"tono":"no","texto":"No compila"},"replica":"La llave la tiene el fiscal. Si no la usa en plazo, archivo.","leccion":"Quien pide el amparo no puede discutir su inadmisión. Dentro de España, el camino termina aquí."},{"titulo":"Estrasburgo","contexto":"Tribunal Europeo de Derechos Humanos. Plazo: cuatro meses desde la decisión firme.","dice":"Queda Estrasburgo, que revisará la sentencia española y la anulará.","dato":"Estrasburgo ya condenó bloqueos con daños colaterales: Ahmet Yıldırım contra Turquía (2012) y Kharitonov contra Rusia (2020).","pregunta":"¿Compila?","opciones":[{"texto":"Compila.","porque":"No es una cuarta instancia."},{"texto":"No compila. Estrasburgo no ve casos de internet.","porque":"Los ve. Lee el dato."},{"texto":"A medias. Puede condenar a España, pero no anula la sentencia.","correcta":true,"porque":"Declara la vulneración; no anula sentencias."},{"texto":"No compila. Hace falta permiso del TC.","porque":"No hace falta. Hace falta agotar la vía interna, y ya está agotada."}],"sello":{"tono":"ojo","texto":"A medias"},"replica":"Medio punto para mí. Estrasburgo juzga a España, no al juez de Barcelona.","leccion":"Hay que llegar como víctima directa, no solo como indignado. Y aunque gane, lo que sale es una condena al Estado, años después."}],"cierre":{"titulo":"Lo que la resolución dice de verdad","preguntas":[],"bloques":[{"rotulo":"Lo que dijo","texto":"El Constitucional no ha dicho que los bloqueos sean legales. Tampoco que no lo sean. Ha dicho que no va a mirarlo."},{"rotulo":"Lo que sigue","texto":"La sentencia de 2024 sigue firme. Los bloqueos siguen. Dentro de España ya no queda juez al que preguntar por esta vía."}],"nota":"Hasta aquí, hechos. A partir de aquí, futuro. Tú eliges por dónde va y cada camino lleva su probabilidad."},"sugerencias":["¿Quién puede recurrir la inadmisión?"],"fuentes":[{"nombre":"RootedCON, 3 dic 2026","url":"https://rootedcon.ghost.io/el-tribunal-constitucional-inadmite-el-recurso-de-amparo-de-rootedcon-sobre-laligagate-sin-entrar-a-valorar-el-fondo/","sostiene":"la inadmisión, sin fondo"},{"nombre":"LOTC, art. 50 (BOE)","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1979-23709","sostiene":"el filtro, 2007 y la súplica del fiscal"},{"nombre":"TEDH, Yıldırım, 2012","url":"https://hudoc.echr.coe.int/eng?i=001-115705","sostiene":"bloqueo colateral, art. 10"},{"nombre":"TEDH, Kharitonov, 2020","url":"https://hudoc.echr.coe.int/eng?i=001-203177","sostiene":"bloqueo por IP compartida, art. 10"},{"nombre":"CEDH, art. 35.1","url":"https://www.echr.coe.int/documents/d/echr/convention_spa","sostiene":"cuatro meses"}]}]},{"tipo":"recorridos","recorridos":[{"id":"futuro","perfil":"Elige tu aventura","persona":{"nombre":"Tú","quien":"con tu web"},"necesidad":"Que mi web vuelva a abrir los días de partido.","entradilla":"De aquí a 2028, desde el lado de quien quedó detrás de la IP bloqueada.","elenco":["42","glosa","fiel","nodo","censo"],"inicio":"fiscal","pasos":[{"id":"fiscal","titulo":"La llave del fiscal","lineas":[{"quien":"42","dice":"Diciembre de 2026. Corre el plazo de súplica. El Ministerio Fiscal tiene la providencia sobre la mesa."},{"quien":"glosa","dice":"Leo el art. 50.3: es el único que puede pedir al Constitucional que se lo piense otra vez."},{"quien":"censo","dice":"Porcentajes: estimaciones de quien escribió el nivel, no datos."},{"quien":"42","dice":"¿Qué hace el fiscal?"}],"opciones":[{"texto":"Deja pasar el plazo. Archivo.","va":"motor","pronostico":97,"corto":"archivo"},{"texto":"Recurre en súplica.","va":"suplica","pronostico":3,"corto":"súplica"}]},{"id":"suplica","titulo":"El camino raro","lineas":[{"quien":"42","dice":"Enero de 2027. El fiscal recurre. El Constitucional contesta con un auto breve y mantiene la inadmisión."},{"quien":"censo","dice":"Mismo destino. Has gastado un mes y vuelves al mismo cruce."}],"opciones":[{"texto":"Seguir","va":"motor","corto":"auto del TC"}]},{"id":"motor","titulo":"Quién mueve la historia","lineas":[{"quien":"42","dice":"2027 y 2028. La vía española está cerrada."},{"quien":"42","dice":"¿Quién se mueve primero?"}],"opciones":[{"texto":"Nadie. Manda la inercia.","va":"inercia","pronostico":40,"corto":"inercia"},{"texto":"Los ingenieros: bloqueos más finos, pactados.","va":"ingenieria","pronostico":30,"corto":"ingenieros"},{"texto":"Los juristas: se abre otra puerta.","va":"juristas","pronostico":30,"corto":"juristas"}]},{"id":"juristas","titulo":"Qué puerta","lineas":[{"quien":"42","dice":"2027. Tres despachos, tres estrategias."},{"quien":"42","dice":"¿Por dónde entran?"}],"opciones":[{"texto":"Un afectado concreto, con el daño documentado.","va":"afectado","pronostico":15,"corto":"afectado"},{"texto":"El legislador o un regulador cambian la regla.","va":"norma","pronostico":10,"corto":"norma"},{"texto":"Estrasburgo condena a España.","va":"estrasburgo","pronostico":5,"corto":"Estrasburgo"}]},{"id":"inercia","titulo":"Nada se mueve","lineas":[{"quien":"censo","dice":"40 % · lo más probable."}],"fin":{"titulo":"Nada se mueve","texto":"Diciembre de 2028. Cada jornada cae alguna web que no tenía nada que ver. Hay hilos, hay titulares, hay un informe más. La sentencia de 2024 sigue ahí, firme, y ningún tribunal ha vuelto a mirarla.","llevas":["Es el final por defecto: no exige que nadie haga nada.","La orden es firme, las operadoras cumplen por voluntad propia y el coste lo pagan terceros dispersos."],"pronostico":40}},{"id":"ingenieria","titulo":"Lo arreglan los ingenieros","lineas":[{"quien":"censo","dice":"30 %."}],"fin":{"titulo":"Lo arreglan los ingenieros","texto":"Temporada 2027-28. Los bloqueos siguen, pero ya no arrasan portales enteros. Nadie perdió un juicio: se pactó un canal de retirada rápida y se afinó la puntería. El conflicto jurídico queda sin resolver y deja de doler.","llevas":["A LaLiga le sirve tumbar la emisión, no el portal.","A los proveedores les sirve no salir en las noticias cada domingo.","Hay incentivo en los dos lados."],"pronostico":30}},{"id":"afectado","titulo":"Gana quien trae la factura","lineas":[{"quien":"censo","dice":"15 %."}],"fin":{"titulo":"Gana quien trae la factura","texto":"Una empresa llega al juzgado con registros de caída, pedidos perdidos y un perito. Ya no es una asociación hablando por todos: es un daño con nombre, hora y cifra. Un juez acota la orden o concede una indemnización.","llevas":["Es la pieza que faltó en 2025: el juzgado rechazó la nulidad por no ver acreditado el daño.","Quien lo acredite cambia la partida."],"pronostico":15}},{"id":"norma","titulo":"Cambia la regla","lineas":[{"quien":"censo","dice":"10 %."}],"fin":{"titulo":"Cambia la regla","texto":"El Congreso, un regulador o Bruselas fijan condiciones para los bloqueos por IP: revisión previa, lista pública, vía rápida para el inocente. La sentencia no se toca; cambia el marco en el que se ejecuta.","llevas":["Las iniciativas parlamentarias de BNG y ERC no han dado fruto hasta ahora.","Las normas llegan tarde, pero cuando llegan valen para todos."],"pronostico":10}},{"id":"estrasburgo","titulo":"Condena en Estrasburgo","lineas":[{"quien":"censo","dice":"5 % antes de 2029."}],"fin":{"titulo":"Condena en Estrasburgo","texto":"El Tribunal Europeo declara que España vulneró la libertad de información de quien quedó bloqueado sin ser parte. La sentencia de Barcelona no se anula, pero ya nadie puede decir que el asunto no tenía trascendencia.","llevas":["Hay precedentes a favor, pero Estrasburgo inadmite la mayoría de lo que recibe y tarda años.","Si miras más allá de 2028, sube a un 15 %."],"pronostico":5}}],"sugerencias":["¿Cuánto tiempo hay para ir a Estrasburgo?","¿Por qué una IP bloquea webs que no son piratas?","¿De dónde salen los porcentajes?"],"fuentes":[{"nombre":"LOTC, art. 50 (BOE)","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1979-23709","sostiene":"el filtro, 2007 y la súplica del fiscal"}]}]}],"final":{"antetitulo":"Gran final · pronóstico de una IA generativa, que escribió este nivel","titulo":"Lo arregla antes un ingeniero que un juez","lema":"Y si lo arregla un juez, será porque alguien llegó con la factura.","apuesta":"El fiscal no recurre y el amparo se archiva este invierno. RootedCON llama a Estrasburgo en primavera. Los bloqueos siguen toda la temporada 2026-27. Ningún tribunal español vuelve a mirar el fondo antes de 2029.","dato":"Lo que cambie llegará por dos sitios: una puntería técnica más fina, pactada sin sentencia, o un afectado concreto que acredite con registros lo que la asociación no pudo acreditar en 2025.","sello":{"tono":"ojo","texto":"Confianza media-baja"},"barras":"Dónde estaremos a finales de 2028","calendarioTitulo":"Calendario que espero","calendario":[{"cuando":"dic 2026","que":"Sin súplica. Archivo."},{"cuando":"mar 2027","que":"Vence el plazo de cuatro meses para Estrasburgo. Creo que la demanda se presenta: 60 %."},{"cuando":"2027-28","que":"Estrasburgo filtra. Que la tramite en vez de inadmitirla: 45 %."},{"cuando":"2030 o más","que":"Si llega a sentencia, veo condena a España en 6 de cada 10 casos. En total, alrededor del 15 %."}],"leccion":"La jugada que gana esta partida no es un argumento mejor. Es una prueba mejor: quién cayó, a qué hora, cuánto perdió. El derecho ya tenía la doctrina; le faltaba el daño con nombre.","nota":"Esto es una predicción, no un hecho, y puedo equivocarme. Los porcentajes son juicio mío sobre un caso abierto. No es asesoramiento jurídico."}}</script>
+<script type="application/json" id="intercambios">{"nota":"Guion del elenco por una IA generativa; corte 2026-12-03.","intercambios":[{"question":"¿Quién puede recurrir la inadmisión?","answer":"Leo el artículo 50.3: solo el Ministerio Fiscal, en súplica y en tres días.","quien":"glosa","tags":["laligagate"],"rating":5,"lang":"es"},{"question":"¿Cuánto tiempo hay para ir a Estrasburgo?","answer":"Leo el artículo 35.1 del Convenio: cuatro meses desde la decisión interna definitiva.","quien":"fiel","tags":["laligagate"],"rating":5,"lang":"es"},{"question":"¿Por qué una IP bloquea webs que no son piratas?","answer":"Muchas webs pueden compartir una IP. Bloquearla deja fuera a todo el portal.","quien":"nodo","tags":["laligagate"],"rating":5,"lang":"es"},{"question":"¿De dónde salen los porcentajes?","answer":"Son estimaciones de quien escribió el nivel, no datos.","quien":"censo","tags":["laligagate"],"rating":5,"lang":"es"}]}</script>
 <script>
+// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.
 (function () {
-  'use strict';
+'use strict';
 
-  var PUNTOS = [100, 50, 20, 0];
-  var RACHA = 20;
+// ── nucleo/dom.mjs
+function el(tag, attrs, ...hijos) {
+const n = document.createElement(tag);
+if (attrs) Object.keys(attrs).forEach((k) => { if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
+hijos.forEach((h) => { if (h != null) n.append(h); });
+return n;
+}
+function rico(texto) {
+const f = document.createDocumentFragment();
+String(texto).split('`').forEach((trozo, i) => {
+if (!trozo) return;
+f.append(i % 2 ? el('code', null, trozo) : document.createTextNode(trozo));
+});
+return f;
+}
+function parrafo(texto, clase) { return el('p', clase ? { class: clase } : null, rico(texto)); }
+function boton(texto, clase, alPulsar) {
+const b = el('button', { type: 'button', class: clase }, texto);
+b.addEventListener('click', alPulsar);
+return b;
+}
 
-  var RONDAS = [
-    {
-      titulo: 'El sobre sin abrir',
-      contexto: '27 nov 2026. Llega una providencia del Tribunal Constitucional sobre el amparo de RootedCON.',
-      dice: 'Ya está. El Constitucional ha avalado los bloqueos de LaLiga.',
-      extra: '<div class="cita"><q>no apreciar en el mismo la especial trascendencia constitucional</q><cite>La providencia, tal como la recoge la prensa</cite></div>',
-      pregunta: '¿Compila?',
-      opciones: [
-        { t: 'Compila. Si el TC no lo tumba, lo avala.', r: 'Falta un paso: no tumbar no es lo mismo que mirar.' },
-        { t: 'No compila. El TC no abrió el sobre: inadmitir no da la razón a nadie.', ok: true },
-        { t: 'A medias. Avaló la proporcionalidad, no la legalidad.', r: 'No valoró ninguna de las dos.' },
-        { t: 'No compila. El TC anuló los bloqueos.', r: 'Los bloqueos siguen. La sentencia de Barcelona está viva.' }
-      ],
-      sello: ['no', 'No compila'],
-      replica: 'Me he colado. No hay fallo: hay una puerta que no se abre.',
-      leccion: 'Inadmitir es no abrir el sobre. Desestimar es abrirlo y decir que no. Aquí pasó lo primero, así que nadie ha dicho que los bloqueos estén bien ni mal.'
-    },
-    {
-      titulo: 'El filtro',
-      contexto: 'Artículo 50.1.b de la Ley Orgánica del Tribunal Constitucional.',
-      dice: 'Bueno, pero si no lo admite será porque no se vulneró ningún derecho.',
-      extra: '<p class="dato">El recurso solo pasa si su contenido justifica una decisión de fondo por su especial trascendencia constitucional.</p>',
-      pregunta: '¿Qué mide ese filtro?',
-      opciones: [
-        { t: 'Compila. Sin vulneración no hay amparo.', r: 'El filtro va antes que esa pregunta.' },
-        { t: 'No compila. El TC dijo que sí hubo vulneración.', r: 'Tampoco dijo eso.' },
-        { t: 'No compila. Mide si el caso sirve para fijar doctrina, no si te han hecho daño.', ok: true },
-        { t: 'Compila, pero solo para el artículo 18.', r: 'No distinguió entre artículos.' }
-      ],
-      sello: ['no', 'No compila'],
-      replica: 'Cierto. El portero no pregunta si te duele, pregunta si tu caso le importa a todos.',
-      leccion: 'Desde la reforma de 2007 puedes tener razón y quedarte fuera. El TC inadmite la inmensa mayoría de los amparos por este motivo, y lo hace sin explicar más.'
-    },
-    {
-      titulo: 'El portal',
-      contexto: 'La sentencia ordena bloquear direcciones IP. Esta es de ejemplo.',
-      dice: 'Bloquear una IP es bloquear una web pirata. Cirugía pura.',
-      extra: '__PORTAL__',
-      pregunta: '¿Compila?',
-      opciones: [
-        { t: 'Compila. Una IP, una web.', r: 'Mira el edificio y cuenta las ventanas.' },
-        { t: 'No compila. Una IP compartida es un portal: detrás viven muchas webs.', ok: true },
-        { t: 'Compila si la IP es de un proveedor grande.', r: 'Al revés: cuanto más grande, más vecinos.' },
-        { t: 'No compila. Una IP no se puede bloquear.', r: 'Se puede, y se hace cada jornada.' }
-      ],
-      sello: ['no', 'No compila'],
-      replica: 'Tapié el portal para echar a un vecino. La dentista del tercero tampoco entra.',
-      leccion: 'La orden habla de direcciones y el daño ocurre en webs. Esa diferencia de categoría es todo el caso.',
-      alResolver: function () { var p = document.getElementById('portal'); if (p) p.classList.add('tapiado'); }
-    },
-    {
-      titulo: 'La puerta del tercero',
-      contexto: 'Sentencia firme del Juzgado Mercantil 6 de Barcelona, 18 dic 2024. Demandan LaLiga y Telefónica. Enfrente, las operadoras, que cumplen sin pelear.',
-      dice: 'Si un bloqueo te tumba la web, recurres la sentencia y listo.',
-      pregunta: '¿Compila?',
-      opciones: [
-        { t: 'Compila.', r: '¿Quién recurre? Tú no estabas en el pleito.' },
-        { t: 'Compila, con abogado y procurador.', r: 'Ni con ellos: no eras parte.' },
-        { t: 'No compila. No existe ninguna vía.', r: 'Existe una, estrecha.' },
-        { t: 'No compila. No fuiste parte: te queda pedir la nulidad al mismo juzgado.', ok: true }
-      ],
-      sello: ['no', 'No compila'],
-      replica: 'Un pleito entre dos que están de acuerdo, con efectos sobre millones que no estaban en la sala.',
-      leccion: 'Esa puerta ya se probó. En marzo de 2025 el juzgado rechazó las nulidades de Cloudflare y RootedCON porque no vio acreditado el daño a terceros.'
-    },
-    {
-      titulo: 'La llave',
-      contexto: '3 dic 2026. RootedCON publica la inadmisión.',
-      dice: 'Tranquilos. RootedCON recurre la inadmisión y a otra cosa.',
-      pregunta: '¿Quién puede recurrirla?',
-      opciones: [
-        { t: 'Compila. Recurre quien presentó el amparo.', r: 'No tiene esa llave.' },
-        { t: 'No compila. Solo el Ministerio Fiscal, en súplica.', ok: true },
-        { t: 'Compila, ante el Tribunal Supremo.', r: 'El Supremo no revisa al Constitucional.' },
-        { t: 'Compila, ante el Tribunal de Justicia de la UE.', r: 'A Luxemburgo le pregunta un juez, no un particular.' }
-      ],
-      sello: ['no', 'No compila'],
-      replica: 'La llave la tiene el fiscal. Si no la usa en plazo, archivo.',
-      leccion: 'Quien pide el amparo no puede discutir su inadmisión. Dentro de España, el camino termina aquí.'
-    },
-    {
-      titulo: 'Estrasburgo',
-      contexto: 'Tribunal Europeo de Derechos Humanos. Plazo: cuatro meses desde la decisión firme.',
-      dice: 'Queda Estrasburgo, que revisará la sentencia española y la anulará.',
-      extra: '<p class="dato">Estrasburgo ya condenó bloqueos con daños colaterales: Ahmet Yıldırım contra Turquía (2012) y Kharitonov contra Rusia (2020).</p>',
-      pregunta: '¿Compila?',
-      opciones: [
-        { t: 'Compila.', r: 'No es una cuarta instancia.' },
-        { t: 'No compila. Estrasburgo no ve casos de internet.', r: 'Los ve. Lee el dato.' },
-        { t: 'A medias. Puede condenar a España, pero no anula la sentencia.', ok: true },
-        { t: 'No compila. Hace falta permiso del TC.', r: 'No hace falta. Hace falta agotar la vía interna, y ya está agotada.' }
-      ],
-      sello: ['ojo', 'A medias'],
-      replica: 'Medio punto para mí. Estrasburgo juzga a España, no al juez de Barcelona.',
-      leccion: 'Hay que llegar como víctima directa, no solo como indignado. Y aunque gane, lo que sale es una condena al Estado, años después.'
-    }
-  ];
+// ── ia/guion.mjs
+const RESPUESTA_DIRECTA = 0.92;
+const CONTEXTO_MINIMO = 0.35;
+const MAX_ENTRADA = 5000;
+const PESO_VALORACION = 0.03;
+const VACIAS = new Set(('que cual cuales como cuando donde quien quienes ' +
+'los las del una uno unos unas por para con sin sobre entre esta este esto estos estas ese esa eso ' +
+'hay son ser estan era fue han has hace mas menos muy tambien pero porque puede pueden ' +
+'podre podra podran puedo tendra tendran sera seran tiene tienen dice the and').split(' '));
+const normalizar = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '')
+.replace(/[^\p{L}\p{N}\s]+/gu, ' ').replace(/\s+/g, ' ').trim();
+const terminos = (s) => [...new Set(normalizar(s).split(' ').filter((t) => t.length > 2 && !VACIAS.has(t)))];
+const recorta = (s, n) => String(s || '').slice(0, n);
+function ordenar(pregunta, intercambios, k = 5) {
+const quiero = normalizar(pregunta);
+const ts = terminos(pregunta);
+if (!ts.length) return [];
+const puntuados = [];
+for (const ex of intercambios) {
+const enPregunta = normalizar(ex.question);
+const texto = `${enPregunta} ${normalizar(ex.answer)}`;
+const aciertos = ts.filter((t) => texto.includes(t)).length;
+if (!aciertos) continue;
+const exacta = enPregunta === quiero;
+const parecido = exacta ? 1 : aciertos / ts.length;
+const enTitulo = ts.filter((t) => enPregunta.includes(t)).length;
+const nota = parecido + PESO_VALORACION * (Number(ex.rating) || 0) + (exacta ? 1 : 0) + 0.001 * enTitulo;
+puntuados.push({ ...ex, parecido, exacta, nota });
+}
+puntuados.sort((a, b) => b.nota - a.nota);
+return puntuados.filter((x) => x.parecido >= CONTEXTO_MINIMO).slice(0, k);
+}
+function buscar(entrada, intercambios) {
+const pregunta = recorta(entrada, MAX_ENTRADA).trim();
+if (!pregunta) throw new Error('empty_input');
+const cercanos = ordenar(pregunta, intercambios);
+const mejor = cercanos[0] || null;
+const directa = Boolean(mejor && (mejor.exacta || (mejor.parecido >= RESPUESTA_DIRECTA && terminos(pregunta).length >= 2)));
+return { pregunta, cercanos, mejor, directa };
+}
+const SIN_RESPUESTA = 'No tengo nada aprobado sobre eso. Aquí solo sé lo que está en los intercambios del pack.';
+function responderConGuion(entrada, intercambios) {
+const { mejor, directa } = buscar(entrada, intercambios);
+const quien = mejor && mejor.quien ? { quien: mejor.quien } : {};
+if (directa) return { answer: mejor.answer, source: 'trained', similarity: mejor.parecido, matched: mejor.question, ...quien };
+if (mejor) return { answer: mejor.answer, source: 'closest', similarity: mejor.parecido, matched: mejor.question, ...quien };
+return { answer: SIN_RESPUESTA, source: 'none', similarity: 0, matched: null };
+}
+function crearGuion(intercambios) {
+return {
+id: 'guion',
+rotulo: 'Preguntar a 42',
+nota: 'Guion dentro de la página: no sale nada de aquí.',
+preguntar: (texto) => Promise.resolve().then(() => responderConGuion(texto, intercambios)),
+};
+}
 
-  var VENTANAS = ['clínica dental', 'tienda de vinilos', 'API de pagos', 'blog de recetas', 'ayto. pequeño', 'academia',
-    'FÚTBOL GRATIS', 'ferretería', 'repo de código', 'ONG', 'podcast', 'reservas hostal',
-    'startup', 'peña ciclista', 'foro técnico', 'fotógrafa', 'asesoría', 'tu web'];
+// ── nucleo/motor.mjs
+function crearMotor(C, { azar = Math.random } = {}) {
+const total = C.niveles.reduce((n, nivel) => n + nivel.rondas.length, 0);
+const NUEVA = () => ({ vista: 'portada', n: 0, r: 0, puntos: 0, racha: 0, mejorRacha: 0, fallos: 0, orden: [], falladas: [], resuelta: false, marcas: [], marcada: null });
+const E = NUEVA();
+const oyentes = [];
+const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
+const nivel = () => C.niveles[E.n];
+const ronda = () => nivel().rondas[E.r];
+function mezcla(n) {
+const a = []; for (let i = 0; i < n; i++) a.push(i);
+for (let i = n - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+return a;
+}
+function indiceGlobal() {
+let k = E.r;
+for (let i = 0; i < E.n; i++) k += C.niveles[i].rondas.length;
+return k;
+}
+function ir(vista) {
+E.vista = vista; E.marcada = null;
+avisa({ tipo: 'vista', vista });
+}
+function nuevaRonda() {
+E.fallos = 0; E.resuelta = false; E.falladas = [];
+E.orden = mezcla(ronda().opciones.length);
+ir('ronda');
+}
+const libre = (pos) => E.vista === 'ronda' && !E.resuelta && E.orden[pos] !== undefined && !E.falladas.includes(pos);
+function responder(pos) {
+if (!libre(pos)) return null;
+const opcion = ronda().opciones[E.orden[pos]];
+E.marcada = null;
+if (!opcion.correcta) {
+E.fallos += 1; E.racha = 0; E.falladas.push(pos);
+return avisa({ tipo: 'fallo', pos, opcion });
+}
+E.resuelta = true;
+const escala = C.puntos.intentos;
+const base = escala[Math.min(E.fallos, escala.length - 1)];
+let extra = 0;
+if (E.fallos === 0) { E.racha += 1; extra = C.puntos.racha * (E.racha - 1); } else { E.racha = 0; }
+E.mejorRacha = Math.max(E.mejorRacha, E.racha);
+E.puntos += base + extra;
+E.marcas[indiceGlobal()] = E.fallos === 0 ? 'primera' : 'fallos';
+return avisa({ tipo: 'acierto', pos, opcion, base, extra, ultima: E.r === nivel().rondas.length - 1 });
+}
+function marcar(pos) {
+if (!libre(pos)) return false;
+if (E.marcada !== pos) { E.marcada = pos; avisa({ tipo: 'marca', pos }); }
+return true;
+}
+function soltar() {
+if (E.marcada === null) return false;
+E.marcada = null; avisa({ tipo: 'marca', pos: null });
+return true;
+}
+function sellar() { return E.marcada === null ? null : responder(E.marcada); }
+function seguir() {
+switch (E.vista) {
+case 'portada': E.n = 0; ir('nivel'); return true;
+case 'nivel': E.r = 0; nuevaRonda(); return true;
+case 'ronda':
+if (!E.resuelta) return false;
+if (E.r === nivel().rondas.length - 1) ir('cierre'); else { E.r += 1; nuevaRonda(); }
+return true;
+case 'cierre':
+if (E.n + 1 < C.niveles.length) { E.n += 1; E.r = 0; ir('nivel'); } else ir('final');
+return true;
+default: return false;
+}
+}
+function reiniciar() { Object.assign(E, NUEVA()); ir('portada'); }
+return {
+C, E, total, nivel, ronda, indiceGlobal,
+ir, responder, marcar, soltar, sellar, seguir, reiniciar,
+suscribir(f) { oyentes.push(f); },
+};
+}
 
-  var FINALES = {
-    inercia: { p: 40, nombre: 'Nada se mueve', sello: ['no', '40 % · lo más probable'],
-      texto: 'Diciembre de 2028. Cada jornada cae alguna web que no tenía nada que ver. Hay hilos, hay titulares, hay un informe más. La sentencia de 2024 sigue ahí, firme, y ningún tribunal ha vuelto a mirarla.',
-      porque: 'Es el final por defecto: no exige que nadie haga nada. La orden es firme, las operadoras cumplen por voluntad propia y el coste lo pagan terceros dispersos.' },
-    ingenieria: { p: 30, nombre: 'Lo arreglan los ingenieros', sello: ['ok', '30 %'],
-      texto: 'Temporada 2027-28. Los bloqueos siguen, pero ya no arrasan portales enteros. Nadie perdió un juicio: se pactó un canal de retirada rápida y se afinó la puntería. El conflicto jurídico queda sin resolver y deja de doler.',
-      porque: 'A LaLiga le sirve tumbar la emisión, no el portal. A los proveedores les sirve no salir en las noticias cada domingo. Hay incentivo en los dos lados.' },
-    afectado: { p: 15, nombre: 'Gana quien trae la factura', sello: ['ok', '15 %'],
-      texto: 'Una empresa llega al juzgado con registros de caída, pedidos perdidos y un perito. Ya no es una asociación hablando por todos: es un daño con nombre, hora y cifra. Un juez acota la orden o concede una indemnización.',
-      porque: 'Es la pieza que faltó en 2025: el juzgado rechazó la nulidad por no ver acreditado el daño. Quien lo acredite cambia la partida.' },
-    norma: { p: 10, nombre: 'Cambia la regla', sello: ['ojo', '10 %'],
-      texto: 'El Congreso, un regulador o Bruselas fijan condiciones para los bloqueos por IP: revisión previa, lista pública, vía rápida para el inocente. La sentencia no se toca; cambia el marco en el que se ejecuta.',
-      porque: 'Las iniciativas parlamentarias de BNG y ERC no han dado fruto hasta ahora. Las normas llegan tarde, pero cuando llegan valen para todos.' },
-    estrasburgo: { p: 5, nombre: 'Condena en Estrasburgo', sello: ['ojo', '5 % antes de 2029'],
-      texto: 'El Tribunal Europeo declara que España vulneró la libertad de información de quien quedó bloqueado sin ser parte. La sentencia de Barcelona no se anula, pero ya nadie puede decir que el asunto no tenía trascendencia.',
-      porque: 'Hay precedentes a favor, pero Estrasburgo inadmite la mayoría de lo que recibe y tarda años. Si miras más allá de 2028, sube a un 15 %.' }
-  };
-  var ORDEN = ['inercia', 'ingenieria', 'afectado', 'norma', 'estrasburgo'];
+// ── nucleo/recorrido.mjs
+function crearMotorRecorridos(C) {
+const NUEVO = () => ({ vista: 'portada', k: null, paso: null, lineas: 0, camino: [], dicho: null, marcada: null, hechos: [] });
+const E = NUEVO();
+const oyentes = [];
+const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
+const recorrido = () => C.recorridos[E.k];
+const paso = () => recorrido().pasos.find((p) => p.id === E.paso);
+const agente = (id) => C.elenco.find((a) => a.id === id) || null;
+const entero = () => E.vista === 'paso' && E.lineas >= paso().lineas.length;
+function opciones() {
+if (E.vista === 'portada') return C.recorridos;
+if (entero()) return paso().opciones || [];
+return [];
+}
+const libre = (pos) => Number.isInteger(pos) && pos >= 0 && pos < opciones().length;
+function ir(vista) {
+E.vista = vista; E.marcada = null;
+avisa({ tipo: 'vista', vista });
+}
+function entrarEn(id, dicho) {
+E.paso = id; E.dicho = dicho || null; E.camino.push(id);
+E.lineas = Math.min(1, paso().lineas.length);
+ir('paso');
+}
+function responder(pos) {
+if (!libre(pos)) return null;
+E.marcada = null;
+if (E.vista === 'portada') {
+E.k = pos; E.camino = []; E.paso = null; E.dicho = null;
+const s = avisa({ tipo: 'eleccion', pos, recorrido: recorrido() });
+ir('elenco');
+return s;
+}
+const opcion = paso().opciones[pos];
+const s = avisa({ tipo: 'eleccion', pos, opcion });
+entrarEn(opcion.va, opcion.texto);
+return s;
+}
+function marcar(pos) {
+if (!libre(pos)) return false;
+if (E.marcada !== pos) { E.marcada = pos; avisa({ tipo: 'marca', pos }); }
+return true;
+}
+function soltar() {
+if (E.marcada === null) return false;
+E.marcada = null; avisa({ tipo: 'marca', pos: null });
+return true;
+}
+function sellar() { return E.marcada === null ? null : responder(E.marcada); }
+function seguir() {
+switch (E.vista) {
+case 'portada': {
+const k = C.recorridos.findIndex((_, i) => !E.hechos.includes(i));
+return Boolean(responder(k < 0 ? 0 : k));
+}
+case 'elenco': entrarEn(recorrido().inicio, null); return true;
+case 'paso':
+if (!entero()) { E.lineas += 1; avisa({ tipo: 'linea', i: E.lineas - 1, entero: entero() }); return true; }
+if (paso().fin) { if (!E.hechos.includes(E.k)) E.hechos.push(E.k); ir('fin'); return true; }
+return false;
+case 'fin': ir('portada'); return true;
+default: return false;
+}
+}
+function todo() {
+if (E.vista !== 'paso' || entero()) return false;
+E.lineas = paso().lineas.length;
+avisa({ tipo: 'linea', i: E.lineas - 1, entero: true, todo: true });
+return true;
+}
+function cuaderno() {
+const vistos = new Map();
+if (E.k === null) return [];
+E.camino.forEach((id) => {
+const p = recorrido().pasos.find((x) => x.id === id);
+(p && p.aprendes || []).forEach((t) => { if (!vistos.has(t.termino)) vistos.set(t.termino, t); });
+});
+return [...vistos.values()];
+}
+function reiniciar() { const hechos = E.hechos; Object.assign(E, NUEVO(), { hechos }); ir('portada'); }
+return {
+C, E, recorrido, paso, agente, entero, opciones, cuaderno,
+ir, responder, marcar, soltar, sellar, seguir, todo, reiniciar,
+suscribir(f) { oyentes.push(f); },
+};
+}
 
-  var pantalla = document.getElementById('pantalla');
-  var marcador = document.getElementById('marcador');
-  var est = { puntos: 0, racha: 0, fallos: [], ronda: 0, elegido: null, ruta: [] };
-  var teclas = null;
+// ── nucleo/tramos.mjs
+function crearMotorTramos(C, opciones) {
+const { tramos, ...comun } = C;
+const juego = tramos.map((t) => t.tipo === 'juego');
+const conPronostico = (o) => (o.pronostico == null ? o : { ...o, texto: o.texto + ' · ' + o.pronostico + ' %' });
+const deRecorridos = (t) => ({ ...t, recorridos: t.recorridos.map((r) => ({ ...r, pasos: r.pasos.map((p) => ({ ...p, opciones: p.opciones && p.opciones.map(conPronostico) })) })) });
+const subs = tramos.map((t, i) => (juego[i] ? crearMotor({ ...comun, ...t }, opciones) : crearMotorRecorridos({ ...comun, ...deRecorridos(t) })));
+const acaba = (i) => (juego[i] ? 'final' : 'portada');
+const k = juego.lastIndexOf(false);
+let fin = false; let entrando = false;
+const oyentes = [];
+const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
+const activo = () => subs[E.tramo];
+const E = {
+tramo: 0, ruta: [], fin: null,
+get vista() { return fin ? 'final' : activo().E.vista; },
+get marcada() { return fin ? null : activo().E.marcada; },
+get puntos() { return subs.reduce((n, m) => n + (m.E.puntos || 0), 0); },
+};
+const calla = (m) => { entrando = true; m.reiniciar(); entrando = false; E.ruta = []; };
+function entrar(i) {
+E.tramo = i; fin = false;
+if (juego[i]) return subs[i].reiniciar();
+calla(subs[i]); subs[i].responder(0);
+}
+function ir(vista) {
+if (vista === 'portada') return entrar(0);
+if (vista !== 'final') return activo().ir(vista);
+fin = true;
+avisa({ tipo: 'vista', vista });
+}
+subs.forEach((m, i) => m.suscribir((s) => {
+if (i !== E.tramo || fin || entrando) return;
+if (s.tipo === 'vista' && s.vista === acaba(i)) {
+E.fin = m.E.paso;
+return i + 1 < subs.length ? entrar(i + 1) : ir('final');
+}
+if (!juego[i] && s.opcion) E.ruta.push(s.opcion);
+avisa(s);
+}));
+const fachadas = subs.map((m, i) => ({
+...m,
+suscribir(f) { m.suscribir((s) => { if (s.vista !== acaba(i)) f(s); }); },
+reiniciar: juego[i] ? m.reiniciar : () => calla(m),
+}));
+const delega = (q, nada) => (...a) => (fin ? nada : activo()[q](...a));
+return {
+C, E, subs, fachadas, R: subs[k],
+ir,
+responder: delega('responder', null), marcar: delega('marcar', false), soltar: delega('soltar', false), sellar: delega('sellar', null),
+seguir: () => !fin && activo().seguir(),
+otroCamino: () => entrar(k),
+reiniciar() { subs.forEach((m, i) => { if (i) calla(m); }); entrar(0); },
+suscribir(f) { oyentes.push(f); },
+};
+}
 
-  function pintar(html, enfoque) {
-    pantalla.innerHTML = '<div class="hoja">' + html + '</div>';
-    pantalla.scrollTop = 0;
-    var t = pantalla.querySelector(enfoque || 'h1, h2');
-    if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
-  }
-  function marca() {
-    marcador.innerHTML = '<b>' + est.puntos + '</b> pts' + (est.racha > 1 ? ' · racha ' + est.racha : '');
-  }
-  function alPulsar(sel, fn) { var e = pantalla.querySelector(sel); if (e) e.addEventListener('click', fn); }
+// ── nucleo/intenciones.mjs
+const INTENCIONES = ['elegir', 'marcar', 'sellar', 'soltar', 'seguir', 'preguntar'];
+function crearIntenciones(motor) {
+const opcion = (n) => (Number.isInteger(n) && n >= 1 && n <= 4 ? n - 1 : null);
+let destinoDePreguntas = null;
+return {
+elegir(n) { const pos = opcion(n); return pos === null ? null : motor.responder(pos); },
+marcar(n) { const pos = opcion(n); return pos === null ? false : motor.marcar(pos); },
+sellar() { return motor.sellar(); },
+soltar() { return motor.soltar(); },
+seguir() { return motor.seguir(); },
+preguntar(texto) {
+const t = String(texto == null ? '' : texto).trim();
+return t && destinoDePreguntas ? destinoDePreguntas(t) : false;
+},
+marcada() { return motor.E.marcada === null ? null : motor.E.marcada + 1; },
+recibePreguntas(fn) { destinoDePreguntas = fn; },
+};
+}
 
-  /* ---------- Portada ---------- */
-  function portada() {
-    teclas = function (k) { if (k === 'Enter') ronda(0); };
-    est = { puntos: 0, racha: 0, fallos: [], ronda: 0, elegido: null, ruta: [] };
-    marca();
-    pintar(
-      '<p class="caso">Nivel 3 · Derecho · corte 3 dic 2026</p>' +
-      '<h1>#LaLigaGate</h1>' +
-      '<p class="lema">42 afirma. Tú compruebas.</p>' +
-      '<span class="titular">EL CONSTITUCIONAL INADMITE EL AMPARO DE ROOTEDCON</span>' +
-      '<p>Los bloqueos de IP contra el fútbol pirata tumban cada jornada webs que no tienen nada que ver. Una asociación de ciberseguridad lo llevó hasta el Tribunal Constitucional. El tribunal ha contestado. O no.</p>' +
-      '<ul class="tira">' +
-      '<li><time>18 dic 2024</time><span>Un juzgado mercantil de Barcelona autoriza a LaLiga y Telefónica a pedir bloqueos de IP.</span></li>' +
-      '<li><time>feb 2025</time><span>Empiezan los bloqueos de día de partido. Caen webs ajenas.</span></li>' +
-      '<li><time>mar 2025</time><span>El juzgado rechaza las nulidades de Cloudflare y RootedCON.</span></li>' +
-      '<li><time>may 2025</time><span>RootedCON anuncia recurso de amparo.</span></li>' +
-      '<li class="hoy"><time>27 nov 2026</time><span>El Constitucional no lo admite a trámite.</span></li>' +
-      '</ul>' +
-      '<p>Seis afirmaciones de 42 sobre lo que acaba de pasar. Después eliges cómo sigue la historia y ves el pronóstico.</p>' +
-      '<p class="tenue">Teclas 1 a 4 para responder, Intro para seguir. A la primera, 100 puntos.</p>' +
-      '<button class="accion" id="empezar">Abrir el expediente</button>' +
-      '<p class="nota">Las frases de 42 son un guion escrito de antemano. Esto explica una resolución; no es asesoramiento jurídico.</p>',
-      'h1');
-    alPulsar('#empezar', function () { ronda(0); });
-  }
+// ── nucleo/pantallas.mjs
+const ROTULO = {
+trained: 'Respuesta aprobada, igual que tu pregunta.',
+closest: 'Respuesta aprobada más parecida a tu pregunta.',
+model: 'Redactada por un modelo con las respuestas aprobadas.',
+none: 'Sin respuesta aprobada.',
+};
+function crearPantallas({ motor, intenciones, anfitrion }) {
+const C = motor.C;
+const E = motor.E;
+const pantalla = document.getElementById('pantalla');
+const marcador = document.getElementById('marcador');
+let enRonda = null;
+let caja = null;
+function pintaMarcador() {
+marcador.textContent = '';
+if (E.vista === 'portada') return;
+const trozos = ['nivel ', (E.n + 1) + '/' + C.niveles.length];
+if (E.vista === 'ronda') trozos.push('  ronda ', (E.r + 1) + '/' + motor.nivel().rondas.length);
+trozos.push('  puntos ', String(E.puntos), '  racha ', String(E.racha));
+trozos.forEach((t, i) => { marcador.append(i % 2 ? el('b', null, t) : document.createTextNode(t)); });
+}
+function marcas() {
+const fila = el('p', { class: 'marcas', 'aria-hidden': 'true' });
+let k = 0;
+C.niveles.forEach((nivel, ni) => {
+nivel.rondas.forEach((_, ri) => {
+const estado = E.marcas[k];
+const actual = E.vista === 'ronda' && k === motor.indiceGlobal();
+const clase = (estado === 'primera' ? 'primera' : estado === 'fallos' ? 'conFallos' : actual ? 'actual' : '') +
+(ri === nivel.rondas.length - 1 && ni < C.niveles.length - 1 ? ' corte' : '');
+fila.append(el('span', { class: clase.trim() }, estado === 'primera' ? '■' : estado === 'fallos' ? '◧' : '□'));
+k++;
+});
+});
+return fila;
+}
+function pinta(vista) {
+pantalla.textContent = '';
+enRonda = null; caja = null;
+const hoja = el('div', { class: 'hoja' });
+pantalla.append(hoja);
+({ portada: vistaPortada, nivel: vistaNivel, ronda: vistaRonda, cierre: vistaCierre, final: vistaFinal })[vista](hoja);
+pintaMarcador();
+pantalla.scrollTop = 0;
+const titulo = hoja.querySelector('h1, h2');
+if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus({ preventScroll: true }); }
+}
+const seguir = () => intenciones.seguir();
+function vistaPortada(hoja) {
+hoja.append(el('h1', null, C.titulo), parrafo(C.lema, 'lema'));
+C.portada.forEach((t) => { hoja.append(parrafo(t)); });
+const lista = el('ol', { class: 'niveles' });
+C.niveles.forEach((nivel, i) => {
+lista.append(el('li', null, el('b', null, 'Nivel ' + (i + 1) + '. ' + nivel.nombre), el('br'), 'Caso: ' + nivel.caso + '. ' + nivel.rondas.length + ' rondas.'));
+});
+hoja.append(lista, parrafo(C.reglas), parrafo(C.avisoGuion, 'tenue'), parrafo('Datos a fecha de ' + C.corte + '.', 'tenue'));
+hoja.append(boton('Empezar el nivel 1', 'accion', seguir));
+}
+function vistaNivel(hoja) {
+const nivel = motor.nivel();
+hoja.append(marcas(), el('h2', null, 'Nivel ' + (E.n + 1) + '. ' + nivel.nombre), parrafo('Caso: ' + nivel.caso, 'caso'));
+nivel.entradilla.forEach((t) => { hoja.append(parrafo(t)); });
+if (nivel.equivalencias) {
+const tabla = el('table', { class: 'equivalencias' }, el('tr', null, el('th', { scope: 'col' }, 'En Lean'), el('th', { scope: 'col' }, 'En una ley')));
+nivel.equivalencias.forEach((q) => { tabla.append(el('tr', null, el('td', null, rico(q.lean)), el('td', null, rico(q.ley)))); });
+hoja.append(tabla);
+}
+hoja.append(boton('Empezar la ronda 1', 'accion', seguir));
+}
+function vistaRonda(hoja) {
+const ronda = motor.ronda();
+hoja.append(marcas(), el('h2', null, ronda.titulo));
+const papel = el('section', { class: 'papel', 'aria-label': 'Lo que afirma 42' });
+if (ronda.contexto) papel.append(parrafo(ronda.contexto, 'contexto'));
+papel.append(el('p', { class: 'quien' }, '42 dice (guion):'), parrafo(ronda.dice, 'dice'));
+if (ronda.codigo) papel.append(el('pre', { class: 'codigo' }, ronda.codigo));
+if (ronda.cita) papel.append(el('div', { class: 'cita' }, el('q', null, ronda.cita.texto), el('cite', null, 'Cita literal. ' + ronda.cita.ref)));
+if (ronda.dato) papel.append(parrafo(ronda.dato, 'dato'));
+hoja.append(papel);
+const zona = el('section', { 'aria-label': 'Tu comprobación' });
+zona.append(parrafo(ronda.pregunta, 'pregunta'));
+const lista = el('ol', { class: 'opciones' });
+const botones = [];
+E.orden.forEach((idx, pos) => {
+const b = el('button', { type: 'button', class: 'opcion', 'data-pos': String(pos) },
+el('span', { class: 'tecla' }, '[' + (pos + 1) + ']'), el('span', null, rico(ronda.opciones[idx].texto)));
+b.addEventListener('click', () => { intenciones.elegir(pos + 1); });
+botones.push(b);
+lista.append(el('li', null, b));
+});
+const veredicto = el('div', { class: 'veredicto', role: 'status', 'aria-live': 'polite' });
+zona.append(lista, veredicto);
+hoja.append(zona);
+enRonda = { papel, veredicto, botones };
+}
+function alFallar(s) {
+if (!enRonda) return;
+const b = enRonda.botones[s.pos];
+b.disabled = true; b.classList.add('fallada'); b.classList.remove('marcada');
+b.querySelector('.tecla').textContent = '[✕]';
+enRonda.veredicto.textContent = '';
+enRonda.veredicto.append(el('p', { class: 'linea mal' }, '✕ No se sostiene.'), parrafo(s.opcion.porque));
+pintaMarcador();
+}
+function alAcertar(s) {
+if (!enRonda) return;
+const ronda = motor.ronda();
+const b = enRonda.botones[s.pos];
+enRonda.botones.forEach((x) => { x.disabled = true; x.classList.remove('marcada'); });
+b.classList.add('acertada');
+b.querySelector('.tecla').textContent = '[✓]';
+enRonda.papel.append(el('span', { class: 'sello ' + ronda.sello.tono }, ronda.sello.texto));
+const suma = '+' + s.base + (s.extra ? ' y +' + s.extra + ' por la racha' : '');
+enRonda.veredicto.textContent = '';
+enRonda.veredicto.append(el('p', { class: 'linea bien' }, '✓ Se sostiene. ' + suma + '.'), parrafo(s.opcion.porque), parrafo(ronda.leccion, 'leccion'));
+if (ronda.replica) enRonda.veredicto.append(parrafo('42: ' + ronda.replica, 'replica'));
+const sig = boton(s.ultima ? 'Ver el resumen del nivel' : 'Siguiente ronda', 'accion', seguir);
+enRonda.veredicto.append(sig);
+pintaMarcador();
+const viejas = pantalla.querySelector('.marcas');
+if (viejas) viejas.replaceWith(marcas());
+sig.focus({ preventScroll: true });
+sig.scrollIntoView({ block: 'nearest' });
+}
+function alMarcar(pos) {
+if (!enRonda) return;
+enRonda.botones.forEach((b, i) => {
+b.classList.toggle('marcada', i === pos);
+if (i === pos) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+});
+if (pos !== null && enRonda.botones[pos]) enRonda.botones[pos].scrollIntoView({ block: 'nearest' });
+}
+function vistaCierre(hoja) {
+const nivel = motor.nivel();
+const cierre = nivel.cierre;
+hoja.append(marcas(), el('h2', null, cierre.titulo));
+const tres = el('ol', { class: 'tres' });
+cierre.preguntas.forEach((q) => { tres.append(el('li', null, rico(q))); });
+hoja.append(tres);
+const bloques = el('div', { class: 'bloques' });
+cierre.bloques.forEach((bl) => { bloques.append(el('div', { class: 'bloque' }, el('h3', null, bl.rotulo), parrafo(bl.texto))); });
+hoja.append(bloques);
+if (cierre.nota) hoja.append(parrafo(cierre.nota, 'nota'));
+const fuentes = el('details', null, el('summary', null, 'Fuentes de este nivel (datos a ' + C.corte + ')'));
+const ul = el('ul');
+nivel.fuentes.forEach((f) => {
+ul.append(el('li', null, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.nombre), el('br'), el('span', null, 'Sostiene: ' + f.sostiene + '.')));
+});
+fuentes.append(ul);
+hoja.append(fuentes);
+if (anfitrion.voces && anfitrion.voces.length) hoja.append(caja42(nivel));
+const hayMas = E.n + 1 < C.niveles.length;
+hoja.append(boton(hayMas ? 'Empezar el nivel ' + (E.n + 2) : 'Ver mi puntuación', 'accion', seguir));
+}
+function caja42(nivel) {
+const voces = anfitrion.voces;
+const seccion = el('section', { class: 'caja42', 'aria-label': 'Preguntar a 42' }, el('h3', null, '¿Dudas? Pregunta a 42'));
+const campo = el('input', { type: 'text', name: 'input', maxlength: '300', 'aria-label': 'Tu pregunta a 42', autocomplete: 'off' });
+const form = el('form', null, campo, el('button', { type: 'submit', class: 'accion secundaria' }, voces[0].rotulo));
+const salida = el('div', { class: 'respuesta42', role: 'status', 'aria-live': 'polite' });
+const pregunta = (texto, i) => preguntar(texto, voces[i || 0], salida);
+voces.slice(1).forEach((voz, i) => {
+form.append(boton(voz.rotulo, 'accion secundaria', () => { if (campo.value.trim()) pregunta(campo.value.trim(), i + 1); }));
+});
+const sugerencias = el('div', { class: 'sugerencias' });
+nivel.sugerencias.forEach((s) => {
+sugerencias.append(boton(s, 'sugerencia', () => { campo.value = s; pregunta(s, 0); }));
+});
+form.addEventListener('submit', (ev) => { ev.preventDefault(); if (campo.value.trim()) pregunta(campo.value.trim(), 0); });
+seccion.append(form, sugerencias, salida);
+caja = { campo, pregunta, seccion };
+return seccion;
+}
+function preguntar(texto, voz, salida) {
+salida.textContent = '';
+salida.append(el('p', { class: 'fuente' }, '42 está pensando…'));
+voz.preguntar(texto).then((d) => {
+salida.textContent = '';
+salida.append(parrafo(d.answer, 'texto'));
+const nota = d.nota != null ? d.nota : (voz.nota || '');
+const pie = el('p', { class: 'fuente' }, [ROTULO[d.source] || '', nota].filter(Boolean).join(' '));
+if (d.enlace) pie.append(' ', el('a', { href: d.enlace.href, target: '_top' }, d.enlace.texto));
+salida.append(pie);
+}).catch(() => {
+salida.textContent = '';
+salida.append(parrafo('42 no ha podido responder ahora.', 'texto'));
+});
+}
+function vistaFinal(hoja) {
+hoja.append(marcas(), el('h2', null, C.final.titulo), el('p', { class: 'puntuacion' }, String(E.puntos)), parrafo('puntos', 'tenue'));
+const primeras = E.marcas.filter((m) => m === 'primera').length;
+hoja.append(el('ul', { class: 'resumen' },
+el('li', null, 'A la primera: ' + primeras + ' de ' + motor.total + ' rondas.'),
+el('li', null, 'Mejor racha: ' + E.mejorRacha + '.')));
+hoja.append(parrafo(C.final.texto));
+const tres = el('ol', { class: 'tres' });
+C.preguntas.forEach((q) => { tres.append(el('li', null, q)); });
+hoja.append(tres);
+anfitrion.pintaFinal(hoja);
+hoja.append(boton('Volver a jugar', 'accion secundaria', () => { anfitrion.alReiniciar(); motor.reiniciar(); }));
+}
+motor.suscribir((s) => {
+if (s.tipo === 'vista') pinta(s.vista);
+else if (s.tipo === 'fallo') alFallar(s);
+else if (s.tipo === 'acierto') alAcertar(s);
+else if (s.tipo === 'marca') alMarcar(s.pos);
+});
+intenciones.recibePreguntas((texto) => {
+if (!caja) return false;
+caja.campo.value = texto;
+caja.pregunta(texto, 0);
+caja.seccion.scrollIntoView({ block: 'nearest' });
+return true;
+});
+}
 
-  /* ---------- Rondas ---------- */
-  function marcasHtml(i) {
-    var s = '';
-    for (var k = 0; k < RONDAS.length; k++) {
-      if (k < i) s += '<span class="' + (est.fallos[k] ? 'fallos' : 'hecha') + '">■</span>';
-      else if (k === i) s += '<span class="actual">□</span>';
-      else s += '□';
-    }
-    return s;
-  }
-  function portalHtml() {
-    var v = VENTANAS.map(function (n) {
-      return '<div class="ventana' + (n === 'FÚTBOL GRATIS' ? ' pirata' : '') + '">' + n + '</div>';
-    }).join('');
-    return '<div class="portal" id="portal"><div class="placa"><span>IP 203.0.113.7</span><span>18 webs, 1 pirata</span></div>' +
-      '<div class="ventanas">' + v + '</div><div class="cartel">PORTAL TAPIADO</div></div>';
-  }
+// ── nucleo/charla.mjs
+const FIABILIDAD = {
+trained: 'Respuesta del guion, igual que tu pregunta.',
+closest: 'Respuesta del guion más parecida a tu pregunta.',
+model: 'Redactada por un modelo con las respuestas del guion. Nadie la ha comprobado.',
+none: 'Sin respuesta en el guion.',
+};
+function crearCharla({ R, intenciones, deOpcion = (o) => rico(o.texto), conduce = '42', trae = () => [] }) {
+let enPaso = null;
+let botones = [];
+let caja = null;
+const seguir = () => intenciones.seguir();
+function hojaNueva(vista) {
+const pantalla = document.getElementById('pantalla');
+pantalla.textContent = '';
+enPaso = null; botones = []; caja = null;
+const hoja = el('div', { class: 'hoja' });
+pantalla.append(hoja);
+vista(hoja);
+pantalla.scrollTop = 0;
+const titulo = hoja.querySelector('h1, h2');
+if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus({ preventScroll: true }); }
+}
+function avatar(a) {
+const n = el('span', { class: 'avatar', 'aria-hidden': 'true' }, a ? (a.inicial || a.nombre[0]) : 'tú');
+if (a) n.style.borderColor = a.color;
+return n;
+}
+function burbuja(quien, dice) {
+const a = quien === 'tu' ? null : R.agente(quien);
+const b = el('div', { class: 'burbuja' + (a ? '' : ' tu') }, avatar(a),
+el('div', null, el('p', { class: 'quien' }, a ? a.nombre + ' · ' + a.rol : 'Tú'), parrafo(dice, 'dice')));
+if (a) b.style.borderLeftColor = a.color;
+return b;
+}
+function opcionesDe(lista, texto) {
+const ol = el('ol', { class: 'opciones' });
+botones = lista.map((x, pos) => {
+const b = el('button', { type: 'button', class: 'opcion', 'data-pos': String(pos) },
+el('span', { class: 'tecla' }, '[' + (pos + 1) + ']'), el('span', null, texto(x)));
+b.addEventListener('click', () => { intenciones.elegir(pos + 1); });
+ol.append(el('li', null, b));
+return b;
+});
+return ol;
+}
+function vistaPaso(hoja) {
+const p = R.paso();
+hoja.append(el('h2', null, p.titulo));
+const charla = el('section', { class: 'charla', 'aria-label': 'Conversación', 'aria-live': 'polite' });
+if (R.E.dicho) charla.append(burbuja('tu', R.E.dicho));
+for (let i = 0; i < R.E.lineas; i++) charla.append(burbuja(p.lineas[i].quien, p.lineas[i].dice));
+const cola = el('div', { class: 'cola' });
+hoja.append(charla, cola);
+enPaso = { charla, cola };
+pintaCola();
+}
+function pintaCola() {
+const p = R.paso();
+const { cola } = enPaso;
+cola.textContent = '';
+botones = [];
+if (!R.entero()) {
+const fila = el('div', { class: 'acciones' }, boton('Sigue  [Enter]', 'accion', seguir), boton('Verlo todo', 'accion secundaria', () => R.todo()));
+cola.append(fila);
+return;
+}
+cola.append(...trae(p));
+if (p.fin) { cola.append(boton('Ver lo que te llevas', 'accion', seguir)); return; }
+cola.append(el('p', { class: 'pregunta separado' }, '¿Y ahora?'), opcionesDe(p.opciones, deOpcion));
+if (botones[0]) botones[0].focus({ preventScroll: true });
+cola.scrollIntoView({ block: 'nearest' });
+}
+function alLinea(s) {
+if (!enPaso) return;
+const p = R.paso();
+const desde = s.todo ? enPaso.charla.querySelectorAll('.burbuja:not(.tu)').length : s.i;
+for (let i = desde; i <= s.i; i++) {
+const b = burbuja(p.lineas[i].quien, p.lineas[i].dice);
+enPaso.charla.append(b);
+b.scrollIntoView({ block: 'nearest' });
+}
+pintaCola();
+}
+function alMarcar(pos) {
+botones.forEach((b, i) => {
+b.classList.toggle('marcada', i === pos);
+if (i === pos) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+});
+if (pos !== null && botones[pos]) botones[pos].scrollIntoView({ block: 'nearest' });
+}
+function fuentesDe(lista, rotulo) {
+const fuentes = el('details', null, el('summary', null, rotulo));
+const ul = el('ul');
+lista.forEach((f) => { ul.append(el('li', null, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.nombre), el('br'), el('span', null, 'Sostiene: ' + f.sostiene + '.'))); });
+fuentes.append(ul);
+return fuentes;
+}
+function cajaElenco(voces, sugerencias) {
+const seccion = el('section', { class: 'caja42', 'aria-label': 'Preguntar al elenco' }, el('h3', null, '¿Te queda algo? Pregunta al elenco'));
+const campo = el('input', { type: 'text', name: 'input', maxlength: '300', 'aria-label': 'Tu pregunta al elenco', autocomplete: 'off' });
+const form = el('form', null, campo, el('button', { type: 'submit', class: 'accion secundaria' }, 'Preguntar'));
+const salida = el('div', { class: 'respuesta42', role: 'status', 'aria-live': 'polite' });
+const pregunta = (texto, i) => preguntar(texto, voces[i || 0], salida);
+voces.slice(1).forEach((voz, i) => { form.append(boton(voz.rotulo, 'accion secundaria', () => { if (campo.value.trim()) pregunta(campo.value.trim(), i + 1); })); });
+const lista = el('div', { class: 'sugerencias' });
+(sugerencias || []).forEach((s) => { lista.append(boton(s, 'sugerencia', () => { campo.value = s; pregunta(s, 0); })); });
+form.addEventListener('submit', (ev) => { ev.preventDefault(); if (campo.value.trim()) pregunta(campo.value.trim(), 0); });
+seccion.append(form, lista, salida);
+caja = { campo, pregunta, seccion };
+return seccion;
+}
+function preguntar(texto, voz, salida) {
+salida.textContent = '';
+salida.append(el('p', { class: 'fuente' }, 'El elenco está pensando…'));
+voz.preguntar(texto).then((d) => {
+salida.textContent = '';
+const a = R.agente(d.quien || conduce);
+salida.append(burbuja(a ? a.id : conduce, d.answer));
+const nota = d.nota != null ? d.nota : (voz.nota || '');
+salida.append(el('p', { class: 'fuente' }, [FIABILIDAD[d.source] || '', nota].filter(Boolean).join(' ')));
+}).catch(() => {
+salida.textContent = '';
+salida.append(parrafo('El elenco no ha podido responder ahora.', 'texto'));
+});
+}
+intenciones.recibePreguntas((texto) => {
+if (!caja) return false;
+caja.campo.value = texto;
+caja.pregunta(texto, 0);
+caja.seccion.scrollIntoView({ block: 'nearest' });
+return true;
+});
+return { hojaNueva, avatar, burbuja, opcionesDe, vistaPaso, alLinea, alMarcar, fuentesDe, cajaElenco, botones: () => botones };
+}
 
-  function ronda(i) {
-    est.ronda = i;
-    var r = RONDAS[i], intentos = 0, resuelta = false;
-    marca();
-    var extra = (r.extra || '').replace('__PORTAL__', portalHtml());
-    pintar(
-      '<p class="marcas">' + marcasHtml(i) + '</p>' +
-      '<h2>' + (i + 1) + '. ' + r.titulo + '</h2>' +
-      '<div class="papel' + (i % 2 ? ' torcido' : '') + '" id="papel">' +
-      (r.contexto ? '<p class="contexto">' + r.contexto + '</p>' : '') +
-      '<p class="quien">42 afirma:</p><p class="dice">' + r.dice + '</p>' + extra + '</div>' +
-      '<p class="pregunta">' + r.pregunta + '</p>' +
-      '<ol class="opciones">' + r.opciones.map(function (o, k) {
-        return '<li><button class="opcion" data-k="' + k + '"><span class="tecla">' + (k + 1) + '</span><span>' + o.t + '</span></button></li>';
-      }).join('') + '</ol>' +
-      '<div class="veredicto" id="veredicto" aria-live="polite"></div>');
+// ── nucleo/escenario.mjs
+function crearEscenario({ motor, intenciones, anfitrion }) {
+const C = motor.C;
+const E = motor.E;
+const marcador = document.getElementById('marcador');
+const charla = crearCharla({ R: motor, intenciones, trae });
+const { avatar, opcionesDe } = charla;
+const VISTAS = { portada: vistaPortada, elenco: vistaElenco, paso: charla.vistaPaso, fin: vistaFin };
+const seguir = () => intenciones.seguir();
+function pintaMarcador() {
+marcador.textContent = '';
+const trozos = E.vista === 'portada'
+? ['recorridos hechos ', E.hechos.length + '/' + C.recorridos.length]
+: [motor.recorrido().perfil + ' ', '', '  paso ', String(Math.max(E.camino.length, 0)), '  cuaderno ', String(motor.cuaderno().length)];
+trozos.forEach((t, i) => { if (t) marcador.append(i % 2 ? el('b', null, t) : document.createTextNode(t)); });
+}
+function pinta(vista) {
+charla.hojaNueva(VISTAS[vista]);
+pintaMarcador();
+}
+const fichas = (ids) => {
+const grupo = el('div', { class: 'elenco' });
+ids.forEach((id) => { const a = motor.agente(id); grupo.append(el('div', { class: 'ficha' }, avatar(a), el('div', null, el('b', null, a.nombre), ' · ' + a.rol, el('br'), el('span', { class: 'tenue' }, a.hace)))); });
+return grupo;
+};
+const glosario = (lista) => {
+const dl = el('dl', { class: 'aprendes' });
+lista.forEach((t) => { dl.append(el('dt', null, t.termino), el('dd', null, rico(t.es))); });
+return dl;
+};
+function capas(c) {
+const s = el('section', { class: 'capas', 'aria-label': 'El texto en tres capas' });
+s.append(el('div', { class: 'capa-icono' }, el('span', { class: 'simbolo' }, c.icono), el('span', null, c.rotulo)));
+s.append(el('p', { class: 'capa-resumen' }, rico(c.resumen)));
+const d = el('details', null, el('summary', null, 'Texto original'), el('p', { class: 'capa-original' }, rico(c.original)));
+s.append(d);
+return s;
+}
+function trae(p) {
+return [p.capas ? capas(p.capas) : null, ...(p.aprendes && p.aprendes.length ? [el('h3', { class: 'separado' }, 'Al cuaderno'), glosario(p.aprendes)] : [])].filter(Boolean);
+}
+function vistaPortada(hoja) {
+hoja.append(el('h1', null, C.titulo), parrafo(C.lema, 'lema'));
+C.portada.forEach((t) => { hoja.append(parrafo(t)); });
+hoja.append(el('p', { class: 'pregunta' }, '¿Quién eres hoy?'));
+hoja.append(opcionesDe(C.recorridos, (r) => {
+const f = document.createDocumentFragment();
+f.append(el('b', null, r.perfil + (E.hechos.includes(C.recorridos.indexOf(r)) ? '  ✓' : '')), el('br'), r.persona.nombre + ', ' + r.persona.quien + '. ', el('span', { class: 'tenue' }, '«' + r.necesidad + '»'));
+return f;
+}));
+hoja.append(el('h3', { class: 'separado' }, 'El elenco'), fichas(C.elenco.map((a) => a.id)));
+hoja.append(parrafo(C.avisoGuion, 'tenue'), parrafo('Guion a fecha de ' + C.corte + '.', 'tenue'));
+}
+function vistaElenco(hoja) {
+const r = motor.recorrido();
+hoja.append(el('h2', null, r.perfil), parrafo(r.entradilla || '', 'caso'));
+const papel = el('section', { class: 'papel', 'aria-label': 'Tu papel' },
+el('p', { class: 'quien' }, 'En este recorrido eres'), parrafo(r.persona.nombre + ', ' + r.persona.quien + '.', 'dice'),
+el('p', { class: 'quien separado' }, 'Lo que necesitas'), parrafo('«' + r.necesidad + '»', 'dice'));
+hoja.append(papel, el('h3', null, 'Te acompañan'), fichas(r.elenco), boton('Empezar', 'accion', seguir));
+}
+function vistaFin(hoja) {
+const r = motor.recorrido();
+const p = motor.paso();
+hoja.append(el('h2', null, p.fin.titulo), parrafo(p.fin.texto));
+const llevas = el('ul', { class: 'llevas' });
+p.fin.llevas.forEach((t) => { llevas.append(el('li', null, rico(t))); });
+hoja.append(el('h3', { class: 'separado' }, 'Te llevas'), llevas);
+if (p.fin.siguiente) hoja.append(parrafo('Siguiente paso: ' + p.fin.siguiente, 'nota'));
+const camino = el('ol', { class: 'camino' });
+E.camino.forEach((id) => { camino.append(el('li', null, r.pasos.find((x) => x.id === id).titulo)); });
+const hablaron = [...new Set(E.camino.flatMap((id) => r.pasos.find((x) => x.id === id).lineas.map((l) => l.quien)))].filter((q) => q !== 'tu').map((q) => motor.agente(q).nombre);
+hoja.append(el('div', { class: 'bloques' },
+el('div', { class: 'bloque' }, el('h3', null, 'Tu camino'), camino),
+el('div', { class: 'bloque' }, el('h3', null, 'Han intervenido'), parrafo(hablaron.join(', ') + '.'))));
+const cuaderno = motor.cuaderno();
+if (cuaderno.length) hoja.append(el('h3', { class: 'separado' }, 'Tu cuaderno: ' + cuaderno.length + ' palabras del mundo legal'), glosario(cuaderno));
+hoja.append(charla.fuentesDe(r.fuentes, 'Fuentes de este recorrido (a ' + C.corte + ')'));
+if (anfitrion.voces && anfitrion.voces.length) hoja.append(charla.cajaElenco(anfitrion.voces, r.sugerencias));
+hoja.append(parrafo(C.avisoGuion, 'tenue'));
+hoja.append(el('div', { class: 'acciones' }, boton('Otro perfil', 'accion', seguir),
+boton('Repetir este recorrido', 'accion secundaria', () => { const k = E.k; motor.reiniciar(); intenciones.elegir(k + 1); })));
+}
+motor.suscribir((s) => {
+if (s.tipo === 'vista') pinta(s.vista);
+else if (s.tipo === 'linea') { charla.alLinea(s); pintaMarcador(); }
+else if (s.tipo === 'marca') charla.alMarcar(s.pos);
+});
+}
 
-    var botones = pantalla.querySelectorAll('.opcion');
-    var ver = document.getElementById('veredicto');
+// ── nucleo/tramos-pantalla.mjs
+function crearPantallasTramos({ motor, intenciones, anfitrion }) {
+const { C, E } = motor;
+const pantalla = document.getElementById('pantalla');
+const marcador = document.getElementById('marcador');
+const destinos = [];
+const p = (t, clase) => t && parrafo(t, clase);
+const puntos = () => el('b', null, String(E.puntos));
+motor.fachadas.forEach((m, i) => {
+const juego = C.tramos[i].tipo === 'juego';
+(juego ? crearPantallas : crearEscenario)({ motor: m, intenciones: { ...intenciones, recibePreguntas: (f) => { destinos[i] = f; } }, anfitrion });
+m.suscribir((s) => {
+if (!juego) { if (s.tipo === 'vista' || s.tipo === 'linea') marcador.append('  puntos ', puntos()); return; }
+const r = E.vista === 'ronda' && m.ronda().rejilla;
+if (r && s.tipo === 'vista') {
+const fila = el('div', { class: 'casillas' });
+r.casillas.forEach((t, k) => { fila.append(el('span', { class: k === r.senalada ? 'casilla senalada' : 'casilla' }, t)); });
+pantalla.querySelector('.papel').append(el('div', { class: 'rejilla' }, p(r.placa, 'placa'), fila, p(r.nota, 'tenue')));
+} else if (r && s.tipo === 'acierto') pantalla.querySelector('.rejilla').append(parrafo(r.cartel, 'cartel'));
+});
+});
+intenciones.recibePreguntas((t) => E.vista !== 'final' && Boolean(destinos[E.tramo]) && destinos[E.tramo](t));
+function granFinal() {
+const F = C.final;
+const ruta = el('ol', { class: 'camino' });
+E.ruta.forEach((o) => { ruta.append(el('li', null, o.corto || o.texto)); });
+const barras = el('div', { class: 'barras' });
+motor.R.recorrido().pasos.forEach((x) => {
+const n = x.fin && x.fin.pronostico;
+if (n == null) return;
+const b = el('i'); b.style.width = n + '%';
+barras.append(el('p', { class: x.id === E.fin ? 'barra elegida' : 'barra' }, el('span', null, x.fin.titulo), el('span', { class: 'pista' }, b), el('b', null, n + ' %')));
+});
+const cal = el('ul', { class: 'calendario' });
+F.calendario.forEach((c) => { cal.append(el('li', null, el('b', null, c.cuando), ' ' + c.que)); });
+const h = el('h2', { tabindex: '-1' }, F.titulo);
+const hoja = el('div', { class: 'hoja' }, p(F.antetitulo, 'caso'), h, p(F.lema, 'lema'),
+el('section', { class: 'papel' }, parrafo(F.apuesta, 'dice'), p(F.dato, 'dato'), F.sello && el('span', { class: 'sello ' + F.sello.tono }, F.sello.texto)),
+el('p', { class: 'puntuacion' }, String(E.puntos)), parrafo('puntos', 'tenue'),
+el('h3', { class: 'separado' }, 'Tu ruta'), ruta, el('h3', null, F.barras), barras, el('h3', null, F.calendarioTitulo), cal, parrafo(F.leccion, 'leccion'), p(F.nota, 'nota'));
+pantalla.textContent = '';
+pantalla.append(hoja);
+anfitrion.pintaFinal(hoja);
+hoja.append(el('div', { class: 'acciones' }, boton('Probar otro camino', 'accion', motor.otroCamino),
+boton('Volver a jugar', 'accion secundaria', () => { anfitrion.alReiniciar(); motor.reiniciar(); })));
+marcador.textContent = '';
+marcador.append('puntos ', puntos());
+pantalla.scrollTop = 0;
+h.focus({ preventScroll: true });
+}
+motor.suscribir((s) => { if (s.vista === 'final') granFinal(); });
+}
 
-    function elegir(k) {
-      if (resuelta) return;
-      var o = r.opciones[k], b = botones[k];
-      if (b.disabled) return;
-      if (!o.ok) {
-        intentos++;
-        est.racha = 0;
-        est.fallos[i] = intentos;
-        b.classList.add('fallada'); b.disabled = true;
-        ver.innerHTML = '<p class="linea mal">No se sostiene.</p><p>' + o.r + '</p>';
-        marca();
-        return;
-      }
-      resuelta = true;
-      var gana = PUNTOS[Math.min(intentos, PUNTOS.length - 1)];
-      if (intentos === 0) { est.racha++; if (est.racha > 1) gana += RACHA; }
-      est.puntos += gana;
-      b.classList.add('acertada');
-      for (var j = 0; j < botones.length; j++) botones[j].disabled = true;
-      var papel = document.getElementById('papel');
-      papel.insertAdjacentHTML('beforeend', '<span class="sello ' + r.sello[0] + '">' + r.sello[1] + '</span>');
-      if (r.alResolver) r.alResolver();
-      var ultima = i === RONDAS.length - 1;
-      ver.innerHTML = '<p class="linea bien">Se sostiene. +' + gana + '</p>' +
-        '<p>42: «' + r.replica + '»</p>' +
-        '<p class="leccion">' + r.leccion + '</p>' +
-        '<button class="accion" id="seguir">' + (ultima ? 'Cerrar el expediente' : 'Siguiente') + '</button>';
-      marca();
-      var s = document.getElementById('seguir');
-      s.addEventListener('click', avanzar);
-      s.focus();
-    }
-    function avanzar() { if (i === RONDAS.length - 1) recuento(); else ronda(i + 1); }
+// ── entradas/teclado.mjs
+function conectarTeclado(intenciones, { documento = document } = {}) {
+documento.addEventListener('keydown', (ev) => {
+if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+const donde = ev.target && ev.target.tagName;
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(donde || '')) return;
+const pos = '1234'.indexOf(ev.key);
+if (pos >= 0) {
+if (intenciones.elegir(pos + 1)) ev.preventDefault();
+return;
+}
+if (ev.key === 'Enter' && !/^(BUTTON|A|SUMMARY)$/.test(donde || '')) {
+if (intenciones.seguir()) ev.preventDefault();
+}
+});
+}
 
-    for (var k = 0; k < botones.length; k++) (function (k) {
-      botones[k].addEventListener('click', function () { elegir(k); });
-    })(k);
-    teclas = function (key) {
-      if (key >= '1' && key <= '4') elegir(+key - 1);
-      else if (key === 'Enter' && resuelta) avanzar();
-    };
-  }
+// ── entradas/camara.mjs
+const SIN_CAMARA = {
+'sin-api': 'Este sitio no deja usar la cámara.',
+'sin-camara': 'No hay ninguna cámara conectada.',
+'sin-permiso': 'No hay permiso para usar la cámara. Se cambia en los permisos del navegador para esta página.',
+ocupada: 'La cámara no responde. Puede que la esté usando otro programa.',
+perdida: 'La cámara se ha desconectado.',
+otro: 'No se ha podido abrir la cámara.',
+};
+function motivoDeCamara(error) {
+const nombre = (error && error.name) || '';
+if (/^(NotFoundError|DevicesNotFoundError|OverconstrainedError)$/.test(nombre)) return 'sin-camara';
+if (/^(NotAllowedError|PermissionDeniedError|SecurityError)$/.test(nombre)) return 'sin-permiso';
+if (/^(NotReadableError|TrackStartError|AbortError)$/.test(nombre)) return 'ocupada';
+return 'otro';
+}
+const hayApiDeCamara = () => typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+async function camarasALaVista() {
+try {
+const aparatos = await navigator.mediaDevices.enumerateDevices();
+return aparatos.filter((a) => a.kind === 'videoinput').length;
+} catch (_) { return null; }
+}
+async function abrirCamara() {
+const falla = (motivo) => Object.assign(new Error(SIN_CAMARA[motivo]), { motivo });
+if (!hayApiDeCamara()) throw falla('sin-api');
+if ((await camarasALaVista()) === 0) throw falla('sin-camara');
+try {
+return await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false });
+} catch (e) { throw falla(motivoDeCamara(e)); }
+}
+function crearRegistro(tope = 400) {
+const lineas = [];
+const t0 = Date.now();
+return {
+apunta(que, datos) {
+lineas.push({ t: Date.now() - t0, que, ...datos });
+if (lineas.length > tope) lineas.shift();
+},
+texto: () => lineas.map((l) => JSON.stringify(l)).join('\n'),
+};
+}
+function crearVisor({ ajuste = false, registro = null, nota = 'La imagen no sale de esta página.' } = {}) {
+const video = el('video', { playsinline: '' });
+video.muted = true;
+const capa = el('div', { class: 'visor-capa' });
+const relleno = el('span');
+const estado = el('p', { class: 'visor-estado', role: 'status' });
+const numeros = ajuste ? el('pre', { class: 'visor-datos' }) : null;
+const copia = ajuste && registro ? el('textarea', { class: 'visor-copia', readonly: '', rows: '3', 'aria-label': 'Registro para copiar', hidden: '' }) : null;
+const copiar = copia ? boton('Copiar registro', 'visor-boton', () => {
+copia.value = registro.texto();
+copia.hidden = false;
+copia.select();
+const hecho = () => { copiar.textContent = 'Copiado'; };
+if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copia.value).then(hecho, () => {});
+}) : null;
+const raiz = el('aside', { class: 'visor' + (ajuste ? ' con-ajuste' : ''), 'aria-label': 'Cámara' },
+el('div', { class: 'visor-imagen' }, video, capa), el('div', { class: 'visor-progreso' }, relleno),
+estado, numeros, copiar, copia, nota ? el('p', { class: 'visor-nota' }, nota) : null);
+document.body.append(raiz);
+document.body.classList.add('con-camara');
+const base = raiz.className;
+return {
+raiz, video, capa,
+dice(texto) { estado.textContent = texto; },
+fase(nombre) { raiz.className = base + ' fase-' + nombre; },
+progreso(p) { relleno.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; },
+numeros(texto) { if (numeros) numeros.textContent = texto; },
+cerrar() { raiz.remove(); document.body.classList.remove('con-camara'); },
+};
+}
+async function encenderCamara(visor, alPerderla) {
+visor.fase('pidiendo');
+visor.dice('Pidiendo permiso para la cámara…');
+let flujo;
+try { flujo = await abrirCamara(); } catch (e) {
+visor.fase('sin-camara');
+visor.dice((SIN_CAMARA[e.motivo] || SIN_CAMARA.otro) + ' El juego sigue con el teclado.');
+return null;
+}
+flujo.getVideoTracks().forEach((pista) => { pista.addEventListener('ended', alPerderla); });
+visor.video.srcObject = flujo;
+try { await visor.video.play(); } catch (_) { /* el navegador ya lo reproducirá */ }
+return flujo;
+}
+function apagarCamara(flujo, alPerderla) {
+if (!flujo) return;
+flujo.getTracks().forEach((pista) => { pista.removeEventListener('ended', alPerderla); pista.stop(); });
+}
 
-  /* ---------- Recuento ---------- */
-  function recuento() {
-    teclas = function (k) { if (k === 'Enter') nodoFiscal(); };
-    var limpias = RONDAS.filter(function (_, k) { return !est.fallos[k]; }).length;
-    pintar(
-      '<p class="caso">Expediente cerrado</p>' +
-      '<h2>Lo que la resolución dice de verdad</h2>' +
-      '<p class="puntuacion">' + est.puntos + '</p>' +
-      '<p class="tenue">' + limpias + ' de ' + RONDAS.length + ' a la primera</p>' +
-      '<div class="papel"><p class="dice">El Constitucional no ha dicho que los bloqueos sean legales. Tampoco que no lo sean. Ha dicho que no va a mirarlo.</p>' +
-      '<p class="dato">La sentencia de 2024 sigue firme. Los bloqueos siguen. Dentro de España ya no queda juez al que preguntar por esta vía.</p></div>' +
-      '<p>Hasta aquí, hechos. A partir de aquí, futuro. Tú eliges por dónde va y cada camino lleva su probabilidad.</p>' +
-      '<button class="accion" id="ir">Elige tu aventura</button>');
-    alPulsar('#ir', nodoFiscal);
-  }
+// ── entradas/movimiento.mjs
+const MOVIMIENTO = {
+ancho: 64, alto: 48,     // la imagen se mira en pequeño: sobra para saber dónde se mueve algo
+umbralPixel: 24,         // cuánto tiene que cambiar un píxel (de 0 a 255) para contar
+activa: 0.08,            // fracción de la zona que tiene que cambiar para darla por activa
+dominio: 2,              // y tiene que cambiar al menos el doble que cualquier otra
+global: 0.5,             // si cambia media imagen es la luz o la cámara, no una mano
+alfa: 0.4,               // suavizado exponencial
+hueco: 250,              // ms que una zona aguanta sin movimiento: al agitar, la mano se para al dar la vuelta
+tMarca: 500,             // ms agitando para marcar
+tSello: 1000,            // ms más para sellar
+tSeguir: 1000,           // ms agitando para seguir, cuando no hay nada que marcar
+tSuelta: 600,            // ms sin movimiento para soltar la marca
+pausa: 1200,             // ms sin hacer caso a nada tras una acción
+rearme: 300,             // ms de quietud que hacen falta antes de la siguiente
+calentamiento: 1000,     // ms al encender, mientras la cámara ajusta la luz
+};
+const ZONAS = [
+{ x: 0, y: 0, w: 0.3, h: 0.36 }, { x: 0.7, y: 0, w: 0.3, h: 0.36 },
+{ x: 0, y: 0.64, w: 0.3, h: 0.36 }, { x: 0.7, y: 0.64, w: 0.3, h: 0.36 },
+];
+function luminancia(rgba) {
+const n = rgba.length >> 2;
+const y = new Uint8Array(n);
+for (let i = 0, j = 0; i < n; i++, j += 4) y[i] = (rgba[j] * 3 + rgba[j + 1] * 6 + rgba[j + 2]) / 10;
+return y;
+}
+function cambioPorZona(antes, ahora, ancho, alto, umbral = MOVIMIENTO.umbralPixel) {
+const cambia = (i) => Math.abs(ahora[i] - antes[i]) > umbral;
+let total = 0;
+for (let i = 0; i < ahora.length; i++) if (cambia(i)) total += 1;
+const zonas = ZONAS.map((z) => {
+const x0 = Math.round(z.x * ancho); const x1 = Math.round((z.x + z.w) * ancho);
+const y0 = Math.round(z.y * alto); const y1 = Math.round((z.y + z.h) * alto);
+let n = 0;
+for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (cambia(y * ancho + x)) n += 1;
+return n / ((x1 - x0) * (y1 - y0));
+});
+return { zonas, global: total / ahora.length };
+}
+function crearLector(intenciones, ajustes = MOVIMIENTO) {
+const suave = [0, 0, 0, 0];
+let inicio = null;
+let zona = null;
+let desde = 0;
+let vista = 0;
+let modo = null;         // null: aún no ha pasado nada · 'sellar': está marcada · 'seguir': no había nada que marcar
+let quietaDesde = null;
+let pausaHasta = 0;
+let armado = true;
+function zonaActiva(fracciones, global) {
+let mejor = 0; let otra = 0;
+for (let i = 0; i < 4; i++) {
+suave[i] = ajustes.alfa * fracciones[i] + (1 - ajustes.alfa) * suave[i];
+if (suave[i] > suave[mejor]) mejor = i;
+}
+for (let i = 0; i < 4; i++) if (i !== mejor && suave[i] > otra) otra = suave[i];
+if (global > ajustes.global) return null;
+return suave[mejor] >= ajustes.activa && suave[mejor] >= ajustes.dominio * otra ? mejor : null;
+}
+const informe = (fase, progreso = 0) => ({ fase, zona, progreso: Math.max(0, Math.min(1, progreso)), niveles: suave.slice() });
+const descansa = (t) => { pausaHasta = t + ajustes.pausa; armado = false; zona = null; modo = null; quietaDesde = null; };
+return {
+alimentar(fracciones, global, t) {
+if (inicio === null) inicio = t;
+const z = zonaActiva(fracciones, global);
+if (t - inicio < ajustes.calentamiento) return informe('calentando');
+if (t < pausaHasta) return informe('pausa');
+if (z === null) {
+if (quietaDesde === null) quietaDesde = t;
+const quieta = t - quietaDesde;
+if (!armado) { if (quieta >= ajustes.rearme) armado = true; return informe(armado ? 'quieta' : 'rearmando'); }
+if (zona !== null && t - vista <= ajustes.hueco) return informe(modo === 'sellar' ? 'marcada' : modo === 'seguir' ? 'siguiendo' : 'apuntando');
+if (modo === 'sellar') {
+if (quieta < ajustes.tSuelta) return informe('marcada');
+intenciones.soltar();
+}
+zona = null; modo = null;
+return informe('quieta');
+}
+quietaDesde = null;
+if (!armado) return informe('rearmando');
+if (z !== zona) {
+if (modo === 'sellar') intenciones.soltar();
+zona = z; desde = t; modo = null;
+}
+vista = t;
+const llevo = t - desde;
+if (modo === null) {
+if (llevo < ajustes.tMarca) return informe('apuntando', llevo / ajustes.tMarca);
+modo = intenciones.marcar(zona + 1) ? 'sellar' : 'seguir';
+}
+if (modo === 'sellar') {
+const resto = llevo - ajustes.tMarca;
+if (resto < ajustes.tSello) return informe('marcada', resto / ajustes.tSello);
+intenciones.sellar();
+descansa(t);
+return informe('pausa', 1);
+}
+if (llevo < ajustes.tSeguir) return informe('siguiendo', llevo / ajustes.tSeguir);
+intenciones.seguir();
+descansa(t);
+return informe('pausa', 1);
+},
+};
+}
+const TEXTO_MOVIMIENTO = {
+calentando: 'Preparando la cámara…',
+quieta: 'Agita la mano en una esquina.',
+apuntando: 'Te veo. Sigue…',
+marcada: 'Marcada. Sigue agitando para sellar; para y se suelta.',
+siguiendo: 'Sigue agitando para continuar…',
+pausa: 'Hecho.',
+rearmando: 'Baja la mano un momento.',
+};
+function conectarMovimiento(intenciones, contexto) {
+if (!hayApiDeCamara()) return null;
+const ajustes = contexto.ajustes(MOVIMIENTO);
+let flujo = null; let reloj = null; let visor = null; let lector = null; let antes = null;
+let fase = 'apagada'; let zonas = []; let registro = null; let ultimaMuestra = 0;
+const lienzo = document.createElement('canvas');
+lienzo.width = ajustes.ancho; lienzo.height = ajustes.alto;
+const ctx = lienzo.getContext('2d', { willReadFrequently: true });
+const salida = {};
+['marcar', 'sellar', 'soltar', 'seguir'].forEach((nombre) => {
+salida[nombre] = (...a) => { const r = intenciones[nombre](...a); if (registro) registro.apunta(nombre, { n: a[0], vale: Boolean(r) }); return r; };
+});
+const interruptor = contexto.interruptor('movimiento', 'Agitar', 'Manejar el juego agitando la mano ante la cámara, sin modelo',
+() => { if (visor) apagar(); else encender(); });
+function pinta(info, cambio) {
+fase = info.fase;
+visor.fase(info.fase);
+visor.dice(TEXTO_MOVIMIENTO[info.fase] || '');
+visor.progreso(info.progreso);
+zonas.forEach((z, i) => { z.classList.toggle('activa', info.zona === i); });
+if (!registro) return;
+visor.numeros('zonas  ' + info.niveles.map((v) => v.toFixed(2)).join(' ') + '\nglobal ' + cambio.global.toFixed(2) + '  ' + info.fase);
+const t = performance.now();
+if (t - ultimaMuestra > 500) {
+ultimaMuestra = t;
+registro.apunta('muestra', { zonas: info.niveles.map((v) => Number(v.toFixed(3))), global: Number(cambio.global.toFixed(3)), fase: info.fase });
+}
+}
+function paso() {
+const video = visor && visor.video;
+if (!video || video.readyState < 2) return;
+ctx.save();
+ctx.setTransform(-1, 0, 0, 1, ajustes.ancho, 0);
+ctx.drawImage(video, 0, 0, ajustes.ancho, ajustes.alto);
+ctx.restore();
+const ahora = luminancia(ctx.getImageData(0, 0, ajustes.ancho, ajustes.alto).data);
+if (antes) {
+const cambio = cambioPorZona(antes, ahora, ajustes.ancho, ajustes.alto, ajustes.umbralPixel);
+pinta(lector.alimentar(cambio.zonas, cambio.global, performance.now()), cambio);
+}
+antes = ahora;
+}
+async function encender() {
+if (visor) return false;
+registro = contexto.ajuste ? crearRegistro() : null;
+if (registro) registro.apunta('ajustes', ajustes);
+const mio = crearVisor({ ajuste: contexto.ajuste, registro });
+visor = mio;
+zonas = ZONAS.map((_, i) => el('span', { class: 'zona z' + (i + 1), 'aria-hidden': 'true' }, String(i + 1)));
+visor.capa.append(...zonas);
+interruptor.setAttribute('aria-pressed', 'true');
+contexto.toma('camara', apagar);
+const abierto = await encenderCamara(mio, pierde);
+if (visor !== mio) { apagarCamara(abierto, pierde); return false; } // se apagó mientras se pedía permiso
+if (!abierto) { fase = 'sin-camara'; return false; }
+flujo = abierto;
+lector = crearLector(salida, ajustes);
+antes = null;
+reloj = setInterval(paso, 66);
+return true;
+}
+function para() {
+if (reloj) clearInterval(reloj);
+reloj = null;
+apagarCamara(flujo, pierde);
+flujo = null; lector = null; antes = null;
+if (visor) visor.video.srcObject = null;
+intenciones.soltar();
+}
+function pierde() {
+para();
+fase = 'sin-camara';
+if (visor) { visor.fase('sin-camara'); visor.dice(SIN_CAMARA.perdida + ' El juego sigue con el teclado.'); }
+}
+function apagar() {
+para();
+fase = 'apagada';
+if (visor) visor.cerrar();
+visor = null;
+interruptor.setAttribute('aria-pressed', 'false');
+contexto.deja('camara', apagar);
+}
+return {
+encender, apagar,
+estado: () => ({ encendida: Boolean(flujo), fase, pistasVivas: flujo ? flujo.getTracks().filter((p) => p.readyState === 'live').length : 0 }),
+};
+}
 
-  /* ---------- Elige tu aventura ---------- */
-  function nodo(cfg) {
-    pintar(
-      '<p class="ruta">' + (est.ruta.length ? 'Tu ruta: <b>' + est.ruta.join(' › ') + '</b>' : 'Elige tu aventura') + '</p>' +
-      '<h2>' + cfg.titulo + '</h2>' +
-      '<div class="papel' + (cfg.torcido ? ' torcido' : '') + '"><p class="contexto">' + cfg.cuando + '</p><p class="dice">' + cfg.escena + '</p></div>' +
-      '<p class="pregunta">' + cfg.pregunta + '</p>' +
-      '<ol class="opciones">' + cfg.opciones.map(function (o, k) {
-        return '<li><button class="opcion" data-k="' + k + '"><span class="tecla">' + (k + 1) + '</span><span>' + o.t + '</span><span class="prob">' + o.p + '</span></button></li>';
-      }).join('') + '</ol>' +
-      '<p class="nota">Los porcentajes son estimaciones de quien escribió el nivel, no datos.</p>');
-    var botones = pantalla.querySelectorAll('.opcion');
-    function ir(k) { var o = cfg.opciones[k]; if (!o) return; est.ruta.push(o.corto); o.ir(); }
-    for (var k = 0; k < botones.length; k++) (function (k) { botones[k].addEventListener('click', function () { ir(k); }); })(k);
-    teclas = function (key) { if (key >= '1' && key <= String(cfg.opciones.length)) ir(+key - 1); };
-  }
+// ── entradas/manos.mjs
+const MANOS = {
+margen: 1.15,      // un dedo está en alto si su punta queda este tanto más lejos de la muñeca que su nudillo medio
+confianza: 0.5,    // puntuación mínima para creerse un gesto del clasificador
+tMarca: 500,       // ms con la misma cuenta de dedos para marcar
+tGesto: 350,       // ms con el puño o el pulgar para que cuenten
+tSuelta: 600,      // ms sin mano para soltar la marca
+pausa: 1200,       // ms sin hacer caso a nada tras una acción
+rearme: 300,       // ms sin puño ni pulgar que hacen falta antes de la siguiente
+cadaMs: 66,        // cada cuánto se mira un fotograma
+};
+const MOTOR_DE_MANOS = { carpeta: 'terceros/mediapipe/', biblioteca: 'vision_bundle.mjs', cargador: 'wasm/vision_wasm_internal.js', binario: 'wasm/vision_wasm_internal.wasm', modelo: 'gesture_recognizer.task' };
+const DEDOS = [[8, 6], [12, 10], [16, 14], [20, 18]];
+function dedosEnAlto(puntos, margen = MANOS.margen, aspecto = 1) {
+if (!puntos || puntos.length < 21) return null;
+const m = puntos[0];
+const lejos = (p) => Math.hypot((p.x - m.x) * aspecto, p.y - m.y, (p.z || 0) - (m.z || 0));
+return DEDOS.filter(([punta, nudillo]) => lejos(puntos[punta]) > lejos(puntos[nudillo]) * margen).length;
+}
+function leerMano(resultado, margen = MANOS.margen) {
+const mundo = resultado && resultado.worldLandmarks && resultado.worldLandmarks[0];
+const imagen = resultado && resultado.landmarks && resultado.landmarks[0];
+const dedos = mundo ? dedosEnAlto(mundo, margen) : dedosEnAlto(imagen, margen, 4 / 3);
+const mejor = resultado && resultado.gestures && resultado.gestures[0] && resultado.gestures[0][0];
+return { dedos, gesto: mejor ? mejor.categoryName : null, puntuacion: mejor ? mejor.score : 0, puntos: imagen || null };
+}
+function crearLectorDeManos(intenciones, ajustes = MANOS) {
+let cuenta = null; let desdeCuenta = 0;
+let rechazada = null;
+let orden = null; let desdeOrden = 0;     // 'sellar' (puño) o 'seguir' (pulgar) y desde cuándo
+let sinManoDesde = null; let libreDesde = null; let pausaHasta = 0; let armado = true;
+const informe = (fase, progreso = 0) => ({ fase, progreso: Math.max(0, Math.min(1, progreso)), dedos: cuenta });
+const descansa = (t) => { pausaHasta = t + ajustes.pausa; armado = false; libreDesde = null; orden = null; cuenta = null; rechazada = null; };
+return {
+alimentar({ dedos, gesto, puntuacion }, t) {
+const hayMano = dedos !== null && dedos !== undefined;
+const creo = hayMano && puntuacion >= ajustes.confianza ? gesto : null;
+const ahora = creo === 'Thumb_Up' ? 'seguir' : (creo === 'Closed_Fist' && dedos === 0 ? 'sellar' : null);
+if (t < pausaHasta) return informe('pausa');
+if (!armado) {
+if (ahora === null) { if (libreDesde === null) libreDesde = t; if (t - libreDesde >= ajustes.rearme) armado = true; } else libreDesde = null;
+if (!armado) return informe('rearmando');
+}
+if (!hayMano) {
+cuenta = null; orden = null; rechazada = null;
+if (sinManoDesde === null) sinManoDesde = t;
+if (intenciones.marcada() !== null) {
+if (t - sinManoDesde < ajustes.tSuelta) return informe('marcada');
+intenciones.soltar();
+}
+return informe('sin-mano');
+}
+sinManoDesde = null;
+if (ahora !== orden) { orden = ahora; desdeOrden = t; }
+if (orden === 'sellar' && intenciones.marcada() === null) return informe('viendo');
+if (orden) {
+const llevo = t - desdeOrden;
+if (llevo < ajustes.tGesto) return informe(orden === 'sellar' ? 'sellando' : 'siguiendo', llevo / ajustes.tGesto);
+if (orden === 'sellar') intenciones.sellar(); else intenciones.seguir();
+descansa(t);
+return informe('pausa', 1);
+}
+if (dedos !== cuenta) { cuenta = dedos; desdeCuenta = t; rechazada = null; }
+const marcada = intenciones.marcada();
+if (dedos >= 1 && dedos <= 4 && dedos !== marcada && dedos !== rechazada) {
+const llevo = t - desdeCuenta;
+if (llevo < ajustes.tMarca) return informe('apuntando', llevo / ajustes.tMarca);
+if (!intenciones.marcar(dedos)) rechazada = dedos;
+}
+return informe(intenciones.marcada() !== null ? 'marcada' : 'viendo');
+},
+};
+}
+const TEXTO_MANOS = {
+'sin-mano': 'Enseña la mano a la cámara.',
+viendo: 'Te veo. De uno a cuatro dedos para marcar; pulgar arriba para seguir.',
+apuntando: 'Aguanta…',
+marcada: 'Marcada. Cierra el puño para sellar; quita la mano y se suelta.',
+sellando: 'Puño: sellando…',
+siguiendo: 'Pulgar arriba: siguiendo…',
+pausa: 'Hecho.',
+rearmando: 'Abre la mano un momento.',
+};
+function pegaDeManos() {
+if (location.protocol === 'file:') return 'Con doble clic no se pueden usar las manos: el motor hay que servirlo. Arranca «node servir.mjs» y abre la dirección que dice.';
+try { new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); } catch (_) { return 'Este sitio no deja usar WebAssembly, y el motor de manos lo necesita.'; }
+return null;
+}
+function conectarManos(intenciones, contexto) {
+if (!hayApiDeCamara()) return null;
+const ajustes = contexto.ajustes(MANOS);
+const base = new URL(MOTOR_DE_MANOS.carpeta, location.href).href;
+let visor = null; let flujo = null; let reloj = null; let reconocedor = null; let lector = null;
+let fase = 'apagada'; let motivo = null; let lienzo = null; let cifra = null; let registro = null; let ultimaMuestra = 0;
+const salida = { marcada: () => intenciones.marcada() };
+['marcar', 'sellar', 'soltar', 'seguir'].forEach((nombre) => {
+salida[nombre] = (...a) => { const r = intenciones[nombre](...a); if (registro) registro.apunta(nombre, { n: a[0], vale: Boolean(r) }); return r; };
+});
+const interruptor = contexto.interruptor('manos', 'Dedos', 'Manejar el juego con los dedos ante la cámara (MediaPipe)',
+() => { if (visor) apagar(); else encender(); });
+function nopuede(porque) {
+fase = 'no-se-puede'; motivo = porque;
+if (visor) { visor.fase('sin-camara'); visor.dice(porque + ' El juego sigue con el teclado.'); }
+return false;
+}
+async function cargaMotor() {
+const hay = async (fichero) => { try { return (await fetch(base + fichero, { method: 'HEAD' })).ok; } catch (_) { return false; } };
+if (!(await hay(MOTOR_DE_MANOS.biblioteca)) || !(await hay(MOTOR_DE_MANOS.binario))) throw new Error('Falta el motor de manos (terceros/mediapipe/).');
+if (!(await hay(MOTOR_DE_MANOS.modelo))) throw new Error('Falta el modelo de gestos. En la carpeta del repo: «node terceros/traer-modelo.mjs».');
+const mp = await import(base + MOTOR_DE_MANOS.biblioteca);
+const ficheros = { wasmLoaderPath: base + MOTOR_DE_MANOS.cargador, wasmBinaryPath: base + MOTOR_DE_MANOS.binario };
+const crea = (delegado) => mp.GestureRecognizer.createFromOptions(ficheros, {
+baseOptions: { modelAssetPath: base + MOTOR_DE_MANOS.modelo, delegate: delegado }, runningMode: 'VIDEO', numHands: 1,
+});
+try { return await crea('GPU'); } catch (_) { return crea('CPU'); } // sin tarjeta gráfica que valga, a mano
+}
+function dibuja(puntos) {
+const c = lienzo.getContext('2d');
+c.clearRect(0, 0, lienzo.width, lienzo.height);
+if (!puntos) return;
+c.fillStyle = '#FFA500';
+puntos.forEach((p) => { c.beginPath(); c.arc((1 - p.x) * lienzo.width, p.y * lienzo.height, 3, 0, 6.3); c.fill(); });
+}
+function paso() {
+const video = visor && visor.video;
+if (!video || video.readyState < 2 || !reconocedor) return;
+let mano;
+try { mano = leerMano(reconocedor.recognizeForVideo(video, performance.now()), ajustes.margen); } catch (e) {
+para(); nopuede('El motor de manos ha fallado: ' + String((e && e.message) || e).slice(0, 80) + '.'); return;
+}
+const info = lector.alimentar(mano, performance.now());
+fase = info.fase;
+visor.fase(info.fase);
+visor.dice(TEXTO_MANOS[info.fase] || '');
+visor.progreso(info.progreso);
+cifra.textContent = mano.dedos === null ? '' : String(mano.dedos);
+dibuja(mano.puntos);
+if (!registro) return;
+visor.numeros('dedos ' + (mano.dedos === null ? '—' : mano.dedos) + '  ' + (mano.gesto || '—') + ' ' + mano.puntuacion.toFixed(2) + '\n' + info.fase);
+const t = performance.now();
+if (t - ultimaMuestra > 500) { ultimaMuestra = t; registro.apunta('muestra', { dedos: mano.dedos, gesto: mano.gesto, p: Number(mano.puntuacion.toFixed(2)), fase: info.fase }); }
+}
+async function encender() {
+if (visor) return false;
+registro = contexto.ajuste ? crearRegistro() : null;
+if (registro) registro.apunta('ajustes', ajustes);
+const mio = crearVisor({ ajuste: contexto.ajuste, registro });
+visor = mio;
+lienzo = el('canvas', { class: 'visor-puntos', width: '320', height: '240', 'aria-hidden': 'true' });
+cifra = el('span', { class: 'visor-cifra', 'aria-hidden': 'true' });
+visor.capa.append(lienzo, cifra);
+interruptor.setAttribute('aria-pressed', 'true');
+contexto.toma('camara', apagar);
+motivo = null;
+const pega = pegaDeManos();
+if (pega) return nopuede(pega);
+visor.fase('pidiendo');
+visor.dice('Cargando el motor de manos (15 MB)…');
+let motor;
+try { motor = await cargaMotor(); } catch (e) { if (visor !== mio) return false; return nopuede(String((e && e.message) || e)); }
+if (visor !== mio) { motor.close(); return false; }
+reconocedor = motor;
+const abierto = await encenderCamara(mio, pierde);
+if (visor !== mio) { apagarCamara(abierto, pierde); return false; }
+if (!abierto) { fase = 'sin-camara'; motivo = 'sin cámara'; return false; }
+flujo = abierto;
+lector = crearLectorDeManos(salida, ajustes);
+reloj = setInterval(paso, ajustes.cadaMs);
+return true;
+}
+function para() {
+if (reloj) clearInterval(reloj);
+reloj = null;
+apagarCamara(flujo, pierde);
+flujo = null; lector = null;
+if (reconocedor) { try { reconocedor.close(); } catch (_) { /* ya estaba cerrado */ } }
+reconocedor = null;
+if (visor) visor.video.srcObject = null;
+intenciones.soltar();
+}
+function pierde() {
+para();
+fase = 'sin-camara';
+if (visor) { visor.fase('sin-camara'); visor.dice(SIN_CAMARA.perdida + ' El juego sigue con el teclado.'); }
+}
+function apagar() {
+para();
+fase = 'apagada';
+if (visor) visor.cerrar();
+visor = null;
+interruptor.setAttribute('aria-pressed', 'false');
+contexto.deja('camara', apagar);
+}
+return { encender, apagar, estado: () => ({ encendida: Boolean(flujo), fase, motivo }) };
+}
 
-  function nodoFiscal() {
-    est.ruta = [];
-    nodo({
-      titulo: 'La llave del fiscal',
-      cuando: 'Diciembre de 2026. Corre el plazo de súplica.',
-      escena: 'El Ministerio Fiscal tiene la providencia sobre la mesa. Es el único que puede pedir al Constitucional que se lo piense otra vez.',
-      pregunta: '¿Qué hace el fiscal?',
-      opciones: [
-        { t: 'Deja pasar el plazo. Archivo.', p: '97 %', corto: 'archivo', ir: nodoMotor },
-        { t: 'Recurre en súplica.', p: '3 %', corto: 'súplica', ir: suplica }
-      ]
-    });
-  }
-  function suplica() {
-    teclas = function (k) { if (k === 'Enter') nodoMotor(); };
-    pintar(
-      '<p class="ruta">Tu ruta: <b>' + est.ruta.join(' › ') + '</b></p>' +
-      '<h2>El camino raro</h2>' +
-      '<div class="papel torcido"><p class="contexto">Enero de 2027.</p><p class="dice">El fiscal recurre. El Constitucional contesta con un auto breve y mantiene la inadmisión.</p>' +
-      '<p class="dato">Las súplicas del fiscal son escasas y prosperan pocas. Has gastado un mes y vuelves al mismo cruce.</p>' +
-      '<span class="sello ojo">Mismo destino</span></div>' +
-      '<button class="accion" id="ir">Seguir</button>');
-    alPulsar('#ir', nodoMotor);
-  }
-  function nodoMotor() {
-    nodo({
-      titulo: 'Quién mueve la historia',
-      torcido: true,
-      cuando: '2027 y 2028. La vía española está cerrada.',
-      escena: 'Los bloqueos siguen cada jornada. Algo tiene que cambiar para que dejen de caer inocentes, o no cambia nada.',
-      pregunta: '¿Quién se mueve primero?',
-      opciones: [
-        { t: 'Nadie. Manda la inercia.', p: '40 %', corto: 'inercia', ir: function () { fin('inercia'); } },
-        { t: 'Los ingenieros: bloqueos más finos, pactados.', p: '30 %', corto: 'ingenieros', ir: function () { fin('ingenieria'); } },
-        { t: 'Los juristas: se abre otra puerta.', p: '30 %', corto: 'juristas', ir: nodoJuristas }
-      ]
-    });
-  }
-  function nodoJuristas() {
-    nodo({
-      titulo: 'Qué puerta',
-      cuando: '2027. Tres despachos, tres estrategias.',
-      escena: 'La asociación perdió por no acreditar daño y por no importar lo bastante. La siguiente jugada tiene que corregir una de las dos cosas.',
-      pregunta: '¿Por dónde entran?',
-      opciones: [
-        { t: 'Un afectado concreto, con el daño documentado.', p: '15 %', corto: 'afectado', ir: function () { fin('afectado'); } },
-        { t: 'El legislador o un regulador cambian la regla.', p: '10 %', corto: 'norma', ir: function () { fin('norma'); } },
-        { t: 'Estrasburgo condena a España.', p: '5 %', corto: 'Estrasburgo', ir: function () { fin('estrasburgo'); } }
-      ]
-    });
-  }
-  function fin(id) {
-    est.elegido = id;
-    var f = FINALES[id];
-    teclas = function (k) { if (k === 'Enter') granFinal(); };
-    pintar(
-      '<p class="ruta">Tu ruta: <b>' + est.ruta.join(' › ') + '</b></p>' +
-      '<h2>Final: ' + f.nombre + '</h2>' +
-      '<div class="papel"><p class="dice">' + f.texto + '</p>' +
-      '<p class="dato">' + f.porque + '</p>' +
-      '<span class="sello ' + f.sello[0] + '">' + f.sello[1] + '</span></div>' +
-      '<div class="acciones"><button class="accion" id="gran">Ver el gran final</button>' +
-      '<button class="accion secundaria" id="otra">Probar otro camino</button></div>');
-    alPulsar('#gran', granFinal);
-    alPulsar('#otra', nodoFiscal);
-  }
+// ── entradas/voz.mjs
+const VOZ = { idioma: 'es-ES', maxPalabras: 4 };
+const NUMEROS = {
+uno: 1, una: 1, primera: 1, primero: 1, 1: 1, dos: 2, segunda: 2, segundo: 2, 2: 2,
+tres: 3, tercera: 3, tercero: 3, 3: 3, cuatro: 4, cuarta: 4, cuarto: 4, 4: 4,
+};
+const ORDENES = {
+sello: 'sellar', sella: 'sellar', sellar: 'sellar', confirmo: 'sellar', confirmar: 'sellar',
+suelta: 'soltar', soltar: 'soltar', cancela: 'soltar', cancelar: 'soltar',
+siguiente: 'seguir', sigue: 'seguir', seguir: 'seguir', continua: 'seguir', continuar: 'seguir', adelante: 'seguir',
+};
+const RELLENO = new Set(['la', 'el', 'opcion', 'numero', 'y', 'por', 'favor', 'respuesta', 'marca', 'marcar']);
+const PALABRAS_DE_ORDEN = ['uno', 'dos', 'tres', 'cuatro', 'sello', 'suelta', 'siguiente', 'pregunta'];
+function interpretar(frase) {
+const dicho = String(frase || '').trim();
+const pregunta = dicho.match(/^preg[uú]nta(?:r|le)?(?:\s+a\s+(?:42|cuarenta\s+y\s+dos))?[\s,:]+(.+)$/i);
+if (pregunta) return [{ tipo: 'preguntar', texto: pregunta[1].trim() }];
+const palabras = normalizar(dicho).split(' ').filter(Boolean);
+if (!palabras.length || palabras.length > VOZ.maxPalabras) return [];
+const pasos = [];
+for (const p of palabras) {
+if (NUMEROS[p]) pasos.push({ tipo: 'marcar', n: NUMEROS[p] });
+else if (ORDENES[p]) pasos.push({ tipo: ORDENES[p] });
+else if (!RELLENO.has(p)) return [];
+}
+return pasos;
+}
+const FALLO_DE_VOZ = {
+'not-allowed': 'No hay permiso para usar el micrófono.',
+'service-not-allowed': 'El navegador no deja usar el reconocimiento de voz aquí.',
+'audio-capture': 'No hay ningún micrófono conectado.',
+network: 'No se llega al servicio de voz.',
+'language-not-supported': 'Este navegador no reconoce el castellano.',
+};
+function conectarVoz(intenciones, contexto) {
+const Reconocedor = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Reconocedor) return null;
+let rec = null; let caja = null; let escuchando = false; let fase = 'apagada'; let local = null;
+const interruptor = contexto.interruptor('voz', 'Voz', 'Manejar el juego hablando', () => { if (caja) apagar(); else encender(); });
+async function sabeEnLocal() {
+if (typeof Reconocedor.available !== 'function') return 'no';
+try {
+const r = await Reconocedor.available({ langs: [VOZ.idioma], processLocally: true });
+return r === 'available' ? 'si' : (r === 'downloadable' || r === 'downloading') ? 'descargable' : 'no';
+} catch (_) { return 'no'; }
+}
+function monta() {
+const estado = el('p', { class: 'oido-estado', role: 'status' }, 'Preparando la voz…');
+const frase = el('p', { class: 'oido-frase' });
+const acciones = el('div', { class: 'oido-acciones' });
+const raiz = el('aside', { class: 'oido', 'aria-label': 'Voz' }, estado, frase, acciones,
+el('p', { class: 'oido-ordenes' }, 'Di «uno» a «cuatro» para marcar, «sello», «suelta», «siguiente» o «pregunta» y tu pregunta.'));
+document.getElementById('pantalla').after(raiz);
+return { raiz, estado, frase, acciones };
+}
+function ejecuta(dicho) {
+const pasos = interpretar(dicho);
+const hecho = pasos.map((p) => {
+if (p.tipo === 'marcar') return intenciones.marcar(p.n) ? 'marcada la ' + p.n : 'la ' + p.n + ' no se puede marcar ahora';
+if (p.tipo === 'preguntar') return intenciones.preguntar(p.texto) ? 'preguntado a 42' : '42 solo escucha al cerrar cada nivel';
+return intenciones[p.tipo]() ? p.tipo : 'nada que ' + p.tipo;
+});
+caja.frase.textContent = 'He oído «' + dicho + '»: ' + (hecho.length ? hecho.join(', ') + '.' : 'no es una orden.');
+}
+function para(porque) {
+escuchando = false;
+if (rec) { rec.onend = null; rec.onerror = null; rec.onresult = null; try { rec.abort(); } catch (_) { /* ya estaba parado */ } }
+rec = null;
+if (porque && caja) { fase = 'no-se-puede'; caja.raiz.className = 'oido fase-fallo'; caja.estado.textContent = porque + ' El juego sigue con el teclado.'; }
+}
+function escucha(enLocal) {
+caja.acciones.textContent = '';
+rec = new Reconocedor();
+rec.lang = VOZ.idioma; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+if (enLocal) rec.processLocally = true;
+try { if (window.SpeechRecognitionPhrase) rec.phrases = PALABRAS_DE_ORDEN.map((p) => new window.SpeechRecognitionPhrase(p, 5)); } catch (_) { /* sin refuerzo */ }
+const donde = enLocal ? 'La voz se reconoce en este equipo.' : 'La voz se reconoce en un servicio externo.';
+rec.onstart = () => { fase = 'escuchando'; caja.raiz.className = 'oido fase-escuchando'; caja.estado.textContent = 'Escuchando. ' + donde; };
+rec.onresult = (ev) => {
+for (let i = ev.resultIndex; i < ev.results.length; i++) {
+const dicho = ev.results[i][0].transcript.trim();
+if (ev.results[i].isFinal) ejecuta(dicho); else caja.frase.textContent = '… ' + dicho;
+}
+};
+rec.onerror = (ev) => { if (FALLO_DE_VOZ[ev.error]) para(FALLO_DE_VOZ[ev.error]); };
+rec.onend = () => { if (escuchando) setTimeout(() => { if (escuchando && rec) { try { rec.start(); } catch (_) { /* ya está en marcha */ } } }, 250); };
+escuchando = true;
+try { rec.start(); } catch (_) { para('No se ha podido arrancar el reconocimiento de voz.'); }
+}
+async function encender() {
+if (caja) return false;
+const mia = monta();
+caja = mia;
+interruptor.setAttribute('aria-pressed', 'true');
+local = await sabeEnLocal();
+if (caja !== mia) return false;
+if (local === 'si') { escucha(true); return true; }
+fase = 'pidiendo';
+caja.estado.textContent = 'En este navegador, para reconocer la voz el audio se manda a un servicio externo.'
++ (local === 'descargable' ? ' Puede hacerlo en el equipo si se descarga el idioma en los ajustes del navegador.' : '');
+caja.acciones.append(boton('Encender así', 'oido-boton', () => escucha(false)), boton('No', 'oido-boton', apagar));
+return true;
+}
+function apagar() {
+para(null);
+fase = 'apagada';
+if (caja) caja.raiz.remove();
+caja = null;
+interruptor.setAttribute('aria-pressed', 'false');
+}
+return { encender, apagar, estado: () => ({ encendida: escuchando, fase, local }) };
+}
 
-  /* ---------- Gran final ---------- */
-  function granFinal() {
-    teclas = null;
-    var barras = ORDEN.map(function (id) {
-      var f = FINALES[id];
-      return '<li' + (est.elegido === id ? ' class="elegido"' : '') + '><div class="rotulo"><span>' + f.nombre +
-        (est.elegido === id ? ' · tu ruta' : '') + '</span><span>' + f.p + ' %</span></div>' +
-        '<div class="pista"><div class="relleno" style="width:' + (f.p * 2.5) + '%"></div></div></li>';
-    }).join('');
-    pintar(
-      '<p class="caso">Gran final · pronóstico de Claude, que escribió este nivel</p>' +
-      '<h1>Lo arregla antes un ingeniero que un juez</h1>' +
-      '<p class="lema">Y si lo arregla un juez, será porque alguien llegó con la factura.</p>' +
-      '<div class="papel"><p class="quien">Apuesta principal:</p>' +
-      '<p class="dice">El fiscal no recurre y el amparo se archiva este invierno. RootedCON llama a Estrasburgo en primavera. Los bloqueos siguen toda la temporada 2026-27. Ningún tribunal español vuelve a mirar el fondo antes de 2029.</p>' +
-      '<p class="dato">Lo que cambie llegará por dos sitios: una puntería técnica más fina, pactada sin sentencia, o un afectado concreto que acredite con registros lo que la asociación no pudo acreditar en 2025.</p>' +
-      '<span class="sello ojo">Confianza media-baja</span></div>' +
-      '<h3>Dónde estaremos a finales de 2028</h3>' +
-      '<ul class="barras">' + barras + '</ul>' +
-      '<h3 style="margin-top:24px">Calendario que espero</h3>' +
-      '<ul class="calendario">' +
-      '<li><b>dic 2026</b><span>Sin súplica. Archivo.</span></li>' +
-      '<li><b>mar 2027</b><span>Vence el plazo de cuatro meses para Estrasburgo. Creo que la demanda se presenta: 60 %.</span></li>' +
-      '<li><b>2027-28</b><span>Estrasburgo filtra. Que la tramite en vez de inadmitirla: 45 %.</span></li>' +
-      '<li><b>2030 o más</b><span>Si llega a sentencia, veo condena a España en 6 de cada 10 casos. En total, alrededor del 15 %.</span></li>' +
-      '</ul>' +
-      '<p class="leccion">La jugada que gana esta partida no es un argumento mejor. Es una prueba mejor: quién cayó, a qué hora, cuánto perdió. El derecho ya tenía la doctrina; le faltaba el daño con nombre.</p>' +
-      '<p class="nota">Esto es una predicción, no un hecho, y puedo equivocarme. Los porcentajes son juicio mío sobre un caso abierto. No es asesoramiento jurídico.</p>' +
-      '<div class="acciones"><button class="accion secundaria" id="otra">Probar otro camino</button>' +
-      '<button class="accion secundaria" id="volver">Volver a jugar</button></div>' +
-      '<div class="fuentes"><p>Tu marca: ' + est.puntos + ' puntos.</p>' +
-      '<p>Hechos del nivel: comunicado de RootedCON de 3 dic 2026, ' +
-      '<a href="https://rootedcon.ghost.io/el-tribunal-constitucional-inadmite-el-recurso-de-amparo-de-rootedcon-sobre-laligagate-sin-entrar-a-valorar-el-fondo/">rootedcon.ghost.io</a>, y prensa del mismo día. ' +
-      'Motor y estética: <a href="https://github.com/alephscriptorium-eng/ENYE_SDK">Ñ_SDK</a>.</p></div>',
-      'h1');
-    alPulsar('#otra', nodoFiscal);
-    alPulsar('#volver', portada);
-  }
+// ── ia/local.mjs
+const EQUIPO = ['localhost', '127.0.0.1', '[::1]'];
+const AVISO_MODELO = 'Nadie ha comprobado esta respuesta.';
+function crearVozLocal({ pack, modelo, pedir, base = '' }) {
+return {
+id: 'local',
+rotulo: 'Preguntar al modelo de este equipo',
+preguntar(texto) {
+return pedir(base + '42', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pack, input: texto }) })
+.then((r) => {
+if (!r.ok) return { answer: '42 no ha podido responder ahora (error ' + r.status + ').', nota: '' };
+return r.json().then((d) => ({
+...d,
+nota: d.source === 'model' ? 'Modelo en vivo (' + modelo + '). ' + AVISO_MODELO
+: d.warning ? 'El modelo no ha respondido: esto es el guion.' : '',
+}));
+})
+.catch(() => ({ answer: 'No se ha podido llegar al servidor de este equipo.', nota: '' }));
+},
+};
+}
+function buscarVozLocal(pack, { sitio = location, pedir = (u, o) => fetch(u, o) } = {}) {
+if (!/^https?:$/.test(sitio.protocol) || !EQUIPO.includes(sitio.hostname)) return Promise.resolve(null);
+return pedir('42/estado')
+.then((r) => (r.ok ? r.json() : null))
+.then((e) => (e && e.modelo ? crearVozLocal({ pack, modelo: e.modelo, pedir }) : null))
+.catch(() => null);
+}
 
-  document.addEventListener('keydown', function (e) {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'Enter' && document.activeElement && document.activeElement.tagName === 'BUTTON') return;
-    if (teclas) teclas(e.key);
-  });
+// ── anfitriones/suelto.mjs
+function crearAnfitrion({ C, motor, guion }) {
+const CLAVE = 'juego:' + C.id + ':mejor';
+const mejorGuardada = () => {
+try { const v = Number(localStorage.getItem(CLAVE)); return Number.isFinite(v) && v > 0 ? v : 0; } catch (_) { return 0; }
+};
+const guarda = (v) => { try { localStorage.setItem(CLAVE, String(v)); return true; } catch (_) { return false; } };
+const voces = [guion];
+buscarVozLocal(C.id).then((voz) => { if (voz) voces.push(voz); });
+return {
+id: 'suelto',
+voces,
+pintaFinal(hoja) {
+const puntos = motor.E.puntos;
+const antes = mejorGuardada();
+let linea;
+if (puntos > antes) {
+linea = !guarda(puntos) ? 'No se ha podido guardar la marca en este navegador.'
+: antes ? 'Nueva mejor marca en este navegador. La anterior era ' + antes + '.'
+: 'Marca guardada en este navegador.';
+} else {
+linea = 'Tu mejor marca en este navegador sigue siendo ' + antes + '.';
+}
+hoja.append(parrafo(linea, 'tenue marca-local'), parrafo('La puntuación no se envía a ningún sitio.', 'tenue'));
+},
+alReiniciar() {},
+};
+}
 
-  portada();
+// ── nucleo/arranque.mjs
+function arrancar(crearAnfitrion, conectores = {}, tipo = { crearMotor, crearPantallas }) {
+const lee = (id) => JSON.parse(document.getElementById(id).textContent);
+const C = lee('contenido');
+const motor = tipo.crearMotor(C);
+const intenciones = crearIntenciones(motor);
+const anfitrion = crearAnfitrion({ C, motor, guion: crearGuion(lee('intercambios').intercambios) });
+tipo.crearPantallas({ motor, intenciones, anfitrion });
+conectarTeclado(intenciones);
+const enDireccion = new URLSearchParams(location.search);
+const turnos = {};
+let grupo = null;
+const contexto = {
+ajuste: enDireccion.has('ajuste'),
+ajustes(porDefecto) {
+const a = { ...porDefecto };
+Object.keys(a).forEach((k) => { const v = Number(enDireccion.get(k)); if (enDireccion.has(k) && Number.isFinite(v)) a[k] = v; });
+return a;
+},
+interruptor(id, texto, titulo, alPulsar) {
+if (!grupo) {
+grupo = el('span', { class: 'entradas' }, el('span', { class: 'entradas-rotulo' }, 'manejar con'));
+document.getElementById('topbar').insertBefore(grupo, document.getElementById('marcador'));
+}
+const b = boton(texto, 'interruptor', alPulsar);
+b.id = 'entrada-' + id;
+b.title = titulo;
+b.setAttribute('aria-pressed', 'false');
+grupo.append(b);
+return b;
+},
+toma(recurso, soltar) { const otro = turnos[recurso]; if (otro && otro !== soltar) otro(); turnos[recurso] = soltar; },
+deja(recurso, soltar) { if (turnos[recurso] === soltar) turnos[recurso] = null; },
+};
+const entradas = {};
+Object.keys(conectores).forEach((nombre) => { entradas[nombre] = conectores[nombre](intenciones, contexto); });
+motor.ir(tipo.inicio || 'portada');
+return { motor, intenciones, anfitrion, entradas };
+}
+
+window.juego = arrancar(crearAnfitrion, { movimiento: conectarMovimiento, manos: conectarManos, voz: conectarVoz }, { crearMotor: crearMotorTramos, crearPantallas: crearPantallasTramos });
 })();
 </script>
 </body>

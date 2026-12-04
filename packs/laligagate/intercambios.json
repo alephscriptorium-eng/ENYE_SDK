@@ -1,0 +1,45 @@
+{
+  "nota": "Guion del elenco por una IA generativa; corte 2026-12-03.",
+  "intercambios": [
+    {
+      "question": "¿Quién puede recurrir la inadmisión?",
+      "answer": "Leo el artículo 50.3: solo el Ministerio Fiscal, en súplica y en tres días.",
+      "quien": "glosa",
+      "tags": [
+        "laligagate"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Cuánto tiempo hay para ir a Estrasburgo?",
+      "answer": "Leo el artículo 35.1 del Convenio: cuatro meses desde la decisión interna definitiva.",
+      "quien": "fiel",
+      "tags": [
+        "laligagate"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Por qué una IP bloquea webs que no son piratas?",
+      "answer": "Muchas webs pueden compartir una IP. Bloquearla deja fuera a todo el portal.",
+      "quien": "nodo",
+      "tags": [
+        "laligagate"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿De dónde salen los porcentajes?",
+      "answer": "Son estimaciones de quien escribió el nivel, no datos.",
+      "quien": "censo",
+      "tags": [
+        "laligagate"
+      ],
+      "rating": 5,
+      "lang": "es"
+    }
+  ]
+}

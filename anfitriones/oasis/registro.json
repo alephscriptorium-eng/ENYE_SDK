@@ -17,6 +17,23 @@
         }
       },
       "idiomasPendientes": ["ar", "ca", "de", "eu", "fr", "gl", "hi", "it", "pt", "ru", "zh"]
+    },
+    {
+      "id": "laligagate",
+      "puntuable": true,
+      "altoIframe": "95vh",
+      "claveI18n": { "titulo": "gamesLaligagateTitle", "desc": "gamesLaligagateDesc" },
+      "i18n": {
+        "es": {
+          "titulo": "¿Compila? #LaLigaGate",
+          "desc": "Dos tramos. Seis afirmaciones de 42 sobre la inadmisión del amparo de RootedCON: tú decides si compilan. Después eliges cómo sigue la historia, con su pronóstico."
+        },
+        "en": {
+          "titulo": "Does it compile? #LaLigaGate",
+          "desc": "Two stages. Six claims by 42 about the inadmissibility of RootedCON's amparo appeal: you decide whether they compile. Then you choose how the story goes on, with its forecast."
+        }
+      },
+      "idiomasPendientes": ["ar", "ca", "de", "eu", "fr", "gl", "hi", "it", "pt", "ru", "zh"]
     }
   ]
 }
