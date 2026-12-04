@@ -52,6 +52,8 @@ export function crearAnfitrion({ C, motor, guion }) {
     id: 'oasis',
     voces: ALOJADO ? [guion, nodo] : [guion],
     pintaFinal(hoja) {
+      // registro.json lo da por no puntuable (destino.mjs lo pone en C): sin formulario, y se dice.
+      if (C.puntuable === false) { hoja.append(parrafo('En Oasis, este juego no guarda puntuaciones.', 'tenue')); return; }
       campoPuntos.value = String(motor.E.puntos);
       hoja.append(cajaEnvio);
       cajaEnvio.hidden = !ALOJADO;

@@ -778,6 +778,7 @@ return {
 id: 'oasis',
 voces: ALOJADO ? [guion, nodo] : [guion],
 pintaFinal(hoja) {
+if (C.puntuable === false) { hoja.append(parrafo('En Oasis, este juego no guarda puntuaciones.', 'tenue')); return; }
 campoPuntos.value = String(motor.E.puntos);
 hoja.append(cajaEnvio);
 cajaEnvio.hidden = !ALOJADO;

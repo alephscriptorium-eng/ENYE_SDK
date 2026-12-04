@@ -143,6 +143,26 @@ export default async function probarOasis() {
     cierto(!p.pantalla.contains(caja) && caja.hidden, 'al volver a jugar se guarda');
   });
 
+  await prueba('un juego que el registro da por no puntuable no pinta el formulario en ningún gran final, ni alojado', () => {
+    const sinPuntos = registro.juegos.filter((j) => j.puntuable === false).map((j) => j.id);
+    cierto(sinPuntos.includes('laligagate'), 'laligagate debería ser no puntuable');
+    for (const j of registro.juegos) igual(oasis.contenido({ id: j.id }).puntuable, j.puntuable === false ? false : undefined, `${j.id}: puntuable`);
+    igual(oasis.contenido({ id: 'sin-registro' }).puntuable, undefined, 'un juego fuera del registro se queda como estaba');
+    for (const id of sinPuntos) cierto(readFileSync(join(RAIZ, 'dist', 'oasis', 'src', 'games', id, 'index.html'), 'utf8').includes('"puntuable":false'), `${id}: la página no lo sabe (node construir.mjs)`);
+    // El mismo mini pack de tramos, con el id de un juego no puntuable y alojado en /game-assets/, donde el formulario se vería.
+    const p = abrirPagina(montar({ contenido: { ...MINI_T, id: sinPuntos[0] } }, 'oasis').html,
+      { azar: () => 0.999, direccion: `http://localhost:3000/game-assets/${sinPuntos[0]}/index.html`, ids: ['volver', 'scoreSubmit', 'scoreInput'] });
+    const caja = p.documento.getElementById('scoreSubmit'); const m = p.ventana.juego.motor;
+    for (const k of ['Enter', 'Enter', '3', 'Enter', '1', 'Enter', 'Enter', 'Enter', 'Enter', '1', '1', 'Enter', 'Enter']) p.tecla(k);
+    igual(m.E.vista, 'final');
+    cierto(!p.pantalla.contains(caja), 'en el gran final no hay formulario');
+    cierto(p.pantalla.textContent.includes('En Oasis, este juego no guarda puntuaciones.'), 'el gran final no dice que no se guarda');
+    p.pulsa(p.pantalla.querySelectorAll('.accion').find((b) => b.textContent === 'Probar otro camino'));
+    for (const k of ['Enter', 'Enter', '2', 'Enter', 'Enter']) p.tecla(k);
+    igual(m.E.vista, 'final');
+    cierto(!p.pantalla.contains(caja), 'tras probar otro camino, tampoco');
+  });
+
   console.log('Servidor, perfil a perfil');
   const dirEstado = mkdtempSync(join(tmpdir(), 'oasis-sim-'));
   const sim = crearSimulador({ perfil: 'upstream', dirEstado });
