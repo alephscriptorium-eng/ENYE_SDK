@@ -1,6 +1,6 @@
 {
   "name": "enye-sdk",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "license": "SEE LICENSE IN LICENSE.md",
   "description": "Ñ_SDK — el juego separado de su anfitrión: packs como datos, entradas, voces de 42 y anfitriones. Sin dependencias.",

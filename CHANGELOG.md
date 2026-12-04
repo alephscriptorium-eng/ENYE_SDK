@@ -1,6 +1,8 @@
 # Changelog — Ñ_SDK
 
-## Sin versión todavía (en `main` desde el 4 de diciembre de 2026)
+## 0.4.0 — 2026-12-04
+
+Un cuarto tipo de pack, `tramos`, y #LaLigaGate como pack. Publicado sin validar.
 
 - Tipo de pack «tramos»: encadena en una partida tramos de tipos que ya existen (hoy, un test y un
   recorrido). Motor `nucleo/tramos.mjs`, pantalla `nucleo/tramos-pantalla.mjs`, estilos
@@ -13,6 +15,13 @@
   102 191 bytes de 102 400. Nada de lo jurídico lo ha revisado una jurista: la lista de lo pendiente
   antes de publicar está en `ESTADO.md`.
 - Portal y README: cuatro juegos y cuatro tipos de pack.
+- Página aligerada: `construir.mjs` aprieta los estilos de la plantilla al montar (`apretarCss`) y gana
+  2 454 bytes en cada página. `dist/laligagate.html` pesa 101 917 bytes de 102 400.
+- #LaLigaGate tras la revisión: vuelven el texto del original recortado por peso y cuatro intercambios
+  (ocho), tres líneas nuevas del elenco y el aviso «Estimaciones, no datos.» en los tres cruces. En la
+  red P2P, el formulario de puntuación ya no sale en un juego que no puntúa.
+- Tramos: la burbuja de «Tú» va sin el pronóstico (la opción lo guarda limpio en `dicho`) y el fin del
+  recorrido dice «Ver el gran final». En un pack de recorridos sigue «Otro perfil».
 
 ## 0.3.0 — 2026-12-04
 
