@@ -1,6 +1,6 @@
 # Licenciando el consenso · el juego
 
-*Ñ_SDK · juego 3 · qué es libre, qué es de otro y dónde se tocan · 4 dic 2026 · v.001*
+*Ñ_SDK · juego 3 · qué es libre, qué es de otro y dónde se tocan · 4 dic 2026 · v.003*
 
 [← Ñ_SDK](../index.html) · **Juego** · [Construcción](construccion.md) · [Acta](acta.md) · [Comprobaciones](comprobaciones.md)
 
@@ -46,20 +46,26 @@ flowchart LR
     libre["LIBRE<br>se puede copiar, cambiar y repartir<br>2 · package.json<br>3 · MediaPipe<br>4 · Red P2P leída<br>7 · Textos del elenco"]
   end
   subgraph duda["La duda"]
-    niebla["NIEBLA<br>todavía no se sabe<br>8 · Lo que escribe una IA<br>10 · Licencia no reconocida"]
+    niebla["NIEBLA<br>una zona más: aún no se sabe<br>8 · Lo que escribe una IA<br>10 · Licencia no reconocida"]
   end
   subgraph fuera["Fuera de las zonas"]
     decision["CARTAS DE DECISIÓN<br>sin acierto ni fallo: el elenco enseña<br>consecuencias y elige quien juega<br>1 · LICENSE.md<br>9 · «Intención de bromear»<br>11 · Código de un proveedor"]
   end
   juega([Quien juega]) -->|"marca una zona y después sella"| mesa
-  juega --> duda
+  juega -->|"también es una zona: se marca y se sella"| duda
   juega -->|"elige, y dice por qué"| fuera
-  niebla -.->|"abre un recorrido corto para aclararla"| recorrido[Recorrido]
+  niebla -.->|"al sellarla, abre un recorrido corto"| recorrido["Recorrido<br>acaba en una elección, con su motivo"]
   mesa --> marcador["Marcador de cobertura<br>lo lleva Censo · lo baja fallar una carta de hecho"]
+  duda --> marcador
 ```
 
 Las zonas previstas son las del plan, no un dictamen, y solo las tienen las cartas de hecho. Qué
 significa cada zona en una frase es redacción de este documento; el plan solo fija sus nombres.
+
+**La niebla es una zona, no una clase de carta.** Decidido el 4 de diciembre de 2026. Una carta de
+hecho cuya zona es «niebla» se acierta sellándola en niebla; sellarla en otra zona cuesta cobertura.
+Al sellarla abre un recorrido corto, que acaba en una elección de quien juega, con su motivo. En el
+acta deja dos asientos: la carta sellada en niebla y la elección.
 
 La cobertura es el marcador de la partida. El plan no dice qué mide exactamente: solo que fallar una
 carta de hecho la baja y que Censo la cierra.
@@ -93,9 +99,10 @@ juega.
 | 10 | GitHub no reconoce la licencia y la marca `NOASSERTION` | La ficha del repositorio en GitHub | De hecho | Niebla |
 | 11 | Código de un proveedor en tu disco. Quien juega decide cómo alojarlo o qué hacer con él | El disco de quien juega, fuera del repositorio | **De decisión** | Ninguna: se elige |
 
-A las dos cartas de la niebla el plan no les da zona, les da un recorrido. Las tres cartas de decisión
-se juegan en el acto 3 ([apartado 4](#4--la-elección-y-la-protesta)). Cada carta llevaría además las
-frases del elenco; todavía no están escritas.
+Las cartas 8 y 10 son de hecho y su zona es la niebla: se aciertan sellándolas ahí, y cada una abre
+después su recorrido corto. Las tres cartas de decisión se juegan en el acto 3
+([apartado 4](#4--la-elección-y-la-protesta)). Cada carta llevaría además las frases del elenco;
+todavía no están escritas.
 
 El juego no nombra a ningún producto ajeno: dice «capa legal» (p. ej. TECOUS) y «red P2P» (p. ej.
 Oasis). Mañana podrían ser otros.
@@ -111,7 +118,7 @@ flowchart LR
   a3 --> a4["4 · Papel<br>Glosa, Llana y Trazo montan<br>el acuerdo en tres capas"]
   a4 --> a5["5 · Sello<br>Nodo publica y Censo cierra<br>el marcador de cobertura"]
   a1 -.-> b1["Apertura<br>el commit y sus huellas"]
-  a2 -.-> b2["Deslinde<br>una anotación por carta sellada"]
+  a2 -.-> b2["Carta sellada<br>elección (si cae en niebla)"]
   a3 -.-> b3["Elección<br>lo elegido y su motivo"]
   a4 -.-> b4["Acuerdo<br>el papel montado"]
   a5 -.-> b5["Cierre<br>resumen, firmas y subida"]
@@ -119,17 +126,28 @@ flowchart LR
 ```
 
 A trazos, lo que cada acto deja escrito. El acta es un boletín al que solo se añade: lo escrito no se
-corrige ni se borra. «Elección» es el nombre que este documento le da a lo que deja el acto 3; el plan
-solo dice que la elección queda en el acta con su motivo.
+corrige ni se borra. El acto 2 deja un asiento por cada carta sellada y, si la carta cae en niebla,
+también la elección de su recorrido. El acto 3 deja una elección por cada carta de decisión.
 
-En el acto 2 solo se juegan las cartas de hecho: fallar cuesta cobertura, y una carta en la niebla abre
-un recorrido corto. Las de decisión esperan al acto 3, donde no se puede fallar.
+**Hay una sola clase «elección».** Decidido el 4 de diciembre de 2026. Una elección lleva de qué
+carta sale (una carta de decisión, o una carta de hecho sellada en niebla), las opciones que había,
+la elegida y el motivo. La carta de decisión no deja un asiento propio.
+
+En el acto 2 se juegan las cartas de hecho: fallar cuesta cobertura. Una carta de hecho sellada en
+niebla abre ahí mismo su recorrido corto, que acaba en una elección con su motivo.
+
+**Las cartas de decisión se juegan en el acto 3, «La elección»**, donde no se puede fallar. Decidido
+el 4 de diciembre de 2026. Si quien juega saca una carta de decisión en el acto 2, 42 no la rechaza:
+la aparta a la vista («esta la guardo para la elección») y sigue. Apartarla no cuesta cobertura.
+
+**La carta apartada no deja asiento.** Decidido el 4 de diciembre de 2026. Se ve en pantalla, pero no
+se escribe en el acta. La carta aparece en el acta cuando se elige en el acto 3.
 
 ## 4 · La elección y la protesta
 
-El juego no receta una licencia: ayuda a elegirla. En el acto 3 salen las cartas de decisión. En cada
-una, cada miembro del elenco enseña una consecuencia y elige quien juega. No hay acierto ni fallo. La
-elección queda en el acta con su motivo.
+El juego no receta una licencia: ayuda a elegirla. En el acto 3 salen las cartas de decisión,
+también las que 42 apartó en el acto 2. En cada una, cada miembro del elenco enseña una consecuencia
+y elige quien juega. No hay acierto ni fallo. La elección queda en el acta con su motivo.
 
 Sobre la licencia, la elección pone sobre la mesa estas opciones. No hay jerarquía: el orden de la
 lista no dice nada.
@@ -209,13 +227,21 @@ aquí de su oficio; no está fijado.
 Cada acto deja su anotación en el B.O.E. de la partida, un boletín al que solo se añade y que se enseña
 al cerrar; qué dice cada anotación y cómo cambia el boletín está en [Acta](acta.md).
 
+Decidido el 4 de diciembre de 2026, sobre el acta: tres cosas. Cada repositorio que se
+deslinda es una obra, y la partida es la sesión: varias partidas sobre el mismo repositorio escriben
+en el mismo registro. En cada anotación, «quién» es solo un papel (jugador, 42, Glosa…): no lleva el
+nombre de una persona ni una clave pública. La identidad real aparece únicamente en la firma, al
+subir a la red. En el caso de ejemplo, el acta diría «jugador», no «Martín». Y la apertura y el
+cierre no admiten reemplazo ni lápida: una partida mal cerrada se cierra con otra partida.
+
 ## Sin decidir todavía
 
 - **Las frases del elenco.** El plan dice que cada carta las lleva, pero no están escritas. Saldrían
   de una primera partida jugada de verdad, antes de escribir el pack.
 - **La cobertura.** Se sabe que fallar una carta de hecho la baja y que Censo la cierra. El plan tampoco dice
   qué mide exactamente. No hay cifras: ni cuánto vale una carta ni cuánto cuesta un fallo.
-- **Los recorridos de la niebla.** Las dos cartas en niebla abren uno cada una. Su contenido no existe.
+- **El contenido de los recorridos.** Las cartas 8 y 10 abren uno cada una al sellarse. Qué pasos
+  tiene cada recorrido y qué opciones ofrece su elección no está escrito.
 - **Las zonas previstas.** Son las del plan y solo las tienen las cartas de hecho. Ninguna jurista las
   ha revisado, y la de alguna carta puede cambiar al jugarla.
 - **Fiel y Eco.** Están en el elenco y, como todos, enseñan una consecuencia en las cartas de decisión.

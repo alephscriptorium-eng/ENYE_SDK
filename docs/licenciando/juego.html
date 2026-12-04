@@ -24,7 +24,7 @@
   <h1>Licenciando el consenso</h1>
   <p class="sub">Ñ_SDK · juego 3 · el juego</p>
   <p class="sub2">qué es libre, qué es de otro y dónde se tocan</p>
-  <span class="issue">4 dic 2026 · v.001</span>
+  <span class="issue">4 dic 2026 · v.003</span>
 </header>
 
 <nav class="barra" aria-label="Licenciando el consenso">
@@ -63,11 +63,11 @@
     <button type="button" class="kw" data-carta="10" aria-pressed="false">10 · Licencia no reconocida</button>
     <button type="button" class="kw" data-carta="11" aria-pressed="false">11 · Código de un proveedor (decisión)</button>
   </div>
-  <p class="txt" id="lectura" role="status">Se ve la mesa entera: tres zonas, la niebla y, debajo, las cartas de decisión. Son once cartas: ocho de hecho, cada una donde el plan la espera, y tres de decisión, sin zona.</p>
+  <p class="txt" id="lectura" role="status">Se ve la mesa entera: cuatro zonas (la cuarta es la niebla) y, debajo, las cartas de decisión. Son once cartas: ocho de hecho, cada una en la zona que el plan le tiene prevista, y tres de decisión, sin zona.</p>
   <figure class="cutout">
     <span class="tape tape-tl"></span><span class="tape tape-br"></span>
     <div class="lienzo">
-    <svg id="dibujo-mesa" viewBox="0 0 1000 440" role="img" aria-label="La mesa del juego: tres zonas seguidas, privativo, terreno común y libre, y una cuarta aparte, la niebla. Cada una lleva dentro las cartas de hecho que el plan le tiene previstas: una en privativo, una en terreno común, cuatro en libre y dos en la niebla. Debajo, el marcador de cobertura que lleva Censo. Al pie, fuera de las zonas, las tres cartas de decisión.">
+    <svg id="dibujo-mesa" viewBox="0 0 1000 440" role="img" aria-label="La mesa del juego: tres zonas seguidas, privativo, terreno común y libre, y una cuarta aparte, la niebla, que también es una zona. Cada una lleva dentro las cartas de hecho que el plan le tiene previstas: una en privativo, una en terreno común, cuatro en libre y dos en la niebla. Una carta sellada en niebla abre un recorrido corto, que acaba en una elección con su motivo. Debajo, el marcador de cobertura que lleva Censo. Al pie, fuera de las zonas, las tres cartas de decisión.">
       <defs>
         <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker>
       </defs>
@@ -98,14 +98,15 @@
       <g id="n-niebla" class="nodo">
         <rect class="caja punteada" x="780" y="40" width="200" height="190"/>
         <text x="794" y="64" font-weight="bold">NIEBLA</text>
-        <text class="menor" x="794" y="80">todavía no se sabe</text>
+        <text class="menor" x="794" y="80">una zona más: aún no se sabe</text>
         <text id="c-8" class="menor carta" x="794" y="112">8 · Lo que escribe una IA</text>
         <text id="c-10" class="menor carta" x="794" y="132">10 · Licencia no reconocida</text>
       </g>
 
       <path class="hilo punteada" d="M880 230 L880 262" marker-end="url(#flecha)"/>
-      <text class="menor" x="780" y="280">una carta en la niebla abre</text>
-      <text class="menor" x="780" y="294">un recorrido corto para aclararla</text>
+      <text class="menor" x="780" y="280">al sellarla, la carta abre un</text>
+      <text class="menor" x="780" y="294">recorrido corto, que acaba en</text>
+      <text class="menor" x="780" y="308">una elección con su motivo</text>
 
       <rect class="negra" x="20" y="262" width="330" height="48"/>
       <text class="en-negro" x="34" y="282" font-weight="bold">Marcador de cobertura</text>
@@ -126,6 +127,7 @@
     </div>
     <figcaption class="pie">Las zonas previstas son las del plan, no un dictamen, y solo las tienen las cartas de hecho. Qué significa cada zona en una frase es redacción de este documento; el plan solo fija sus nombres.</figcaption>
   </figure>
+  <p class="txt"><strong>La niebla es una zona, no una clase de carta.</strong> Decidido el 4 de diciembre de 2026. Una carta de hecho cuya zona es «niebla» se acierta sellándola en niebla; sellarla en otra zona cuesta cobertura. Al sellarla abre un recorrido corto, que acaba en una elección de quien juega, con su motivo. En el acta deja dos asientos: la carta sellada en niebla y la elección.</p>
   <p class="txt">La cobertura es el marcador de la partida. El plan no dice qué mide exactamente: solo que fallar una carta de hecho la baja y que Censo la cierra.</p>
   <p class="txt">Se jugaría con lo que ñ ya entiende: marcar, sellar, elegir, seguir y preguntar. Por eso valdrían el teclado, la voz y los gestos sin añadir nada; no está probado, y así consta en <a href="comprobaciones.html#sin-comprobar">Comprobaciones</a>. Marcar y sellar van separados a propósito: un gesto mal leído no puede costarle una carta a nadie.</p>
 </section>
@@ -153,7 +155,7 @@
       </tbody>
     </table>
     </div>
-    <figcaption class="pie">Las dos filas con doble raya son las de la niebla: el plan no les da zona, les da un recorrido. Las tres cartas de decisión se juegan en el acto 3 (<a href="#eleccion">apartado 4</a>). Cada carta llevaría además las frases del elenco; todavía no están escritas.</figcaption>
+    <figcaption class="pie">Las dos filas con doble raya son las cartas 8 y 10: son de hecho y su zona es la niebla. Se aciertan sellándolas ahí, y cada una abre después su recorrido corto. Las tres cartas de decisión se juegan en el acto 3 (<a href="#eleccion">apartado 4</a>). Cada carta llevaría además las frases del elenco; todavía no están escritas.</figcaption>
   </figure>
   <p class="txt">El juego no nombra a ningún producto ajeno: dice «capa legal» (p. ej. TECOUS) y «red P2P» (p. ej. Oasis). Mañana podrían ser otros.</p>
 </section>
@@ -164,7 +166,7 @@
   <figure class="cutout tilt-l">
     <span class="tape tape-tl"></span><span class="tape tape-tr"></span>
     <div class="lienzo">
-    <svg viewBox="0 0 1000 290" role="img" aria-label="Los cinco actos en fila: inventario, deslinde, la elección, papel y sello. Debajo de cada uno, lo que deja en el acta: la apertura con la foto del repositorio, una anotación por carta sellada, lo elegido con su motivo, el acuerdo y el cierre con firmas, que sube a la red P2P.">
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Los cinco actos en fila: inventario, deslinde, la elección, papel y sello. Debajo de cada uno, lo que deja en el acta. El inventario deja la apertura, con la foto del repositorio. El deslinde deja la carta sellada y, si cae en niebla, también una elección. La elección deja la elección, con lo elegido y su motivo. El papel deja el acuerdo. El sello deja el cierre con firmas, que sube a la red P2P.">
       <defs>
         <marker id="flecha2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker>
       </defs>
@@ -208,33 +210,37 @@
       <path class="hilo punteada" d="M697 130 L697 190" marker-end="url(#flecha2)"/>
       <path class="hilo punteada" d="M894 130 L894 190" marker-end="url(#flecha2)"/>
 
-      <rect class="negra" x="20" y="194" width="172" height="52"/>
+      <rect class="negra" x="20" y="194" width="172" height="66"/>
       <text class="en-negro" x="32" y="216" font-weight="bold">Apertura</text>
       <text class="en-negro menor" x="32" y="234">el commit y sus huellas</text>
-      <rect class="negra" x="217" y="194" width="172" height="52"/>
-      <text class="en-negro" x="229" y="216" font-weight="bold">Deslinde</text>
-      <text class="en-negro menor" x="229" y="234">una por carta sellada</text>
-      <rect class="negra" x="414" y="194" width="172" height="52"/>
+      <rect class="negra" x="217" y="194" width="172" height="66"/>
+      <text class="en-negro" x="229" y="216" font-weight="bold">Carta sellada</text>
+      <text class="en-negro" x="229" y="234">elección</text>
+      <text class="en-negro menor" x="229" y="250">(si cae en niebla)</text>
+      <rect class="negra" x="414" y="194" width="172" height="66"/>
       <text class="en-negro" x="426" y="216" font-weight="bold">Elección</text>
       <text class="en-negro menor" x="426" y="234">lo elegido y su motivo</text>
-      <rect class="negra" x="611" y="194" width="172" height="52"/>
+      <rect class="negra" x="611" y="194" width="172" height="66"/>
       <text class="en-negro" x="623" y="216" font-weight="bold">Acuerdo</text>
       <text class="en-negro menor" x="623" y="234">el papel montado</text>
-      <rect class="negra" x="808" y="194" width="172" height="52"/>
+      <rect class="negra" x="808" y="194" width="172" height="66"/>
       <text class="en-negro" x="820" y="216" font-weight="bold">Cierre</text>
       <text class="en-negro menor" x="820" y="234">resumen, firmas y subida</text>
 
-      <text class="menor" x="20" y="272">a trazos: lo que cada acto deja escrito · el cierre es lo que sube a la red P2P (p. ej. Oasis)</text>
+      <text class="menor" x="20" y="284">a trazos: lo que cada acto deja escrito · el cierre es lo que sube a la red P2P (p. ej. Oasis)</text>
     </svg>
     </div>
-    <figcaption class="pie">El acta es un boletín al que solo se añade: lo escrito no se corrige ni se borra. «Elección» es el nombre que este documento le da a lo que deja el acto 3; el plan solo dice que la elección queda en el acta con su motivo.</figcaption>
+    <figcaption class="pie">El acta es un boletín al que solo se añade: lo escrito no se corrige ni se borra. El acto 2 deja un asiento por cada carta sellada y, si la carta cae en niebla, también la elección de su recorrido. El acto 3 deja una elección por cada carta de decisión.</figcaption>
   </figure>
-  <p class="txt">En el acto 2 solo se juegan las cartas de hecho: fallar cuesta cobertura, y una carta en la niebla abre un recorrido corto. Las de decisión esperan al acto 3, donde no se puede fallar.</p>
+  <p class="txt"><strong>Hay una sola clase «elección».</strong> Decidido el 4 de diciembre de 2026. Una elección lleva de qué carta sale (una carta de decisión, o una carta de hecho sellada en niebla), las opciones que había, la elegida y el motivo. La carta de decisión no deja un asiento propio.</p>
+  <p class="txt">En el acto 2 se juegan las cartas de hecho: fallar cuesta cobertura. Una carta de hecho sellada en niebla abre ahí mismo su recorrido corto, que acaba en una elección con su motivo.</p>
+  <p class="txt"><strong>Las cartas de decisión se juegan en el acto 3, «La elección»</strong>, donde no se puede fallar. Decidido el 4 de diciembre de 2026. Si quien juega saca una carta de decisión en el acto 2, 42 no la rechaza: la aparta a la vista («esta la guardo para la elección») y sigue. Apartarla no cuesta cobertura.</p>
+  <p class="txt"><strong>La carta apartada no deja asiento.</strong> Decidido el 4 de diciembre de 2026. Se ve en pantalla, pero no se escribe en el acta. La carta aparece en el acta cuando se elige en el acto 3.</p>
 </section>
 
 <section class="sec" id="eleccion" aria-labelledby="t-eleccion">
   <h2 id="t-eleccion">4 · La elección y la protesta</h2>
-  <p class="txt">El juego no receta una licencia: ayuda a elegirla. En el acto 3 salen las cartas de decisión. En cada una, cada miembro del elenco enseña una consecuencia y elige quien juega. No hay acierto ni fallo. La elección queda en el acta con su motivo.</p>
+  <p class="txt">El juego no receta una licencia: ayuda a elegirla. En el acto 3 salen las cartas de decisión, también las que 42 apartó en el acto 2. En cada una, cada miembro del elenco enseña una consecuencia y elige quien juega. No hay acierto ni fallo. La elección queda en el acta con su motivo.</p>
   <p class="txt">Sobre la licencia, la elección pone sobre la mesa estas opciones. No hay jerarquía: el orden de la lista no dice nada.</p>
   <ul class="dudas">
     <li class="key-concept">La GPL sola.</li>
@@ -311,6 +317,7 @@
 <section class="sec" id="acta" aria-labelledby="t-acta">
   <h2 id="t-acta">7 · Qué queda escrito en el acta</h2>
   <p class="txt">Cada acto deja su anotación en el B.O.E. de la partida, un boletín al que solo se añade y que se enseña al cerrar; qué dice cada anotación y cómo cambia el boletín está en <a href="acta.html">Acta</a>.</p>
+  <p class="txt">Decidido el 4 de diciembre de 2026, sobre el acta: tres cosas. Cada repositorio que se deslinda es una obra, y la partida es la sesión: varias partidas sobre el mismo repositorio escriben en el mismo registro. En cada anotación, «quién» es solo un papel (jugador, 42, Glosa…): no lleva el nombre de una persona ni una clave pública. La identidad real aparece únicamente en la firma, al subir a la red. En el caso de ejemplo, el acta diría «jugador», no «Martín». Y la apertura y el cierre no admiten reemplazo ni lápida: una partida mal cerrada se cierra con otra partida.</p>
 </section>
 
 <section class="sec" id="dudas" aria-labelledby="t-dudas">
@@ -318,7 +325,7 @@
   <ul class="dudas">
     <li class="key-concept"><strong>Las frases del elenco.</strong> El plan dice que cada carta las lleva, pero no están escritas. Saldrían de una primera partida jugada de verdad, antes de escribir el pack.</li>
     <li class="key-concept"><strong>La cobertura.</strong> Se sabe que fallar una carta de hecho la baja y que Censo la cierra. El plan tampoco dice qué mide exactamente. No hay cifras: ni cuánto vale una carta ni cuánto cuesta un fallo.</li>
-    <li class="key-concept"><strong>Los recorridos de la niebla.</strong> Las dos cartas en niebla abren uno cada una. Su contenido no existe.</li>
+    <li class="key-concept"><strong>El contenido de los recorridos.</strong> Las cartas 8 y 10 abren uno cada una al sellarse. Qué pasos tiene cada recorrido y qué opciones ofrece su elección no está escrito.</li>
     <li class="key-concept"><strong>Las zonas previstas.</strong> Son las del plan y solo las tienen las cartas de hecho. Ninguna jurista las ha revisado, y la de alguna carta puede cambiar al jugarla.</li>
     <li class="key-concept"><strong>Fiel y Eco.</strong> Están en el elenco y, como todos, enseñan una consecuencia en las cartas de decisión. Fuera de eso, el plan no les da una tarea propia en ningún acto.</li>
     <li class="key-concept"><strong>Las consecuencias y las opciones.</strong> Qué consecuencia enseña cada personaje en cada carta de decisión no está escrito. Las opciones de la carta 11 tampoco.</li>
@@ -355,12 +362,12 @@
     { z: 'comun', texto: 'Carta 5 · Un puente sobre la interfaz pública de una capa legal. Sale de anfitriones/tecous/. Carta de hecho. Zona prevista: terreno común.' },
     { z: 'privativo', texto: 'Carta 6 · Tutoriales de un tercero, privados y para sus mecenas, sin licencia en su raíz; su autor dio permiso para publicar con acreditación. ñ solo guarda notas: notas/fun-with-cv.md. Carta de hecho. Zona prevista: privativo.' },
     { z: 'libre', texto: 'Carta 7 · Los textos del elenco. Salen de packs/. Carta de hecho. Zona prevista: libre, con licencia de texto.' },
-    { z: 'niebla', texto: 'Carta 8 · Lo que escribe una IA generativa. Sale de los commits con la línea Co-Authored-By. Carta de hecho: va a la niebla y abre un recorrido.' },
+    { z: 'niebla', texto: 'Carta 8 · Lo que escribe una IA generativa. Sale de los commits con la línea Co-Authored-By. Carta de hecho. Zona prevista: niebla. Se acierta sellándola en niebla; al sellarla abre un recorrido corto, que acaba en una elección.' },
     { texto: 'Carta 9 · Una licencia que declara «intención de bromear». Sale de la AIPL v1.0 de otros repositorios del Scriptorium; no es la de la carta 1.' + DECISION },
-    { z: 'niebla', texto: 'Carta 10 · GitHub no reconoce la licencia y la marca NOASSERTION. Sale de la ficha del repositorio. Carta de hecho: va a la niebla y abre un recorrido.' },
+    { z: 'niebla', texto: 'Carta 10 · GitHub no reconoce la licencia y la marca NOASSERTION. Sale de la ficha del repositorio. Carta de hecho. Zona prevista: niebla. Se acierta sellándola en niebla; al sellarla abre un recorrido corto, que acaba en una elección.' },
     { texto: 'Carta 11 · Código de un proveedor en tu disco: quien juega decide cómo alojarlo o qué hacer con él. No sale del repositorio.' + DECISION }
   ];
-  var TODA = 'Se ve la mesa entera: tres zonas, la niebla y, debajo, las cartas de decisión. Son once cartas: ocho de hecho, cada una donde el plan la espera, y tres de decisión, sin zona.';
+  var TODA = 'Se ve la mesa entera: cuatro zonas (la cuarta es la niebla) y, debajo, las cartas de decisión. Son once cartas: ocho de hecho, cada una en la zona que el plan le tiene prevista, y tres de decisión, sin zona.';
   var mesa = document.getElementById('dibujo-mesa');
   var lectura = document.getElementById('lectura');
   var botones = document.querySelectorAll('.fichas button');

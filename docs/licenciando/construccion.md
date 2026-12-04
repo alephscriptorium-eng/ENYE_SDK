@@ -1,6 +1,6 @@
 # Licenciando el consenso · construcción
 
-*Ñ_SDK · juego 3 · piezas · dónde vive cada una · fases · permisos · 4 dic 2026 · v.001*
+*Ñ_SDK · juego 3 · piezas · dónde vive cada una · fases · permisos · 4 dic 2026 · v.003*
 
 [← Ñ_SDK](../index.html) · [Juego](juego.md) · **Construcción** · [Acta](acta.md) · [Comprobaciones](comprobaciones.md)
 
@@ -41,7 +41,7 @@ flowchart TB
   end
   acta["EL ACTA · nucleo/acta.mjs<br>registro que solo crece · cada anotación con su huella SHA-256 · no nombra a nadie"]
   p1 -->|"apertura: commit y huellas"| acta
-  p2 -->|"deslinde: una anotación por carta"| acta
+  p2 -->|"carta sellada, y elección si cae en niebla"| acta
   p3 -->|"elección: lo elegido y su motivo"| acta
   p4 -->|"acuerdo: las tres capas"| acta
   p5 -->|"cierre: las firmas"| acta
@@ -62,6 +62,20 @@ entra sin permiso expreso. Qué pasa en cada acto está en [Juego](juego.md). El
 anotación, y qué le pasa a la cadena cuando se añade, se reemplaza o se retira una, está en
 [Acta](acta.md).
 
+Decidido el 4 de diciembre de 2026: cuatro cosas del acta. El detalle está en [Acta](acta.md).
+
+- **Obra y partida.** Cada repositorio que se deslinda es una obra. La partida es la sesión. Varias
+  partidas sobre el mismo repositorio escriben en el mismo registro.
+- **«No nombra a nadie» significa dos cosas.** El acta no nombra productos y no nombra personas. En
+  cada anotación, «quién» es solo un papel (jugador, 42, Glosa…): no lleva el nombre de una persona
+  ni una clave pública. La identidad real aparece únicamente en la firma, al subir a la red. Así,
+  jugar en local no deja rastro personal, y publicar es un acto consciente.
+- **La apertura y el cierre no se enmiendan.** No admiten reemplazo ni lápida: una partida mal
+  cerrada se cierra con otra partida.
+- **Quién puede enmendar.** En local se comprueba por papel: solo el mismo papel que escribió un
+  asiento puede reemplazarlo o ponerle lápida; la identidad de verdad se comprueba en la red, con la
+  firma, y es cosa del anfitrión.
+
 ## 2 · Las tres formas del B.O.E.
 
 El B.O.E. original es del Scriptorium
@@ -79,8 +93,8 @@ original las reconcilia.
 Para construir basta con esto:
 
 - **ñ no copia ninguna de las tres tal cual.** Sigue su propia separación. La definición genérica del
-  acta va en el kit, en `nucleo/acta.mjs`, y no nombra a nadie. Lo que es propio de una red P2P (p.
-  ej. Oasis) va en `anfitriones/oasis/`.
+  acta va en el kit, en `nucleo/acta.mjs`, y no nombra a nadie: ni productos, ni personas (solo
+  papeles). Lo que es propio de una red P2P (p. ej. Oasis) va en `anfitriones/oasis/`.
 - **Primero el documento, después el código.** Los tipos de mensaje y cómo cambia la cadena se
   escriben antes en [Acta](acta.md). `nucleo/acta.mjs` se escribe siguiendo ese documento.
 - **El original deja huecos que el documento tiene que cerrar.** No dice cómo se calcula la huella
@@ -126,7 +140,7 @@ Hay cuatro sitios. Todos son carpetas locales; ninguno se publica sin permiso.
 | Skill | `ox/.claude/skills/licenciando/SKILL.md` | La orden `/licenciando`: conduce una partida en la terminal leyendo el pack como datos. Es también la tercera voz de 42. Está por escribir | B |
 | Documento del acta | `docs/licenciando/acta.md`, `acta.html` | Los tipos de mensaje y cómo cambia la cadena. Se escribe antes que el código | antes de C |
 | Tipo de pack «deslinde» | `nucleo/contenido.mjs`, `construir.mjs`, `nucleo/deslinde.mjs` | La revisión del contenido, con las dos clases de carta; la entrada del tipo en `POR_TIPO`, que está en `construir.mjs`; y el motor con su pantalla, junto a `recorrido.mjs` | C |
-| Acta | `nucleo/acta.mjs` | La definición genérica del registro que solo crece, con huellas SHA-256 hechas con WebCrypto. No nombra a nadie | C |
+| Acta | `nucleo/acta.mjs` | La definición genérica del registro que solo crece, con huellas SHA-256 hechas con WebCrypto. No nombra a nadie: ni productos, ni personas (solo papeles) | C |
 | Pack | `packs/licencia/` | `contenido.json` (elenco, cartas de las dos clases, capas y fuentes), `intercambios.json` (lo que 42 tiene aprobado saber) y `thumbnail.svg` | C |
 | Capa legal montada | `anfitriones/tecous/destino.mjs` | Pieza nueva. Le dice a `construir.mjs` cómo sacar la página de 42 con la capa legal dentro, usando `puente.mjs` contra `simulador.mjs` | C |
 | Plugin de enviar y recibir | `anfitriones/oasis/boe.mjs` | Convierte el acta en mensajes de red y los envía y recibe contra el simulador | C |
@@ -140,15 +154,23 @@ Las rutas sin carpeta delante son de ñ: primero en el clon, después en este re
 ### El tipo «deslinde» y las dos clases de carta
 
 El pack tiene dos clases de carta y un acto más, «La elección». Las reglas están en
-[Juego](juego.md). Para construir, esto es lo que cambia:
+[Juego](juego.md). Lo que aquí se dice de la niebla, de la carta de decisión que sale antes de
+tiempo y de la clase «elección» está decidido el 4 de diciembre de 2026. Para construir, esto es lo
+que cambia:
 
 - **La revisión del contenido** (`nucleo/contenido.mjs`) tiene que conocer las dos clases. A una
   carta de hecho le exige su zona cierta. A una carta de decisión no le exige ninguna: le exige las
-  opciones y lo que dice de cada una el elenco.
+  opciones y lo que dice de cada una el elenco. La niebla es una zona más, no una clase de carta:
+  una carta de hecho con zona «niebla» lleva además su recorrido corto, que acaba en una elección.
 - **El motor** (`nucleo/deslinde.mjs`) puntúa solo las cartas de hecho. Una carta de decisión no
-  tiene acierto ni fallo.
+  tiene acierto ni fallo. Sellar en niebla una carta cuya zona es la niebla es acertar; sellarla en
+  otra zona cuesta cobertura. Si en el acto 2 sale una carta de decisión, el motor no la rechaza: la
+  aparta a la vista para el acto 3, y la cobertura no cambia. La carta apartada no deja asiento en
+  el acta.
 - **La pantalla** tiene un paso más, el de «La elección».
-- **El acta** recibe una anotación por cada elección, con su motivo.
+- **El acta** tiene una sola clase «elección». Dice de qué carta sale, las opciones que había, la
+  elegida y el motivo. Una carta de decisión no deja asiento propio: deja su elección, en el acto 3.
+  Una carta de hecho sellada en niebla deja dos asientos: la carta y la elección de su recorrido.
 - **`construir.mjs`** hoy distingue dos tipos, `juego` y `recorridos`. Hay que añadir el tercero en
   `POR_TIPO` y en `tipoDe`, la función que decide el tipo de un pack.
 
