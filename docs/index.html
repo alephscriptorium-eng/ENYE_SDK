@@ -23,7 +23,7 @@
 <main>
 <p class="lead">Ñ_SDK es el kit de Aleph Scriptorium para hacer juegos donde <a href="puesta-en-marcha/esquemas.html#voces" style="color:inherit">una anfitriona, 42, y un elenco de agentes</a> acompañan a quien juega: afirman, explican, enseñan consecuencias y le dejan la decisión. Se maneja <a href="puesta-en-marcha/esquemas.html#perifericos" style="color:inherit">con teclado, con la voz o con las manos ante la cámara</a>. Y se acopla a lo que ya tienen otros: <a href="puesta-en-marcha/esquemas.html#conexiones" style="color:inherit">una red P2P donde publicar y una capa legal que custodia el documento</a>. Cada puesto combina esas piezas en <a href="puesta-en-marcha/esquemas.html#presets" style="color:inherit">presets</a>, y <a href="puesta-en-marcha/esquemas.html#protocolo" style="color:inherit">crece desde un clon del repo</a>.</p>
 <p class="txt">Nació el 3 de diciembre de 2026, al sacar <a href="jugar/compila.html" style="color:inherit">el juego «¿Compila?»</a> del simulador de una red P2P. Hoy trae <a href="#packs" style="color:inherit">tres maneras de jugar</a> y <a href="catalogo.html" style="color:inherit">cuatro juegos</a>. Los dos últimos tratan de acuerdos: uno enseña a <a href="jugar/consenso.html" style="color:inherit">fabricarlos</a> y el otro, a <a href="jugar/licencia.html" style="color:inherit">licenciar un repositorio</a> y dejarlo escrito en <a href="licenciando/acta.html" style="color:inherit">un acta</a>.</p>
-<p class="txt"><a href="#juegos">Juegos</a> · <a href="#estado">Estado</a> · <a href="#puesto">Monta tu puesto</a> · <a href="#packs">Packs</a> · <a href="#web">Qué funciona aquí</a> · <a href="#dentro">Por dentro</a></p>
+<p class="txt"><a href="#juegos">Juegos</a> · <a href="#estado">Estado</a> · <a href="#puesto">Monta tu puesto</a> · <a href="#packs">Packs</a> · <a href="#dentro">Por dentro</a></p>
 <div class="washi"></div>
 
 <section class="sec" id="juegos">
@@ -71,9 +71,9 @@
   <table class="tbl">
     <thead><tr><th>A 4 de diciembre de 2026</th><th>Qué hay</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><span class="kw-inv">hecho</span></th><td>Tres tipos de pack y cuatro juegos, jugables en esta web con teclado y ratón. 42 y el elenco responden con su guion, dentro de la página. El tercer juego deja un acta que se descarga. 119 pruebas automáticas</td></tr>
-      <tr><th scope="row"><span class="kw-trazo">a medias</span></th><td>42 con un modelo local (responde, y a veces se despista) y con un agente en la terminal (montado en un puesto). Voz y gestos, a falta de probarlos con personas. La capa legal, con su cola simulada. El tabulador al final del tercer juego</td></tr>
-      <tr><th scope="row"><span class="kw-trazo">por hacer</span></th><td>Subir y bajar el acta por la red P2P. La capa legal con el producto real. El mando que arranca un preset entero. La revisión de una jurista: hasta entonces, es un juego</td></tr>
+      <tr><th scope="row"><span class="kw-inv">hecho</span></th><td>Tres tipos de pack y cuatro juegos, jugables en esta web con teclado y ratón. 42 y el elenco responden con su guion, dentro de la página y sin red. El tercer juego deja un acta que se descarga y se queda en tu equipo. 119 pruebas automáticas</td></tr>
+      <tr><th scope="row"><span class="kw-trazo">a medias</span></th><td>42 con un modelo local (responde, y a veces se despista) y con un agente en la terminal (montado en un puesto). Voz y gestos, a falta de probarlos con personas. La capa legal, con su cola simulada. Al final del tercer juego, «Otra partida» se alcanza con el ratón</td></tr>
+      <tr><th scope="row"><span class="kw-trazo">por hacer</span></th><td>Subir y bajar el acta por la red P2P. La capa legal con el producto real. El mando que arranca un preset entero. La revisión de una jurista: los textos de «Licenciando el consenso» son una maqueta escrita con una IA generativa y, hasta entonces, es un juego</td></tr>
     </tbody>
   </table>
   </div>
@@ -83,7 +83,7 @@
 
 <section class="sec" id="puesto">
   <h2>Monta tu puesto</h2>
-  <p class="txt">Aquí se juega con teclado y con 42 de guion. Lo multimedia y los simuladores de inteligencia se montan en tu equipo: clonas el repo y el puesto crece a tu ritmo, pieza a pieza. La guía enseña en un mapa qué se enciende con cada preset y con cada tipo de juego.</p>
+  <p class="txt">En esta web se juega con teclado y ratón, agitando la mano o con la voz, y responde 42 con su guion. Los dedos, el modelo local, el agente, la red P2P y la capa legal se montan en tu equipo, desde un clon del repo. La guía enseña en un mapa qué se enciende con cada preset y con cada tipo de juego.</p>
   <div class="rejilla">
     <a class="puerta cutout tilt-l" href="puesta-en-marcha/esquemas.html#perifericos">
       <span class="tape tape-tl"></span><span class="tape tape-br"></span>
@@ -115,7 +115,7 @@
 
 <section class="sec" id="packs">
   <h2>Packs</h2>
-  <p class="txt">Un pack es una carpeta de datos: el contenido, el elenco y lo que este tiene aprobado para responder. El kit trae tres tipos, y cada uno es una manera distinta de jugar.</p>
+  <p class="txt">Un pack es una carpeta de datos: el contenido, el elenco y lo que este tiene aprobado para responder. El kit trae tres tipos.</p>
   <div class="tbl-wrap">
   <table class="tbl">
     <thead><tr><th>Tipo</th><th>Cómo es</th><th>Qué deja</th><th>Ejemplo</th></tr></thead>
@@ -129,50 +129,9 @@
   <p class="txt">Junto a los packs hay un suelto: «¿Compila? #LaLigaGate» es una página guardada tal cual, a la espera de que el kit sepa encadenar tramos.</p>
 </section>
 
-<section class="sec" id="web">
-  <h2>Qué funciona en esta web</h2>
-  <div class="tbl-wrap">
-  <table class="tbl">
-    <thead><tr><th>Qué</th><th>Aquí</th><th>Para tenerlo</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Teclado y ratón</th><td><span class="kw-inv">sí</span></td><td>En el final del tercer juego, «Otra partida» se alcanza con el ratón</td></tr>
-      <tr><th scope="row">42 y el elenco, de guion</th><td><span class="kw-inv">sí</span></td><td>Responden desde dentro de la página, sin red</td></tr>
-      <tr><th scope="row">El acta del tercer juego</th><td><span class="kw-inv">sí</span></td><td>Se descarga al cerrar la partida. Vive en la página hasta que recargas y se queda en tu equipo</td></tr>
-      <tr><th scope="row">«Agitar» y «Voz»</th><td><span class="kw-inv">sí</span></td><td>Piden permiso de cámara o micrófono. A falta de probarlas con personas</td></tr>
-      <tr><th scope="row">«Dedos»</th><td><span class="kw-trazo">en tu equipo</span></td><td><a href="puesta-en-marcha/esquemas.html#perifericos">Periféricos</a>: el repo servido y el modelo de gestos</td></tr>
-      <tr><th scope="row">42 con un modelo local</th><td><span class="kw-trazo">en tu equipo</span></td><td><a href="puesta-en-marcha/esquemas.html#voces">Voces de 42</a>: el servidor del juego y el modelo en marcha</td></tr>
-      <tr><th scope="row">42 con un agente</th><td><span class="kw-trazo">en tu equipo</span></td><td><a href="puesta-en-marcha/esquemas.html#voces">Voces de 42</a>: una terminal, el repo clonado y una skill</td></tr>
-      <tr><th scope="row">Dentro de una red P2P</th><td><span class="kw-trazo">en tu equipo</span></td><td><a href="puesta-en-marcha/esquemas.html#conexiones">Conexiones</a>: la red en contenedores o su simulador</td></tr>
-      <tr><th scope="row">Junto a una capa legal</th><td><span class="kw-trazo">en tu equipo</span></td><td><a href="puesta-en-marcha/esquemas.html#conexiones">Conexiones</a>: un puente con su interfaz pública y una cola simulada</td></tr>
-    </tbody>
-  </table>
-  </div>
-</section>
-
 <section class="sec" id="dentro">
   <h2>Por dentro</h2>
-  <div class="rejilla">
-    <a class="puerta cutout tilt-r" href="catalogo.html">
-      <span class="tape tape-tr"></span><span class="tape tape-bl"></span>
-      <span class="etq">Mira qué hay</span>
-      <strong>Catálogo&nbsp;→</strong>
-      <p class="txt">Qué es cada juego, de qué tipo, cómo se maneja, qué deja y en qué estado está.</p>
-    </a>
-    <a class="puerta cutout tilt-l" href="puesta-en-marcha/esquemas.html">
-      <span class="tape tape-tl"></span><span class="tape tape-br"></span>
-      <span class="etq">Monta un puesto</span>
-      <strong>Puesta en marcha&nbsp;→</strong>
-      <p class="txt">Periféricos, conexiones, voces de 42 y presets, con el protocolo para hacer crecer tu entorno desde un clon.</p>
-    </a>
-    <a class="puerta cutout tilt-r" href="https://github.com/alephscriptorium-eng/ENYE_SDK">
-      <span class="tape tape-tr"></span><span class="tape tape-bl"></span>
-      <span class="etq">Bájalo y cámbialo</span>
-      <strong>Código&nbsp;→</strong>
-      <p class="txt">Sin dependencias: Node 18 y nada más. Cómo arrancarlo, configurarlo y hacer tu propio juego, en el README.</p>
-    </a>
-  </div>
-  <p class="txt">El diseño está contado en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ARQUITECTURA.md">ARQUITECTURA.md</a>; lo hecho, lo que falta y lo que queda por comprobar, en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ESTADO.md">ESTADO.md</a>. Lo que ñ usa de otros está declarado, pieza a pieza, en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/externos.json">externos.json</a>.</p>
-  <p class="txt">«Licenciando el consenso» es un juego: sus textos los escribió una IA generativa como maqueta y esperan la revisión de una jurista.</p>
+  <p class="txt">Sin dependencias: Node 18 y nada más. Cómo arrancarlo y hacer tu propio juego está en el README del <a href="https://github.com/alephscriptorium-eng/ENYE_SDK">código</a>. El diseño está contado en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ARQUITECTURA.md">ARQUITECTURA.md</a>; lo hecho, lo que falta y lo que queda por comprobar, en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ESTADO.md">ESTADO.md</a>. Lo que ñ usa de otros está declarado, pieza a pieza, en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/externos.json">externos.json</a>.</p>
   <p class="txt">El manejo con manos y voz se inspira en los tutoriales «Fun With Computer Vision», de <a href="https://github.com/collidingScopes">collidingScopes</a>. Aquí la técnica; el código es propio.</p>
 </section>
 </main>
