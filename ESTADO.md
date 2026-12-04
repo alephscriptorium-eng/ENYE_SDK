@@ -15,7 +15,7 @@ Rama `licencia`. Se juega de principio a fin: `dist/licencia.html` (doble clic) 
   de hecho; 8 «lo que escribe una IA», de hecho en la niebla), el elenco, el papel y 13 intercambios.
   Pantalla `nucleo/mesa.mjs`, montaje del acta `nucleo/libro.mjs`, lo común con los recorridos en
   `nucleo/charla.mjs`. Ficha en `docs/catalogo.html` y en la portada.
-- **Medido.** `node probar.mjs` → 117 bien, 0 mal. `dist/licencia.html` pesa 94 316 bytes de 102 400.
+- **Medido.** `node probar.mjs` → 118 bien, 0 mal. `dist/licencia.html` pesa 94 594 bytes de 102 400.
   Abierta con Firefox sin ventana y conducida con las intenciones: mesa, carta, fallo, sellada, niebla,
   elección, decisión, sello y fin se pintan; el acta sale con sus asientos y sus huellas.
 - **Pendiente de comprobar a mano.** Nadie la ha jugado con teclado y ratón en un navegador con
@@ -28,6 +28,11 @@ Rama `licencia`. Se juega de principio a fin: `dist/licencia.html` (doble clic) 
   foco al cambiar de paso. No está publicado: nada sube sin `push`.
 - **Lo jurídico.** Los textos los escribió una IA generativa. Las frases sobre la GPL (§7), SPDX y el
   artículo 5 de la Ley de Propiedad Intelectual se contrastaron con sus textos, no con una jurista.
+- **Pendiente, anotado en la revisión.** Cargar al empezar un acta descargada (`cargarRegistro` ya
+  existe): hoy la historia de una obra solo dura mientras no se recarga la página. Rotar el orden de las
+  opciones de una decisión entre partidas (la tecla 1 es la más fácil de pulsar). Que el «original» del
+  papel lleve las cláusulas elegidas en su sitio, y no debajo como lista. En el pack entero, cuatro
+  personajes por carta de decisión en vez de siete, por peso y porque se lee mejor.
 - **Faltan.** Ocho cartas; el peso con las once irá justo (unos 101 KB estimados). La capa legal
   montada, el plugin de enviar y recibir, y el modelo local detrás de 42 en esta página.
 

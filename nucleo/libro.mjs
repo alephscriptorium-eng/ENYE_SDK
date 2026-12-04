@@ -47,6 +47,7 @@ export function crearLibro(motor, { obra = motor.C.obra, ahora = () => Date.now(
   return {
     fallos,
     registro: () => registro,
+    vigentes: () => vigentes(registro),
     exportar: () => exportarRegistro(registro),
     alDia: () => cola,
     suscribir(f) { oyentes.push(f); },

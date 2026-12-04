@@ -180,7 +180,8 @@ export function crearMesa({ motor, intenciones, anfitrion, libro }) {
     if (!acta) return;
     const r = libro.registro();
     const lista = el('ol', { class: 'camino' });
-    r.asientos.forEach((a) => { lista.append(el('li', null, el('b', null, a.clase), ' · ' + a.quien + (a.sobre ? ' · ' + a.sobre : '') + ' · ', el('code', null, a.huella.slice(7, 19) + '…'))); });
+    const valen = libro.vigentes();
+    r.asientos.forEach((a) => { lista.append(el('li', valen.includes(a) ? null : { class: 'tenue' }, el('b', null, a.clase), ' · ' + a.quien + (a.sobre ? ' · ' + a.sobre : '') + ' · ', el('code', null, a.huella.slice(7, 19) + '…'), valen.includes(a) ? '' : ' · ya no vale')); });
     if (fichero) URL.revokeObjectURL(fichero);
     fichero = URL.createObjectURL(new Blob([JSON.stringify(libro.exportar(), null, 1)], { type: 'application/json' }));
     acta.textContent = '';

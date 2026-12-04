@@ -29,6 +29,7 @@
 // monta le pone partida y fecha y lo da de alta (nucleo/acta.mjs). «quien» es un papel: «jugador», o
 // el id de quien conduce. Las clases son cinco: «apertura», «hecho» (una carta sellada en su zona),
 // «eleccion» (de qué carta sale, las opciones que había, la elegida y el motivo), «acuerdo» y «cierre».
+// El acuerdo habla siempre de la misma pieza, «papel»: así el de otra partida reemplaza al anterior.
 
 import { crearMotorRecorridos } from './recorrido.mjs';
 
@@ -154,7 +155,7 @@ export function crearMotorDeslinde(C) {
       case 'niebla': return niebla.seguir();
       case 'papel':
         if (E.capa < 3) { E.capa += 1; avisa({ tipo: 'capa', i: E.capa }); return true; }
-        asienta('acuerdo', C.conduce, { ...C.papel, elecciones: E.elegidas.map((x) => ({ carta: x.carta, elegida: x.elegida, motivo: x.motivo, clausula: x.clausula })) });
+        asienta('acuerdo', C.conduce, { ...C.papel, elecciones: E.elegidas.map((x) => ({ carta: x.carta, elegida: x.elegida, motivo: x.motivo, clausula: x.clausula })) }, 'papel');
         ir('sello'); return true;
       case 'sello': asienta('cierre', C.conduce, resumen()); ir('fin'); return true;
       default: return false; // una carta o una decisión hay que responderlas; en el fin no hay más

@@ -97,6 +97,8 @@ export function empaquetar(rutas, leer = leeTexto) {
       .map((l) => l.replace(/^export\s+(?=(?:async\s+)?function\b|const\b|let\b|class\b)/, ''));
     for (const l of lineas) {
       if ((l.replace(/'`'|\/`\//g, '').match(/`/g) || []).length % 2) throw new Error(`${ruta}: un texto entre comillas invertidas ocupa varias líneas y no se sabe pegar`);
+      // Una línea que acaba en «\» sigue en la siguiente, y quitarle la sangría a esa cambiaría el texto sin avisar.
+      if (/\\$/.test(l)) throw new Error(`${ruta}: una línea acaba en «\\» y sigue en la siguiente: no se sabe pegar`);
       // Los nombres de primer nivel son los que se declaran sin sangría: se miran antes de quitarla.
       const m = l.match(declarado);
       if (!m) continue;

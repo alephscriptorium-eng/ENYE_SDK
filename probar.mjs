@@ -596,7 +596,7 @@ await prueba('el acta en la página: siete asientos con clase, papel y huella; l
   igual(m.E.vista, 'fin'); igual(p.pantalla.querySelector('h2').textContent, 'Partida cerrada'); igual(p.pantalla.querySelector('.puntuacion').textContent, '100');
   const filas = p.pantalla.querySelector('.acta').querySelectorAll('li').map(letra);
   igual(filas.length, 7); cierto(letra(p.pantalla.querySelector('.acta')).includes('El acta de «repo»: 7 asientos'));
-  igual(filas.map((f) => f.split(' · ').slice(0, -1).join('/')).join(' '), 'apertura/42 hecho/jugador/paquete hecho/jugador/ia eleccion/jugador/ia eleccion/jugador/licencia acuerdo/42 cierre/42');
+  igual(filas.map((f) => f.split(' · ').slice(0, -1).join('/')).join(' '), 'apertura/42 hecho/jugador/paquete hecho/jugador/ia eleccion/jugador/ia eleccion/jugador/licencia acuerdo/42/papel cierre/42');
   for (const f of filas) cierto(/ · [0-9a-f]{12}…$/.test(f), `sin huella abreviada: ${f}`);
   cierto(letra(p.pantalla.querySelector('.acta')).includes('al recargar se pierde'), 'la página dice que el acta vive solo en memoria');
   const enlace = p.pantalla.querySelector('a.accion'); igual(enlace.textContent, 'Descargar el acta'); igual(enlace.download, 'acta-repo.json'); cierto(/^blob:/.test(enlace.href), 'el acta se baja de la propia página');
@@ -614,7 +614,7 @@ await prueba('el acta en la página: siete asientos con clase, papel y huella; l
   cierto(p.ventana.juego.intenciones.preguntar('¿Qué es la niebla?')); await unInstante();
   cierto(/Glosa · jurista.*Una zona más.*Respuesta del guion, igual que tu pregunta/.test(letra(p.pantalla.querySelector('.respuesta42'))));
 });
-await prueba('otra partida escribe en el mismo registro: es otra sesión, y lo que repite de una carta reemplaza a lo anterior sin borrarlo', async () => {
+await prueba('otra partida escribe en el mismo registro: es otra sesión, y lo que repite de una carta o del acuerdo reemplaza a lo anterior sin borrarlo', async () => {
   const p = abrirPagina(paginaD);
   await partidaEnPagina(p);
   p.pulsa(p.pantalla.querySelectorAll('.accion.secundaria').pop()); igual(p.ventana.juego.motor.E.vista, 'inventario'); igual(letra(p.marcador), 'acto 1/5 Inventario selladas 0/2 cobertura 100');
@@ -623,8 +623,9 @@ await prueba('otra partida escribe en el mismo registro: es otra sesión, y lo q
   p.pulsa('a.accion');
   const { registro, fallos } = await cargarRegistro(JSON.parse(await p.descargas[0].texto));
   igual(fallos.length, 0); igual(registro.asientos.length, 14); igual(new Set(registro.asientos.map((a) => a.partida)).size, 2);
-  igual(clases(registro.asientos), 'apertura hecho hecho eleccion eleccion acuerdo cierre apertura reemplazo reemplazo reemplazo reemplazo acuerdo cierre');
-  igual(vigentes(registro).length, 10, 'de las cuatro piezas vale lo último; aperturas, acuerdos y cierres, todos'); igual(conflictos(registro).length, 0);
+  igual(clases(registro.asientos), 'apertura hecho hecho eleccion eleccion acuerdo cierre apertura reemplazo reemplazo reemplazo reemplazo reemplazo cierre');
+  igual(vigentes(registro).length, 9, 'de las cuatro piezas y del acuerdo vale lo último; aperturas y cierres, todos');
+  igual(vigentes(registro).filter((a) => a.sobre === 'papel').length, 1, 'un solo acuerdo vigente: el de la última partida'); igual(conflictos(registro).length, 0);
 });
 await prueba('el libro pone la partida y la fecha, y el motor sigue sin saber de ellas: con el reloj parado, las fechas no se repiten', async () => {
   const m = crearMotorDeslinde(MINI_D); const i = crearIntenciones(m);
@@ -901,6 +902,17 @@ await prueba('cada salida está al día con su pack: contenido e intercambios', 
       cierto(html.includes(comoDatos(delPack)), `${id} en ${destino}: intercambios viejos, ejecuta node construir.mjs`);
     }
   }
+});
+await prueba('el código de cada página construida tiene sintaxis válida, y empaquetar se niega ante una línea que sigue en la siguiente', () => {
+  for (const f of readdirSync(join(RAIZ, 'dist')).filter((x) => x.endsWith('.html'))) {
+    const html = readFileSync(join(RAIZ, 'dist', f), 'utf8');
+    for (const m of html.matchAll(/<script(?![^>]*type="application\/json")[^>]*>([\s\S]*?)<\/script>/g)) {
+      try { new Function(m[1]); } catch (e) { throw new Error(`dist/${f}: ${e.message}`); }
+    }
+  }
+  let dicho = '';
+  try { empaquetar(['a.mjs'], () => "const a = 'uno \\\n  dos';\n"); } catch (e) { dicho = e.message; }
+  cierto(/acaba en «\\»/.test(dicho), dicho || 'no se ha negado');
 });
 await prueba('cada salida pesa menos de 100 KB', () => {
   for (const id of listaPacks()) for (const destino of Object.keys(DESTINOS)) {
