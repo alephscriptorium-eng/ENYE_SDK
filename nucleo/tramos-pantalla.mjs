@@ -55,7 +55,7 @@ export function crearPantallasTramos({ motor, intenciones, anfitrion }) {
     F.calendario.forEach((c) => { cal.append(el('li', null, el('b', null, c.cuando), ' ' + c.que)); });
     const h = el('h2', { tabindex: '-1' }, F.titulo);
     const hoja = el('div', { class: 'hoja' }, p(F.antetitulo, 'caso'), h, p(F.lema, 'lema'),
-      el('section', { class: 'papel' }, parrafo(F.apuesta, 'dice'), F.sello && el('span', { class: 'sello ' + F.sello.tono }, F.sello.texto)), p(F.dato, 'dato'),
+      el('section', { class: 'papel' }, parrafo(F.apuesta, 'dice'), p(F.dato, 'dato'), F.sello && el('span', { class: 'sello ' + F.sello.tono }, F.sello.texto)),
       el('p', { class: 'puntuacion' }, String(E.puntos)), parrafo('puntos', 'tenue'),
       el('h3', { class: 'separado' }, 'Tu ruta'), ruta, el('h3', null, F.barras), barras, el('h3', null, F.calendarioTitulo), cal, parrafo(F.leccion, 'leccion'), p(F.nota, 'nota'));
     pantalla.textContent = '';
