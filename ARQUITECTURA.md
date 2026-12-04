@@ -230,7 +230,7 @@ y dos partidas no pueden dar de alta la misma. Dos personas sí pueden responder
 
 ### Los pesos, medidos
 
-Bytes el 4 de diciembre de 2026, en la rama `tramos`. «Pegado» es lo que llega a la página: sin las
+Bytes el 4 de diciembre de 2026. «Pegado» es lo que llega a la página: sin las
 líneas de comentario, la sangría ni las líneas en blanco.
 
 | Módulo | En el repo | Pegado |

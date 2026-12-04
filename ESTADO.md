@@ -6,12 +6,17 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
-## El pack «laligagate», de tipo tramos (rama `tramos`, 4 de diciembre de 2026)
+## El pack «laligagate», de tipo tramos (publicado el 4 de diciembre de 2026)
 
-Sin publicar: rama local `tramos`, sin `push` y sin preparar el paso a `main`. «¿Compila? #LaLigaGate»
+> **Publicado sin validar** el 2026-12-04 por decisión de aleph: nadie lo ha jugado a mano, la revisión por
+> quien no lo escribió está aparcada y la lista «Pendiente de revisar» de abajo está sin revisar. No hay jurista
+> en el circuito.
+
+Construido en la rama local `tramos` y pasado a `main` el mismo día. «¿Compila? #LaLigaGate»
 deja de ser un suelto y pasa a pack: `packs/laligagate/`. Las siete decisiones editoriales (elenco,
 quién juega el recorrido, retirar el suelto, nombres y porcentajes con sus avisos, firma, fuentes y
-todo en local) las eligió quien orquesta, por delegación de aleph, en la sesión ox-a8.
+todo en local) las eligió quien orquesta, por delegación de aleph, en la sesión ox-a8. La séptima (todo en
+local, sin `push`) la cambió después aleph en persona: publicar ya la versión mínima.
 
 ### Qué hay
 
@@ -99,7 +104,7 @@ todo en local) las eligió quien orquesta, por delegación de aleph, en la sesi�
 - Lo que se lee raro (del kit, ver el apartado de abajo): «Ver mi puntuación» lleva al recorrido,
   «Otro perfil» lleva al gran final, y la burbuja «Tú» lleva el pronóstico pegado.
 
-### Pendiente antes de publicar
+### Pendiente de revisar (publicado sin revisar)
 
 **Nada de lo jurídico de este pack lo ha revisado una jurista.** Todo lo que sigue está pendiente de
 revisar antes de publicar. Rutas en `contenido.json` (C = raíz; N = `tramos[0].niveles[0]`;
@@ -212,7 +217,7 @@ del 3 dic 2026, sin enlace, o son juicio de quien escribió el nivel)
 - **Por pedir** (lista en `docs/puesta-en-marcha/esquemas.md`, apartado 7): el mando de preset, la página de
   comprobación, la skill del agente dentro del repo, el plugin del acta y la capa legal con el producto real.
 
-## El cuarto tipo de pack, «tramos» (rama `tramos`, 4 de diciembre de 2026)
+## El cuarto tipo de pack, «tramos» (4 de diciembre de 2026)
 
 Sin publicar: rama local `tramos`. Un pack `"tipo": "tramos"` encadena en una partida un juego de
 preguntas y un recorrido (cualquier lista de tramos `juego` y `recorridos`). El primer pack de este

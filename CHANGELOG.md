@@ -1,6 +1,6 @@
 # Changelog — Ñ_SDK
 
-## Sin publicar (rama `tramos`)
+## Sin versión todavía (en `main` desde el 4 de diciembre de 2026)
 
 - Tipo de pack «tramos»: encadena en una partida tramos de tipos que ya existen (hoy, un test y un
   recorrido). Motor `nucleo/tramos.mjs`, pantalla `nucleo/tramos-pantalla.mjs`, estilos
