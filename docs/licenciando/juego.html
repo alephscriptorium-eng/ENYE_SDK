@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licenciando el consenso · el juego</title>
+<meta name="description" content="Plan del juego 3 de Ñ_SDK, «Licenciando el consenso»: a qué se juega. La mesa y sus zonas, los cuatro actos, el reparto, las diez cartas y el acta.">
+<link rel="stylesheet" href="../puesta-en-marcha/fanzine.css">
+<link rel="stylesheet" href="../puesta-en-marcha/esquemas.css">
+<link rel="stylesheet" href="licenciando.css">
+<style>
+/* Solo de esta página: el texto de la carta elegida ocupa hasta tres líneas; se reserva el sitio para que el dibujo no salte. */
+#lectura { min-height: 4.2em; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <span class="stamp"><span aria-hidden="true">● </span>PLAN</span>
+  <h1>Licenciando el consenso</h1>
+  <p class="sub">Ñ_SDK · juego 3 · el juego</p>
+  <p class="sub2">qué es libre, qué es de otro y dónde se tocan</p>
+  <span class="issue">4 dic 2026 · v.000</span>
+</header>
+
+<nav class="barra" aria-label="Licenciando el consenso">
+  <a href="../index.html">← Ñ_SDK</a>
+  <a href="juego.html" aria-current="page">Juego</a>
+  <a href="construccion.html">Construcción</a>
+  <a href="comprobaciones.html">Comprobaciones</a>
+</nav>
+
+<main>
+<p class="callout">Esto es un plan: el juego todavía no existe</p>
+<p class="key-concept"><strong>Dos avisos.</strong> Nada de lo que hay aquí está construido ni se ha jugado. Y nada de lo jurídico lo ha revisado una jurista: es un juego, no asesoramiento.</p>
+<p class="txt">Estos tres documentos ordenan un plan de trabajo previo que no está publicado. Cuando aquí se lee «el plan dice», es ese plan; lo que añade este documento se avisa en cada sitio.</p>
+<p class="txt">Un teatro con acta. Alguien trae un repositorio publicado y quiere saber qué parte es libre, qué parte es de otro y dónde se tocan. 42, la anfitriona de los juegos de ñ, conduce; un elenco de siete personajes (<a href="#reparto">apartado 4</a>) ayuda a deslindar, y un boletín (el B.O.E. de la partida) lo deja escrito. El lema del juego es «De y entre los límites privativo/libre».</p>
+<p class="txt">«B.O.E.» es aquí el registro de Arrakis Theater, el teatro del Scriptorium (el proyecto al que pertenece ñ): un boletín donde queda escrito lo que pasa en una obra. No es el boletín del Estado.</p>
+<p class="txt">Esta página cuenta solo a qué se juega. Cómo se haría está en <a href="construccion.html">Construcción</a>; cómo se sabría que funciona, en <a href="comprobaciones.html">Comprobaciones</a>.</p>
+<div class="washi"></div>
+
+<section class="sec" id="mesa" aria-labelledby="t-mesa">
+  <h2 id="t-mesa">1 · La dinámica: deslinde</h2>
+  <p class="txt">Los dos packs que ñ tiene hoy son un test (42 afirma y tú decides) y unos recorridos (eliges camino); el catálogo lista además una página suelta, #LaLigaGate. Este sería una tercera dinámica: una mesa con tres zonas y una cuarta para la duda. Cada pieza del repositorio es una carta, y jugar es decidir en qué zona cae.</p>
+  <p class="txt">Elige una carta del caso de ejemplo para ver la zona que el plan le tiene prevista.</p>
+  <div class="fichas" role="group" aria-label="Cartas del caso de ejemplo">
+    <button type="button" class="kw" data-carta="0" aria-pressed="true">Toda la mesa</button>
+    <button type="button" class="kw" data-carta="1" aria-pressed="false">1 · LICENSE.md</button>
+    <button type="button" class="kw" data-carta="2" aria-pressed="false">2 · package.json</button>
+    <button type="button" class="kw" data-carta="3" aria-pressed="false">3 · MediaPipe</button>
+    <button type="button" class="kw" data-carta="4" aria-pressed="false">4 · Red P2P leída</button>
+    <button type="button" class="kw" data-carta="5" aria-pressed="false">5 · Puente a la capa legal</button>
+    <button type="button" class="kw" data-carta="6" aria-pressed="false">6 · Material de mecenas</button>
+    <button type="button" class="kw" data-carta="7" aria-pressed="false">7 · Textos del elenco</button>
+    <button type="button" class="kw" data-carta="8" aria-pressed="false">8 · Lo que escribe una IA</button>
+    <button type="button" class="kw" data-carta="9" aria-pressed="false">9 · «Intención de bromear»</button>
+    <button type="button" class="kw" data-carta="10" aria-pressed="false">10 · Licencia no reconocida</button>
+  </div>
+  <p class="txt" id="lectura" role="status">Se ve la mesa entera: tres zonas, la niebla y las diez cartas del caso de ejemplo, cada una donde el plan la espera.</p>
+  <figure class="cutout">
+    <span class="tape tape-tl"></span><span class="tape tape-br"></span>
+    <div class="lienzo">
+    <svg id="dibujo-mesa" viewBox="0 0 1000 330" role="img" aria-label="La mesa del juego: tres zonas seguidas, privativo, terreno común y libre, y una cuarta aparte, la niebla. Cada una lleva dentro las cartas que el plan le tiene previstas: una en privativo, una en terreno común, cinco en libre y tres en la niebla. Debajo, el marcador de cobertura que lleva Censo.">
+      <defs>
+        <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker>
+      </defs>
+      <text class="rotulo" x="20" y="24">LA MESA</text>
+      <text class="rotulo" x="780" y="24">LA DUDA</text>
+
+      <g id="n-privativo" class="nodo">
+        <rect class="caja" x="20" y="40" width="210" height="190"/>
+        <text x="34" y="64" font-weight="bold">PRIVATIVO</text>
+        <text class="menor" x="34" y="80">de otro, con sus condiciones</text>
+        <text id="c-6" class="menor carta" x="34" y="112">6 · Material de mecenas</text>
+      </g>
+      <g id="n-comun" class="nodo">
+        <rect class="caja" x="250" y="40" width="230" height="190"/>
+        <text x="264" y="64" font-weight="bold">TERRENO COMÚN</text>
+        <text class="menor" x="264" y="80">donde lo libre y lo ajeno se tocan</text>
+        <text id="c-5" class="menor carta" x="264" y="112">5 · Puente a la capa legal</text>
+      </g>
+      <g id="n-libre" class="nodo">
+        <rect class="caja" x="500" y="40" width="240" height="190"/>
+        <text x="514" y="64" font-weight="bold">LIBRE</text>
+        <text class="menor" x="514" y="80">se puede copiar, cambiar y repartir</text>
+        <text id="c-1" class="menor carta" x="514" y="112">1 · LICENSE.md</text>
+        <text id="c-2" class="menor carta" x="514" y="132">2 · package.json</text>
+        <text id="c-3" class="menor carta" x="514" y="152">3 · MediaPipe</text>
+        <text id="c-4" class="menor carta" x="514" y="172">4 · Red P2P leída</text>
+        <text id="c-7" class="menor carta" x="514" y="192">7 · Textos del elenco</text>
+      </g>
+      <g id="n-niebla" class="nodo">
+        <rect class="caja punteada" x="780" y="40" width="200" height="190"/>
+        <text x="794" y="64" font-weight="bold">NIEBLA</text>
+        <text class="menor" x="794" y="80">todavía no se sabe</text>
+        <text id="c-8" class="menor carta" x="794" y="112">8 · Lo que escribe una IA</text>
+        <text id="c-9" class="menor carta" x="794" y="132">9 · «Intención de bromear»</text>
+        <text id="c-10" class="menor carta" x="794" y="152">10 · Licencia no reconocida</text>
+      </g>
+
+      <path class="hilo punteada" d="M880 230 L880 262" marker-end="url(#flecha)"/>
+      <text class="menor" x="780" y="280">una carta en la niebla abre</text>
+      <text class="menor" x="780" y="294">un recorrido corto para aclararla</text>
+
+      <rect class="negra" x="20" y="262" width="300" height="48"/>
+      <text class="en-negro" x="34" y="282" font-weight="bold">Marcador de cobertura</text>
+      <text class="en-negro menor" x="34" y="298">lo lleva Censo · fallar una carta lo baja</text>
+      <text class="menor" x="340" y="282">quien juega marca una zona</text>
+      <text class="menor" x="340" y="296">y después sella: son dos gestos</text>
+    </svg>
+    </div>
+    <figcaption class="pie">Las zonas previstas son las del plan, no un dictamen. Qué significa cada zona en una frase es redacción de este documento; el plan solo fija sus nombres.</figcaption>
+  </figure>
+  <p class="txt">La cobertura es el marcador de la partida. El plan no dice qué mide exactamente: solo que fallar una carta la baja y que Censo la cierra.</p>
+  <p class="txt">Se jugaría con lo que ñ ya entiende: marcar, sellar, elegir, seguir y preguntar. Por eso valdrían el teclado, la voz y los gestos sin añadir nada; no está probado, y así consta en <a href="comprobaciones.html#sin-comprobar">Comprobaciones</a>. Marcar y sellar van separados a propósito: un gesto mal leído no puede costarle una carta a nadie.</p>
+</section>
+
+<section class="sec" id="cartas" aria-labelledby="t-cartas">
+  <h2 id="t-cartas">2 · Las diez cartas del caso de ejemplo</h2>
+  <p class="txt">El caso se llama «un SDK libre en GitHub». Casi todas sus cartas salen de un repositorio de verdad, el de Ñ_SDK, y se pueden ir a mirar. La 9 sale de repositorios hermanos, y de la 6 el repo solo guarda la nota: el material es privado, de mecenas.</p>
+  <figure class="cutout tilt-r">
+    <span class="tape tape-tr"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>N.º</th><th>Carta</th><th>De dónde sale</th><th>Zona prevista</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>La licencia del repositorio: GPL-3.0-or-later más la capa «Animus Iocandi» («intención de bromear», en latín)</td><td><code>LICENSE.md</code></td><td><span class="kw-inv">libre</span></td></tr>
+        <tr><th scope="row">2</th><td>El paquete dice «SEE LICENSE IN…» en vez de un nombre de licencia</td><td><code>package.json</code></td><td><span class="kw-inv">libre</span></td></tr>
+        <tr><th scope="row">3</th><td>MediaPipe, el motor que lee los dedos ante la cámara, con licencia Apache-2.0: tres ficheros fijados dentro del repositorio</td><td><code>externos.json</code></td><td><span class="kw-inv">libre</span></td></tr>
+        <tr><th scope="row">4</th><td>Una red P2P con licencia AGPL-3.0, leída pero no incluida</td><td><code>externos.json</code></td><td><span class="kw-inv">libre</span></td></tr>
+        <tr><th scope="row">5</th><td>Un puente sobre la interfaz pública de una capa legal</td><td><code>anfitriones/tecous/</code></td><td><span class="kw">terreno común</span></td></tr>
+        <tr><th scope="row">6</th><td>Tutoriales de un tercero, privados y para sus mecenas, sin licencia en su raíz (su autor dio permiso para publicar con acreditación). ñ solo guarda notas propias sobre ellos</td><td><code>notas/fun-with-cv.md</code></td><td><span class="kw">privativo</span></td></tr>
+        <tr><th scope="row">7</th><td>Los textos del elenco</td><td><code>packs/</code></td><td><span class="kw-inv">libre</span> con licencia de texto</td></tr>
+        <tr class="duda"><th scope="row">8</th><td>Lo que escribe una IA generativa</td><td>Los commits con la línea <code>Co-Authored-By</code></td><td><span class="kw-trazo">niebla</span></td></tr>
+        <tr class="duda"><th scope="row">9</th><td>Una licencia que declara «intención de bromear»</td><td>La AIPL v1.0 («Animus Iocandi Public License») de otros repositorios del Scriptorium, p. ej. <a href="https://github.com/escrivivir-co/aleph-scriptorium/tree/integration/beta/scriptorium">aleph-scriptorium</a>. No es la de la carta 1, aunque el <code>LICENSE.md</code> de Ñ_SDK llame «AIPLv1» a la suya</td><td><span class="kw-trazo">niebla</span></td></tr>
+        <tr class="duda"><th scope="row">10</th><td>GitHub no reconoce la licencia y la marca <code>NOASSERTION</code></td><td>La ficha del repositorio en GitHub</td><td><span class="kw-trazo">niebla</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">Las tres filas con doble raya son las de la niebla: el plan no les da zona, les da un recorrido. Cada carta llevaría además las frases del elenco; todavía no están escritas.</figcaption>
+  </figure>
+  <p class="txt">El juego no nombra a ningún producto ajeno: dice «capa legal» (p. ej. TECOUS) y «red P2P» (p. ej. Oasis). Mañana podrían ser otros.</p>
+</section>
+
+<section class="sec" id="actos" aria-labelledby="t-actos">
+  <h2 id="t-actos">3 · Los cuatro actos</h2>
+  <p class="txt">Una partida va de vaciar los bolsillos a publicar. Cada acto deja algo escrito en el acta.</p>
+  <figure class="cutout tilt-l">
+    <span class="tape tape-tl"></span><span class="tape tape-tr"></span>
+    <div class="lienzo">
+    <svg viewBox="0 0 1000 270" role="img" aria-label="Los cuatro actos en fila: inventario, deslinde, papel y sello. Debajo de cada uno, lo que deja en el acta: la apertura con la foto del repositorio, una anotación por carta sellada, el acuerdo y el cierre con firmas, que sube a la red P2P.">
+      <defs>
+        <marker id="flecha2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker>
+      </defs>
+      <text class="rotulo" x="20" y="24">EN LA MESA</text>
+      <text class="rotulo" x="20" y="164">EN EL ACTA</text>
+
+      <rect class="caja" x="20" y="40" width="210" height="76"/>
+      <text x="32" y="62" font-weight="bold">1 · Inventario</text>
+      <text class="menor" x="32" y="82">se vacían los bolsillos:</text>
+      <text class="menor" x="32" y="96">las piezas del repo, en cartas</text>
+      <rect class="caja" x="270" y="40" width="210" height="76"/>
+      <text x="282" y="62" font-weight="bold">2 · Deslinde</text>
+      <text class="menor" x="282" y="82">cada carta a una zona; se sella</text>
+      <text class="menor" x="282" y="96">y el elenco reacciona</text>
+      <rect class="caja" x="520" y="40" width="210" height="76"/>
+      <text x="532" y="62" font-weight="bold">3 · Papel</text>
+      <text class="menor" x="532" y="82">Glosa, Llana y Trazo montan</text>
+      <text class="menor" x="532" y="96">el acuerdo en tres capas</text>
+      <rect class="caja" x="770" y="40" width="210" height="76"/>
+      <text x="782" y="62" font-weight="bold">4 · Sello</text>
+      <text class="menor" x="782" y="82">Nodo publica y Censo cierra</text>
+      <text class="menor" x="782" y="96">el marcador de cobertura</text>
+
+      <path class="hilo" d="M230 78 L266 78" marker-end="url(#flecha2)"/>
+      <path class="hilo" d="M480 78 L516 78" marker-end="url(#flecha2)"/>
+      <path class="hilo" d="M730 78 L766 78" marker-end="url(#flecha2)"/>
+
+      <path class="hilo punteada" d="M125 116 L125 176" marker-end="url(#flecha2)"/>
+      <path class="hilo punteada" d="M375 116 L375 176" marker-end="url(#flecha2)"/>
+      <path class="hilo punteada" d="M625 116 L625 176" marker-end="url(#flecha2)"/>
+      <path class="hilo punteada" d="M875 116 L875 176" marker-end="url(#flecha2)"/>
+
+      <rect class="negra" x="20" y="180" width="210" height="52"/>
+      <text class="en-negro" x="32" y="202" font-weight="bold">Apertura</text>
+      <text class="en-negro menor" x="32" y="220">el commit y sus huellas</text>
+      <rect class="negra" x="270" y="180" width="210" height="52"/>
+      <text class="en-negro" x="282" y="202" font-weight="bold">Deslinde</text>
+      <text class="en-negro menor" x="282" y="220">una anotación por carta sellada</text>
+      <rect class="negra" x="520" y="180" width="210" height="52"/>
+      <text class="en-negro" x="532" y="202" font-weight="bold">Acuerdo</text>
+      <text class="en-negro menor" x="532" y="220">el papel montado</text>
+      <rect class="negra" x="770" y="180" width="210" height="52"/>
+      <text class="en-negro" x="782" y="202" font-weight="bold">Cierre</text>
+      <text class="en-negro menor" x="782" y="220">resumen, firmas y subida</text>
+
+      <text class="menor" x="20" y="256">a trazos: lo que cada acto deja escrito · el cierre es lo que sube a la red P2P (p. ej. Oasis)</text>
+    </svg>
+    </div>
+    <figcaption class="pie">El acta es un boletín al que solo se añade: lo escrito no se corrige ni se borra.</figcaption>
+  </figure>
+  <p class="txt">En el acto 2, fallar cuesta cobertura, y una carta en la niebla abre un recorrido corto.</p>
+</section>
+
+<section class="sec" id="reparto" aria-labelledby="t-reparto">
+  <h2 id="t-reparto">4 · El reparto</h2>
+  <p class="txt">El juego toma el reparto de Arrakis Theater: alguien conduce, un elenco actúa, hay público y alguien lleva el boletín entre bastidores. Arrakis Theater y su B.O.E. están publicados en <a href="https://github.com/escrivivir-co/aleph-scriptorium/tree/integration/beta/scriptorium">el repositorio del Scriptorium en GitHub</a>.</p>
+  <figure class="cutout tilt-r">
+    <span class="tape tape-bl"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Papel en Arrakis Theater</th><th>En este juego</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Maestra de ceremonias: conduce y da los turnos</th><td><strong>42</strong></td></tr>
+        <tr><th scope="row">Elenco en pantalla</th><td>Glosa, Llana, Trazo, Fiel, Eco, Nodo y Censo</td></tr>
+        <tr><th scope="row">Público</th><td>Quien juega y, si la partida se emite en directo, quienes la siguen por el chat</td></tr>
+        <tr><th scope="row">Casa Arrakis, en las sombras</th><td>Quien mueve los hilos (una persona o el servidor): abre y cierra el B.O.E.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">En el caso de ejemplo quien juega es Martín, del equipo de Ñ_SDK, que trae ese mismo repositorio.</figcaption>
+  </figure>
+  <p class="txt">El elenco es el mismo de «Fabricando consenso», sin cambios. Lo que sabe hacer cada personaje viene de allí; lo que haría en este juego es lo que dice el plan.</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Personaje</th><th>Oficio</th><th>Qué sabe hacer</th><th>En este juego</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">42</th><td>La anfitriona</td><td>Recibe, pregunta qué traes y te presenta a quien sabe</td><td>Maestra de ceremonias: conduce la partida y da los turnos</td></tr>
+      <tr><th scope="row">Glosa</th><td>Jurista</td><td>Lee el papel entero y anota al margen qué obliga, a quién y desde cuándo</td><td>Monta el papel (acto 3)</td></tr>
+      <tr><th scope="row">Llana</th><td>Lenguaje llano</td><td>Lo dice para que se entienda a la primera</td><td>Monta el papel (acto 3)</td></tr>
+      <tr><th scope="row">Trazo</th><td>Diseño legal</td><td>Dibuja lo que se ve en dos segundos</td><td>Monta el papel (acto 3)</td></tr>
+      <tr><th scope="row">Fiel</th><td>El fiel de la balanza</td><td>Pone la ley al lado: plazos, cifras y artículos</td><td>Reacciona a las cartas</td></tr>
+      <tr><th scope="row">Eco</th><td>Accesibilidad y lenguas</td><td>Hace que llegue a todo el mundo</td><td>Reacciona a las cartas</td></tr>
+      <tr><th scope="row">Nodo</th><td>Publicación</td><td>Lo publica en la web y en la red P2P, firmado y con fecha</td><td>Publica el cierre (acto 4)</td></tr>
+      <tr><th scope="row">Censo</th><td>Recuento</td><td>Cuenta qué se abre, qué se firma y cuánto se tarda</td><td>Lleva el marcador de cobertura y lo cierra (acto 4)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sec" id="papel" aria-labelledby="t-papel">
+  <h2 id="t-papel">5 · El papel, en tres capas</h2>
+  <p class="txt">El acto 3 saca un acuerdo que se puede leer de tres maneras, de la más rápida a la más completa. Es la misma idea de las capas legales (p. ej. TECOUS) y la que el elenco ya usa en «Fabricando consenso».</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Capa</th><th>Qué es</th><th>Quién la monta</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Icono</th><td>Lo que se ve en dos segundos</td><td>Trazo</td></tr>
+      <tr><th scope="row">Resumen</th><td>Lo mismo, dicho para que se entienda a la primera</td><td>Llana</td></tr>
+      <tr><th scope="row">Original</th><td>El texto entero, con sus notas al margen</td><td>Glosa</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="txt">El plan dice que las tres montan el papel y que las capas son tres. Qué capa hace cada una se deduce aquí de su oficio; no está fijado.</p>
+</section>
+
+<section class="sec" id="acta" aria-labelledby="t-acta">
+  <h2 id="t-acta">6 · Qué queda escrito en el acta</h2>
+  <p class="txt">La partida lleva su propio boletín, el B.O.E. de la partida, y lo enseña al cerrar. Solo se le añade: nada se corrige ni se borra. Cada anotación lleva una huella, un número que cambia si el texto cambia, para que cualquiera pueda comprobar que nadie lo ha tocado. El acta no nombra a nadie.</p>
+  <figure class="cutout tilt-l">
+    <span class="tape tape-tr"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Acto</th><th>Anotación</th><th>Qué dice</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 · Inventario</th><td>Apertura</td><td>La foto de entrada: de qué commit se parte y las huellas de las piezas</td></tr>
+        <tr><th scope="row">2 · Deslinde</th><td>Deslinde</td><td>Una por cada carta sellada</td></tr>
+        <tr><th scope="row">3 · Papel</th><td>Acuerdo</td><td>El acuerdo en tres capas</td></tr>
+        <tr><th scope="row">4 · Sello</th><td>Cierre</td><td>El resumen de salida, con las firmas. Es lo que sube a la red P2P (p. ej. Oasis)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">Al acabar, quien juega podría descargarse el acta como una gaceta con la fecha del día. Cómo se llama cada anotación en el registro está en <a href="construccion.html#recorrido">Construcción</a>; qué forma tiene ese fichero y cómo sube y baja de la red P2P, en <a href="construccion.html#formas">sus apartados 2 y 3</a>.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="dudas" aria-labelledby="t-dudas">
+  <h2 id="t-dudas">Sin decidir todavía</h2>
+  <ul class="dudas">
+    <li class="key-concept"><strong>Las frases del elenco.</strong> El plan dice que cada carta las lleva, pero no están escritas. Saldrían de una primera partida jugada de verdad, antes de escribir el pack.</li>
+    <li class="key-concept"><strong>La cobertura.</strong> Se sabe que fallar una carta la baja y que Censo la cierra. El plan tampoco dice qué mide exactamente. No hay cifras: ni cuánto vale una carta ni cuánto cuesta un fallo.</li>
+    <li class="key-concept"><strong>Los recorridos de la niebla.</strong> Las tres cartas en niebla abren uno cada una. Su contenido no existe.</li>
+    <li class="key-concept"><strong>Las zonas previstas.</strong> Son las del plan. Ninguna jurista las ha revisado, y la de alguna carta puede cambiar al jugarla.</li>
+    <li class="key-concept"><strong>Fiel y Eco.</strong> Están en el elenco, pero el plan no les da una tarea propia en ningún acto.</li>
+    <li class="key-concept"><strong>El puesto en el catálogo.</strong> El plan dice que el juego entra «tercero». El catálogo ya tiene tres entradas: dos packs y la página suelta #LaLigaGate. Sería el tercer pack; queda por decidir si va delante o detrás de esa página.</li>
+  </ul>
+</section>
+</main>
+
+<nav class="barra" aria-label="Licenciando el consenso, al pie">
+  <a href="../index.html">← Ñ_SDK</a>
+  <a href="juego.html" aria-current="page">Juego</a>
+  <a href="construccion.html">Construcción</a>
+  <a href="comprobaciones.html">Comprobaciones</a>
+</nav>
+
+<p class="footer">Ñ_SDK · plan «Licenciando el consenso» · fuente: docs/licenciando/ · piel fanzine de la familia</p>
+
+<script>
+(function () {
+  'use strict';
+  // Las diez cartas del caso de ejemplo: z = zona prevista. Los números casan con los id del dibujo (c-1…c-10).
+  var CARTAS = [
+    null,
+    { z: 'libre', texto: 'Carta 1 · La licencia del repositorio: GPL-3.0-or-later más la capa «Animus Iocandi» («intención de bromear», en latín). Sale de LICENSE.md. Zona prevista: libre.' },
+    { z: 'libre', texto: 'Carta 2 · El paquete dice «SEE LICENSE IN…» en vez de un nombre de licencia. Sale de package.json. Zona prevista: libre.' },
+    { z: 'libre', texto: 'Carta 3 · MediaPipe, el motor que lee los dedos ante la cámara, con licencia Apache-2.0: tres ficheros fijados dentro del repositorio. Sale de externos.json. Zona prevista: libre.' },
+    { z: 'libre', texto: 'Carta 4 · Una red P2P con licencia AGPL-3.0, leída pero no incluida. Sale de externos.json. Zona prevista: libre.' },
+    { z: 'comun', texto: 'Carta 5 · Un puente sobre la interfaz pública de una capa legal. Sale de anfitriones/tecous/. Zona prevista: terreno común.' },
+    { z: 'privativo', texto: 'Carta 6 · Tutoriales de un tercero, privados y para sus mecenas, sin licencia en su raíz; su autor dio permiso para publicar con acreditación. ñ solo guarda notas: notas/fun-with-cv.md. Zona prevista: privativo.' },
+    { z: 'libre', texto: 'Carta 7 · Los textos del elenco. Salen de packs/. Zona prevista: libre, con licencia de texto.' },
+    { z: 'niebla', texto: 'Carta 8 · Lo que escribe una IA generativa. Sale de los commits con la línea Co-Authored-By. Va a la niebla y abre un recorrido.' },
+    { z: 'niebla', texto: 'Carta 9 · Una licencia que declara «intención de bromear». Sale de la AIPL v1.0 de otros repositorios del Scriptorium; no es la de la carta 1. Va a la niebla y abre un recorrido.' },
+    { z: 'niebla', texto: 'Carta 10 · GitHub no reconoce la licencia y la marca NOASSERTION. Sale de la ficha del repositorio. Va a la niebla y abre un recorrido.' }
+  ];
+  var TODA = 'Se ve la mesa entera: tres zonas, la niebla y las diez cartas del caso de ejemplo, cada una donde el plan la espera.';
+  var mesa = document.getElementById('dibujo-mesa');
+  var lectura = document.getElementById('lectura');
+  var botones = document.querySelectorAll('.fichas button');
+  function pinta(n) {
+    var c = CARTAS[n];
+    mesa.querySelectorAll('.exige').forEach(function (x) { x.classList.remove('exige'); });
+    mesa.classList.toggle('con-preset', Boolean(c));
+    lectura.textContent = c ? c.texto : TODA;
+    if (c) {
+      document.getElementById('n-' + c.z).classList.add('exige');
+      document.getElementById('c-' + n).classList.add('exige');
+    }
+    botones.forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.carta) === n)); });
+  }
+  botones.forEach(function (b) { b.addEventListener('click', function () { pinta(Number(b.dataset.carta)); }); });
+})();
+</script>
+</body>
+</html>

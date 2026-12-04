@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licenciando el consenso · construcción</title>
+<meta name="description" content="Plan del juego 3 de Ñ_SDK, «Licenciando el consenso»: cómo se construye. Piezas, las tres formas del B.O.E., fases y permisos.">
+<link rel="stylesheet" href="../puesta-en-marcha/fanzine.css">
+<link rel="stylesheet" href="../puesta-en-marcha/esquemas.css">
+<link rel="stylesheet" href="licenciando.css">
+<style>
+/* Solo de esta página: las listas de las fases. Sin colores nuevos. */
+.lista { font-size: 0.8rem; margin: 6px 0 6px 22px; max-width: 70ch; }
+.lista li { margin: 4px 0; }
+.lista a { color: #000; text-underline-offset: 2px; }
+.lista a:hover { background: #000; color: #fff; }
+.sec h3 { margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <span class="stamp"><span aria-hidden="true">● </span>PLAN</span>
+  <h1>Licenciando el consenso</h1>
+  <p class="sub">Ñ_SDK · juego 3 · construcción</p>
+  <p class="sub2">piezas · las tres formas del B.O.E. · fases · permisos</p>
+  <span class="issue">4 dic 2026 · v.000</span>
+</header>
+
+<nav class="barra" aria-label="Licenciando el consenso">
+  <a href="../index.html">← Ñ_SDK</a>
+  <a href="juego.html">Juego</a>
+  <a href="construccion.html" aria-current="page">Construcción</a>
+  <a href="comprobaciones.html">Comprobaciones</a>
+</nav>
+
+<main>
+<p class="callout">Esto es un plan: el juego todavía no existe</p>
+<p class="key-concept"><strong>Dos avisos.</strong> Nada de lo que hay aquí está construido ni se ha jugado. Y nada de lo jurídico lo ha revisado una jurista: es un juego, no asesoramiento.</p>
+<p class="txt">Estos tres documentos ordenan un plan de trabajo previo que no está publicado. Cuando aquí se lee «el plan dice», es ese plan; lo que añade este documento se avisa en cada sitio.</p>
+<p class="txt">Aquí está solo cómo se construye: qué piezas hacen falta, dónde vive cada una y en qué orden se hacen. Cómo se juega está en <a href="juego.html">Juego</a>. Cómo se comprueba cada fase, y lo que nadie ha comprobado todavía, está en <a href="comprobaciones.html">Comprobaciones</a>.</p>
+<p class="txt">Qué es el B.O.E. de la partida se cuenta en <a href="juego.html">Juego</a>.</p>
+<p class="txt"><strong>Palabras de la casa.</strong> El kit es lo común de Ñ_SDK: el núcleo, las entradas (teclado, voz y gestos), las voces de 42, <code>servir.mjs</code> y <code>construir.mjs</code>. Un pack es el contenido de un juego, como datos. Un anfitrión es el sitio donde corre el juego: cada producto ajeno tiene su carpeta en <code>anfitriones/</code>. La página suelta es el juego construido en un solo fichero HTML, que se abre sin servidor; no es #LaLigaGate, la página del catálogo que no es un pack. El <code>snapshotId</code> es el identificador que la capa legal da a la versión del documento que se acepta.</p>
+<div class="washi"></div>
+
+<section class="sec" id="recorrido" aria-labelledby="t-recorrido">
+  <h2 id="t-recorrido">1 · El recorrido del acta</h2>
+  <p class="txt">La partida escribe en un acta. El acta es un registro que solo crece: no se corrige, se añade. De ella salen las tres formas que el B.O.E. ya tiene escritas, y una de las tres sube a la red P2P y baja de ella.</p>
+  <figure class="cutout">
+    <span class="tape tape-tl"></span><span class="tape tape-br"></span>
+    <div class="lienzo">
+    <svg viewBox="0 0 1000 510" role="img" aria-label="Los cuatro actos de la partida (inventario, deslinde, papel y sello) escriben en el acta. Del acta salen tres formas: la sesión, que abre y cierra; la gaceta, que se descarga; y el mensaje de red, uno por anotación. Los mensajes suben al simulador de la red P2P y bajan de él. La capa legal da un identificador que se guarda en el cierre. La red P2P real queda a trazos: solo con permiso expreso.">
+      <defs>
+        <marker id="flecha-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker>
+      </defs>
+      <text class="rotulo" x="20" y="24">LA PARTIDA ESCRIBE</text>
+
+      <rect class="caja" x="20" y="40" width="200" height="48"/>
+      <text x="34" y="60" font-weight="bold">1 · Inventario</text><text class="menor" x="34" y="76">las piezas del repo</text>
+      <rect class="caja" x="273" y="40" width="200" height="48"/>
+      <text x="287" y="60" font-weight="bold">2 · Deslinde</text><text class="menor" x="287" y="76">cada carta, sellada en su zona</text>
+      <rect class="caja" x="526" y="40" width="200" height="48"/>
+      <text x="540" y="60" font-weight="bold">3 · Papel</text><text class="menor" x="540" y="76">el acuerdo en tres capas</text>
+      <rect class="caja" x="779" y="40" width="200" height="48"/>
+      <text x="793" y="60" font-weight="bold">4 · Sello</text><text class="menor" x="793" y="76">cierre y firmas</text>
+      <path class="hilo" d="M220 64 L269 64" marker-end="url(#flecha-a)"/>
+      <path class="hilo" d="M473 64 L522 64" marker-end="url(#flecha-a)"/>
+      <path class="hilo" d="M726 64 L775 64" marker-end="url(#flecha-a)"/>
+
+      <path class="hilo" d="M120 88 L120 166" marker-end="url(#flecha-a)"/>
+      <text class="menor" x="128" y="120" font-weight="bold">GENESIS</text><text class="menor" x="128" y="134">snapshot_in: commit y huellas</text>
+      <path class="hilo" d="M373 88 L373 166" marker-end="url(#flecha-a)"/>
+      <text class="menor" x="381" y="120" font-weight="bold">DESLINDE</text><text class="menor" x="381" y="134">una anotación por carta sellada</text>
+      <path class="hilo" d="M626 88 L626 166" marker-end="url(#flecha-a)"/>
+      <text class="menor" x="634" y="120" font-weight="bold">ACUERDO</text><text class="menor" x="634" y="134">el acuerdo</text>
+      <path class="hilo" d="M879 88 L879 166" marker-end="url(#flecha-a)"/>
+      <text class="menor" x="887" y="120" font-weight="bold">summary_out</text><text class="menor" x="887" y="134">y firmas</text>
+
+      <rect class="negra" x="20" y="170" width="960" height="56"/>
+      <text class="en-negro" x="500" y="194" text-anchor="middle" font-weight="bold">EL ACTA · nucleo/acta.mjs</text>
+      <text class="en-negro menor" x="500" y="212" text-anchor="middle">registro que solo crece · cada anotación con su huella SHA-256 · no nombra a nadie</text>
+
+      <path class="hilo" d="M160 226 L160 282" marker-end="url(#flecha-a)"/>
+      <text class="menor" x="168" y="258">abre y cierra la partida</text>
+      <path class="hilo" d="M500 226 L500 282" marker-end="url(#flecha-a)"/>
+      <text class="menor" x="508" y="258">se descarga de la página</text>
+      <path class="hilo" d="M840 226 L840 282" marker-end="url(#flecha-a)"/>
+      <text class="menor" x="848" y="258">boe.mjs la convierte</text>
+
+      <rect class="caja" x="20" y="286" width="280" height="70"/>
+      <text x="34" y="306" font-weight="bold">Sesión</text>
+      <text class="menor" x="34" y="322">scriptorium-boe/0.1</text>
+      <text class="menor" x="34" y="338">boe.block#0 abre · summary_out cierra</text>
+      <rect class="caja" x="360" y="286" width="280" height="70"/>
+      <text x="374" y="306" font-weight="bold">Gaceta</text>
+      <text class="menor" x="374" y="322">boe-AAAA-MM-DD.json</text>
+      <text class="menor" x="374" y="338">sumario y secciones, para leer</text>
+      <rect class="caja" x="700" y="286" width="280" height="70"/>
+      <text x="714" y="306" font-weight="bold">Mensaje de red</text>
+      <text class="menor" x="714" y="322">scriptorium-boe, versión 1.0.0</text>
+      <text class="menor" x="714" y="338">uno por anotación, con su huella</text>
+      <text class="rotulo" x="360" y="378">TRES FORMAS DEL MISMO REGISTRO</text>
+
+      <path class="hilo punteada" d="M160 430 L160 360" marker-end="url(#flecha-a)"/>
+      <text class="menor" x="168" y="394">el snapshotId se guarda</text>
+      <text class="menor" x="168" y="408">dentro de summary_out</text>
+      <rect class="caja punteada" x="20" y="430" width="280" height="64"/>
+      <text x="34" y="450">Capa legal (p. ej. TECOUS)</text>
+      <text class="menor" x="34" y="466">su puente da el snapshotId</text>
+      <text class="menor" x="34" y="482">anfitriones/tecous/ · ya existe</text>
+
+      <path class="hilo punteada" d="M720 356 L720 404 L600 404 L600 426" marker-end="url(#flecha-a)"/>
+      <rect class="caja punteada" x="360" y="430" width="280" height="64"/>
+      <text x="374" y="450">Red P2P real (p. ej. Oasis)</text>
+      <text class="menor" x="374" y="466">solo con permiso expreso:</text>
+      <text class="menor" x="374" y="482">lo publicado no se borra</text>
+
+      <path class="hilo" d="M770 356 L770 426" marker-end="url(#flecha-a)"/>
+      <text class="menor" x="778" y="388" font-weight="bold">publicar</text>
+      <text class="menor" x="778" y="402">lo nuevo</text>
+      <path class="hilo" d="M880 430 L880 360" marker-end="url(#flecha-a)"/>
+      <text class="menor" x="888" y="388" font-weight="bold">recibir</text>
+      <text class="menor" x="888" y="402">y fusionar</text>
+      <rect class="caja" x="700" y="430" width="280" height="64"/>
+      <text x="714" y="450">Simulador de red P2P</text>
+      <text class="menor" x="714" y="466">(p. ej. Oasis) · ya existe</text>
+      <text class="menor" x="714" y="482">anfitriones/oasis/simulador/</text>
+    </svg>
+    </div>
+    <figcaption class="pie">Línea continua: lo que el plan construye. A trazos: lo ajeno. La capa legal ya tiene puente. La red P2P real no entra sin permiso expreso. Qué pasa en cada acto está en <a href="juego.html#actos">Juego</a>.</figcaption>
+  </figure>
+  <p class="txt"><a href="juego.html#acta">Juego</a> llama a las cuatro anotaciones por su nombre llano. En el registro se llaman así:</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>En Juego</th><th>En el registro</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Apertura (acto 1)</th><td><code>GENESIS</code>, con el campo <code>snapshot_in</code>: el commit de partida y las huellas</td></tr>
+      <tr><th scope="row">Deslinde (acto 2)</th><td>Una disposición <code>DESLINDE</code> por cada carta sellada</td></tr>
+      <tr><th scope="row">Acuerdo (acto 3)</th><td>Disposición <code>ACUERDO</code></td></tr>
+      <tr><th scope="row">Cierre (acto 4)</th><td><code>summary_out</code>, con las firmas</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sec" id="formas" aria-labelledby="t-formas">
+  <h2 id="t-formas">2 · Las tres formas del B.O.E.</h2>
+  <p class="txt">El B.O.E. está escrito de tres maneras en el repo del Scriptorium (<a href="https://github.com/escrivivir-co/aleph-scriptorium/tree/integration/beta/scriptorium">escrivivir-co/aleph-scriptorium</a>, rama <code>integration/beta/scriptorium</code>) y en la sala Parlament, una página del Scriptorium que presenta Arrakis Theater y la forma de sesión del B.O.E. El juego usa las tres, cada una para una cosa.</p>
+  <figure class="cutout tilt-r">
+    <span class="tape tape-tr"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Forma</th><th>Cómo se reconoce</th><th>Qué lleva</th><th>Para qué la usa el juego</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Gaceta</th><td>Un fichero por día: <code>boe-AAAA-MM-DD.json</code></td><td><code>fecha</code>, <code>numero</code>, <code>sumario</code> y <code>secciones</code>. Cada disposición tiene un identificador que empieza por <code>ARRAKIS-&lt;TIPO&gt;-</code> y acaba en la fecha. No se cambia: solo se le añade</td><td>Leerla y guardarla. La página suelta deja descargar el acta con esta forma</td></tr>
+        <tr><th scope="row">Mensaje de red</th><td><code>type: "scriptorium-boe"</code>, versión 1.0.0</td><td><code>obra_id</code>; <code>entrada</code> con <code>timestamp</code>, <code>tipo</code>, <code>actor</code>, <code>contenido</code> y <code>hash</code>; <code>origen</code> con <code>scriptorium_id</code> y <code>autor_pubkey</code></td><td>Viajar. Cada anotación del acta sube a la red P2P como un mensaje</td></tr>
+        <tr><th scope="row">Sesión</th><td><code>scriptorium-boe/0.1</code></td><td><code>boe.block#0</code> con <code>snapshot_in</code>, y <code>summary_out</code> con <code>hash_boe</code>, <code>signatures</code> y <code>target_main_action</code></td><td>Abrir y cerrar la partida. El cierre guarda además el <code>snapshotId</code> de la capa legal</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">La forma de sesión trae una regla escrita: «lo que no pasa por BOE + summary_out + firma no existe para Oasis». En el original, la gaceta la lleva un agente llamado <code>BOE</code>; el agente <code>Arrakis</code> es el director del teatro.</figcaption>
+  </figure>
+  <ul class="dudas">
+    <li class="key-concept"><strong>Por decidir al escribir el mapeo.</strong> En el material bajado la gaceta aparece con dos formas distintas de <code>sumario</code> y <code>secciones</code>: la de la ficha del agente <code>BOE</code> y la del fichero de ejemplo <code>boe-2025-12-20.json</code>. También difiere el identificador: <code>ARRAKIS-GENESIS-2025-10-15</code> en la ficha del agente; <code>ARRAKIS-GENESIS-20251220</code> y <code>ARRAKIS-ACTOR-ALEPH-20251220</code> en el fichero de ejemplo. El plan no dice cuál sigue el acta al descargarse.</li>
+  </ul>
+</section>
+
+<section class="sec" id="red" aria-labelledby="t-red">
+  <h2 id="t-red">3 · Cómo sube y baja de la red P2P</h2>
+  <p class="txt">El Scriptorium tiene tres guiones para mover el B.O.E. por una red P2P (p. ej. Oasis). El plan los rehace en un solo fichero, <code>anfitriones/oasis/boe.mjs</code>, que es de la carpeta de ese anfitrión: el kit no lo importa ni lo nombra.</p>
+  <figure class="cutout tilt-l">
+    <span class="tape tape-tl"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Guion</th><th>Sentido</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Publicar</th><td>Sube</td><td>Convierte en mensajes las anotaciones que aún no se han publicado y las manda</td></tr>
+        <tr><th scope="row">Recibir</th><td>Baja</td><td>Lee los mensajes, se queda con los de la misma obra, añade los que no tenía (los distingue por su <code>hash</code>) y ordena por fecha. Si dos tienen la misma fecha, por <code>hash</code></td></tr>
+        <tr><th scope="row">Sincronizar</th><td>Los dos</td><td>Publica y después recibe</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">En el plan, publicar y recibir van <strong>solo contra el simulador</strong>. Los guiones originales publican en una dirección local que no se ha encontrado en esta máquina: el detalle está en <a href="comprobaciones.html#sin-comprobar">Comprobaciones</a>.</figcaption>
+  </figure>
+  <p class="txt">Recibir nunca borra ni pisa: dos anotaciones con la misma fecha se quedan las dos. Es la misma regla del acta, que solo crece.</p>
+</section>
+
+<section class="sec" id="piezas" aria-labelledby="t-piezas">
+  <h2 id="t-piezas">4 · Las piezas y dónde vive cada una</h2>
+  <p class="txt">Hay cuatro sitios. Todos son carpetas locales; ninguno se publica sin permiso.</p>
+  <figure class="cutout tilt-r">
+    <span class="tape tape-bl"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Sitio</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>tablero/b-sdk/</code></th><td>Carpeta nueva (B de B.O.E.) junto a los demás repos de <code>~/repos/tablero/</code>. Guarda la copia del B.O.E. original</td></tr>
+        <tr><th scope="row"><code>tablero/enye_tecous-sdk/</code></th><td>Un clon local de ñ, que no está en GitHub. Aquí se construye primero, en la rama <code>licencia</code></td></tr>
+        <tr><th scope="row"><code>tablero/ñ-sdk/</code></th><td>Este repo. Recibe el juego cuando ya funciona en el clon</td></tr>
+        <tr><th scope="row"><code>ox</code></th><td>El repo que cuida la máquina donde se monta (<code>~/repos/ox</code>): sus instaladores, sus mandos y su bitácora</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </figure>
+  <figure class="cutout tilt-l">
+    <span class="tape tape-tr"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Pieza</th><th>Dónde</th><th>Qué hace</th><th class="c">Fase</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Copia del B.O.E.</th><td><code>b-sdk/originales/</code></td><td>Los ficheros de GitHub tal cual: los agentes <code>boe</code> y <code>arrakis</code>, los guiones <code>boe-*</code>, publicar, recibir y sincronizar, <code>teatro-generar-boe</code>, la carpeta <code>.arrakis/</code>, la gaceta de ejemplo y la licencia</td><td class="c">A</td></tr>
+        <tr><th scope="row">Papeles de la copia</th><td><code>b-sdk/PROCEDENCIA.md</code>, <code>MAPEO.md</code>, <code>README.md</code></td><td>De dónde viene cada fichero (repo, rama, commit y fecha); cómo encajan las tres formas y qué enlaces de la sala Parlament están rotos; qué es la carpeta y cómo se pone al día</td><td class="c">A</td></tr>
+        <tr><th scope="row">Script de traída</th><td><code>ox/scripts/13-tablero-boe.sh</code></td><td>Baja esos ficheros por HTTPS público y reescribe <code>PROCEDENCIA.md</code>. Se puede repetir. El número 13 estaba libre el día de la medida: ver <a href="comprobaciones.html#partida">Comprobaciones</a></td><td class="c">A</td></tr>
+        <tr><th scope="row">Skill</th><td><code>ox/.claude/skills/licenciando/SKILL.md</code></td><td>La orden <code>/licenciando</code>: conduce una partida en la terminal leyendo el pack como datos</td><td class="c">B</td></tr>
+        <tr><th scope="row">Tipo de pack «deslinde»</th><td><code>nucleo/contenido.mjs</code>, <code>construir.mjs</code>, <code>nucleo/deslinde.mjs</code></td><td>La revisión del contenido, la entrada del tipo en <code>POR_TIPO</code>, y el motor con su pantalla, junto a <code>recorrido.mjs</code></td><td class="c">C</td></tr>
+        <tr><th scope="row">Acta</th><td><code>nucleo/acta.mjs</code></td><td>El registro que solo crece, con huellas SHA-256 hechas con WebCrypto. No nombra a nadie</td><td class="c">C</td></tr>
+        <tr><th scope="row">Pack</th><td><code>packs/licencia/</code></td><td><code>contenido.json</code> (elenco, cartas, capas y fuentes), <code>intercambios.json</code> (lo que 42 tiene aprobado saber) y <code>thumbnail.svg</code></td><td class="c">C</td></tr>
+        <tr><th scope="row">Subir y bajar</th><td><code>anfitriones/oasis/boe.mjs</code></td><td>Convierte el acta en mensajes de red y los publica y recibe contra el simulador</td><td class="c">C</td></tr>
+        <tr><th scope="row">Enlace con la capa legal</th><td>el cierre del acta y <code>anfitriones/tecous/</code></td><td>El <code>summary_out</code> guarda el <code>snapshotId</code> que da el puente</td><td class="c">C</td></tr>
+        <tr><th scope="row">Pruebas</th><td><code>probar.mjs</code>, <code>anfitriones/oasis/probar.mjs</code></td><td>Las del tipo y el acta en la raíz; las de subir y bajar, en la carpeta del anfitrión</td><td class="c">C</td></tr>
+        <tr><th scope="row">Página del juego</th><td><code>dist/licencia.html</code></td><td>La saca <code>construir.mjs</code>. Tiene que pesar menos de 100 KB</td><td class="c">C</td></tr>
+        <tr><th scope="row">Sitio en el catálogo</th><td><code>docs/catalogo.html</code>, <code>docs/jugar/</code></td><td>El juego entra en el catálogo como tercer pack. El plan dice «tercero», pero el catálogo ya tiene tres entradas y la tercera es la página #LaLigaGate, que no es un pack: queda por decidir el puesto. <code>CHANGELOG.md</code> y <code>ESTADO.md</code> se ponen al día</td><td class="c">D</td></tr>
+        <tr><th scope="row">Mando</th><td><code>ox/bin/licencia</code>, <code>ox/scripts/78-licencia-launcher.sh</code></td><td>Encender, apagar y abrir el juego, con su icono. Fila nueva en la tabla de mandos de ox</td><td class="c">D</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">Las rutas sin carpeta delante son de ñ: primero en el clon, después en este repo.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="fases" aria-labelledby="t-fases">
+  <h2 id="t-fases">5 · Las fases, de la A a la F</h2>
+  <p class="txt">Seis fases, en este orden. La verificación de cada una, con su comando y lo que tiene que salir, está en <a href="comprobaciones.html#fases">Comprobaciones</a>.</p>
+  <figure class="cutout">
+    <span class="tape tape-tl"></span><span class="tape tape-tr"></span>
+    <div class="lienzo">
+    <svg viewBox="0 0 1000 150" role="img" aria-label="Seis fases en fila. A: traer el B.O.E. a b-sdk. B: jugar y escribir la skill en ox. C: construir el tipo, el acta y el pack en el clon enye_tecous-sdk. D: instalarlo en ñ-sdk y en ox. E: 42 con un modelo local. F: registrar, con commits y sin push.">
+      <defs>
+        <marker id="flecha-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker>
+      </defs>
+      <text class="rotulo" x="20" y="22">SE TRAE</text>
+      <text class="rotulo" x="186" y="22">SE CONSTRUYE</text>
+      <text class="rotulo" x="518" y="22">SE INSTALA Y SE ENCIENDE</text>
+      <text class="rotulo" x="850" y="22">SE APUNTA</text>
+
+      <rect class="caja" x="20" y="36" width="140" height="62"/>
+      <text x="30" y="56" font-weight="bold">Fase A</text><text class="menor" x="30" y="72">traer el B.O.E.</text><text class="menor" x="30" y="86">b-sdk/ y ox</text>
+      <rect class="caja" x="186" y="36" width="140" height="62"/>
+      <text x="196" y="56" font-weight="bold">Fase B</text><text class="menor" x="196" y="72">jugar y la skill</text><text class="menor" x="196" y="86">ox</text>
+      <rect class="negra" x="352" y="36" width="140" height="62"/>
+      <text class="en-negro" x="362" y="56" font-weight="bold">Fase C</text><text class="en-negro menor" x="362" y="72">tipo, acta y pack</text><text class="en-negro menor" x="362" y="86">enye_tecous-sdk</text>
+      <rect class="caja" x="518" y="36" width="140" height="62"/>
+      <text x="528" y="56" font-weight="bold">Fase D</text><text class="menor" x="528" y="72">instalarlo</text><text class="menor" x="528" y="86">ñ-sdk y ox</text>
+      <rect class="caja" x="684" y="36" width="140" height="62"/>
+      <text x="694" y="56" font-weight="bold">Fase E</text><text class="menor" x="694" y="72">42 con modelo local</text><text class="menor" x="694" y="86">ox: sus servicios</text>
+      <rect class="caja" x="850" y="36" width="140" height="62"/>
+      <text x="860" y="56" font-weight="bold">Fase F</text><text class="menor" x="860" y="72">registrar</text><text class="menor" x="860" y="86">commits, sin push</text>
+
+      <path class="hilo" d="M160 67 L182 67" marker-end="url(#flecha-b)"/>
+      <path class="hilo" d="M326 67 L348 67" marker-end="url(#flecha-b)"/>
+      <path class="hilo" d="M492 67 L514 67" marker-end="url(#flecha-b)"/>
+      <path class="hilo" d="M658 67 L680 67" marker-end="url(#flecha-b)"/>
+      <path class="hilo" d="M824 67 L846 67" marker-end="url(#flecha-b)"/>
+      <text class="menor" x="20" y="124">Debajo de cada fase, el sitio donde se trabaja.</text>
+      <text class="menor" x="20" y="138">En negro, la fase donde está casi toda la obra.</text>
+    </svg>
+    </div>
+    <figcaption class="pie">La fase E no construye nada del juego: prueba 42 con un modelo local, algo que el kit ya trae.</figcaption>
+  </figure>
+
+  <h3 id="fase-a">A · Traer el B.O.E.</h3>
+  <ul class="lista">
+    <li>Se crea <code>tablero/b-sdk/</code>, al estilo de sus vecinas <code>j-sdk</code> y <code>k-sdk</code>, dos carpetas de <code>tablero/</code> que guardan material traído de fuera (las dos llevan <code>PROCEDENCIA.md</code> y <code>README.md</code>; <code>k-sdk</code>, además, <code>MAPEO.md</code>), con una carpeta nueva <code>originales/</code>.</li>
+    <li>Se escribe <code>ox/scripts/13-tablero-boe.sh</code>, para que la máquina sepa volver a traerlo.</li>
+    <li>Sobre GitHub, solo lectura. El clon local del Scriptorium (<code>~/repos/aleph</code>) no se toca.</li>
+    <li>La copia de la sala Parlament que hay en ese clon es un resumen, y seis de sus siete enlaces a GitHub dan 404 (medido el 4 dic 2026; el de <code>LICENSE.md</code> responde: ver <a href="comprobaciones.html#partida">Comprobaciones</a>). Por eso el material se trae de GitHub y los enlaces rotos se apuntan en <code>MAPEO.md</code>.</li>
+  </ul>
+
+  <h3 id="fase-b">B · Jugar y la skill</h3>
+  <ul class="lista">
+    <li>Primero se juega una partida de verdad, sin programa: quien mueve los hilos hace de 42 y del elenco y lleva el acta a mano. Lo que salga se apunta para el pack.</li>
+    <li>Después se escribe la skill <code>/licenciando</code>, para repetir la partida cuando se quiera. Quién habla y cómo, en <a href="juego.html#reparto">Juego</a>.</li>
+    <li>La skill lee el pack como datos (<code>packs/licencia/</code>) y puede mirar el repo de quien juega, en solo lectura.</li>
+    <li>Lleva el B.O.E. de la partida y lo enseña al cerrar.</li>
+    <li>Sala limpia: se trabaja solo con la interfaz pública, sin abrir código privativo ajeno. La carpeta <code>tablero/tecous_code/</code> sigue sin abrirse.</li>
+    <li>Avisa siempre de que es un juego y no asesoramiento.</li>
+  </ul>
+
+  <h3 id="fase-c">C · El pack, en el clon</h3>
+  <p class="txt">Se trabaja en <code>tablero/enye_tecous-sdk</code>, rama <code>licencia</code>. Ese clon va por detrás de ñ-sdk: no tiene el juego «Fabricando consenso» ni el catálogo, y todavía usa el nombre antiguo, <code>anfitriones/tcu</code>, para la carpeta que aquí es <code>anfitriones/tecous</code>.</p>
+  <ol class="lista">
+    <li><strong>Ponerlo al día.</strong> Traer <code>main</code> de ñ-sdk por un remoto local y fusionar. El clon ya tiene un remoto que apunta ahí y va 3 commits por detrás, sin divergencia (medido el 4 dic 2026: ver <a href="comprobaciones.html#partida">Comprobaciones</a>); queda por decidir si se usa ese remoto o el <code>enye</code> que pide el plan. Si hay un conflicto que no sea trivial, se para y se consulta.</li>
+    <li><strong>El tipo «deslinde».</strong> Revisión del contenido en <code>nucleo/contenido.mjs</code>, entrada en <code>POR_TIPO</code>, motor y pantalla en <code>nucleo/deslinde.mjs</code>, y sus pruebas.</li>
+    <li><strong>El acta.</strong> <code>nucleo/acta.mjs</code>. La página suelta deja descargarla como gaceta.</li>
+    <li><strong>El pack.</strong> <code>packs/licencia/</code> con sus tres ficheros.</li>
+    <li><strong>Subir y bajar.</strong> <code>anfitriones/oasis/boe.mjs</code>, contra el simulador, con sus pruebas.</li>
+    <li><strong>La capa legal.</strong> El cierre guarda el <code>snapshotId</code> que da el puente de <code>anfitriones/tecous/</code>.</li>
+    <li><strong>Construir.</strong> <code>node construir.mjs</code> saca <code>dist/licencia.html</code>.</li>
+  </ol>
+
+  <h3 id="fase-d">D · Instalarlo</h3>
+  <ul class="lista">
+    <li>La rama <code>licencia</code> se trae a <code>tablero/ñ-sdk</code> y se construye.</li>
+    <li>El juego se añade como tercer pack en <code>docs/catalogo.html</code> y en <code>docs/jugar/</code> (el puesto, por decidir: ver la tabla del <a href="#piezas">apartado 4</a>). <code>CHANGELOG.md</code> y <code>ESTADO.md</code>, al día.</li>
+    <li>En ox, el mando <code>bin/licencia</code> y su instalador <code>scripts/78-licencia-launcher.sh</code>, y una fila nueva en su tabla de mandos.</li>
+  </ul>
+
+  <h3 id="fase-e">E · 42 con un modelo local</h3>
+  <ul class="lista">
+    <li>No se escribe código. Se encienden los servicios de la máquina y se le dice a ñ qué modelo usar: <code>ENYE_MODELO=&lt;modelo&gt;</code> en <code>~/.config/enye/env</code>.</li>
+    <li>El modelo no está elegido. Los pasos y lo que hay que ver en cada uno están en <a href="comprobaciones.html#modelo">Comprobaciones</a>.</li>
+  </ul>
+
+  <h3 id="fase-f">F · Registrar</h3>
+  <ul class="lista">
+    <li>En ox: entrada en <code>BITACORA.md</code>, casillas en <code>ROADMAP.md</code> y commit en <code>main</code>.</li>
+    <li>En tablero: commits en <code>enye_tecous-sdk</code> y en <code>ñ-sdk</code>. <strong>Sin push.</strong></li>
+  </ul>
+</section>
+
+<section class="sec" id="reutiliza" aria-labelledby="t-reutiliza">
+  <h2 id="t-reutiliza">6 · Qué se reutiliza</h2>
+  <p class="txt">Casi todo el suelo ya está. Esto es lo que el plan aprovecha sin rehacerlo.</p>
+  <figure class="cutout tilt-r">
+    <span class="tape tape-tr"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Qué</th><th>Dónde</th><th>Cómo se usa</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">El kit y sus dos tipos de pack</th><td><code>nucleo/contenido.mjs</code>, <code>construir.mjs</code></td><td>«deslinde» entra como tercer tipo, igual que entró «recorridos»</td></tr>
+        <tr><th scope="row">El elenco y las capas</th><td><code>packs/consenso/contenido.json</code></td><td>Tal cual</td></tr>
+        <tr><th scope="row">Las intenciones</th><td><code>nucleo/intenciones.mjs</code></td><td><code>marcar</code>, <code>sellar</code>, <code>elegir</code>, <code>seguir</code> y <code>preguntar</code>. No se toca ninguna entrada: ni teclado, ni voz, ni gestos</td></tr>
+        <tr><th scope="row">42 con un modelo local</th><td><code>ia/cuarentaydos.mjs</code>, <code>servir.mjs</code></td><td>Responde sobre los intercambios aprobados del pack</td></tr>
+        <tr><th scope="row">Puente con la capa legal</th><td><code>anfitriones/tecous/</code></td><td>Da el <code>snapshotId</code></td></tr>
+        <tr><th scope="row">Simulador de red P2P</th><td><code>anfitriones/oasis/</code></td><td>Recibe y devuelve los mensajes del B.O.E.</td></tr>
+        <tr><th scope="row">El mando de otro juego</th><td><code>ox/bin/consenso</code>, <code>ox/scripts/77</code></td><td>Se copia el patrón para <code>licencia</code></td></tr>
+        <tr><th scope="row">La forma de las carpetas vecinas</th><td><code>tablero/j-sdk</code>, <code>tablero/k-sdk</code></td><td>Modelo para <code>b-sdk</code>: <code>PROCEDENCIA.md</code>, <code>README.md</code> y, de <code>k-sdk</code>, <code>MAPEO.md</code>. <code>originales/</code> es nueva</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">Que una pieza exista no quiere decir que esté probada. Hasta dónde lo está cada una, y lo que hay que medir antes de tocar nada, está en <a href="comprobaciones.html">Comprobaciones</a>.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="permiso" aria-labelledby="t-permiso">
+  <h2 id="t-permiso">7 · Qué pide permiso expreso</h2>
+  <p class="txt">Nada de esto se hace porque el plan lo nombre. Se pregunta cada vez.</p>
+  <figure class="cutout tilt-l">
+    <span class="tape tape-bl"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Qué</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bajar los ficheros del B.O.E. (fase A)</th><td>Son de terceros, y las leyes de este repo (<code>AGENTS.md</code>, ley 3) piden permiso para bajarlos</td></tr>
+        <tr><th scope="row"><code>git push</code> y GitHub Pages</th><td>Es publicar. El plan decía que la sesión de GitHub no valía; mirado el 4 dic 2026, <code>gh auth status</code> la da por abierta (ver <a href="comprobaciones.html#partida">Comprobaciones</a>). Se vuelve a mirar antes de subir</td></tr>
+        <tr><th scope="row">Publicar en una red P2P real (p. ej. Oasis)</th><td>Un mensaje publicado allí no se borra</td></tr>
+        <tr><th scope="row">Usar una clave real de la capa legal (p. ej. una clave pública <code>pk_</code> de TECOUS)</th><td>Es salir del simulador y entrar en el producto de otro</td></tr>
+        <tr><th scope="row">Abrir <code>tablero/tecous_code/</code></th><td>Es código privativo ajeno. El plan trabaja en sala limpia, solo con la interfaz pública</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </figure>
+  <ul class="dudas">
+    <li class="key-concept"><strong>Fuera de este plan.</strong> Un sustituto propio y libre de la pieza que la capa legal (p. ej. TECOUS) pone en la página, compatible con su cola de órdenes. Queda para otra vuelta.</li>
+  </ul>
+</section>
+</main>
+
+<nav class="barra" aria-label="Licenciando el consenso, al pie">
+  <a href="../index.html">← Ñ_SDK</a>
+  <a href="juego.html">Juego</a>
+  <a href="construccion.html" aria-current="page">Construcción</a>
+  <a href="comprobaciones.html">Comprobaciones</a>
+</nav>
+
+<p class="footer">Ñ_SDK · plan «Licenciando el consenso» · fuente: docs/licenciando/ · piel fanzine de la familia</p>
+
+</body>
+</html>

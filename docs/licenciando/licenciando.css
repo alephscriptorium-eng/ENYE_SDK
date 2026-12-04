@@ -1,0 +1,24 @@
+/* licenciando.css — lo poco que comparten juego.html, construccion.html y comprobaciones.html.
+   La piel es ../puesta-en-marcha/fanzine.css y la maquetación ../puesta-en-marcha/esquemas.css; no se tocan.
+   Aquí no hay colores nuevos. Una regla que solo use una página va en un <style> dentro de ella.
+
+   La barra, igual en las tres páginas (aria-current="page" en la que se está leyendo):
+   <nav class="barra" aria-label="Licenciando el consenso">
+     <a href="../index.html">← Ñ_SDK</a>
+     <a href="juego.html">Juego</a>
+     <a href="construccion.html">Construcción</a>
+     <a href="comprobaciones.html">Comprobaciones</a>
+   </nav> */
+
+.barra { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; }
+.barra a { color: #000; background: #fff; border: 1.5px solid #000; padding: 6px 12px; text-decoration: none; font-weight: bold; }
+.barra a:hover, .barra a[aria-current="page"] { background: #000; color: #fff; }
+
+/* Enlaces dentro del texto: tinta negra, como el resto */
+.txt a, .tbl a, .pie a, .dudas a { color: #000; text-underline-offset: 2px; }
+.txt a:hover, .tbl a:hover, .pie a:hover, .dudas a:hover { background: #000; color: #fff; }
+
+/* La mesa del juego: con una carta elegida, su zona va en negativo (regla .con-preset de esquemas.css)
+   y dentro de la zona la carta elegida se subraya; sus vecinas se quedan a media tinta. */
+.con-preset .nodo.exige .carta { opacity: 0.7; }
+.con-preset .nodo.exige .carta.exige { opacity: 1; font-weight: bold; text-decoration: underline; }

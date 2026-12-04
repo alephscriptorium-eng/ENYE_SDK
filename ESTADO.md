@@ -175,6 +175,10 @@ GitHub no admite la ñ en el nombre; en todo lo demás se escribe Ñ_SDK. Subido
 **GitHub Pages, sin compilar.** Activado el 3 de diciembre desde la carpeta `/docs` de `main`. El
 portal es esa carpeta: `docs/index.html` (portada), `docs/jugar/compila.html` (la página suelta, que
 `construir.mjs` copia ahí y una prueba vigila) y `docs/puesta-en-marcha/` (los esquemas).
+Desde el 4 de diciembre hay además `docs/licenciando/`, en la rama `docs/licenciando` y sin subir: el
+plan del juego 3, «Licenciando el consenso», en tres documentos (`juego`, `construccion` y
+`comprobaciones`, cada uno en `.md` y `.html`) y con una puerta en la portada. Es solo el plan: no hay
+nada construido, ni pack, ni tipo de juego, ni entrada en el catálogo.
 `docs/.nojekyll` evita que Pages lo pase por Jekyll. Está en
 `https://alephscriptorium-eng.github.io/ENYE_SDK/`. Allí no van «Dedos» (ni el motor ni el modelo
 están en el portal) ni el 42 con modelo (es de `localhost`).
@@ -207,6 +211,9 @@ mecenas) y que el fichero mayor, el motor de manos, pesa 14,7 MB (GitHub admite 
 - **El permiso de «Fun With Computer Vision».** Consta por lo que cuenta quien mantiene el repo (un
   mensaje del autor en su Discord). Aquí no hay copia.
 
+- **El plan del juego 3.** `docs/licenciando/` es un plan sin construir. Sus tres páginas no se han
+  abierto en un navegador, y nada de lo jurídico lo ha revisado una jurista. Lo que el plan afirma y
+  nadie ha medido está en `docs/licenciando/comprobaciones.md`, apartado «Sin comprobar».
 - **El plan del canvas de puesta en marcha.** Solo existen sus esquemas (`docs/puesta-en-marcha/`).
   No hay página que compruebe nada, ni catálogo, ni la ruta de servicios en `servir.mjs`.
 - **Los esquemas en un navegador de verdad.** Se han mirado tres de las capturas; la página no se ha
@@ -273,6 +280,11 @@ Para una sesión nueva o un agente que no estuvo aquí.
 4. Al cerrar: pruebas en verde, una línea en la bitácora con el comando y su salida, y la tabla al día.
 
 ## Bitácora
+
+- **2026-12-04 · El plan del juego 3, en `docs/licenciando/`.** Solo documentos, nada de código del
+  kit: `juego`, `construccion` y `comprobaciones`, en `.md` y `.html`, con `licenciando.css` y la piel
+  de `docs/puesta-en-marcha/`. Puerta nueva en `docs/index.html`; el catálogo no cambia porque el
+  juego no existe. `node probar.mjs` → 88 bien, 0 mal. Rama `docs/licenciando`, sin commit ni `push`.
 
 - **2026-12-03 · El portal, en `docs/`.** Pages se activó desde `/docs`, no desde la raíz, y lo
   preparado estaba en la raíz: todo daba 404. Movidos `index.html` y `.nojekyll` a `docs/`, y
