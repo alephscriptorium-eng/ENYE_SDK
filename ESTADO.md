@@ -6,6 +6,183 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+## El pack «laligagate», de tipo tramos (rama `tramos`, 4 de diciembre de 2026)
+
+Sin publicar: rama local `tramos`, sin `push` y sin preparar el paso a `main`. «¿Compila? #LaLigaGate»
+deja de ser un suelto y pasa a pack: `packs/laligagate/`. Las siete decisiones editoriales (elenco,
+quién juega el recorrido, retirar el suelto, nombres y porcentajes con sus avisos, firma, fuentes y
+todo en local) las eligió quien orquesta, por delegación de aleph, en la sesión ox-a8.
+
+### Qué hay
+
+- **El pack.** `packs/laligagate/contenido.json`: tramo 1, un nivel de seis rondas (habla solo 42, que
+  afirma y se equivoca; cada ronda trae su réplica y la tercera, la rejilla de 18 webs con «FÚTBOL
+  GRATIS» señalada y el cartel «PORTAL TAPIADO»); tramo 2, el recorrido «Elige tu aventura»: juegas
+  «tú, con tu web», desde el lado de quien quedó detrás de la IP bloqueada; 3 cruces y 5 finales,
+  cada opción y cada fin con su pronóstico. Gran final con la apuesta, las barras y el calendario.
+  Elenco de cinco con los ids, nombres, roles y colores de `packs/consenso/`: 42, Glosa, Fiel, Nodo y
+  Censo. Glosa y Fiel hablan como lectura («Leo el art. 50.3…»); los números los dice Censo. La firma
+  es «una IA generativa». `intercambios.json`: cuatro, uno por cada agente que no es 42.
+- **La miniatura** es la del suelto (`git mv` a `packs/laligagate/thumbnail.svg`), sin cambios: el
+  rótulo «¿COMPILA? · NIVEL 3» se deja porque sigue siendo el tercer nivel de la serie «¿Compila?».
+- **Retirado** `sueltos/laligagate.html`. `sueltos/` queda con su `LEEME.md`, que dice dónde está el
+  original: `git show 0d72200:sueltos/laligagate.html`. `copiarSueltos()` no copia nada y la prueba del
+  portal sobre los sueltos no tiene nada que mirar; las dos siguen como estaban.
+- **Alta en la red P2P**: `anfitriones/oasis/registro.json` (puntuable, `95vh`, textos en es y en).
+- **Portal**: la ficha de la portada y la del catálogo pasan a pack de tipo tramos; la tabla de tipos
+  de la portada gana la fila «Tramos». README: cuatro juegos, cuatro tipos de pack.
+- **Un arreglo en el kit**, visto en Firefox: el `dato` del gran final se pintaba fuera del papel,
+  blanco sobre gris claro, y no se leía. Ahora va dentro del papel, como en las rondas
+  (`nucleo/tramos-pantalla.mjs`, la misma línea movida; el peso no cambia).
+
+### Medido
+
+- `node probar.mjs` → **126 pruebas bien, 0 mal** (igual que antes del pack: las pruebas que recorren
+  `listaPacks()` y el registro de la red P2P lo cubren solas).
+- Bytes de cada página (tope 102 400):
+
+  | Página | Bytes | Margen |
+  |---|---|---|
+  | `dist/laligagate.html` (suelto, y su copia en `docs/jugar/`) | 102 191 | 209 |
+  | `dist/oasis/src/games/laligagate/index.html` | 87 029 | 15 371 |
+  | `dist/tecous/laligagate.html` | 96 024 | 6 376 |
+  | `dist/licencia.html` | 102 027 | 373 |
+  | `dist/consenso.html` | 97 957 | 4 443 |
+  | `dist/compila.html` | 87 251 | 15 149 |
+
+  El pack (contenido e intercambios, como van en la página) pesa 17 557 bytes: el objetivo eran 17 000.
+- **Para caber se recortó el borrador** (19 125 bytes): cuatro de los ocho intercambios («¿Qué pasa si
+  el fiscal no recurre?», «¿Qué casos de bloqueo ha visto Estrasburgo?», «¿Ha dicho el Constitucional
+  que los bloqueos son legales?» y «¿Qué es la especial trascendencia constitucional?») con sus dos
+  sugerencias; la nota de los intercambios; la línea de Fiel en «Qué puerta» y la de Nodo en «Quién
+  mueve la historia»; la frase de Censo «Las súplicas del fiscal son escasas y prosperan pocas»; y se
+  acortaron `avisoGuion` y el rótulo de hechos de la portada. Las rondas y los textos de los fines,
+  enteros. A la opción «Seguir» de la súplica se le dio `corto: "auto del TC"` para «tu ruta».
+- **Partidas sin navegador** (DOM de mentira, guion en la carpeta de intercambio de agentes): en el
+  destino suelto y en el de la red P2P, el test entero (900 puntos, seis réplicas, la rejilla y su
+  cartel) y los cinco finales seguidos con «Probar otro camino» (los puntos se conservan; «tu ruta» y
+  la barra elegida cambian con cada final; `pintaFinal` se llama una vez por gran final), y después
+  «Volver a jugar» (0 puntos, portada) y otra partida. En la red P2P el formulario sale en cada gran
+  final con 900 y se oculta al volver a jugar. Ningún texto pinta «undefined».
+- **Firefox sin ventana** (WebDriver BiDi, como `docs/puesta-en-marcha/capturar.mjs`; guion y capturas
+  en la carpeta de intercambio de agentes): `dist/laligagate.html` abierta con doble clic (`file://`),
+  test entero con teclas (900 puntos, rejilla con su cartel en rojo, réplica), los cinco finales con
+  «Probar otro camino», «Volver a jugar» (portada, 0 puntos) y ninguna línea de error en la consola.
+  Capturas de portada, rejilla, cierre, elenco, gran final y un cruce con su pronóstico, miradas a ojo.
+- **Simulador de la red P2P** (`node anfitriones/oasis/simulador/servidor.mjs --puerto 3117`, apagado
+  después): `/games` lista `compila` y `laligagate`; `/game-assets/laligagate/index.html` responde 200
+  con su `Content-Security-Policy`, `X-Frame-Options: SAMEORIGIN` y el mismo fichero que `dist/`.
+- **Fuentes**: las cinco del pack respondían 200 hoy (comunicado de RootedCON, BOE, dos de HUDOC y el
+  Convenio en PDF).
+
+### Sin comprobar
+
+- Nadie la ha jugado con ventana: solo Firefox sin ventana, conducido por teclas sintéticas. Sin probar:
+  el ratón, la cámara (gestos y dedos), la voz, el modo claro u oscuro, el foco y el desplazamiento al
+  cambiar de vista, otro navegador y un móvil. Las páginas de la red P2P y de la capa legal no se han
+  abierto en un navegador. La página de la capa legal no abre en el DOM de
+  mentira (le falta `.before`; no viene de este cambio).
+- Quedan 209 bytes en la página suelta: cualquier cosa que el kit añada a las páginas de tramos la
+  pasa del tope.
+- En la red P2P, cada «Probar otro camino» llega a otro gran final y vuelve a pintar el formulario de
+  puntuación: sin mirar si eso manda la misma puntuación dos veces.
+- El cierre del nivel pinta una lista de preguntas vacía (`cierre.preguntas: []`).
+- Lo que se lee raro (del kit, ver el apartado de abajo): «Ver mi puntuación» lleva al recorrido,
+  «Otro perfil» lleva al gran final, y la burbuja «Tú» lleva el pronóstico pegado.
+
+### Pendiente antes de publicar
+
+**Nada de lo jurídico de este pack lo ha revisado una jurista.** Todo lo que sigue está pendiente de
+revisar antes de publicar. Rutas en `contenido.json` (C = raíz; N = `tramos[0].niveles[0]`;
+R = `tramos[1].recorridos[0]`).
+
+**1. Frases que atribuyen motivos, incentivos o conductas a partes con nombre**
+
+| Frase literal | Dónde | Qué atribuye y a quién |
+|---|---|---|
+| «Enfrente, las operadoras, que cumplen sin pelear.» | N.rondas[3].contexto | A las operadoras: que no se oponen en el pleito |
+| «Un pleito entre dos que están de acuerdo, con efectos sobre millones que no estaban en la sala.» | N.rondas[3].replica | A LaLiga, Telefónica y las operadoras: un pleito sin contradicción real |
+| «La orden es firme, las operadoras cumplen por voluntad propia y el coste lo pagan terceros dispersos.» | R, fin `inercia`, llevas[1] | A las operadoras: cumplir por voluntad propia |
+| «A LaLiga le sirve tumbar la emisión, no el portal.» | R, fin `ingenieria`, llevas[0] | A LaLiga: su interés |
+| «A los proveedores les sirve no salir en las noticias cada domingo.» | R, fin `ingenieria`, llevas[1] | A los proveedores (sin nombre): su interés de imagen |
+| «Hay incentivo en los dos lados.» | R, fin `ingenieria`, llevas[2] | A LaLiga y a los proveedores: incentivo para pactar |
+| «Nadie perdió un juicio: se pactó un canal de retirada rápida…» | R, fin `ingenieria`, texto | Un pacto futuro entre partes |
+| «Ya no es una asociación hablando por todos» | R, fin `afectado`, texto | A RootedCON: hablar por todos sin daño propio |
+| «lo que la asociación no pudo acreditar en 2025» | C.final.dato | A RootedCON: no acreditar el daño |
+| «Hay que llegar como víctima directa, no solo como indignado.» | N.rondas[5].leccion | Insinúa que el demandante llega «como indignado» |
+| «El fiscal no recurre… RootedCON llama a Estrasburgo en primavera.» | C.final.apuesta | Predice la conducta del Ministerio Fiscal y de RootedCON |
+| «Sin súplica. Archivo.» y «Deja pasar el plazo. Archivo. · 97 %» | C.final.calendario[0]; R, paso `fiscal`, opción 1 | Predicen la conducta del Ministerio Fiscal |
+| «Creo que la demanda se presenta: 60 %.» | C.final.calendario[1] | Predice la conducta de RootedCON |
+| «Ya está. El Constitucional ha avalado los bloqueos de LaLiga.» | N.rondas[0].dice | Falsa a propósito (42 se equivoca); se corrige en la misma ronda |
+
+Retirada del pack al recortar: la línea de Fiel «la asociación perdió por no acreditar daño y por no
+importar lo bastante» (atribuía a RootedCON la causa de perder). Sigue en el borrador, fuera del repo.
+
+**2. Afirmaciones jurídicas o de hecho que ninguna fuente comprobada sostiene** (vienen de la prensa
+del 3 dic 2026, sin enlace, o son juicio de quien escribió el nivel)
+
+- Sentencia firme del Juzgado de lo Mercantil n.º 6 de Barcelona de 18 dic 2024; demandan LaLiga y
+  Telefónica (portada, N.rondas[3].contexto). Solo prensa; no hay texto judicial enlazable.
+- Auto de marzo de 2025 que rechaza las nulidades de Cloudflare y RootedCON «porque no vio acreditado
+  el daño a terceros» (portada, N.rondas[3].leccion, R fin `afectado` llevas[0], C.final.dato). Solo
+  prensa y la nota de una parte.
+- Feb 2025, empiezan los bloqueos; may 2025, RootedCON anuncia amparo (portada). Solo prensa.
+- La cita «no apreciar en el mismo la especial trascendencia constitucional» (N.rondas[0].dato).
+  Rotulada como prensa del 3 dic 2026 sin enlace; el comunicado cita el art. 50.1.b, y esta frase
+  literal no se comprobó.
+- «El TC inadmite la inmensa mayoría de los amparos por este motivo, y lo hace sin explicar más»
+  (N.rondas[1].leccion). Sin fuente estadística.
+- «Compila, pero solo para el artículo 18» / «No distinguió entre artículos» (N.rondas[1], opción 4).
+- «Se puede, y se hace cada jornada» (N.rondas[2], opción 4, porqué). Prensa.
+- La vía de la nulidad para quien no fue parte (N.rondas[3], opción correcta y su porqué nuevo, «Quien
+  no fue parte pide la nulidad, no recurre»).
+- «El Supremo no revisa al Constitucional» y «A Luxemburgo le pregunta un juez, no un particular»
+  (N.rondas[4], opciones 3 y 4).
+- «Dentro de España, el camino termina aquí» (N.rondas[4].leccion) y «Dentro de España ya no queda juez
+  al que preguntar por esta vía» (N.cierre.bloques[1]). Inferencia del art. 50.3; la fuente no lo dice así.
+- «No es una cuarta instancia», «puede condenar a España, pero no anula la sentencia» y el porqué nuevo
+  «Declara la vulneración; no anula sentencias» (N.rondas[5]). Doctrina general del TEDH; ninguna fuente
+  comprobada lo dice.
+- «Hace falta agotar la vía interna, y ya está agotada» (N.rondas[5], opción 4, porqué). El art. 35.1
+  CEDH sostiene el requisito; «ya está agotada» depende de que el amparo se archive.
+- «Hay que llegar como víctima directa» (N.rondas[5].leccion). Probablemente art. 34 CEDH; no está en
+  lo que sostiene la fuente comprobada.
+- «Las iniciativas parlamentarias de BNG y ERC no han dado fruto hasta ahora» (R fin `norma` llevas[0]).
+- «Estrasburgo inadmite la mayoría de lo que recibe y tarda años» (R fin `estrasburgo` llevas[0]).
+- Todos los porcentajes (97/3, 40/30/30, 15/10/5, 60 %, 45 %, 6 de cada 10, 15 %): juicio de quien
+  escribió el nivel. El pack lo dice (Censo en el primer cruce, el intercambio «¿De dónde salen los
+  porcentajes?» y la nota del gran final).
+- (Retirada al recortar: «Las súplicas del fiscal son escasas y prosperan pocas».)
+
+**3. Lo que las fuentes matizan**
+
+- «Providencia de 27 nov 2026»: el comunicado dice «resolución». El art. 50.3 LOTC llama «providencias»
+  a las de inadmisión: encaja con la ley; no es literal del comunicado.
+- «Solo el Ministerio Fiscal, en súplica»: lo dice el art. 50.3 LOTC (3 días). El comunicado solo dice
+  que el fiscal «podría» recurrir. Por eso la ronda 5 y Glosa citan el BOE.
+- «Estrasburgo ya condenó bloqueos con daños colaterales» (N.rondas[5].dato): cuadra con las dos
+  sentencias (violación del art. 10). En Yıldırım, «collateral censorship» lo dice un tercero
+  interviniente (§ 44), no el Tribunal; en Kharitonov el sumario sí habla de «collateral effects» y de
+  IP compartida.
+- Calendario «mar 2027: vence el plazo de cuatro meses para Estrasburgo» (C.final.calendario[1]): el
+  art. 35.1 cuenta cuatro meses «desde la decisión interna definitiva». Si es la providencia de 27 nov
+  2026, vence hacia el 27 mar 2027; si es el archivo tras la súplica, en abril de 2027. Sin comprobar.
+- El comunicado no menciona plazo para Estrasburgo, ni Yıldırım, ni Kharitonov, ni el Mercantil 6, ni
+  la reforma de 2007: eso se apoya en las otras fuentes o en la prensa.
+
+**4. Fuentes descartadas** (no entran en el pack)
+
+- Sentencia del Juzgado de lo Mercantil n.º 6 de Barcelona de 18 dic 2024 (proc. 1005/2024, según la
+  prensa): no hay URL de CENDOJ ni de otra fuente judicial que sirva el texto; el buscador de CENDOJ es
+  un formulario sin enlace estable. Solo prensa.
+- Auto de marzo de 2025 del mismo juzgado: sin texto judicial accesible. Solo prensa y la nota de una
+  de las partes, LaLiga, que es interesada y no es la resolución.
+- Nota IRIS sobre Yıldırım (`merlin.obs.coe.int/article/6393`): responde 403. HUDOC ya cubre el caso.
+- Documento del Comité de Ministros sobre Kharitonov (`rm.coe.int/…/1680aa8212`): responde 403. HUDOC ya
+  cubre el caso.
+- Fichas por país del TEDH (Rusia, Turquía): responden 200 pero no se leyeron; las sentencias de HUDOC
+  las hacen innecesarias.
+
 ## Publicado: la 0.3.0 (4 de diciembre de 2026)
 
 `main` en GitHub y el portal en Pages (`https://alephscriptorium-eng.github.io/ENYE_SDK/`) llevan desde hoy:
@@ -29,8 +206,8 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 ## El cuarto tipo de pack, «tramos» (rama `tramos`, 4 de diciembre de 2026)
 
 Sin publicar: rama local `tramos`. Un pack `"tipo": "tramos"` encadena en una partida un juego de
-preguntas y un recorrido (cualquier lista de tramos `juego` y `recorridos`). Aún no hay pack: el de
-#LaLigaGate va aparte.
+preguntas y un recorrido (cualquier lista de tramos `juego` y `recorridos`). El primer pack de este
+tipo es `packs/laligagate/` (apartado de arriba).
 
 - **Qué hay.** Motor `nucleo/tramos.mjs` (crea `motor.mjs` y `recorrido.mjs` sin tocarlos, delega y
   reenvía avisos), pantalla `nucleo/tramos-pantalla.mjs` (monta `pantallas.mjs` y `escenario.mjs`,

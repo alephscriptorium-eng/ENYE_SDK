@@ -1,5 +1,19 @@
 # Changelog — Ñ_SDK
 
+## Sin publicar (rama `tramos`)
+
+- Tipo de pack «tramos»: encadena en una partida tramos de tipos que ya existen (hoy, un test y un
+  recorrido). Motor `nucleo/tramos.mjs`, pantalla `nucleo/tramos-pantalla.mjs`, estilos
+  `nucleo/tramos.css` y `revisarTramos`. Campos nuevos opcionales: `ronda.replica` (también en los
+  packs de test), `ronda.rejilla`, y `pronostico` y `corto` en las opciones y los fines de un recorrido.
+- «¿Compila? #LaLigaGate» pasa de suelto a pack (`packs/laligagate/`, tipo tramos): seis rondas, tres
+  cruces, cinco finales y un gran final, con un elenco de cinco (42, Glosa, Fiel, Nodo, Censo) y cuatro
+  intercambios. Sale también en la red P2P (registro con textos en es y en) y en la capa legal. Se
+  retira `sueltos/laligagate.html`; el original queda en el historial de git. La página suelta pesa
+  102 191 bytes de 102 400. Nada de lo jurídico lo ha revisado una jurista: la lista de lo pendiente
+  antes de publicar está en `ESTADO.md`.
+- Portal y README: cuatro juegos y cuatro tipos de pack.
+
 ## 0.3.0 — 2026-12-04
 
 Cuatro juegos, tres tipos de pack y una guía para montar el puesto.
