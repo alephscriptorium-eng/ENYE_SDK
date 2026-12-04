@@ -214,6 +214,24 @@
   </ol>
 </section>
 
+<section class="sec" id="conexiones" aria-labelledby="t-conexiones">
+  <h2 id="t-conexiones">6 · El tercer juego y sus conexiones</h2>
+  <p class="txt">Añadido el 4 de diciembre de 2026. Las figuras 1 a 5 son anteriores al tercer tipo de pack y esperan su puesta al día. Desde «Licenciando el consenso» hay tres tipos de pack: test, recorridos y deslinde. El tercero deja además un <strong>acta</strong>: un registro al que solo se añade, que se descarga al cerrar. Esto pide cada forma de abrirlo.</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Cómo se abre</th><th>Qué hace falta arrancar</th><th>Qué conecta</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Doble clic en <code>dist/licencia.html</code></th><td>Nada</td><td>42 con su guion; el acta vive en la página</td><td>Hecho</td></tr>
+      <tr><th scope="row"><code>node servir.mjs --puerto 3011</code></th><td><code>servir.mjs</code></td><td>Lo mismo, servido</td><td>Hecho</td></tr>
+      <tr class="duda"><th scope="row"><code>OLLAMA_MODEL=qwen3.5:4b node servir.mjs --puerto 3011</code></th><td><code>servir.mjs</code>, Ollama</td><td>42 con un modelo local en un botón más, con la presentación del pack</td><td>Responde por <code>POST /42</code>, pero afirma de más o se apoya en el intercambio equivocado; el botón, sin ver con ventana</td></tr>
+      <tr class="duda"><th scope="row">Página del destino de la capa legal (p. ej. TECOUS)</th><td>Nada: la cola es simulada</td><td>Franja con el documento cargado; su <code>snapshotId</code> va al cierre del acta</td><td>Simulada; sin probar con el producto real</td></tr>
+      <tr class="duda"><th scope="row">Una red P2P (p. ej. Oasis)</th><td>Su simulador, o la red</td><td>Subir y bajar el acta</td><td>Sin hacer: no hay plugin</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="txt">Las conexiones con productos de otros viven en <code>anfitriones/&lt;suyo&gt;/</code> y están en <code>externos.json</code>.</p>
+</section>
+
 <section class="sec" id="dudas" aria-labelledby="t-dudas">
   <h2 id="t-dudas">Por confirmar antes de construir</h2>
   <ul class="dudas">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ñ_SDK</title>
-<meta name="description" content="Ñ · el juego separado de su anfitrión. Tres juegos para probar en el navegador: preguntas, recorridos con un elenco de agentes y un caso de actualidad.">
+<meta name="description" content="Ñ · el juego separado de su anfitrión. Cuatro juegos para probar en el navegador: preguntas, recorridos con un elenco de agentes, el deslinde de un repositorio con acta y un caso de actualidad.">
 <link rel="stylesheet" href="puesta-en-marcha/fanzine.css">
 <link rel="stylesheet" href="puesta-en-marcha/esquemas.css">
 <link rel="stylesheet" href="tema.css">
@@ -16,12 +16,12 @@
   <span class="stamp"><span aria-hidden="true">● </span>v0.2.0</span>
   <h1>Ñ_SDK</h1>
   <p class="sub">Ñ · el juego separado de su anfitrión</p>
-  <p class="sub2">packs como datos · entradas · voces de 42 · anfitriones</p>
-  <span class="issue">un mundo del scriptorium</span>
+  <p class="sub2">packs como datos · entradas · voces de 42 · anfitriones · acta</p>
+  <span class="issue">un mundo del scriptorium · dic 2026</span>
 </header>
 
 <main>
-<p class="lead">Un juego que no depende de con qué se maneja, de quién responde ni de dónde corre. El contenido es una carpeta de datos; aquí hay tres para probar ahora mismo.</p>
+<p class="lead">Un juego que no depende de con qué se maneja, de quién responde ni de dónde corre. El contenido es una carpeta de datos, y el mismo kit ya sabe jugar de tres maneras: acertar, recorrer y deslindar. La tercera deja además un acta de lo que se decide. Aquí hay cuatro juegos para probar ahora mismo.</p>
 <div class="washi"></div>
 
 <section class="sec">
@@ -48,8 +48,8 @@
     <img src="jugar/licencia.svg" alt="" width="320" height="180">
     <span class="etq">Deslinde con elenco</span>
     <span class="card-title">Licenciando el consenso →</span>
-    <p class="txt">Traes un repositorio y deslindas qué es libre, qué es de otro y dónde se tocan. El juego no receta una licencia: ayuda a elegirla, y lo deja escrito en un acta.</p>
-    <span class="datos">pack · rebanada de 3 cartas · 5 actos</span>
+    <p class="txt">Traes un repositorio y deslindas, carta a carta, qué es libre, qué es de otro y dónde se tocan. 42 conduce, el elenco enseña consecuencias y eliges tú. No receta una licencia: ayuda a elegirla, y lo deja escrito en un acta.</p>
+    <span class="datos">pack · 12 cartas · 5 actos · acta</span>
   </a>
   <a class="ficha cutout tilt-r" href="jugar/laligagate.html">
     <span class="tape tape-tl"></span><span class="tape tape-br"></span>
@@ -63,26 +63,44 @@
   <p><a class="mas" href="catalogo.html">Catálogo: la ficha de cada juego →</a></p>
 </section>
 
-<p class="callout">42 afirma · tú compruebas</p>
+<p class="callout">42 afirma o conduce · tú decides</p>
+
+<section class="sec">
+  <h2>42 y sus conexiones</h2>
+  <p class="txt">42 es la anfitriona de los juegos: en «¿Compila?» afirma y tú compruebas; en los otros dos da los turnos a un elenco y nunca elige por ti. Tiene tres voces: el guion que va dentro de la página, un modelo local y, fuera de esta web, un agente que mira el repositorio de verdad. Esto es lo que hay que arrancar para jugar el tercer juego con cada conexión.</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Cómo se abre</th><th>Qué hay que arrancar</th><th>Qué conecta</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Esta web, o doble clic en la página</th><td>Nada</td><td>42 y el elenco con su guion. El acta vive en la página</td><td><span class="kw-inv">hecho</span></td></tr>
+      <tr><th scope="row">Servido en tu equipo</th><td><code>node servir.mjs</code></td><td>Lo mismo, servido</td><td><span class="kw-inv">hecho</span></td></tr>
+      <tr><th scope="row">42 con un modelo local</th><td><code>servir.mjs</code> y Ollama: <code>OLLAMA_MODEL=… node servir.mjs</code></td><td>Un botón más: el modelo responde con los intercambios aprobados del pack</td><td><span class="kw-trazo">a medias</span> Responde, pero a veces afirma de más o se apoya en el intercambio equivocado. El botón, sin ver con ventana</td></tr>
+      <tr><th scope="row">Junto a una capa legal (p. ej. TECOUS)</th><td>Nada: la cola es simulada</td><td>Una franja con el documento cargado; su identificador va al cierre del acta</td><td><span class="kw-trazo">simulado</span> Sin probar con el producto real</td></tr>
+      <tr><th scope="row">Una red P2P (p. ej. Oasis)</th><td>Su simulador, o la red</td><td>Subir y bajar el acta</td><td><span class="kw-trazo">sin hacer</span> No hay plugin</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><a class="mas" href="puesta-en-marcha/esquemas.html#conexiones">Puesta en marcha: el tercer juego y sus conexiones →</a></p>
+</section>
 
 <div class="rejilla">
   <a class="puerta cutout tilt-r" href="catalogo.html">
     <span class="tape tape-tr"></span><span class="tape tape-bl"></span>
     <span class="etq">Mira qué hay</span>
     <strong>Catálogo&nbsp;→</strong>
-    <p class="txt">Qué es cada juego, de qué tipo, cómo se maneja y en qué estado está.</p>
+    <p class="txt">Qué es cada juego, de qué tipo, cómo se maneja, qué deja y en qué estado está.</p>
   </a>
   <a class="puerta cutout tilt-l" href="puesta-en-marcha/esquemas.html">
     <span class="tape tape-tl"></span><span class="tape tape-br"></span>
     <span class="etq">Monta un puesto</span>
     <strong>Puesta en marcha&nbsp;→</strong>
-    <p class="txt">Qué se enchufa y qué se arranca para cada forma de usarlo. Es el esquema de un plan: todavía no comprueba nada.</p>
+    <p class="txt">Qué se enchufa y qué se arranca para cada forma de usarlo, con un apartado para las conexiones del tercer juego. Las figuras son el esquema de un plan: todavía no comprueban nada.</p>
   </a>
   <a class="puerta cutout tilt-r" href="licenciando/juego.html">
     <span class="tape tape-tr"></span><span class="tape tape-bl"></span>
     <span class="etq">Licencia un repo</span>
-    <strong>Licenciando el consenso&nbsp;→</strong>
-    <p class="txt">El plan de un tercer pack, en cuatro documentos: a qué se juega, cómo se construye, qué queda escrito y cómo se comprueba. Todavía no hay nada construido.</p>
+    <strong>Licenciando, por escrito&nbsp;→</strong>
+    <p class="txt">Los cuatro documentos del tercer juego: a qué se juega, cómo se construye, qué queda en el acta y cómo se comprueba. Se escribieron como plan, antes de construirlo, y algunas partes esperan su puesta al día.</p>
   </a>
   <a class="puerta cutout tilt-l" href="https://github.com/alephscriptorium-eng/ENYE_SDK">
     <span class="tape tape-tl"></span><span class="tape tape-br"></span>
@@ -93,16 +111,19 @@
 </div>
 
 <section class="sec">
-  <h2>Dos tipos de pack</h2>
+  <h2>Packs</h2>
+  <p class="txt">Un pack es una carpeta de datos: el contenido, el elenco y lo que este tiene aprobado para responder. El kit trae tres tipos, y cada uno es una manera distinta de jugar.</p>
   <div class="tbl-wrap">
   <table class="tbl">
-    <thead><tr><th>Tipo</th><th>Cómo es</th><th>Ejemplo</th></tr></thead>
+    <thead><tr><th>Tipo</th><th>Cómo es</th><th>Qué deja</th><th>Ejemplo</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Juego de preguntas</th><td>42 afirma, eliges entre cuatro y una se sostiene. Hay puntos y racha</td><td>«¿Compila?»</td></tr>
-      <tr><th scope="row">Recorridos</th><td>Eliges un perfil, conoces a un elenco de agentes con guion y fabricas con ellos un acuerdo paso a paso</td><td>«Fabricando consenso»</td></tr>
+      <tr><th scope="row">Juego de preguntas</th><td>42 afirma, eliges entre cuatro y una se sostiene</td><td>Puntos y racha</td><td>«¿Compila?»</td></tr>
+      <tr><th scope="row">Recorridos</th><td>Eliges un perfil, conoces a un elenco de agentes con guion y fabricas con ellos un acuerdo paso a paso</td><td>El camino que has seguido</td><td>«Fabricando consenso»</td></tr>
+      <tr><th scope="row">Deslinde</th><td>Una mesa con tres zonas y la niebla. Cada pieza de un repositorio es una carta: unas tienen zona cierta y otras son una decisión tuya, con las consecuencias a la vista</td><td>Un acta: cada carta sellada y cada elección, con su motivo y su huella</td><td>«Licenciando el consenso»</td></tr>
     </tbody>
   </table>
   </div>
+  <p class="txt">Fuera de los packs queda un suelto: «¿Compila? #LaLigaGate» es una página guardada tal cual, a la espera de que el kit sepa encadenar tramos.</p>
 </section>
 
 <section class="sec">
@@ -111,13 +132,14 @@
   <table class="tbl">
     <thead><tr><th>Qué</th><th>Aquí</th><th>Para tenerlo</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Teclado y ratón</th><td><span class="kw-inv">sí</span></td><td></td></tr>
+      <tr><th scope="row">Teclado y ratón</th><td><span class="kw-inv">sí</span></td><td>En el final del tercer juego, el tabulador no llega a «Otra partida»: con ratón, sí</td></tr>
       <tr><th scope="row">42 y el elenco, de guion</th><td><span class="kw-inv">sí</span></td><td>Responden desde dentro de la página, sin red</td></tr>
+      <tr><th scope="row">El acta del tercer juego</th><td><span class="kw-inv">sí</span></td><td>Se descarga al cerrar la partida. Vive solo en la página: al recargar se pierde, y no se envía a ningún sitio</td></tr>
       <tr><th scope="row">«Agitar» y «Voz»</th><td><span class="kw-inv">sí</span></td><td>Piden permiso de cámara o micrófono. Sin probar con personas</td></tr>
       <tr><th scope="row">«Dedos»</th><td><span class="kw-trazo">no</span></td><td>Baja el repo, trae el modelo de gestos y sírvelo en tu equipo</td></tr>
       <tr><th scope="row">42 con un modelo</th><td><span class="kw-trazo">no</span></td><td>En tu equipo, con Ollama: <code>OLLAMA_MODEL=… npm start</code></td></tr>
-      <tr><th scope="row">Dentro de una red P2P</th><td><span class="kw-trazo">no</span></td><td>P. ej. Oasis, vía O_SDK; aquí hay un simulador para probarlo en tu equipo</td></tr>
-      <tr><th scope="row">Junto a una capa legal</th><td><span class="kw-trazo">no</span></td><td>P. ej. TECOUS; hay un puente con su interfaz pública, sin probar con el producto real</td></tr>
+      <tr><th scope="row">Dentro de una red P2P</th><td><span class="kw-trazo">no</span></td><td>P. ej. Oasis, vía O_SDK; aquí hay un simulador para probarlo en tu equipo. Subir el acta, sin hacer</td></tr>
+      <tr><th scope="row">Junto a una capa legal</th><td><span class="kw-trazo">no</span></td><td>P. ej. TECOUS; hay un puente con su interfaz pública y una página con la cola simulada, sin probar con el producto real</td></tr>
     </tbody>
   </table>
   </div>
@@ -125,7 +147,8 @@
 
 <section class="sec">
   <h2>Por dentro</h2>
-  <p class="txt">El diseño está contado en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ARQUITECTURA.md">ARQUITECTURA.md</a>; lo hecho, lo que falta y lo que nadie ha comprobado, en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ESTADO.md">ESTADO.md</a>.</p>
+  <p class="txt">El diseño está contado en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ARQUITECTURA.md">ARQUITECTURA.md</a>; lo hecho, lo que falta y lo que nadie ha comprobado, en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ESTADO.md">ESTADO.md</a>. Lo que ñ usa y no es suyo está declarado, pieza a pieza, en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/externos.json">externos.json</a>.</p>
+  <p class="txt">«Licenciando el consenso» es un juego, no asesoramiento: sus textos los escribió una IA generativa como maqueta y nada de lo jurídico lo ha revisado una jurista.</p>
   <p class="txt">El manejo con manos y voz se inspira en los tutoriales «Fun With Computer Vision», de <a href="https://github.com/collidingScopes">collidingScopes</a>. Aquí la técnica; el código es propio.</p>
 </section>
 </main>

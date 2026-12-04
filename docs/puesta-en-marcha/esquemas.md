@@ -137,8 +137,8 @@ El informe del último paso es la evidencia: fecha, preset y resultado de cada p
 
 ## 6 · El tercer juego y sus conexiones (4 de diciembre de 2026)
 
-> **Pendiente de poner al día:** las figuras 1 a 5 y la página `esquemas.html` son anteriores al
-> tercer tipo de pack. Este apartado solo está en el Markdown.
+> **Pendiente de poner al día:** las figuras 1 a 5 son anteriores al tercer tipo de pack. Este
+> apartado está en el Markdown y en la página (`esquemas.html#conexiones`), sin figura propia.
 
 Desde la rebanada de «Licenciando el consenso» hay tres tipos de pack: test (`juego`), recorridos y
 deslinde. El tercero deja además un **acta**: un registro al que solo se añade, que se descarga al
@@ -148,8 +148,8 @@ cerrar. Lo que pide cada forma de abrirlo:
 |---|---|---|---|
 | Doble clic en `dist/licencia.html` | Nada | 42 con su guion; el acta vive en la página | Hecho |
 | `node servir.mjs --puerto 3011` | `servir.mjs` | Lo mismo, servido | Hecho |
-| `OLLAMA_MODEL=qwen3.5:4b node servir.mjs --puerto 3011` | `servir.mjs`, Ollama | 42 con un modelo local en un botón más, con la `presentacion` del pack | Una pregunta respondida por `POST /42`; el botón, sin ver con ventana |
-| Página del destino de la capa legal (p. ej. TECOUS) | Nada: la cola es simulada | Franja con el documento cargado; su `snapshotId` va al cierre del acta | En construcción |
+| `OLLAMA_MODEL=qwen3.5:4b node servir.mjs --puerto 3011` | `servir.mjs`, Ollama | 42 con un modelo local en un botón más, con la `presentacion` del pack | Responde por `POST /42`, pero afirma de más o se apoya en el intercambio equivocado; el botón, sin ver con ventana |
+| Página del destino de la capa legal (p. ej. TECOUS) | Nada: la cola es simulada | Franja con el documento cargado; su `snapshotId` va al cierre del acta | Simulada; sin probar con el producto real |
 | Una red P2P (p. ej. Oasis) | Su simulador, o la red | Subir y bajar el acta | Sin hacer: no hay plugin |
 
 Las conexiones con productos de otros viven en `anfitriones/<suyo>/` y están en `externos.json`.
