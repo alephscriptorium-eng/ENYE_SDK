@@ -6,6 +6,95 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+## Rama local `fondo`: laligagate a fondo (4 de diciembre de 2026, sin publicar)
+
+Rama `fondo`, sacada de `main` (`b1f4942`), sin `push`. No está en `main` ni en el portal. Tres cambios,
+un commit cada uno, y este documento.
+
+### Qué cambia
+
+- **Aligerar (kit).** `construir.mjs` aprieta los estilos de `nucleo/plantilla.html` al montar la
+  página (`apretarCss`): sin comentarios ni espacios de sobra; lo entrecomillado (`content: '> '`,
+  `quotes: '«' '»'`, `[aria-pressed="true"]`) y el espacio de un descendiente se quedan. Gana
+  **2 454 bytes en cada página** de los tres destinos (2 336 en la de la red P2P, que luego paga 118
+  por el cambio del formulario). Los estilos de cada tipo (`mesa.css`, `tramos.css`) y los del
+  anfitrión no se tocan: dos pruebas buscan `.mesa {` y `.casillas {` tal cual. `nucleo/charla.mjs`, sin
+  tocar; ningún tope cambia. Prueba nueva en `probar.mjs`.
+- **El elenco habla en el recorrido** (`packs/laligagate/contenido.json`). Tres líneas nuevas, como
+  lectura:
+  - Fiel, en «La llave del fiscal»: «Leo dos plazos: tres días para la súplica; después, cuatro meses
+    para Estrasburgo desde la decisión interna definitiva.» (art. 50.3 LOTC; art. 35.1 CEDH)
+  - Nodo, en «Quién mueve la historia»: «Una IP compartida es un portal: cada bloqueo lo tapia entero.
+    Afinar la puntería es dejar de tapiarlo.» (ronda 3 y fin `ingenieria` del original; Kharitonov)
+  - Fiel, en «Qué puerta»: «Leo dos precedentes: Yıldırım contra Turquía (2012) y Kharitonov contra
+    Rusia (2020). En los dos, Estrasburgo vio violado el art. 10.» (las dos fichas de HUDOC)
+- **Vuelven los cuatro intercambios recortados** (`intercambios.json`, ahora ocho), escritos de nuevo
+  (el borrador no está en el repo):
+  - «¿Qué pasa si el fiscal no recurre?» (Fiel): «Pasan los tres días y el amparo se archiva. Desde la
+    decisión interna definitiva, el art. 35.1 del Convenio da cuatro meses para Estrasburgo.»
+  - «¿Qué casos de bloqueo ha visto Estrasburgo?» (Fiel): «Leo dos: Yıldırım contra Turquía (2012) y
+    Kharitonov contra Rusia (2020). En los dos vio violado el art. 10; en Kharitonov, por una IP
+    compartida.»
+  - «¿Ha dicho el Constitucional que los bloqueos son legales?» (Glosa): «Leo que no: inadmitió el
+    amparo sin entrar a valorar el fondo.»
+  - «¿Qué es la especial trascendencia constitucional?» (Glosa): «Leo el art. 50.1.b: el amparo pasa si
+    su contenido justifica una decisión sobre el fondo. Mide si el caso sirve para fijar doctrina, no si
+    hubo daño.»
+  Sus sugerencias: las dos primeras, en la caja del recorrido (cinco); las dos últimas, en la caja del
+  cierre del nivel (tres). El texto literal del original no cambia.
+- **Formulario de puntuación en la red P2P.** Salía: `pintaFinal` lo pintaba en cada gran final
+  alojado en `/game-assets/` aunque `registro.json` diga `puntuable: false`. Ahora
+  `anfitriones/oasis/destino.mjs` lee el registro y pone `puntuable: false` en el contenido de los no
+  puntuables; `anfitrion.mjs` no pinta el formulario y dice «En Oasis, este juego no guarda
+  puntuaciones.». Un juego fuera del registro (una prueba, un pack nuevo) sigue con formulario. El kit no
+  cambia. Prueba nueva en `anfitriones/oasis/probar.mjs`.
+
+### Medido
+
+- `node probar.mjs` → **128 pruebas bien, 0 mal** (126 de `main` y las dos nuevas).
+- La prueba nueva del formulario falla con el `anfitrion.mjs` de `main` («en el gran final no hay
+  formulario») y pasa con el nuevo. La página real `dist/oasis/src/games/laligagate/index.html`, en el
+  DOM de mentira y alojada (`http://localhost:3000/game-assets/laligagate/index.html`), jugada hasta el
+  gran final: con `main`, el formulario en pantalla; con `fondo`, no, y sale la nota.
+- Partida de `dist/laligagate.html` en el DOM de mentira (test entero, fiscal › motor › juristas ›
+  Estrasburgo, y fiscal › súplica › motor › ingenieros en la red P2P): las tres burbujas nuevas salen
+  donde toca; «Han intervenido» dice «42, Glosa, Fiel, Censo, Nodo.»; la caja del fin trae las cinco
+  sugerencias; ningún «undefined». Con `ia/guion.mjs`, cada una de las ocho preguntas da su respuesta
+  (`trained`) con su agente.
+- Bytes (`node construir.mjs`; tope 102 400):
+
+  | Página | `main` | `fondo` | Cambio | Margen |
+  |---|---|---|---|---|
+  | `dist/laligagate.html` (y `docs/jugar/`) | 102 191 | 101 434 | −757 | 966 |
+  | `dist/oasis/src/games/laligagate/index.html` | 87 029 | 86 408 | −621 | 15 992 |
+  | `dist/tecous/laligagate.html` | 96 024 | 95 267 | −757 | 7 133 |
+  | `dist/licencia.html` (y `docs/jugar/`) | 102 027 | 99 573 | −2 454 | 2 827 |
+  | `dist/oasis/src/games/licencia/index.html` | 86 853 | 84 517 | −2 336 | 17 883 |
+  | `dist/tecous/licencia.html` | 95 860 | 93 406 | −2 454 | 8 994 |
+  | `dist/consenso.html` (y `docs/jugar/`) | 97 957 | 95 503 | −2 454 | 6 897 |
+  | `dist/oasis/src/games/consenso/index.html` | 82 712 | 80 376 | −2 336 | 22 024 |
+  | `dist/tecous/consenso.html` | 91 790 | 89 336 | −2 454 | 13 064 |
+  | `dist/compila.html` (y `docs/jugar/`) | 87 251 | 84 797 | −2 454 | 17 603 |
+  | `dist/oasis/src/games/compila/index.html` | 72 086 | 69 750 | −2 336 | 32 650 |
+  | `dist/tecous/compila.html` | 81 084 | 78 630 | −2 454 | 23 770 |
+
+  En la página suelta de laligagate: −2 454 de los estilos y +1 697 del pack (tres líneas, cuatro
+  intercambios, cuatro sugerencias).
+
+### Sin comprobar
+
+- **Los estilos apretados no se han visto en un navegador.** Sin Playwright en esta máquina
+  (`python3 -c "import playwright"` → `ModuleNotFoundError`) ni Firefox conducido en esta sesión. Lo
+  apretado es el mismo CSS sin comentarios ni espacios, y la prueba mira lo entrecomillado; nadie ha
+  mirado una página a ojo.
+- **Las líneas y los intercambios nuevos no los ha revisado una jurista** ni quien no los escribió:
+  van a la lista «Pendiente de revisar» de abajo. Ninguna atribuye motivos o incentivos a una parte con
+  nombre.
+- El formulario, solo en el DOM de mentira: ni en el simulador de la red P2P ni en un navegador.
+- Las líneas de 42 del original que no están en el pack siguen fuera («Los bloqueos siguen cada
+  jornada. Algo tiene que cambiar…» en «Quién mueve la historia» y la escena de «Qué puerta»): no era el
+  encargo.
+
 ## El pack «laligagate», de tipo tramos (publicado el 4 de diciembre de 2026)
 
 > **Publicado sin validar** el 2026-12-04 por decisión de aleph: nadie lo ha jugado a mano, la revisión por
@@ -196,6 +285,29 @@ del 3 dic 2026, sin enlace, o son juicio de quien escribió el nivel)
   cubre el caso.
 - Fichas por país del TEDH (Rusia, Turquía): responden 200 pero no se leyeron; las sentencias de HUDOC
   las hacen innecesarias.
+
+**5. Lo nuevo de la rama `fondo`** (sin revisar; ver el primer apartado). Ninguna frase atribuye motivos
+o incentivos a una parte con nombre, así que la tabla 1 no crece. Lo que hay que cotejar:
+
+- «Leo dos plazos: tres días para la súplica; después, cuatro meses para Estrasburgo desde la decisión
+  interna definitiva.» (R, paso `fiscal`, Fiel). Los tres días, art. 50.3 LOTC; los cuatro meses y «desde
+  la decisión interna definitiva», art. 35.1 CEDH. «Después» da por hecho que la decisión definitiva es
+  la de este amparo (ver el matiz del calendario, en 3).
+- «Una IP compartida es un portal: cada bloqueo lo tapia entero. Afinar la puntería es dejar de
+  tapiarlo.» (R, paso `motor`, Nodo). Lo sostienen la ronda 3 y el fin `ingenieria` del original y, para
+  la IP compartida, Kharitonov. «Cada bloqueo lo tapia entero» generaliza: no todo bloqueo cae en una IP
+  compartida.
+- «Leo dos precedentes: Yıldırım contra Turquía (2012) y Kharitonov contra Rusia (2020). En los dos,
+  Estrasburgo vio violado el art. 10.» (R, paso `juristas`, Fiel) y el intercambio «¿Qué casos de
+  bloqueo ha visto Estrasburgo?», que añade «en Kharitonov, por una IP compartida». Las dos fichas de
+  HUDOC del pack; la «violación del art. 10» cuadra con lo cotejado en 3.
+- «Pasan los tres días y el amparo se archiva.» (intercambio, Fiel). «Se archiva» viene de la réplica de
+  la ronda 5 del original («Si no la usa en plazo, archivo»); el art. 50.3 no lo dice con esa palabra.
+- «Leo que no: inadmitió el amparo sin entrar a valorar el fondo.» (intercambio, Glosa). El comunicado
+  de RootedCON.
+- «Leo el art. 50.1.b: el amparo pasa si su contenido justifica una decisión sobre el fondo. Mide si el
+  caso sirve para fijar doctrina, no si hubo daño.» (intercambio, Glosa). La primera frase, art. 50.1.b
+  LOTC; la segunda, la ronda 2 del original.
 
 ## Publicado: la 0.3.0 (4 de diciembre de 2026)
 

@@ -231,7 +231,10 @@ y dos partidas no pueden dar de alta la misma. Dos personas sí pueden responder
 ### Los pesos, medidos
 
 Bytes el 4 de diciembre de 2026. «Pegado» es lo que llega a la página: sin las
-líneas de comentario, la sangría ni las líneas en blanco.
+líneas de comentario, la sangría ni las líneas en blanco. Los estilos de `nucleo/plantilla.html` llegan
+apretados (`apretarCss` en `construir.mjs`: sin comentarios ni espacios de sobra, lo entrecomillado
+intacto): 2 454 bytes menos por página. Los de cada tipo (`mesa.css`, `tramos.css`) y los del
+anfitrión van como están.
 
 | Módulo | En el repo | Pegado |
 |---|---|---|
