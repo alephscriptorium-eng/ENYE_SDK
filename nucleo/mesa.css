@@ -1,0 +1,5 @@
+/* Deslinde: cuatro zonas en fila, lo fallado tachado y el acta, que se baja con un enlace */
+.mesa { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.opcion.fallada b { text-decoration: line-through; }
+a.accion { display: inline-block; text-decoration: none; }
+.acta code { color: #aaa; }

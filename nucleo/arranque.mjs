@@ -14,6 +14,7 @@ import { conectarTeclado } from '../entradas/teclado.mjs';
 
 // El tercer argumento lo pone construir.mjs según el tipo de pack: por defecto, el juego de preguntas;
 // en un pack de recorridos, { crearMotor: crearMotorRecorridos, crearPantallas: crearEscenario }.
+// «inicio» es la vista por la que empieza ese motor, si no es la portada.
 export function arrancar(crearAnfitrion, conectores = {}, tipo = { crearMotor, crearPantallas }) {
   const lee = (id) => JSON.parse(document.getElementById(id).textContent);
   const C = lee('contenido');
@@ -56,6 +57,6 @@ export function arrancar(crearAnfitrion, conectores = {}, tipo = { crearMotor, c
   const entradas = {};
   Object.keys(conectores).forEach((nombre) => { entradas[nombre] = conectores[nombre](intenciones, contexto); });
 
-  motor.ir('portada');
+  motor.ir(tipo.inicio || 'portada');
   return { motor, intenciones, anfitrion, entradas };
 }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Licenciando el consenso">
+  <rect width="320" height="180" fill="#000"/>
+  <rect x="24" y="22" width="84" height="64" fill="none" stroke="#777" stroke-width="3"/>
+  <rect x="118" y="22" width="84" height="64" fill="none" stroke="#fff" stroke-width="3"/>
+  <rect x="212" y="22" width="84" height="64" fill="none" stroke="#ffa500" stroke-width="3"/>
+  <text x="32" y="78" font-family="Courier New, monospace" font-size="10" fill="#aaa">privativo</text>
+  <text x="134" y="78" font-family="Courier New, monospace" font-size="10" fill="#fff">común</text>
+  <text x="238" y="78" font-family="Courier New, monospace" font-size="10" fill="#ffa500">libre</text>
+  <rect x="24" y="98" width="272" height="36" fill="none" stroke="#777" stroke-dasharray="4 3"/>
+  <text x="36" y="121" font-family="Courier New, monospace" font-size="14" fill="#aaa">niebla · · · ? · · · ? · · ·</text>
+  <text x="24" y="166" font-family="Courier New, monospace" font-size="15" fill="#fff" font-weight="bold">LICENCIANDO EL CONSENSO</text>
+</svg>

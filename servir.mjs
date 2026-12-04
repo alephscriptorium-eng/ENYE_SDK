@@ -52,7 +52,10 @@ export function crearServidor({ dirDist = DIR_DIST, dirTerceros = DIR_TERCEROS, 
     if (!cuarentaYDos.has(pack)) {
       const f = join(dirPacks, pack, 'intercambios.json');
       if (!existsSync(f)) return null;
-      cuarentaYDos.set(pack, crear42({ intercambios: JSON.parse(readFileSync(f, 'utf8')).intercambios, ollama }));
+      // El pack puede traer su `presentacion`: la primera línea que lee el modelo local. En un juego
+      // que ayuda a elegir, dice que 42 no decide por nadie.
+      const { intercambios, presentacion } = JSON.parse(readFileSync(f, 'utf8'));
+      cuarentaYDos.set(pack, crear42({ intercambios, ollama, ...(presentacion ? { presentacion } : {}) }));
     }
     return cuarentaYDos.get(pack);
   };

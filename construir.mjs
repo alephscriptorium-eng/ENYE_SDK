@@ -28,16 +28,26 @@ export const COMUNES = [
   'nucleo/dom.mjs', 'ia/guion.mjs', 'nucleo/motor.mjs', 'nucleo/intenciones.mjs',
   'nucleo/pantallas.mjs', 'entradas/teclado.mjs',
 ];
-// Un pack de recorridos («tipo»: «recorridos») cambia el motor y las pantallas; lo demás es igual.
+// Un pack de otro tipo cambia el motor y las pantallas; lo demás es igual. Cada tipo dice con qué se
+// cuenta su tamaño (rondas, pasos o cartas) y, si su pantalla trae estilos propios, dónde están:
+// van solo a sus páginas, para no cargar a las demás.
+const en = (cambios) => COMUNES.flatMap((m) => cambios[m] || [m]);
 const POR_TIPO = {
-  juego: { modulos: COMUNES, llamada: '' },
+  juego: { modulos: COMUNES, llamada: '', piezas: 'rondas', cuenta: (c) => c.niveles.reduce((n, l) => n + l.rondas.length, 0) },
   recorridos: {
-    modulos: COMUNES.map((m) => ({ 'nucleo/motor.mjs': 'nucleo/recorrido.mjs', 'nucleo/pantallas.mjs': 'nucleo/escenario.mjs' })[m] || m),
+    modulos: en({ 'nucleo/motor.mjs': ['nucleo/recorrido.mjs'], 'nucleo/pantallas.mjs': ['nucleo/charla.mjs', 'nucleo/escenario.mjs'] }),
     llamada: ', { crearMotor: crearMotorRecorridos, crearPantallas: crearEscenario }',
+    piezas: 'pasos', cuenta: (c) => c.recorridos.reduce((n, r) => n + r.pasos.length, 0),
+  },
+  // El deslinde lleva el motor de recorridos (anda la niebla), el acta y el libro que la escribe. El
+  // libro se crea aquí, en el montaje, y no en el motor: es quien pone la partida y mira el reloj.
+  deslinde: {
+    modulos: en({ 'nucleo/motor.mjs': ['nucleo/recorrido.mjs', 'nucleo/deslinde.mjs', 'nucleo/acta.mjs', 'nucleo/libro.mjs'], 'nucleo/pantallas.mjs': ['nucleo/charla.mjs', 'nucleo/mesa.mjs'] }),
+    llamada: ", { crearMotor: crearMotorDeslinde, crearPantallas: (p) => crearMesa({ ...p, libro: crearLibro(p.motor) }), inicio: 'inventario' }",
+    estilo: 'nucleo/mesa.css',
+    piezas: 'cartas', cuenta: (c) => c.cartas.length,
   },
 };
-// «deslinde» (nucleo/deslinde.mjs y nucleo/acta.mjs) se reconoce, pero aún no tiene pantalla: su
-// entrada en POR_TIPO va aquí arriba cuando la tenga. Hasta entonces, construir un pack así se niega.
 export const tipoDe = (contenido) => (contenido && ['recorridos', 'deslinde'].includes(contenido.tipo) ? contenido.tipo : 'juego');
 const CON_CAMARA = new Set(['movimiento', 'manos']);
 
@@ -73,20 +83,29 @@ const leeTexto = (ruta) => readFileSync(join(RAIZ, ruta), 'utf8');
 
 // Pega módulos en un solo guion: quita los import y los export, y se niega si dos chocan en un nombre.
 // Las líneas que son solo comentario se quedan en el repo: la página lleva el código, no las explicaciones.
+// Tampoco lleva la sangría, las líneas en blanco ni el comentario que cierra una línea tras un «;»:
+// son unos 8 KB por página, y el tope son 100. Los saltos de línea se quedan donde están, así que el
+// código es el mismo. Lo único que no aguanta esto es un texto entre comillas invertidas que ocupe
+// varias líneas: no hay ninguno, y si aparece se dice.
 export function empaquetar(rutas, leer = leeTexto) {
   const vistos = new Map();
+  const declarado = /^(?:async\s+)?(?:function\*?|const|let|class)\s+([A-Za-z_$][\w$]*)/;
   return rutas.map((ruta) => {
-    const codigo = leer(ruta).split('\n')
+    const lineas = leer(ruta).split('\n')
       .filter((l) => !/^import\s[^;]*\sfrom\s+'[^']+';\s*$/.test(l) && !/^export\s+\{[^}]*\}\s+from\s+'[^']+';\s*$/.test(l))
       .filter((l) => !/^\s*\/\//.test(l))
-      .join('\n')
-      .replace(/^export\s+(?=(?:async\s+)?function\b|const\b|let\b|class\b)/gm, '');
-    if (/^\s*(?:import|export)\b/m.test(codigo)) throw new Error(`${ruta}: queda un import o un export que no se sabe pegar`);
-    for (const m of codigo.matchAll(/^(?:async\s+)?(?:function\*?|const|let|class)\s+([A-Za-z_$][\w$]*)/gm)) {
+      .map((l) => l.replace(/^export\s+(?=(?:async\s+)?function\b|const\b|let\b|class\b)/, ''));
+    for (const l of lineas) {
+      if ((l.replace(/'`'|\/`\//g, '').match(/`/g) || []).length % 2) throw new Error(`${ruta}: un texto entre comillas invertidas ocupa varias líneas y no se sabe pegar`);
+      // Los nombres de primer nivel son los que se declaran sin sangría: se miran antes de quitarla.
+      const m = l.match(declarado);
+      if (!m) continue;
       if (vistos.has(m[1])) throw new Error(`«${m[1]}» está declarado en ${vistos.get(m[1])} y en ${ruta}`);
       vistos.set(m[1], ruta);
     }
-    return `// ── ${ruta}\n${codigo.replace(/\n{3,}/g, '\n\n').trim()}\n`;
+    const codigo = lineas.map((l) => l.replace(/;\s+\/\/ [^'"`]*$/, ';').trim()).filter(Boolean).join('\n');
+    if (/^(?:import|export)\b/m.test(codigo)) throw new Error(`${ruta}: queda un import o un export que no se sabe pegar`);
+    return `// ── ${ruta}\n${codigo}\n`;
   }).join('\n');
 }
 
@@ -110,12 +129,16 @@ export function leerPack(id) {
   return { dir, contenido, intercambios };
 }
 
-export function construir(id, destino) {
+// La página de un pack para un destino, como texto: no lee packs/ ni escribe nada. construir() le da
+// un pack de la carpeta; una prueba puede darle uno de ejemplo.
+export function montar({ contenido: delPack, intercambios = { intercambios: [] } }, destino) {
   const d = DESTINOS[destino];
   if (!d) throw new Error(`destino desconocido: ${destino}. Valen: ${Object.keys(DESTINOS).join(', ')}.`);
-  const { dir, contenido: delPack, intercambios } = leerPack(id);
+  const fallos = revisar(delPack);
+  if (fallos.length) throw new Error(`el contenido no pasa la revisión:\n  - ${fallos.join('\n  - ')}`);
+  const id = delPack.id;
   const contenido = contenidoDe(destino, delPack);
-  if (!POR_TIPO[tipoDe(contenido)]) throw new Error(`packs/${id}: el tipo «${tipoDe(contenido)}» todavía no tiene pantalla y no se puede construir`);
+  const tipo = POR_TIPO[tipoDe(contenido)];
 
   // Lo que el anfitrión añade a la página: sus estilos, lo que pone en la barra y lo que deja al pie.
   let estilo = ''; let barra = ''; let pie = '';
@@ -126,14 +149,14 @@ export function construir(id, destino) {
   }
 
   const conectores = d.entradas.map((e) => `${e}: ${conectorDe(e)}`).join(', ');
-  const codigo = `// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.\n(function () {\n'use strict';\n\n${empaquetar(modulosDe(destino, tipoDe(contenido)))}\nwindow.juego = arrancar(crearAnfitrion, { ${conectores} }${POR_TIPO[tipoDe(contenido)].llamada});\n})();`;
+  const codigo = `// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.\n(function () {\n'use strict';\n\n${empaquetar(modulosDe(destino, tipoDe(contenido)))}\nwindow.juego = arrancar(crearAnfitrion, { ${conectores} }${tipo.llamada});\n})();`;
   if (/<\/script|<!--/i.test(codigo)) throw new Error('el código no puede contener </script ni <!--');
 
   // Lo más grande va al final: así ningún texto ya puesto puede confundirse con una marca.
   const piezas = [
     ['__TITULO__', escapaHtml(contenido.titulo)],
     ['__MARCA__', escapaHtml(contenido.titulo.toUpperCase())],
-    ['/*__ESTILO__*/', estilo],
+    ['/*__ESTILO__*/', [tipo.estilo ? leeTexto(tipo.estilo).trim() : '', estilo].filter(Boolean).join('\n')],
     ['<!--__BARRA__-->', barra],
     ['<!--__PIE__-->', pie],
     ['/*__CONTENIDO__*/', comoDatos(contenido)],
@@ -145,6 +168,14 @@ export function construir(id, destino) {
     if (html.split(marca).length !== 2) throw new Error(`nucleo/plantilla.html debe contener ${marca} una sola vez`);
     html = html.replace(marca, () => valor);
   }
+  return { html, bytes: Buffer.byteLength(html), rondas: tipo.cuenta(contenido), piezas: tipo.piezas, tipo: tipoDe(contenido) };
+}
+
+export function construir(id, destino) {
+  const pack = leerPack(id);
+  const { dir } = pack;
+  const { html, ...medidas } = montar(pack, destino);
+  const d = DESTINOS[destino];
 
   const relativa = d.salida(id);
   const salida = join(RAIZ, relativa);
@@ -156,7 +187,7 @@ export function construir(id, destino) {
     // El catálogo del portal enseña la miniatura de cada juego.
     if (existsSync(join(dir, 'thumbnail.svg'))) copyFileSync(join(dir, 'thumbnail.svg'), f.replace(/\.html$/, '.svg'));
   }
-  return { salida, relativa, bytes: Buffer.byteLength(html), rondas: tipoDe(contenido) === 'recorridos' ? contenido.recorridos.reduce((n, r) => n + r.pasos.length, 0) : contenido.niveles.reduce((n, l) => n + l.rondas.length, 0), tipo: tipoDe(contenido) };
+  return { salida, relativa, ...medidas };
 }
 
 // Los juegos de sueltos/ no son packs: páginas autónomas que se copian tal cual, con su miniatura,
@@ -177,7 +208,7 @@ if (esPrincipal) {
   for (const id of listaPacks()) {
     for (const destino of Object.keys(DESTINOS)) {
       const r = construir(id, destino);
-      console.log(`${destino.padEnd(7)} ${r.relativa} · ${r.rondas} ${r.tipo === 'recorridos' ? 'pasos' : 'rondas'} · ${r.bytes} bytes`);
+      console.log(`${destino.padEnd(7)} ${r.relativa} · ${r.rondas} ${r.piezas} · ${r.bytes} bytes`);
     }
   }
   for (const f of copiarSueltos()) console.log(`suelto  dist/${f} · copiado de sueltos/ (no es un pack)`);

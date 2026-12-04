@@ -173,8 +173,11 @@ sueltos: cada una añade una cosa a la anterior.
 Los tres hablan igual con las intenciones (`responder`, `marcar`, `soltar`, `sellar`, `seguir` y
 `E.marcada`) y avisan igual (`suscribir`), así que entradas y voces no distinguen uno de otro.
 
-**El contrato del deslinde está escrito y probado; no tiene todavía pack, pantalla ni montaje.** El
-tipo se reconoce (`tipoDe`), pero no está en `POR_TIPO`: `construir.mjs` se niega a construirlo.
+**El deslinde tiene contrato, pantalla y montaje.** Su entrada en `POR_TIPO` (`construir.mjs`) pega
+el motor de recorridos, `deslinde.mjs`, `acta.mjs`, `libro.mjs` (quien escribe el acta: oye los
+asientos y pone la partida y la fecha), `charla.mjs` (la conversación, las opciones y la caja de
+preguntas, que comparte con `escenario.mjs`) y `mesa.mjs` (la pantalla), con los estilos de
+`mesa.css` solo en sus páginas. El acta vive en la memoria de la página y se descarga como JSON.
 
 ### Qué toma el deslinde de cada motor
 

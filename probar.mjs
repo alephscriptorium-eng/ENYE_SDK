@@ -27,7 +27,9 @@ import { MOVIMIENTO, ZONAS, luminancia, cambioPorZona, crearLector } from './ent
 import { MANOS, dedosEnAlto, leerMano, crearLectorDeManos } from './entradas/manos.mjs';
 import { interpretar } from './entradas/voz.mjs';
 import { motivoDeCamara, SIN_CAMARA } from './entradas/camara.mjs';
-import { empaquetar, construir, comoDatos, modulosDe, DESTINOS, contenidoDe, listaPacks, leerPack, tipoDe } from './construir.mjs';
+import { empaquetar, construir, montar, comoDatos, modulosDe, DESTINOS, contenidoDe, listaPacks, leerPack, tipoDe } from './construir.mjs';
+import { crearLibro } from './nucleo/libro.mjs';
+import { abrirPagina } from './pruebas/dom-de-mentira.mjs';
 import { crearServidor } from './servir.mjs';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
@@ -178,7 +180,7 @@ await prueba('«verlo todo» dice de golpe lo que falta del paso', () => {
 console.log('Deslinde (packs de «tipo»: «deslinde»: una mesa con cuatro zonas, cartas de hecho y de decisión)');
 // Un pack mínimo de tres cartas, en este orden: una de decisión, una de hecho y una de hecho en la niebla.
 const MINI_D = {
-  id: 'minid', tipo: 'deslinde', titulo: 'm', lema: 'l', conduce: '42',
+  id: 'minid', tipo: 'deslinde', titulo: 'm', lema: 'l', obra: 'repo', conduce: '42',
   elenco: [{ id: '42', nombre: '42', rol: 'guía', hace: 'h', color: '#ffa500' }, { id: 'glosa', nombre: 'Glosa', rol: 'jurista', hace: 'h', color: '#444444' }, { id: 'censo', nombre: 'Censo', rol: 'recuento', hace: 'h', color: '#225522' }],
   zonas: ['privativo', 'comun', 'libre', 'niebla'].map((id) => ({ id, nombre: id, es: 'e' })),
   cobertura: { inicial: 100, fallo: 10 },
@@ -489,6 +491,165 @@ await prueba('el deslinde y el acta caben: menos de 12,5 KB pegados entre los do
   // Una página de deslinde llevará, además de lo común, el motor de recorridos, que es quien anda la niebla.
   for (const destino of Object.keys(DESTINOS)) empaquetar([...modulosDe(destino, 'recorridos'), 'nucleo/deslinde.mjs', 'nucleo/acta.mjs']);
   for (const m of ['nucleo/deslinde.mjs', 'nucleo/acta.mjs']) cierto(!/\bdocument\b|\bwindow\b|Date\.now|new Date|Math\.random|\bfetch\b/.test(empaquetar([m])), `${m}: usa el DOM, el reloj, el azar o la red`);
+});
+
+console.log('La mesa (la página de un pack de deslinde, abierta en un DOM de mentira: pruebas/dom-de-mentira.mjs)');
+// La página se monta con el pack de ejemplo de arriba y dos intercambios para 42, sin tocar packs/.
+const GUION_D = { intercambios: [{ question: '¿Qué es la niebla?', answer: 'Una zona más: lo que aún no se sabe.', quien: 'glosa', tags: [], rating: 1, lang: 'es' }] };
+const paginaD = montar({ contenido: { ...MINI_D, avisoGuion: 'Guion de ejemplo.', portada: 'Un repositorio, en cartas.' }, intercambios: GUION_D }, 'suelto').html;
+const unInstante = () => new Promise((ok) => setTimeout(ok, 10));
+const letra = (nodo) => nodo.textContent.replace(/\s+/g, ' ').trim();
+// Una partida entera por la página: teclas, ratón y, en la decisión, marcar y sellar.
+async function partidaEnPagina(p) {
+  const i = p.ventana.juego.intenciones;
+  p.tecla('Enter'); p.tecla('1'); p.tecla('1'); p.pulsa(p.pantalla.querySelectorAll('.opcion')[2]); p.tecla('Enter');
+  p.tecla('Enter'); p.tecla('4'); p.tecla('Enter'); p.tecla('Enter'); p.tecla('1'); p.tecla('Enter'); p.tecla('Enter');
+  i.marcar(2); i.sellar(); p.tecla('Enter'); p.tecla('Enter'); p.tecla('Enter'); p.tecla('Enter');
+  await unInstante(); // las huellas del acta se calculan sin esperar a nadie
+}
+await prueba('construir saca de un pack de deslinde una página autónoma, con su motor, su pantalla, el acta y quien la escribe', () => {
+  for (const ruta of ['nucleo/recorrido.mjs', 'nucleo/deslinde.mjs', 'nucleo/acta.mjs', 'nucleo/libro.mjs', 'nucleo/charla.mjs', 'nucleo/mesa.mjs', 'ia/guion.mjs', 'entradas/teclado.mjs', 'entradas/voz.mjs', 'anfitriones/suelto.mjs']) cierto(paginaD.includes(`// ── ${ruta}\n`), `falta ${ruta}`);
+  for (const ruta of ['nucleo/motor.mjs', 'nucleo/pantallas.mjs', 'nucleo/escenario.mjs']) cierto(!paginaD.includes(`// ── ${ruta}\n`), `sobra ${ruta}`);
+  cierto(paginaD.includes("crearPantallas: (p) => crearMesa({ ...p, libro: crearLibro(p.motor) }), inicio: 'inventario' });"), 'el libro del acta se crea en el montaje');
+  cierto(!/__[A-Z]+__/.test(paginaD), 'queda una marca sin sustituir');
+  cierto(!/<script[^>]+src=|<link\b|@import|url\(\s*["']?https?:|<form\b[^>]*\baction=/i.test(paginaD), 'carga algo de fuera o manda un formulario');
+  cierto(!/XMLHttpRequest|WebSocket|sendBeacon|EventSource/.test(paginaD), 'tiene código que habla con la red');
+  // El acta y lo nuevo no piden nada: en toda la página siguen pidiendo solo las manos y la voz local.
+  for (const t of paginaD.split('// ── ')) cierto(/^(entradas\/manos|ia\/local)\.mjs\n/.test(t) || !/\bfetch\s*\(|\bimport\s*\(/.test(t), `${t.slice(0, t.indexOf('\n'))} pide ficheros`);
+  // Los estilos del deslinde van solo a sus páginas; el reloj y la sesión, solo en el libro.
+  cierto(paginaD.includes('.mesa {') && !leePagina('compila', 'suelto').includes('.mesa {'), 'los estilos de la mesa van en su página y en ninguna otra');
+  for (const ruta of ['nucleo/mesa.mjs', 'nucleo/charla.mjs']) cierto(!/Date\.now|new Date|Math\.random|\bfetch\b|localStorage/.test(empaquetar([ruta])), `${ruta}: la pantalla mira el reloj, el azar, la red o el almacén`);
+  for (const destino of Object.keys(DESTINOS)) empaquetar(modulosDe(destino, 'deslinde'));
+});
+// Lo que la rebanada añade a una página, además del motor y el acta: la charla compartida, la mesa,
+// el libro y sus estilos. Con un pack de once cartas la página va justa: que esto no crezca sin verse.
+await prueba('la pantalla y el montaje del deslinde caben: menos de 16,5 KB pegados, estilos incluidos', () => {
+  const pegado = ['nucleo/charla.mjs', 'nucleo/mesa.mjs', 'nucleo/libro.mjs'].reduce((n, m) => n + Buffer.byteLength(empaquetar([m])), 0) + statSync(join(RAIZ, 'nucleo', 'mesa.css')).size;
+  cierto(pegado <= 16896, `charla, mesa, libro y estilos pesan ${pegado} bytes pegados: el presupuesto son 16896`);
+  const vacia = Buffer.byteLength(paginaD) - Buffer.byteLength(comoDatos(MINI_D)) - Buffer.byteLength(comoDatos(GUION_D));
+  cierto(vacia < 84000, `una página de deslinde sin su pack pesa ${vacia} bytes: con más, un pack de once cartas no cabe en 100 KB`);
+});
+await prueba('la página pegada arranca en el inventario: portada, cartas, zonas, aviso de guion y marcador de cobertura', () => {
+  const p = abrirPagina(paginaD);
+  igual(p.ventana.juego.motor.E.vista, 'inventario');
+  igual(letra(p.marcador), 'acto 1/5 Inventario selladas 0/2 cobertura 100');
+  igual(p.pantalla.querySelector('h1').textContent, 'm');
+  const visto = letra(p.pantalla);
+  for (const t of ['Un repositorio, en cartas.', 'Traes 3 cartas', 'La licencia', 'LICENSE.md', 'Lo que escribe una IA', 'privativo', 'niebla', 'Guion de ejemplo.', 'al recargar se pierde', 'Empezar el deslinde']) cierto(visto.includes(t), `en el inventario falta «${t}»`);
+  igual(p.tecla('1'), false, 'en el inventario no hay nada que elegir');
+  p.pulsa('.accion'); igual(p.ventana.juego.motor.E.vista, 'mesa', 'el botón sigue, como Enter');
+});
+await prueba('la mesa se juega con teclas y ratón: la carta de decisión queda apartada a la vista, lo fallado se tacha y la cobertura baja en el marcador', () => {
+  const p = abrirPagina(paginaD); const m = p.ventana.juego.motor;
+  p.tecla('Enter');
+  igual(p.pantalla.querySelectorAll('.opcion').length, 3, 'la mano'); igual(p.pantalla.querySelectorAll('.bloque').length, 4, 'las cuatro zonas');
+  cierto(p.tecla('Enter'), 'sin elegir, la primera del mazo');
+  igual(m.E.vista, 'mesa'); cierto(/«La licencia» es de decisión.*apartada para la elección/.test(letra(p.pantalla.querySelector('.aviso'))));
+  cierto(letra(p.pantalla.querySelector('.nota')).includes('Apartadas para la elección: La licencia'));
+  igual(p.pantalla.querySelectorAll('.opcion').length, 2); igual(letra(p.marcador), 'acto 2/5 Deslinde selladas 0/2 cobertura 100');
+  p.pulsa('.opcion'); igual(m.E.vista, 'carta'); igual(p.pantalla.querySelector('h2').textContent, 'El paquete');
+  cierto(!p.pantalla.querySelector('.aviso'), 'lo de la carta apartada se dice una vez');
+  igual(p.pantalla.querySelectorAll('.opcion').length, 4, 'las cuatro zonas, cada una en su tecla');
+  p.tecla('1');
+  const fallada = p.pantalla.querySelectorAll('.opcion')[0];
+  cierto(fallada.disabled && fallada.classList.contains('fallada')); igual(fallada.querySelector('.tecla').textContent, '[✕]');
+  cierto(/No es «privativo». Cobertura: −10, queda 90/.test(letra(p.pantalla.querySelector('.veredicto'))));
+  igual(letra(p.marcador), 'acto 2/5 Deslinde selladas 0/2 cobertura 90');
+  fallada.click(); p.tecla('1'); igual(m.E.cobertura, 90, 'lo tachado ya no responde');
+  p.ventana.juego.intenciones.marcar(3);
+  cierto(p.pantalla.querySelectorAll('.opcion')[2].classList.contains('marcada'), 'la marca de un gesto se ve'); igual(m.E.vista, 'carta');
+  p.ventana.juego.intenciones.sellar(); igual(m.E.vista, 'sellada');
+  cierto(/Sellada en «libre», con 1 fallo/.test(letra(p.pantalla))); igual(p.pantalla.querySelector('.sello').textContent, 'libre');
+  igual(p.pantalla.querySelectorAll('.burbuja').length, 1, 'lo que dice el elenco al sellarla');
+  p.tecla('Enter'); igual(m.E.vista, 'mesa');
+  cierto(letra(p.pantalla.querySelectorAll('.bloque')[2]).includes('■ El paquete'), 'lo sellado se ve en su zona');
+});
+await prueba('la niebla se anda como un recorrido, la decisión dice que no hay acierto y el papel sale capa a capa con lo elegido y su cláusula', () => {
+  const conClausula = copia(MINI_D); conClausula.cartas[0].opciones[1].clausula = 'El código lleva la capa.';
+  const p = abrirPagina(montar({ contenido: conClausula, intercambios: GUION_D }, 'suelto').html); const m = p.ventana.juego.motor;
+  for (const k of ['Enter', '3', '4']) p.tecla(k);
+  igual(m.E.vista, 'sellada'); igual(p.pantalla.querySelector('.accion').textContent, 'Entrar en la niebla');
+  p.tecla('Enter'); igual(m.E.vista, 'niebla'); igual(p.pantalla.querySelector('h2').textContent, 'A');
+  cierto(letra(p.pantalla).startsWith('En la niebla · Lo que escribe una IA'));
+  igual(p.pantalla.querySelectorAll('.burbuja').length, 1); igual(p.pantalla.querySelectorAll('.opcion').length, 0, 'no se elige hasta que han hablado todos');
+  p.tecla('Enter'); igual(p.pantalla.querySelectorAll('.burbuja').length, 2);
+  cierto(/Declararlo.*Motivo: Que conste/.test(letra(p.pantalla.querySelectorAll('.opcion')[0])), 'la opción que acaba se lee con su motivo');
+  p.pulsa(p.pantalla.querySelectorAll('.opcion')[1]); igual(p.pantalla.querySelector('h2').textContent, 'B'); cierto(p.pantalla.querySelector('.burbuja.tu'), 'lo que has dicho abre el paso');
+  p.tecla('1'); p.tecla('Enter');
+  igual(p.pantalla.querySelector('h2').textContent, 'f', 'el fin de la niebla'); cierto(/Queda escrito en el acta.*Callar.*Motivo: Ninguna norma lo pide/.test(letra(p.pantalla)));
+  p.tecla('Enter'); igual(m.E.vista, 'mesa'); p.tecla('2'); p.tecla('3'); p.tecla('Enter');
+  igual(m.E.vista, 'decision'); igual(letra(p.marcador), 'acto 3/5 La elección selladas 2/2 cobertura 100');
+  cierto(letra(p.pantalla.querySelector('.nota')).includes('no hay acierto ni fallo'));
+  igual(p.pantalla.querySelectorAll('.burbuja').length, 2, 'una consecuencia por cada miembro del elenco que no conduce');
+  igual(letra(p.pantalla.querySelector('.pregunta')), '¿Qué licencia?');
+  igual(p.tecla('Enter'), false, 'una decisión hay que tomarla'); p.tecla('2');
+  igual(m.E.vista, 'papel'); const capas = () => letra(p.pantalla.querySelector('.capas'));
+  igual(capas(), 'iCapa 1 de 3'); p.tecla('Enter'); igual(capas(), 'iCapa 2 de 3r'); p.tecla('Enter'); igual(capas(), 'iCapa 3 de 3ro');
+  const elegido = p.pantalla.querySelectorAll('.leccion').map(letra);
+  igual(elegido.length, 2); cierto(/^CallarLo que escribe una IA. Motivo: Ninguna norma lo pide$/.test(elegido[0]), elegido[0]);
+  cierto(/La GPL con capa.*Motivo: Lleva la protesta dentro.*Añade al papel: El código lleva la capa\.$/.test(elegido[1]), elegido[1]);
+  igual(p.pantalla.querySelector('.accion').textContent, 'Sellar el acuerdo'); p.tecla('Enter'); igual(m.E.vista, 'sello');
+});
+await prueba('el acta en la página: siete asientos con clase, papel y huella; lo descargado vuelve a cargar con las huellas en su sitio', async () => {
+  const p = abrirPagina(paginaD); const m = p.ventana.juego.motor;
+  await partidaEnPagina(p);
+  igual(m.E.vista, 'fin'); igual(p.pantalla.querySelector('h2').textContent, 'Partida cerrada'); igual(p.pantalla.querySelector('.puntuacion').textContent, '100');
+  const filas = p.pantalla.querySelector('.acta').querySelectorAll('li').map(letra);
+  igual(filas.length, 7); cierto(letra(p.pantalla.querySelector('.acta')).includes('El acta de «repo»: 7 asientos'));
+  igual(filas.map((f) => f.split(' · ').slice(0, -1).join('/')).join(' '), 'apertura/42 hecho/jugador/paquete hecho/jugador/ia eleccion/jugador/ia eleccion/jugador/licencia acuerdo/42 cierre/42');
+  for (const f of filas) cierto(/ · [0-9a-f]{12}…$/.test(f), `sin huella abreviada: ${f}`);
+  cierto(letra(p.pantalla.querySelector('.acta')).includes('al recargar se pierde'), 'la página dice que el acta vive solo en memoria');
+  const enlace = p.pantalla.querySelector('a.accion'); igual(enlace.textContent, 'Descargar el acta'); igual(enlace.download, 'acta-repo.json'); cierto(/^blob:/.test(enlace.href), 'el acta se baja de la propia página');
+  enlace.click(); igual(p.descargas.length, 1);
+  const bajado = JSON.parse(await p.descargas[0].texto);
+  igual(bajado.formato, 'acta/1'); igual(bajado.obra, 'repo');
+  const vuelta = await cargarRegistro(bajado);
+  igual(vuelta.fallos.join(' | '), ''); igual(vuelta.registro.asientos.length, 7); igual(conflictos(vuelta.registro).length, 0);
+  for (const [n, a] of bajado.asientos.entries()) { igual(a.huella, await huellaDe(a), 'la huella cuadra'); cierto(filas[n].endsWith(`${a.huella.slice(7, 19)}…`), 'la huella que se ve es la del asiento'); }
+  igual(new Set(bajado.asientos.map((a) => a.partida)).size, 1, 'una partida, un identificador de sesión'); cierto(/^p[0-9a-z]{8,}$/.test(bajado.asientos[0].partida));
+  cierto(bajado.asientos.every((a, n) => n === 0 || a.fecha > bajado.asientos[n - 1].fecha), 'las fechas van en el orden de la partida');
+  bajado.asientos[1].contenido.zona = 'privativo';
+  cierto((await cargarRegistro(bajado)).fallos.some((f) => /la huella no cuadra/.test(f)), 'un acta retocada no carga');
+  // 42 de guion, desde el juego: la intención «preguntar» llega a la caja que hay a la vista.
+  cierto(p.ventana.juego.intenciones.preguntar('¿Qué es la niebla?')); await unInstante();
+  cierto(/Glosa · jurista.*Una zona más.*Respuesta del guion, igual que tu pregunta/.test(letra(p.pantalla.querySelector('.respuesta42'))));
+});
+await prueba('otra partida escribe en el mismo registro: es otra sesión, y lo que repite de una carta reemplaza a lo anterior sin borrarlo', async () => {
+  const p = abrirPagina(paginaD);
+  await partidaEnPagina(p);
+  p.pulsa(p.pantalla.querySelectorAll('.accion.secundaria').pop()); igual(p.ventana.juego.motor.E.vista, 'inventario'); igual(letra(p.marcador), 'acto 1/5 Inventario selladas 0/2 cobertura 100');
+  await partidaEnPagina(p);
+  cierto(!p.pantalla.querySelector('.acta').querySelector('.aviso'), 'el acta no ha rechazado nada');
+  p.pulsa('a.accion');
+  const { registro, fallos } = await cargarRegistro(JSON.parse(await p.descargas[0].texto));
+  igual(fallos.length, 0); igual(registro.asientos.length, 14); igual(new Set(registro.asientos.map((a) => a.partida)).size, 2);
+  igual(clases(registro.asientos), 'apertura hecho hecho eleccion eleccion acuerdo cierre apertura reemplazo reemplazo reemplazo reemplazo acuerdo cierre');
+  igual(vigentes(registro).length, 10, 'de las cuatro piezas vale lo último; aperturas, acuerdos y cierres, todos'); igual(conflictos(registro).length, 0);
+});
+await prueba('el libro pone la partida y la fecha, y el motor sigue sin saber de ellas: con el reloj parado, las fechas no se repiten', async () => {
+  const m = crearMotorDeslinde(MINI_D); const i = crearIntenciones(m);
+  let sesiones = 0;
+  const libro = crearLibro(m, { ahora: () => Date.UTC(2026, 11, 4, 10), nuevaPartida: () => `s${++sesiones}` });
+  let avisos = 0; libro.suscribir(() => { avisos += 1; });
+  i.seguir(); i.elegir(2); i.elegir(3);
+  await libro.alDia();
+  const r = libro.registro();
+  igual(r.obra, 'repo'); igual(clases(r.asientos), 'apertura hecho'); igual(avisos, 2);
+  igual(r.asientos.map((a) => a.fecha).join(), '2026-12-04T10:00:00.000Z,2026-12-04T10:00:00.001Z'); igual(r.asientos.map((a) => a.partida).join(), 's1,s1');
+  igual(JSON.stringify(libro.exportar()), JSON.stringify(exportarRegistro(r))); igual(libro.fallos.length, 0);
+  cierto(!('partida' in m.E) && !/partida|fecha/.test(Object.keys(m.E).join()), 'la sesión y el reloj son del montaje');
+});
+await prueba('la página de recorridos sigue pintando lo mismo con la charla compartida: se anda entera en el DOM de mentira', async () => {
+  const p = abrirPagina(leePagina('consenso', 'suelto')); const m = p.ventana.juego.motor;
+  igual(p.pantalla.querySelectorAll('.opcion').length, m.C.recorridos.length); p.tecla('1'); igual(m.E.vista, 'elenco'); p.tecla('Enter');
+  let pasos = 0;
+  while (m.E.vista === 'paso' && pasos++ < 200) {
+    igual(p.pantalla.querySelectorAll('.burbuja:not(.tu)').length, m.E.lineas, 'una burbuja por línea dicha');
+    if (!p.tecla('Enter')) { igual(p.pantalla.querySelectorAll('.opcion').length, m.opciones().length); p.tecla('1'); }
+  }
+  igual(m.E.vista, 'fin'); cierto(p.pantalla.querySelector('.llevas') && p.pantalla.querySelector('details') && p.pantalla.querySelector('.caja42'), 'el fin trae lo que te llevas, las fuentes y la caja de preguntas');
+  cierto(p.ventana.juego.intenciones.preguntar(m.recorrido().sugerencias[0])); await unInstante();
+  cierto(p.pantalla.querySelector('.respuesta42').querySelector('.burbuja'), 'responde alguien del elenco');
 });
 
 console.log('Movimiento ante la cámara (sin cámara: fotogramas y tiempos de mentira)');

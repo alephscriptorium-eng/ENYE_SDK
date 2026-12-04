@@ -1,0 +1,145 @@
+{
+  "id": "licencia",
+  "tipo": "deslinde",
+  "titulo": "Licenciando el consenso",
+  "lema": "De y entre los límites privativo/libre",
+  "obra": "ENYE_SDK",
+  "corte": "2026-12-04",
+  "avisoGuion": "Es un juego con guion, no asesoramiento: nada de lo jurídico lo ha revisado una jurista.",
+  "portada": [
+    "Traes un repositorio publicado. Cada pieza es una carta, y jugar es decidir en qué zona cae. El juego no receta una licencia: ayuda a elegirla."
+  ],
+  "conduce": "42",
+  "elenco": [
+    { "id": "42", "nombre": "42", "rol": "la anfitriona", "inicial": "42", "color": "#ffa500", "hace": "Conduce y da los turnos." },
+    { "id": "glosa", "nombre": "Glosa", "rol": "jurista", "color": "#4a4a4a", "hace": "Anota qué obliga y a quién." },
+    { "id": "llana", "nombre": "Llana", "rol": "lenguaje llano", "inicial": "Ll", "color": "#1f7bbf", "hace": "Lo dice llano." },
+    { "id": "trazo", "nombre": "Trazo", "rol": "diseño legal", "color": "#c2368f", "hace": "Lo dibuja." },
+    { "id": "fiel", "nombre": "Fiel", "rol": "el fiel de la balanza", "color": "#2e8b3e", "hace": "Pone la norma al lado." },
+    { "id": "eco", "nombre": "Eco", "rol": "accesibilidad y lenguas", "color": "#b8860b", "hace": "Mira quién se queda fuera." },
+    { "id": "nodo", "nombre": "Nodo", "rol": "publicación", "color": "#6a4fc7", "hace": "Lo publica." },
+    { "id": "censo", "nombre": "Censo", "rol": "recuento", "color": "#d2552d", "hace": "Lleva el marcador." }
+  ],
+  "zonas": [
+    { "id": "privativo", "nombre": "Privativo", "es": "De otro, con sus condiciones." },
+    { "id": "comun", "nombre": "Terreno común", "es": "Donde lo libre y lo ajeno se tocan." },
+    { "id": "libre", "nombre": "Libre", "es": "Se puede copiar, cambiar y repartir." },
+    { "id": "niebla", "nombre": "Niebla", "es": "Todavía no se sabe." }
+  ],
+  "cobertura": { "inicial": 100, "fallo": 10 },
+  "cartas": [
+    {
+      "id": "licencia",
+      "n": 1,
+      "titulo": "LICENSE.md",
+      "origen": "Hoy: GPL-3.0-or-later con la capa «Animus Iocandi».",
+      "clase": "decision",
+      "pregunta": "¿Qué licencia lleva el código?",
+      "consecuencias": [
+        { "quien": "glosa", "dice": "La GPL obliga a repartir con el código fuente y bajo la misma licencia. La capa añade condiciones: la sección 7 de la GPL-3.0 dice cuáles caben y deja quitar las demás. La AIPL dice que no obliga a nada." },
+        { "quien": "llana", "dice": "La GPL se entiende con tres letras. La capa quiere llevar la protesta: que se entrenen modelos con código copyleft sin respetarlo y que haya obra generada sin autor. La AIPL lo dice en broma, y avisa." },
+        { "quien": "trazo", "dice": "GPL sola: un sello conocido. Con capa: el sello y una nota al pie. AIPL: un guiño, sin sello." },
+        { "quien": "fiel", "dice": "SPDX tiene nombre para la GPL: GPL-3.0-or-later. La capa pide un LicenseRef, un nombre fuera de su lista. La AIPL se llama a sí misma parodia." },
+        { "quien": "eco", "dice": "La GPL sola deja fuera la protesta. La capa, a quien no lee una licencia hasta el final. La AIPL, a quien necesita certeza para usar el código." },
+        { "quien": "nodo", "dice": "El alojamiento de código reconoce la GPL sola. La compuesta no: la marca como no declarada. Con la AIPL no se ha probado." },
+        { "quien": "censo", "dice": "Con la GPL sola, el repo cuenta como libre. Con la capa, como «sin declarar». Con la AIPL no hay nada que cumplir: no hay qué contar." }
+      ],
+      "opciones": [
+        { "texto": "GPL sola (GPL-3.0-or-later)", "motivo": "Se reconoce sin leer más.", "clausula": "El código va bajo GPL-3.0-or-later, sin capas." },
+        { "texto": "GPL con la capa Animus Iocandi (lo de hoy)", "motivo": "Que la protesta viaje con el código.", "clausula": "El código va bajo GPL-3.0-or-later con la capa Animus Iocandi." },
+        { "texto": "AIPL v1.0, la parodia declarada", "motivo": "Decirlo en broma también es decirlo.", "clausula": "El código va bajo AIPL v1.0, que dice no crear obligaciones." }
+      ]
+    },
+    {
+      "id": "paquete",
+      "n": 2,
+      "titulo": "package.json",
+      "origen": "El paquete dice «SEE LICENSE IN LICENSE.md» en vez de un nombre de licencia.",
+      "clase": "hecho",
+      "zona": "libre",
+      "frases": [
+        { "quien": "glosa", "dice": "El paquete no nombra su licencia: manda a LICENSE.md. Allí la base es GPL-3.0-or-later." },
+        { "quien": "fiel", "dice": "«SEE LICENSE IN» es la forma admitida cuando la licencia no tiene identificador SPDX propio." },
+        { "quien": "llana", "dice": "Libre, con un paso más para saberlo." }
+      ]
+    },
+    {
+      "id": "ia",
+      "n": 8,
+      "titulo": "Lo que escribe una IA",
+      "origen": "Los commits con la línea Co-Authored-By.",
+      "clase": "hecho",
+      "zona": "niebla",
+      "frases": [
+        { "quien": "glosa", "dice": "Los commits llevan la línea Co-Authored-By: los firma una persona y los coescribe una IA generativa." },
+        { "quien": "42", "dice": "Niebla. Vamos a andarla: es corta y acaba en tu elección." }
+      ],
+      "niebla": {
+        "inicio": "n1",
+        "pasos": [
+          {
+            "id": "n1",
+            "titulo": "Tu mano y la suya",
+            "lineas": [
+              { "quien": "fiel", "dice": "La Ley de Propiedad Intelectual española, artículo 5, llama autor a la persona natural que crea la obra. Lo generado sin aportación humana queda fuera de esa definición." },
+              { "quien": "llana", "dice": "Puedes licenciar tu mano, no la suya." }
+            ],
+            "opciones": [
+              { "texto": "¿Y de dónde aprendió la máquina?", "va": "n2" },
+              { "texto": "Quiero elegir", "va": "n3" }
+            ]
+          },
+          {
+            "id": "n2",
+            "titulo": "Lo que leyó",
+            "lineas": [
+              { "quien": "nodo", "dice": "El modelo aprendió de código copyleft, y esa linde no se ve." },
+              { "quien": "trazo", "dice": "[ tu mano ]──?──[ la suya ]──?──[ lo que leyó ]" },
+              { "quien": "eco", "dice": "Esa es la protesta: modelos entrenados con código copyleft sin respetarlo, y obra que sale sin autor." }
+            ],
+            "opciones": [
+              { "texto": "Quiero elegir", "va": "n3" }
+            ]
+          },
+          {
+            "id": "n3",
+            "titulo": "La elección",
+            "lineas": [
+              { "quien": "42", "dice": "Cuatro salidas y ninguna es la buena. Elige, y queda escrito con su motivo." }
+            ],
+            "opciones": [
+              { "texto": "Declararlo: fichero de procedencia + las firmas de los commits", "va": "nfin", "motivo": "Que se vea qué hizo cada mano.", "clausula": "Lo generado con una IA se declara: fichero de procedencia y Co-Authored-By en los commits." },
+              { "texto": "Todo mío: lo dirigí yo, va bajo la licencia del repo sin más", "va": "nfin", "motivo": "Lo pedí, lo revisé y lo firmé yo.", "clausula": "Quien firma los commits responde de todo el código." },
+              { "texto": "Terreno común: lo de la máquina no lo reclamo", "va": "nfin", "motivo": "No reclamo lo que no escribí.", "clausula": "Sobre lo generado por una IA no se reclama autoría." },
+              { "texto": "Se queda en la niebla, y eso es la protesta", "va": "nfin", "motivo": "Hoy no se sabe, y decirlo es la protesta.", "clausula": "La autoría de lo generado por una IA queda sin resolver, y así se declara." }
+            ]
+          },
+          {
+            "id": "nfin",
+            "titulo": "Elegido en la niebla",
+            "lineas": [
+              { "quien": "42", "dice": "Apuntado. La niebla sigue ahí; tu elección consta." }
+            ],
+            "fin": {
+              "titulo": "Sigue en la niebla",
+              "texto": "Nadie ha resuelto de quién es lo que escribe una IA. Tú has dicho qué haces mientras tanto.",
+              "llevas": [
+                "Tu elección va al acta y su cláusula, al papel."
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "papel": {
+    "icono": "📦→📄 · 🤖 ? · ⚖ tú",
+    "resumen": "El paquete remite a LICENSE.md: libre. Lo que escribe una IA sigue en la niebla, con tu elección apuntada. La licencia la eliges tú. Debajo, lo que añade cada elección.",
+    "original": "ACUERDO DE DESLINDE. Primero. «package.json» declara su licencia por remisión a LICENSE.md: zona libre. Segundo. Lo generado con una IA generativa, señalado con la línea Co-Authored-By, queda en la niebla; consta la elección de quien juega. Tercero. La licencia del código es la elegida en la carta «LICENSE.md». Las cláusulas de cada elección son parte de este acuerdo. Es el papel de un juego, no asesoramiento."
+  },
+  "fuentes": [
+    { "nombre": "GNU GPL, versión 3", "url": "https://www.gnu.org/licenses/gpl-3.0.html", "sostiene": "repartir con el código fuente y bajo la misma licencia; sección 7: las condiciones añadidas" },
+    { "nombre": "SPDX: lista de licencias", "url": "https://spdx.org/licenses/", "sostiene": "el identificador GPL-3.0-or-later; LicenseRef para lo que no está en la lista" },
+    { "nombre": "Ley de Propiedad Intelectual", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930", "sostiene": "artículo 5: quién es autor" }
+  ]
+}

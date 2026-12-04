@@ -223,27 +223,24 @@ body.con-camara #pantalla { padding-right: 212px; }
 
 // ── nucleo/dom.mjs
 function el(tag, attrs, ...hijos) {
-  const n = document.createElement(tag);
-  if (attrs) Object.keys(attrs).forEach((k) => { if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
-  hijos.forEach((h) => { if (h != null) n.append(h); });
-  return n;
+const n = document.createElement(tag);
+if (attrs) Object.keys(attrs).forEach((k) => { if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
+hijos.forEach((h) => { if (h != null) n.append(h); });
+return n;
 }
-
 function rico(texto) {
-  const f = document.createDocumentFragment();
-  String(texto).split('`').forEach((trozo, i) => {
-    if (!trozo) return;
-    f.append(i % 2 ? el('code', null, trozo) : document.createTextNode(trozo));
-  });
-  return f;
+const f = document.createDocumentFragment();
+String(texto).split('`').forEach((trozo, i) => {
+if (!trozo) return;
+f.append(i % 2 ? el('code', null, trozo) : document.createTextNode(trozo));
+});
+return f;
 }
-
 function parrafo(texto, clase) { return el('p', clase ? { class: clase } : null, rico(texto)); }
-
 function boton(texto, clase, alPulsar) {
-  const b = el('button', { type: 'button', class: clase }, texto);
-  b.addEventListener('click', alPulsar);
-  return b;
+const b = el('button', { type: 'button', class: clase }, texto);
+b.addEventListener('click', alPulsar);
+return b;
 }
 
 // ── ia/guion.mjs
@@ -251,1210 +248,1090 @@ const RESPUESTA_DIRECTA = 0.92;
 const CONTEXTO_MINIMO = 0.35;
 const MAX_ENTRADA = 5000;
 const PESO_VALORACION = 0.03;
-
 const VACIAS = new Set(('que cual cuales como cuando donde quien quienes ' +
-  'los las del una uno unos unas por para con sin sobre entre esta este esto estos estas ese esa eso ' +
-  'hay son ser estan era fue han has hace mas menos muy tambien pero porque puede pueden ' +
-  'podre podra podran puedo tendra tendran sera seran tiene tienen dice the and').split(' '));
-
+'los las del una uno unos unas por para con sin sobre entre esta este esto estos estas ese esa eso ' +
+'hay son ser estan era fue han has hace mas menos muy tambien pero porque puede pueden ' +
+'podre podra podran puedo tendra tendran sera seran tiene tienen dice the and').split(' '));
 const normalizar = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '')
-  .replace(/[^\p{L}\p{N}\s]+/gu, ' ').replace(/\s+/g, ' ').trim();
-
+.replace(/[^\p{L}\p{N}\s]+/gu, ' ').replace(/\s+/g, ' ').trim();
 const terminos = (s) => [...new Set(normalizar(s).split(' ').filter((t) => t.length > 2 && !VACIAS.has(t)))];
-
 const recorta = (s, n) => String(s || '').slice(0, n);
-
 function ordenar(pregunta, intercambios, k = 5) {
-  const quiero = normalizar(pregunta);
-  const ts = terminos(pregunta);
-  if (!ts.length) return [];
-  const puntuados = [];
-  for (const ex of intercambios) {
-    const enPregunta = normalizar(ex.question);
-    const texto = `${enPregunta} ${normalizar(ex.answer)}`;
-    const aciertos = ts.filter((t) => texto.includes(t)).length;
-    if (!aciertos) continue;
-    const exacta = enPregunta === quiero;
-    const parecido = exacta ? 1 : aciertos / ts.length;
-    const enTitulo = ts.filter((t) => enPregunta.includes(t)).length;
-    const nota = parecido + PESO_VALORACION * (Number(ex.rating) || 0) + (exacta ? 1 : 0) + 0.001 * enTitulo;
-    puntuados.push({ ...ex, parecido, exacta, nota });
-  }
-  puntuados.sort((a, b) => b.nota - a.nota);
-  return puntuados.filter((x) => x.parecido >= CONTEXTO_MINIMO).slice(0, k);
+const quiero = normalizar(pregunta);
+const ts = terminos(pregunta);
+if (!ts.length) return [];
+const puntuados = [];
+for (const ex of intercambios) {
+const enPregunta = normalizar(ex.question);
+const texto = `${enPregunta} ${normalizar(ex.answer)}`;
+const aciertos = ts.filter((t) => texto.includes(t)).length;
+if (!aciertos) continue;
+const exacta = enPregunta === quiero;
+const parecido = exacta ? 1 : aciertos / ts.length;
+const enTitulo = ts.filter((t) => enPregunta.includes(t)).length;
+const nota = parecido + PESO_VALORACION * (Number(ex.rating) || 0) + (exacta ? 1 : 0) + 0.001 * enTitulo;
+puntuados.push({ ...ex, parecido, exacta, nota });
 }
-
+puntuados.sort((a, b) => b.nota - a.nota);
+return puntuados.filter((x) => x.parecido >= CONTEXTO_MINIMO).slice(0, k);
+}
 function buscar(entrada, intercambios) {
-  const pregunta = recorta(entrada, MAX_ENTRADA).trim();
-  if (!pregunta) throw new Error('empty_input');
-  const cercanos = ordenar(pregunta, intercambios);
-  const mejor = cercanos[0] || null;
-  const directa = Boolean(mejor && (mejor.exacta || (mejor.parecido >= RESPUESTA_DIRECTA && terminos(pregunta).length >= 2)));
-  return { pregunta, cercanos, mejor, directa };
+const pregunta = recorta(entrada, MAX_ENTRADA).trim();
+if (!pregunta) throw new Error('empty_input');
+const cercanos = ordenar(pregunta, intercambios);
+const mejor = cercanos[0] || null;
+const directa = Boolean(mejor && (mejor.exacta || (mejor.parecido >= RESPUESTA_DIRECTA && terminos(pregunta).length >= 2)));
+return { pregunta, cercanos, mejor, directa };
 }
-
 const SIN_RESPUESTA = 'No tengo nada aprobado sobre eso. Aquí solo sé lo que está en los intercambios del pack.';
-
 function responderConGuion(entrada, intercambios) {
-  const { mejor, directa } = buscar(entrada, intercambios);
-  const quien = mejor && mejor.quien ? { quien: mejor.quien } : {};
-  if (directa) return { answer: mejor.answer, source: 'trained', similarity: mejor.parecido, matched: mejor.question, ...quien };
-  if (mejor) return { answer: mejor.answer, source: 'closest', similarity: mejor.parecido, matched: mejor.question, ...quien };
-  return { answer: SIN_RESPUESTA, source: 'none', similarity: 0, matched: null };
+const { mejor, directa } = buscar(entrada, intercambios);
+const quien = mejor && mejor.quien ? { quien: mejor.quien } : {};
+if (directa) return { answer: mejor.answer, source: 'trained', similarity: mejor.parecido, matched: mejor.question, ...quien };
+if (mejor) return { answer: mejor.answer, source: 'closest', similarity: mejor.parecido, matched: mejor.question, ...quien };
+return { answer: SIN_RESPUESTA, source: 'none', similarity: 0, matched: null };
 }
-
 function crearGuion(intercambios) {
-  return {
-    id: 'guion',
-    rotulo: 'Preguntar a 42',
-    nota: 'Guion dentro de la página: no sale nada de aquí.',
-    preguntar: (texto) => Promise.resolve().then(() => responderConGuion(texto, intercambios)),
-  };
+return {
+id: 'guion',
+rotulo: 'Preguntar a 42',
+nota: 'Guion dentro de la página: no sale nada de aquí.',
+preguntar: (texto) => Promise.resolve().then(() => responderConGuion(texto, intercambios)),
+};
 }
 
 // ── nucleo/motor.mjs
 function crearMotor(C, { azar = Math.random } = {}) {
-  const total = C.niveles.reduce((n, nivel) => n + nivel.rondas.length, 0);
-  const NUEVA = () => ({ vista: 'portada', n: 0, r: 0, puntos: 0, racha: 0, mejorRacha: 0, fallos: 0, orden: [], falladas: [], resuelta: false, marcas: [], marcada: null });
-  const E = NUEVA();
-  const oyentes = [];
-  const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
-
-  const nivel = () => C.niveles[E.n];
-  const ronda = () => nivel().rondas[E.r];
-
-  function mezcla(n) {
-    const a = []; for (let i = 0; i < n; i++) a.push(i);
-    for (let i = n - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
-    return a;
-  }
-
-  function indiceGlobal() {
-    let k = E.r;
-    for (let i = 0; i < E.n; i++) k += C.niveles[i].rondas.length;
-    return k;
-  }
-
-  function ir(vista) {
-    E.vista = vista; E.marcada = null;
-    avisa({ tipo: 'vista', vista });
-  }
-
-  function nuevaRonda() {
-    E.fallos = 0; E.resuelta = false; E.falladas = [];
-    E.orden = mezcla(ronda().opciones.length);
-    ir('ronda');
-  }
-
-  const libre = (pos) => E.vista === 'ronda' && !E.resuelta && E.orden[pos] !== undefined && !E.falladas.includes(pos);
-
-  function responder(pos) {
-    if (!libre(pos)) return null;
-    const opcion = ronda().opciones[E.orden[pos]];
-    E.marcada = null;
-    if (!opcion.correcta) {
-      E.fallos += 1; E.racha = 0; E.falladas.push(pos);
-      return avisa({ tipo: 'fallo', pos, opcion });
-    }
-    E.resuelta = true;
-    const escala = C.puntos.intentos;
-    const base = escala[Math.min(E.fallos, escala.length - 1)];
-    let extra = 0;
-    if (E.fallos === 0) { E.racha += 1; extra = C.puntos.racha * (E.racha - 1); } else { E.racha = 0; }
-    E.mejorRacha = Math.max(E.mejorRacha, E.racha);
-    E.puntos += base + extra;
-    E.marcas[indiceGlobal()] = E.fallos === 0 ? 'primera' : 'fallos';
-    return avisa({ tipo: 'acierto', pos, opcion, base, extra, ultima: E.r === nivel().rondas.length - 1 });
-  }
-
-  function marcar(pos) {
-    if (!libre(pos)) return false;
-    if (E.marcada !== pos) { E.marcada = pos; avisa({ tipo: 'marca', pos }); }
-    return true;
-  }
-  function soltar() {
-    if (E.marcada === null) return false;
-    E.marcada = null; avisa({ tipo: 'marca', pos: null });
-    return true;
-  }
-  function sellar() { return E.marcada === null ? null : responder(E.marcada); }
-
-  function seguir() {
-    switch (E.vista) {
-      case 'portada': E.n = 0; ir('nivel'); return true;
-      case 'nivel': E.r = 0; nuevaRonda(); return true;
-      case 'ronda':
-        if (!E.resuelta) return false;
-        if (E.r === nivel().rondas.length - 1) ir('cierre'); else { E.r += 1; nuevaRonda(); }
-        return true;
-      case 'cierre':
-        if (E.n + 1 < C.niveles.length) { E.n += 1; E.r = 0; ir('nivel'); } else ir('final');
-        return true;
-      default: return false; // en el final no hay acción principal: «volver a jugar» es otra cosa
-    }
-  }
-
-  function reiniciar() { Object.assign(E, NUEVA()); ir('portada'); }
-
-  return {
-    C, E, total, nivel, ronda, indiceGlobal,
-    ir, responder, marcar, soltar, sellar, seguir, reiniciar,
-    suscribir(f) { oyentes.push(f); },
-  };
+const total = C.niveles.reduce((n, nivel) => n + nivel.rondas.length, 0);
+const NUEVA = () => ({ vista: 'portada', n: 0, r: 0, puntos: 0, racha: 0, mejorRacha: 0, fallos: 0, orden: [], falladas: [], resuelta: false, marcas: [], marcada: null });
+const E = NUEVA();
+const oyentes = [];
+const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
+const nivel = () => C.niveles[E.n];
+const ronda = () => nivel().rondas[E.r];
+function mezcla(n) {
+const a = []; for (let i = 0; i < n; i++) a.push(i);
+for (let i = n - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+return a;
+}
+function indiceGlobal() {
+let k = E.r;
+for (let i = 0; i < E.n; i++) k += C.niveles[i].rondas.length;
+return k;
+}
+function ir(vista) {
+E.vista = vista; E.marcada = null;
+avisa({ tipo: 'vista', vista });
+}
+function nuevaRonda() {
+E.fallos = 0; E.resuelta = false; E.falladas = [];
+E.orden = mezcla(ronda().opciones.length);
+ir('ronda');
+}
+const libre = (pos) => E.vista === 'ronda' && !E.resuelta && E.orden[pos] !== undefined && !E.falladas.includes(pos);
+function responder(pos) {
+if (!libre(pos)) return null;
+const opcion = ronda().opciones[E.orden[pos]];
+E.marcada = null;
+if (!opcion.correcta) {
+E.fallos += 1; E.racha = 0; E.falladas.push(pos);
+return avisa({ tipo: 'fallo', pos, opcion });
+}
+E.resuelta = true;
+const escala = C.puntos.intentos;
+const base = escala[Math.min(E.fallos, escala.length - 1)];
+let extra = 0;
+if (E.fallos === 0) { E.racha += 1; extra = C.puntos.racha * (E.racha - 1); } else { E.racha = 0; }
+E.mejorRacha = Math.max(E.mejorRacha, E.racha);
+E.puntos += base + extra;
+E.marcas[indiceGlobal()] = E.fallos === 0 ? 'primera' : 'fallos';
+return avisa({ tipo: 'acierto', pos, opcion, base, extra, ultima: E.r === nivel().rondas.length - 1 });
+}
+function marcar(pos) {
+if (!libre(pos)) return false;
+if (E.marcada !== pos) { E.marcada = pos; avisa({ tipo: 'marca', pos }); }
+return true;
+}
+function soltar() {
+if (E.marcada === null) return false;
+E.marcada = null; avisa({ tipo: 'marca', pos: null });
+return true;
+}
+function sellar() { return E.marcada === null ? null : responder(E.marcada); }
+function seguir() {
+switch (E.vista) {
+case 'portada': E.n = 0; ir('nivel'); return true;
+case 'nivel': E.r = 0; nuevaRonda(); return true;
+case 'ronda':
+if (!E.resuelta) return false;
+if (E.r === nivel().rondas.length - 1) ir('cierre'); else { E.r += 1; nuevaRonda(); }
+return true;
+case 'cierre':
+if (E.n + 1 < C.niveles.length) { E.n += 1; E.r = 0; ir('nivel'); } else ir('final');
+return true;
+default: return false;
+}
+}
+function reiniciar() { Object.assign(E, NUEVA()); ir('portada'); }
+return {
+C, E, total, nivel, ronda, indiceGlobal,
+ir, responder, marcar, soltar, sellar, seguir, reiniciar,
+suscribir(f) { oyentes.push(f); },
+};
 }
 
 // ── nucleo/intenciones.mjs
 const INTENCIONES = ['elegir', 'marcar', 'sellar', 'soltar', 'seguir', 'preguntar'];
-
 function crearIntenciones(motor) {
-  const opcion = (n) => (Number.isInteger(n) && n >= 1 && n <= 4 ? n - 1 : null);
-  let destinoDePreguntas = null;
-  return {
-    elegir(n) { const pos = opcion(n); return pos === null ? null : motor.responder(pos); },
-    marcar(n) { const pos = opcion(n); return pos === null ? false : motor.marcar(pos); },
-    sellar() { return motor.sellar(); },
-    soltar() { return motor.soltar(); },
-    seguir() { return motor.seguir(); },
-    preguntar(texto) {
-      const t = String(texto == null ? '' : texto).trim();
-      return t && destinoDePreguntas ? destinoDePreguntas(t) : false;
-    },
-    marcada() { return motor.E.marcada === null ? null : motor.E.marcada + 1; },
-    recibePreguntas(fn) { destinoDePreguntas = fn; },
-  };
+const opcion = (n) => (Number.isInteger(n) && n >= 1 && n <= 4 ? n - 1 : null);
+let destinoDePreguntas = null;
+return {
+elegir(n) { const pos = opcion(n); return pos === null ? null : motor.responder(pos); },
+marcar(n) { const pos = opcion(n); return pos === null ? false : motor.marcar(pos); },
+sellar() { return motor.sellar(); },
+soltar() { return motor.soltar(); },
+seguir() { return motor.seguir(); },
+preguntar(texto) {
+const t = String(texto == null ? '' : texto).trim();
+return t && destinoDePreguntas ? destinoDePreguntas(t) : false;
+},
+marcada() { return motor.E.marcada === null ? null : motor.E.marcada + 1; },
+recibePreguntas(fn) { destinoDePreguntas = fn; },
+};
 }
 
 // ── nucleo/pantallas.mjs
 const ROTULO = {
-  trained: 'Respuesta aprobada, igual que tu pregunta.',
-  closest: 'Respuesta aprobada más parecida a tu pregunta.',
-  model: 'Redactada por un modelo con las respuestas aprobadas.',
-  none: 'Sin respuesta aprobada.',
+trained: 'Respuesta aprobada, igual que tu pregunta.',
+closest: 'Respuesta aprobada más parecida a tu pregunta.',
+model: 'Redactada por un modelo con las respuestas aprobadas.',
+none: 'Sin respuesta aprobada.',
 };
-
 function crearPantallas({ motor, intenciones, anfitrion }) {
-  const C = motor.C;
-  const E = motor.E;
-  const pantalla = document.getElementById('pantalla');
-  const marcador = document.getElementById('marcador');
-  let enRonda = null; // las piezas de la ronda que se está viendo
-  let caja = null;    // la caja de 42 que hay a la vista, si la hay
-
-  function pintaMarcador() {
-    marcador.textContent = '';
-    if (E.vista === 'portada') return;
-    const trozos = ['nivel ', (E.n + 1) + '/' + C.niveles.length];
-    if (E.vista === 'ronda') trozos.push('  ronda ', (E.r + 1) + '/' + motor.nivel().rondas.length);
-    trozos.push('  puntos ', String(E.puntos), '  racha ', String(E.racha));
-    trozos.forEach((t, i) => { marcador.append(i % 2 ? el('b', null, t) : document.createTextNode(t)); });
-  }
-
-  function marcas() {
-    const fila = el('p', { class: 'marcas', 'aria-hidden': 'true' });
-    let k = 0;
-    C.niveles.forEach((nivel, ni) => {
-      nivel.rondas.forEach((_, ri) => {
-        const estado = E.marcas[k];
-        const actual = E.vista === 'ronda' && k === motor.indiceGlobal();
-        const clase = (estado === 'primera' ? 'primera' : estado === 'fallos' ? 'conFallos' : actual ? 'actual' : '') +
-          (ri === nivel.rondas.length - 1 && ni < C.niveles.length - 1 ? ' corte' : '');
-        fila.append(el('span', { class: clase.trim() }, estado === 'primera' ? '■' : estado === 'fallos' ? '◧' : '□'));
-        k++;
-      });
-    });
-    return fila;
-  }
-
-  function pinta(vista) {
-    pantalla.textContent = '';
-    enRonda = null; caja = null;
-    const hoja = el('div', { class: 'hoja' });
-    pantalla.append(hoja);
-    ({ portada: vistaPortada, nivel: vistaNivel, ronda: vistaRonda, cierre: vistaCierre, final: vistaFinal })[vista](hoja);
-    pintaMarcador();
-    pantalla.scrollTop = 0;
-    const titulo = hoja.querySelector('h1, h2');
-    if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus({ preventScroll: true }); }
-  }
-
-  const seguir = () => intenciones.seguir();
-
-  function vistaPortada(hoja) {
-    hoja.append(el('h1', null, C.titulo), parrafo(C.lema, 'lema'));
-    C.portada.forEach((t) => { hoja.append(parrafo(t)); });
-    const lista = el('ol', { class: 'niveles' });
-    C.niveles.forEach((nivel, i) => {
-      lista.append(el('li', null, el('b', null, 'Nivel ' + (i + 1) + '. ' + nivel.nombre), el('br'), 'Caso: ' + nivel.caso + '. ' + nivel.rondas.length + ' rondas.'));
-    });
-    hoja.append(lista, parrafo(C.reglas), parrafo(C.avisoGuion, 'tenue'), parrafo('Datos a fecha de ' + C.corte + '.', 'tenue'));
-    hoja.append(boton('Empezar el nivel 1', 'accion', seguir));
-  }
-
-  function vistaNivel(hoja) {
-    const nivel = motor.nivel();
-    hoja.append(marcas(), el('h2', null, 'Nivel ' + (E.n + 1) + '. ' + nivel.nombre), parrafo('Caso: ' + nivel.caso, 'caso'));
-    nivel.entradilla.forEach((t) => { hoja.append(parrafo(t)); });
-    if (nivel.equivalencias) {
-      const tabla = el('table', { class: 'equivalencias' }, el('tr', null, el('th', { scope: 'col' }, 'En Lean'), el('th', { scope: 'col' }, 'En una ley')));
-      nivel.equivalencias.forEach((q) => { tabla.append(el('tr', null, el('td', null, rico(q.lean)), el('td', null, rico(q.ley)))); });
-      hoja.append(tabla);
-    }
-    hoja.append(boton('Empezar la ronda 1', 'accion', seguir));
-  }
-
-  function vistaRonda(hoja) {
-    const ronda = motor.ronda();
-    hoja.append(marcas(), el('h2', null, ronda.titulo));
-
-    const papel = el('section', { class: 'papel', 'aria-label': 'Lo que afirma 42' });
-    if (ronda.contexto) papel.append(parrafo(ronda.contexto, 'contexto'));
-    papel.append(el('p', { class: 'quien' }, '42 dice (guion):'), parrafo(ronda.dice, 'dice'));
-    if (ronda.codigo) papel.append(el('pre', { class: 'codigo' }, ronda.codigo));
-    if (ronda.cita) papel.append(el('div', { class: 'cita' }, el('q', null, ronda.cita.texto), el('cite', null, 'Cita literal. ' + ronda.cita.ref)));
-    if (ronda.dato) papel.append(parrafo(ronda.dato, 'dato'));
-    hoja.append(papel);
-
-    const zona = el('section', { 'aria-label': 'Tu comprobación' });
-    zona.append(parrafo(ronda.pregunta, 'pregunta'));
-    const lista = el('ol', { class: 'opciones' });
-    const botones = [];
-    E.orden.forEach((idx, pos) => {
-      const b = el('button', { type: 'button', class: 'opcion', 'data-pos': String(pos) },
-        el('span', { class: 'tecla' }, '[' + (pos + 1) + ']'), el('span', null, rico(ronda.opciones[idx].texto)));
-      b.addEventListener('click', () => { intenciones.elegir(pos + 1); });
-      botones.push(b);
-      lista.append(el('li', null, b));
-    });
-    const veredicto = el('div', { class: 'veredicto', role: 'status', 'aria-live': 'polite' });
-    zona.append(lista, veredicto);
-    hoja.append(zona);
-    enRonda = { papel, veredicto, botones };
-  }
-
-  function alFallar(s) {
-    if (!enRonda) return;
-    const b = enRonda.botones[s.pos];
-    b.disabled = true; b.classList.add('fallada'); b.classList.remove('marcada');
-    b.querySelector('.tecla').textContent = '[✕]';
-    enRonda.veredicto.textContent = '';
-    enRonda.veredicto.append(el('p', { class: 'linea mal' }, '✕ No se sostiene.'), parrafo(s.opcion.porque));
-    pintaMarcador();
-  }
-
-  function alAcertar(s) {
-    if (!enRonda) return;
-    const ronda = motor.ronda();
-    const b = enRonda.botones[s.pos];
-    enRonda.botones.forEach((x) => { x.disabled = true; x.classList.remove('marcada'); });
-    b.classList.add('acertada');
-    b.querySelector('.tecla').textContent = '[✓]';
-    enRonda.papel.append(el('span', { class: 'sello ' + ronda.sello.tono }, ronda.sello.texto));
-
-    const suma = '+' + s.base + (s.extra ? ' y +' + s.extra + ' por la racha' : '');
-    enRonda.veredicto.textContent = '';
-    enRonda.veredicto.append(el('p', { class: 'linea bien' }, '✓ Se sostiene. ' + suma + '.'), parrafo(s.opcion.porque), parrafo(ronda.leccion, 'leccion'));
-    const sig = boton(s.ultima ? 'Ver el resumen del nivel' : 'Siguiente ronda', 'accion', seguir);
-    enRonda.veredicto.append(sig);
-    pintaMarcador();
-    const viejas = pantalla.querySelector('.marcas');
-    if (viejas) viejas.replaceWith(marcas());
-    sig.focus({ preventScroll: true });
-    sig.scrollIntoView({ block: 'nearest' });
-  }
-
-  function alMarcar(pos) {
-    if (!enRonda) return;
-    enRonda.botones.forEach((b, i) => {
-      b.classList.toggle('marcada', i === pos);
-      if (i === pos) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-    });
-    if (pos !== null && enRonda.botones[pos]) enRonda.botones[pos].scrollIntoView({ block: 'nearest' });
-  }
-
-  function vistaCierre(hoja) {
-    const nivel = motor.nivel();
-    const cierre = nivel.cierre;
-    hoja.append(marcas(), el('h2', null, cierre.titulo));
-    const tres = el('ol', { class: 'tres' });
-    cierre.preguntas.forEach((q) => { tres.append(el('li', null, rico(q))); });
-    hoja.append(tres);
-    const bloques = el('div', { class: 'bloques' });
-    cierre.bloques.forEach((bl) => { bloques.append(el('div', { class: 'bloque' }, el('h3', null, bl.rotulo), parrafo(bl.texto))); });
-    hoja.append(bloques);
-    if (cierre.nota) hoja.append(parrafo(cierre.nota, 'nota'));
-
-    const fuentes = el('details', null, el('summary', null, 'Fuentes de este nivel (datos a ' + C.corte + ')'));
-    const ul = el('ul');
-    nivel.fuentes.forEach((f) => {
-      ul.append(el('li', null, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.nombre), el('br'), el('span', null, 'Sostiene: ' + f.sostiene + '.')));
-    });
-    fuentes.append(ul);
-    hoja.append(fuentes);
-
-    if (anfitrion.voces && anfitrion.voces.length) hoja.append(caja42(nivel));
-
-    const hayMas = E.n + 1 < C.niveles.length;
-    hoja.append(boton(hayMas ? 'Empezar el nivel ' + (E.n + 2) : 'Ver mi puntuación', 'accion', seguir));
-  }
-
-  function caja42(nivel) {
-    const voces = anfitrion.voces;
-    const seccion = el('section', { class: 'caja42', 'aria-label': 'Preguntar a 42' }, el('h3', null, '¿Dudas? Pregunta a 42'));
-    const campo = el('input', { type: 'text', name: 'input', maxlength: '300', 'aria-label': 'Tu pregunta a 42', autocomplete: 'off' });
-    const form = el('form', null, campo, el('button', { type: 'submit', class: 'accion secundaria' }, voces[0].rotulo));
-    const salida = el('div', { class: 'respuesta42', role: 'status', 'aria-live': 'polite' });
-    const pregunta = (texto, i) => preguntar(texto, voces[i || 0], salida);
-    voces.slice(1).forEach((voz, i) => {
-      form.append(boton(voz.rotulo, 'accion secundaria', () => { if (campo.value.trim()) pregunta(campo.value.trim(), i + 1); }));
-    });
-    const sugerencias = el('div', { class: 'sugerencias' });
-    nivel.sugerencias.forEach((s) => {
-      sugerencias.append(boton(s, 'sugerencia', () => { campo.value = s; pregunta(s, 0); }));
-    });
-    form.addEventListener('submit', (ev) => { ev.preventDefault(); if (campo.value.trim()) pregunta(campo.value.trim(), 0); });
-    seccion.append(form, sugerencias, salida);
-    caja = { campo, pregunta, seccion };
-    return seccion;
-  }
-
-  function preguntar(texto, voz, salida) {
-    salida.textContent = '';
-    salida.append(el('p', { class: 'fuente' }, '42 está pensando…'));
-    voz.preguntar(texto).then((d) => {
-      salida.textContent = '';
-      salida.append(parrafo(d.answer, 'texto'));
-      const nota = d.nota != null ? d.nota : (voz.nota || '');
-      const pie = el('p', { class: 'fuente' }, [ROTULO[d.source] || '', nota].filter(Boolean).join(' '));
-      if (d.enlace) pie.append(' ', el('a', { href: d.enlace.href, target: '_top' }, d.enlace.texto));
-      salida.append(pie);
-    }).catch(() => {
-      salida.textContent = '';
-      salida.append(parrafo('42 no ha podido responder ahora.', 'texto'));
-    });
-  }
-
-  function vistaFinal(hoja) {
-    hoja.append(marcas(), el('h2', null, C.final.titulo), el('p', { class: 'puntuacion' }, String(E.puntos)), parrafo('puntos', 'tenue'));
-    const primeras = E.marcas.filter((m) => m === 'primera').length;
-    hoja.append(el('ul', { class: 'resumen' },
-      el('li', null, 'A la primera: ' + primeras + ' de ' + motor.total + ' rondas.'),
-      el('li', null, 'Mejor racha: ' + E.mejorRacha + '.')));
-    hoja.append(parrafo(C.final.texto));
-    const tres = el('ol', { class: 'tres' });
-    C.preguntas.forEach((q) => { tres.append(el('li', null, q)); });
-    hoja.append(tres);
-
-    anfitrion.pintaFinal(hoja);
-
-    hoja.append(boton('Volver a jugar', 'accion secundaria', () => { anfitrion.alReiniciar(); motor.reiniciar(); }));
-  }
-
-  motor.suscribir((s) => {
-    if (s.tipo === 'vista') pinta(s.vista);
-    else if (s.tipo === 'fallo') alFallar(s);
-    else if (s.tipo === 'acierto') alAcertar(s);
-    else if (s.tipo === 'marca') alMarcar(s.pos);
-  });
-
-  intenciones.recibePreguntas((texto) => {
-    if (!caja) return false;
-    caja.campo.value = texto;
-    caja.pregunta(texto, 0);
-    caja.seccion.scrollIntoView({ block: 'nearest' });
-    return true;
-  });
+const C = motor.C;
+const E = motor.E;
+const pantalla = document.getElementById('pantalla');
+const marcador = document.getElementById('marcador');
+let enRonda = null;
+let caja = null;
+function pintaMarcador() {
+marcador.textContent = '';
+if (E.vista === 'portada') return;
+const trozos = ['nivel ', (E.n + 1) + '/' + C.niveles.length];
+if (E.vista === 'ronda') trozos.push('  ronda ', (E.r + 1) + '/' + motor.nivel().rondas.length);
+trozos.push('  puntos ', String(E.puntos), '  racha ', String(E.racha));
+trozos.forEach((t, i) => { marcador.append(i % 2 ? el('b', null, t) : document.createTextNode(t)); });
+}
+function marcas() {
+const fila = el('p', { class: 'marcas', 'aria-hidden': 'true' });
+let k = 0;
+C.niveles.forEach((nivel, ni) => {
+nivel.rondas.forEach((_, ri) => {
+const estado = E.marcas[k];
+const actual = E.vista === 'ronda' && k === motor.indiceGlobal();
+const clase = (estado === 'primera' ? 'primera' : estado === 'fallos' ? 'conFallos' : actual ? 'actual' : '') +
+(ri === nivel.rondas.length - 1 && ni < C.niveles.length - 1 ? ' corte' : '');
+fila.append(el('span', { class: clase.trim() }, estado === 'primera' ? '■' : estado === 'fallos' ? '◧' : '□'));
+k++;
+});
+});
+return fila;
+}
+function pinta(vista) {
+pantalla.textContent = '';
+enRonda = null; caja = null;
+const hoja = el('div', { class: 'hoja' });
+pantalla.append(hoja);
+({ portada: vistaPortada, nivel: vistaNivel, ronda: vistaRonda, cierre: vistaCierre, final: vistaFinal })[vista](hoja);
+pintaMarcador();
+pantalla.scrollTop = 0;
+const titulo = hoja.querySelector('h1, h2');
+if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus({ preventScroll: true }); }
+}
+const seguir = () => intenciones.seguir();
+function vistaPortada(hoja) {
+hoja.append(el('h1', null, C.titulo), parrafo(C.lema, 'lema'));
+C.portada.forEach((t) => { hoja.append(parrafo(t)); });
+const lista = el('ol', { class: 'niveles' });
+C.niveles.forEach((nivel, i) => {
+lista.append(el('li', null, el('b', null, 'Nivel ' + (i + 1) + '. ' + nivel.nombre), el('br'), 'Caso: ' + nivel.caso + '. ' + nivel.rondas.length + ' rondas.'));
+});
+hoja.append(lista, parrafo(C.reglas), parrafo(C.avisoGuion, 'tenue'), parrafo('Datos a fecha de ' + C.corte + '.', 'tenue'));
+hoja.append(boton('Empezar el nivel 1', 'accion', seguir));
+}
+function vistaNivel(hoja) {
+const nivel = motor.nivel();
+hoja.append(marcas(), el('h2', null, 'Nivel ' + (E.n + 1) + '. ' + nivel.nombre), parrafo('Caso: ' + nivel.caso, 'caso'));
+nivel.entradilla.forEach((t) => { hoja.append(parrafo(t)); });
+if (nivel.equivalencias) {
+const tabla = el('table', { class: 'equivalencias' }, el('tr', null, el('th', { scope: 'col' }, 'En Lean'), el('th', { scope: 'col' }, 'En una ley')));
+nivel.equivalencias.forEach((q) => { tabla.append(el('tr', null, el('td', null, rico(q.lean)), el('td', null, rico(q.ley)))); });
+hoja.append(tabla);
+}
+hoja.append(boton('Empezar la ronda 1', 'accion', seguir));
+}
+function vistaRonda(hoja) {
+const ronda = motor.ronda();
+hoja.append(marcas(), el('h2', null, ronda.titulo));
+const papel = el('section', { class: 'papel', 'aria-label': 'Lo que afirma 42' });
+if (ronda.contexto) papel.append(parrafo(ronda.contexto, 'contexto'));
+papel.append(el('p', { class: 'quien' }, '42 dice (guion):'), parrafo(ronda.dice, 'dice'));
+if (ronda.codigo) papel.append(el('pre', { class: 'codigo' }, ronda.codigo));
+if (ronda.cita) papel.append(el('div', { class: 'cita' }, el('q', null, ronda.cita.texto), el('cite', null, 'Cita literal. ' + ronda.cita.ref)));
+if (ronda.dato) papel.append(parrafo(ronda.dato, 'dato'));
+hoja.append(papel);
+const zona = el('section', { 'aria-label': 'Tu comprobación' });
+zona.append(parrafo(ronda.pregunta, 'pregunta'));
+const lista = el('ol', { class: 'opciones' });
+const botones = [];
+E.orden.forEach((idx, pos) => {
+const b = el('button', { type: 'button', class: 'opcion', 'data-pos': String(pos) },
+el('span', { class: 'tecla' }, '[' + (pos + 1) + ']'), el('span', null, rico(ronda.opciones[idx].texto)));
+b.addEventListener('click', () => { intenciones.elegir(pos + 1); });
+botones.push(b);
+lista.append(el('li', null, b));
+});
+const veredicto = el('div', { class: 'veredicto', role: 'status', 'aria-live': 'polite' });
+zona.append(lista, veredicto);
+hoja.append(zona);
+enRonda = { papel, veredicto, botones };
+}
+function alFallar(s) {
+if (!enRonda) return;
+const b = enRonda.botones[s.pos];
+b.disabled = true; b.classList.add('fallada'); b.classList.remove('marcada');
+b.querySelector('.tecla').textContent = '[✕]';
+enRonda.veredicto.textContent = '';
+enRonda.veredicto.append(el('p', { class: 'linea mal' }, '✕ No se sostiene.'), parrafo(s.opcion.porque));
+pintaMarcador();
+}
+function alAcertar(s) {
+if (!enRonda) return;
+const ronda = motor.ronda();
+const b = enRonda.botones[s.pos];
+enRonda.botones.forEach((x) => { x.disabled = true; x.classList.remove('marcada'); });
+b.classList.add('acertada');
+b.querySelector('.tecla').textContent = '[✓]';
+enRonda.papel.append(el('span', { class: 'sello ' + ronda.sello.tono }, ronda.sello.texto));
+const suma = '+' + s.base + (s.extra ? ' y +' + s.extra + ' por la racha' : '');
+enRonda.veredicto.textContent = '';
+enRonda.veredicto.append(el('p', { class: 'linea bien' }, '✓ Se sostiene. ' + suma + '.'), parrafo(s.opcion.porque), parrafo(ronda.leccion, 'leccion'));
+const sig = boton(s.ultima ? 'Ver el resumen del nivel' : 'Siguiente ronda', 'accion', seguir);
+enRonda.veredicto.append(sig);
+pintaMarcador();
+const viejas = pantalla.querySelector('.marcas');
+if (viejas) viejas.replaceWith(marcas());
+sig.focus({ preventScroll: true });
+sig.scrollIntoView({ block: 'nearest' });
+}
+function alMarcar(pos) {
+if (!enRonda) return;
+enRonda.botones.forEach((b, i) => {
+b.classList.toggle('marcada', i === pos);
+if (i === pos) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+});
+if (pos !== null && enRonda.botones[pos]) enRonda.botones[pos].scrollIntoView({ block: 'nearest' });
+}
+function vistaCierre(hoja) {
+const nivel = motor.nivel();
+const cierre = nivel.cierre;
+hoja.append(marcas(), el('h2', null, cierre.titulo));
+const tres = el('ol', { class: 'tres' });
+cierre.preguntas.forEach((q) => { tres.append(el('li', null, rico(q))); });
+hoja.append(tres);
+const bloques = el('div', { class: 'bloques' });
+cierre.bloques.forEach((bl) => { bloques.append(el('div', { class: 'bloque' }, el('h3', null, bl.rotulo), parrafo(bl.texto))); });
+hoja.append(bloques);
+if (cierre.nota) hoja.append(parrafo(cierre.nota, 'nota'));
+const fuentes = el('details', null, el('summary', null, 'Fuentes de este nivel (datos a ' + C.corte + ')'));
+const ul = el('ul');
+nivel.fuentes.forEach((f) => {
+ul.append(el('li', null, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.nombre), el('br'), el('span', null, 'Sostiene: ' + f.sostiene + '.')));
+});
+fuentes.append(ul);
+hoja.append(fuentes);
+if (anfitrion.voces && anfitrion.voces.length) hoja.append(caja42(nivel));
+const hayMas = E.n + 1 < C.niveles.length;
+hoja.append(boton(hayMas ? 'Empezar el nivel ' + (E.n + 2) : 'Ver mi puntuación', 'accion', seguir));
+}
+function caja42(nivel) {
+const voces = anfitrion.voces;
+const seccion = el('section', { class: 'caja42', 'aria-label': 'Preguntar a 42' }, el('h3', null, '¿Dudas? Pregunta a 42'));
+const campo = el('input', { type: 'text', name: 'input', maxlength: '300', 'aria-label': 'Tu pregunta a 42', autocomplete: 'off' });
+const form = el('form', null, campo, el('button', { type: 'submit', class: 'accion secundaria' }, voces[0].rotulo));
+const salida = el('div', { class: 'respuesta42', role: 'status', 'aria-live': 'polite' });
+const pregunta = (texto, i) => preguntar(texto, voces[i || 0], salida);
+voces.slice(1).forEach((voz, i) => {
+form.append(boton(voz.rotulo, 'accion secundaria', () => { if (campo.value.trim()) pregunta(campo.value.trim(), i + 1); }));
+});
+const sugerencias = el('div', { class: 'sugerencias' });
+nivel.sugerencias.forEach((s) => {
+sugerencias.append(boton(s, 'sugerencia', () => { campo.value = s; pregunta(s, 0); }));
+});
+form.addEventListener('submit', (ev) => { ev.preventDefault(); if (campo.value.trim()) pregunta(campo.value.trim(), 0); });
+seccion.append(form, sugerencias, salida);
+caja = { campo, pregunta, seccion };
+return seccion;
+}
+function preguntar(texto, voz, salida) {
+salida.textContent = '';
+salida.append(el('p', { class: 'fuente' }, '42 está pensando…'));
+voz.preguntar(texto).then((d) => {
+salida.textContent = '';
+salida.append(parrafo(d.answer, 'texto'));
+const nota = d.nota != null ? d.nota : (voz.nota || '');
+const pie = el('p', { class: 'fuente' }, [ROTULO[d.source] || '', nota].filter(Boolean).join(' '));
+if (d.enlace) pie.append(' ', el('a', { href: d.enlace.href, target: '_top' }, d.enlace.texto));
+salida.append(pie);
+}).catch(() => {
+salida.textContent = '';
+salida.append(parrafo('42 no ha podido responder ahora.', 'texto'));
+});
+}
+function vistaFinal(hoja) {
+hoja.append(marcas(), el('h2', null, C.final.titulo), el('p', { class: 'puntuacion' }, String(E.puntos)), parrafo('puntos', 'tenue'));
+const primeras = E.marcas.filter((m) => m === 'primera').length;
+hoja.append(el('ul', { class: 'resumen' },
+el('li', null, 'A la primera: ' + primeras + ' de ' + motor.total + ' rondas.'),
+el('li', null, 'Mejor racha: ' + E.mejorRacha + '.')));
+hoja.append(parrafo(C.final.texto));
+const tres = el('ol', { class: 'tres' });
+C.preguntas.forEach((q) => { tres.append(el('li', null, q)); });
+hoja.append(tres);
+anfitrion.pintaFinal(hoja);
+hoja.append(boton('Volver a jugar', 'accion secundaria', () => { anfitrion.alReiniciar(); motor.reiniciar(); }));
+}
+motor.suscribir((s) => {
+if (s.tipo === 'vista') pinta(s.vista);
+else if (s.tipo === 'fallo') alFallar(s);
+else if (s.tipo === 'acierto') alAcertar(s);
+else if (s.tipo === 'marca') alMarcar(s.pos);
+});
+intenciones.recibePreguntas((texto) => {
+if (!caja) return false;
+caja.campo.value = texto;
+caja.pregunta(texto, 0);
+caja.seccion.scrollIntoView({ block: 'nearest' });
+return true;
+});
 }
 
 // ── entradas/teclado.mjs
 function conectarTeclado(intenciones, { documento = document } = {}) {
-  documento.addEventListener('keydown', (ev) => {
-    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-    const donde = ev.target && ev.target.tagName;
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(donde || '')) return; // se está escribiendo
-    const pos = '1234'.indexOf(ev.key);
-    if (pos >= 0) {
-      if (intenciones.elegir(pos + 1)) ev.preventDefault();
-      return;
-    }
-    if (ev.key === 'Enter' && !/^(BUTTON|A|SUMMARY)$/.test(donde || '')) {
-      if (intenciones.seguir()) ev.preventDefault();
-    }
-  });
+documento.addEventListener('keydown', (ev) => {
+if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+const donde = ev.target && ev.target.tagName;
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(donde || '')) return;
+const pos = '1234'.indexOf(ev.key);
+if (pos >= 0) {
+if (intenciones.elegir(pos + 1)) ev.preventDefault();
+return;
+}
+if (ev.key === 'Enter' && !/^(BUTTON|A|SUMMARY)$/.test(donde || '')) {
+if (intenciones.seguir()) ev.preventDefault();
+}
+});
 }
 
 // ── entradas/camara.mjs
 const SIN_CAMARA = {
-  'sin-api': 'Este sitio no deja usar la cámara.',
-  'sin-camara': 'No hay ninguna cámara conectada.',
-  'sin-permiso': 'No hay permiso para usar la cámara. Se cambia en los permisos del navegador para esta página.',
-  ocupada: 'La cámara no responde. Puede que la esté usando otro programa.',
-  perdida: 'La cámara se ha desconectado.',
-  otro: 'No se ha podido abrir la cámara.',
+'sin-api': 'Este sitio no deja usar la cámara.',
+'sin-camara': 'No hay ninguna cámara conectada.',
+'sin-permiso': 'No hay permiso para usar la cámara. Se cambia en los permisos del navegador para esta página.',
+ocupada: 'La cámara no responde. Puede que la esté usando otro programa.',
+perdida: 'La cámara se ha desconectado.',
+otro: 'No se ha podido abrir la cámara.',
 };
-
 function motivoDeCamara(error) {
-  const nombre = (error && error.name) || '';
-  if (/^(NotFoundError|DevicesNotFoundError|OverconstrainedError)$/.test(nombre)) return 'sin-camara';
-  if (/^(NotAllowedError|PermissionDeniedError|SecurityError)$/.test(nombre)) return 'sin-permiso';
-  if (/^(NotReadableError|TrackStartError|AbortError)$/.test(nombre)) return 'ocupada';
-  return 'otro';
+const nombre = (error && error.name) || '';
+if (/^(NotFoundError|DevicesNotFoundError|OverconstrainedError)$/.test(nombre)) return 'sin-camara';
+if (/^(NotAllowedError|PermissionDeniedError|SecurityError)$/.test(nombre)) return 'sin-permiso';
+if (/^(NotReadableError|TrackStartError|AbortError)$/.test(nombre)) return 'ocupada';
+return 'otro';
 }
-
 const hayApiDeCamara = () => typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-
 async function camarasALaVista() {
-  try {
-    const aparatos = await navigator.mediaDevices.enumerateDevices();
-    return aparatos.filter((a) => a.kind === 'videoinput').length;
-  } catch (_) { return null; }
+try {
+const aparatos = await navigator.mediaDevices.enumerateDevices();
+return aparatos.filter((a) => a.kind === 'videoinput').length;
+} catch (_) { return null; }
 }
-
 async function abrirCamara() {
-  const falla = (motivo) => Object.assign(new Error(SIN_CAMARA[motivo]), { motivo });
-  if (!hayApiDeCamara()) throw falla('sin-api');
-  if ((await camarasALaVista()) === 0) throw falla('sin-camara');
-  try {
-    return await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false });
-  } catch (e) { throw falla(motivoDeCamara(e)); }
+const falla = (motivo) => Object.assign(new Error(SIN_CAMARA[motivo]), { motivo });
+if (!hayApiDeCamara()) throw falla('sin-api');
+if ((await camarasALaVista()) === 0) throw falla('sin-camara');
+try {
+return await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false });
+} catch (e) { throw falla(motivoDeCamara(e)); }
 }
-
 function crearRegistro(tope = 400) {
-  const lineas = [];
-  const t0 = Date.now();
-  return {
-    apunta(que, datos) {
-      lineas.push({ t: Date.now() - t0, que, ...datos });
-      if (lineas.length > tope) lineas.shift();
-    },
-    texto: () => lineas.map((l) => JSON.stringify(l)).join('\n'),
-  };
+const lineas = [];
+const t0 = Date.now();
+return {
+apunta(que, datos) {
+lineas.push({ t: Date.now() - t0, que, ...datos });
+if (lineas.length > tope) lineas.shift();
+},
+texto: () => lineas.map((l) => JSON.stringify(l)).join('\n'),
+};
 }
-
 function crearVisor({ ajuste = false, registro = null, nota = 'La imagen no sale de esta página.' } = {}) {
-  const video = el('video', { playsinline: '' });
-  video.muted = true;
-  const capa = el('div', { class: 'visor-capa' });
-  const relleno = el('span');
-  const estado = el('p', { class: 'visor-estado', role: 'status' });
-  const numeros = ajuste ? el('pre', { class: 'visor-datos' }) : null;
-  const copia = ajuste && registro ? el('textarea', { class: 'visor-copia', readonly: '', rows: '3', 'aria-label': 'Registro para copiar', hidden: '' }) : null;
-  const copiar = copia ? boton('Copiar registro', 'visor-boton', () => {
-    copia.value = registro.texto();
-    copia.hidden = false;
-    copia.select();
-    const hecho = () => { copiar.textContent = 'Copiado'; };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copia.value).then(hecho, () => {});
-  }) : null;
-  const raiz = el('aside', { class: 'visor' + (ajuste ? ' con-ajuste' : ''), 'aria-label': 'Cámara' },
-    el('div', { class: 'visor-imagen' }, video, capa), el('div', { class: 'visor-progreso' }, relleno),
-    estado, numeros, copiar, copia, nota ? el('p', { class: 'visor-nota' }, nota) : null);
-  document.body.append(raiz);
-  document.body.classList.add('con-camara');
-  const base = raiz.className;
-  return {
-    raiz, video, capa,
-    dice(texto) { estado.textContent = texto; },
-    fase(nombre) { raiz.className = base + ' fase-' + nombre; },
-    progreso(p) { relleno.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; },
-    numeros(texto) { if (numeros) numeros.textContent = texto; },
-    cerrar() { raiz.remove(); document.body.classList.remove('con-camara'); },
-  };
+const video = el('video', { playsinline: '' });
+video.muted = true;
+const capa = el('div', { class: 'visor-capa' });
+const relleno = el('span');
+const estado = el('p', { class: 'visor-estado', role: 'status' });
+const numeros = ajuste ? el('pre', { class: 'visor-datos' }) : null;
+const copia = ajuste && registro ? el('textarea', { class: 'visor-copia', readonly: '', rows: '3', 'aria-label': 'Registro para copiar', hidden: '' }) : null;
+const copiar = copia ? boton('Copiar registro', 'visor-boton', () => {
+copia.value = registro.texto();
+copia.hidden = false;
+copia.select();
+const hecho = () => { copiar.textContent = 'Copiado'; };
+if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copia.value).then(hecho, () => {});
+}) : null;
+const raiz = el('aside', { class: 'visor' + (ajuste ? ' con-ajuste' : ''), 'aria-label': 'Cámara' },
+el('div', { class: 'visor-imagen' }, video, capa), el('div', { class: 'visor-progreso' }, relleno),
+estado, numeros, copiar, copia, nota ? el('p', { class: 'visor-nota' }, nota) : null);
+document.body.append(raiz);
+document.body.classList.add('con-camara');
+const base = raiz.className;
+return {
+raiz, video, capa,
+dice(texto) { estado.textContent = texto; },
+fase(nombre) { raiz.className = base + ' fase-' + nombre; },
+progreso(p) { relleno.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; },
+numeros(texto) { if (numeros) numeros.textContent = texto; },
+cerrar() { raiz.remove(); document.body.classList.remove('con-camara'); },
+};
 }
-
 async function encenderCamara(visor, alPerderla) {
-  visor.fase('pidiendo');
-  visor.dice('Pidiendo permiso para la cámara…');
-  let flujo;
-  try { flujo = await abrirCamara(); } catch (e) {
-    visor.fase('sin-camara');
-    visor.dice((SIN_CAMARA[e.motivo] || SIN_CAMARA.otro) + ' El juego sigue con el teclado.');
-    return null;
-  }
-  flujo.getVideoTracks().forEach((pista) => { pista.addEventListener('ended', alPerderla); });
-  visor.video.srcObject = flujo;
-  try { await visor.video.play(); } catch (_) { /* el navegador ya lo reproducirá */ }
-  return flujo;
+visor.fase('pidiendo');
+visor.dice('Pidiendo permiso para la cámara…');
+let flujo;
+try { flujo = await abrirCamara(); } catch (e) {
+visor.fase('sin-camara');
+visor.dice((SIN_CAMARA[e.motivo] || SIN_CAMARA.otro) + ' El juego sigue con el teclado.');
+return null;
 }
-
+flujo.getVideoTracks().forEach((pista) => { pista.addEventListener('ended', alPerderla); });
+visor.video.srcObject = flujo;
+try { await visor.video.play(); } catch (_) { /* el navegador ya lo reproducirá */ }
+return flujo;
+}
 function apagarCamara(flujo, alPerderla) {
-  if (!flujo) return;
-  flujo.getTracks().forEach((pista) => { pista.removeEventListener('ended', alPerderla); pista.stop(); });
+if (!flujo) return;
+flujo.getTracks().forEach((pista) => { pista.removeEventListener('ended', alPerderla); pista.stop(); });
 }
 
 // ── entradas/movimiento.mjs
 const MOVIMIENTO = {
-  ancho: 64, alto: 48,     // la imagen se mira en pequeño: sobra para saber dónde se mueve algo
-  umbralPixel: 24,         // cuánto tiene que cambiar un píxel (de 0 a 255) para contar
-  activa: 0.08,            // fracción de la zona que tiene que cambiar para darla por activa
-  dominio: 2,              // y tiene que cambiar al menos el doble que cualquier otra
-  global: 0.5,             // si cambia media imagen es la luz o la cámara, no una mano
-  alfa: 0.4,               // suavizado exponencial
-  hueco: 250,              // ms que una zona aguanta sin movimiento: al agitar, la mano se para al dar la vuelta
-  tMarca: 500,             // ms agitando para marcar
-  tSello: 1000,            // ms más para sellar
-  tSeguir: 1000,           // ms agitando para seguir, cuando no hay nada que marcar
-  tSuelta: 600,            // ms sin movimiento para soltar la marca
-  pausa: 1200,             // ms sin hacer caso a nada tras una acción
-  rearme: 300,             // ms de quietud que hacen falta antes de la siguiente
-  calentamiento: 1000,     // ms al encender, mientras la cámara ajusta la luz
+ancho: 64, alto: 48,     // la imagen se mira en pequeño: sobra para saber dónde se mueve algo
+umbralPixel: 24,         // cuánto tiene que cambiar un píxel (de 0 a 255) para contar
+activa: 0.08,            // fracción de la zona que tiene que cambiar para darla por activa
+dominio: 2,              // y tiene que cambiar al menos el doble que cualquier otra
+global: 0.5,             // si cambia media imagen es la luz o la cámara, no una mano
+alfa: 0.4,               // suavizado exponencial
+hueco: 250,              // ms que una zona aguanta sin movimiento: al agitar, la mano se para al dar la vuelta
+tMarca: 500,             // ms agitando para marcar
+tSello: 1000,            // ms más para sellar
+tSeguir: 1000,           // ms agitando para seguir, cuando no hay nada que marcar
+tSuelta: 600,            // ms sin movimiento para soltar la marca
+pausa: 1200,             // ms sin hacer caso a nada tras una acción
+rearme: 300,             // ms de quietud que hacen falta antes de la siguiente
+calentamiento: 1000,     // ms al encender, mientras la cámara ajusta la luz
 };
-
 const ZONAS = [
-  { x: 0, y: 0, w: 0.3, h: 0.36 }, { x: 0.7, y: 0, w: 0.3, h: 0.36 },
-  { x: 0, y: 0.64, w: 0.3, h: 0.36 }, { x: 0.7, y: 0.64, w: 0.3, h: 0.36 },
+{ x: 0, y: 0, w: 0.3, h: 0.36 }, { x: 0.7, y: 0, w: 0.3, h: 0.36 },
+{ x: 0, y: 0.64, w: 0.3, h: 0.36 }, { x: 0.7, y: 0.64, w: 0.3, h: 0.36 },
 ];
-
 function luminancia(rgba) {
-  const n = rgba.length >> 2;
-  const y = new Uint8Array(n);
-  for (let i = 0, j = 0; i < n; i++, j += 4) y[i] = (rgba[j] * 3 + rgba[j + 1] * 6 + rgba[j + 2]) / 10;
-  return y;
+const n = rgba.length >> 2;
+const y = new Uint8Array(n);
+for (let i = 0, j = 0; i < n; i++, j += 4) y[i] = (rgba[j] * 3 + rgba[j + 1] * 6 + rgba[j + 2]) / 10;
+return y;
 }
-
 function cambioPorZona(antes, ahora, ancho, alto, umbral = MOVIMIENTO.umbralPixel) {
-  const cambia = (i) => Math.abs(ahora[i] - antes[i]) > umbral;
-  let total = 0;
-  for (let i = 0; i < ahora.length; i++) if (cambia(i)) total += 1;
-  const zonas = ZONAS.map((z) => {
-    const x0 = Math.round(z.x * ancho); const x1 = Math.round((z.x + z.w) * ancho);
-    const y0 = Math.round(z.y * alto); const y1 = Math.round((z.y + z.h) * alto);
-    let n = 0;
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (cambia(y * ancho + x)) n += 1;
-    return n / ((x1 - x0) * (y1 - y0));
-  });
-  return { zonas, global: total / ahora.length };
+const cambia = (i) => Math.abs(ahora[i] - antes[i]) > umbral;
+let total = 0;
+for (let i = 0; i < ahora.length; i++) if (cambia(i)) total += 1;
+const zonas = ZONAS.map((z) => {
+const x0 = Math.round(z.x * ancho); const x1 = Math.round((z.x + z.w) * ancho);
+const y0 = Math.round(z.y * alto); const y1 = Math.round((z.y + z.h) * alto);
+let n = 0;
+for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (cambia(y * ancho + x)) n += 1;
+return n / ((x1 - x0) * (y1 - y0));
+});
+return { zonas, global: total / ahora.length };
 }
-
 function crearLector(intenciones, ajustes = MOVIMIENTO) {
-  const suave = [0, 0, 0, 0];
-  let inicio = null;       // cuándo llegó el primer fotograma
-  let zona = null;         // la zona que se está agitando
-  let desde = 0;           // desde cuándo
-  let vista = 0;           // última vez que se vio movimiento en ella
-  let modo = null;         // null: aún no ha pasado nada · 'sellar': está marcada · 'seguir': no había nada que marcar
-  let quietaDesde = null;  // desde cuándo no se mueve nada
-  let pausaHasta = 0;
-  let armado = true;
-
-  function zonaActiva(fracciones, global) {
-    let mejor = 0; let otra = 0;
-    for (let i = 0; i < 4; i++) {
-      suave[i] = ajustes.alfa * fracciones[i] + (1 - ajustes.alfa) * suave[i];
-      if (suave[i] > suave[mejor]) mejor = i;
-    }
-    for (let i = 0; i < 4; i++) if (i !== mejor && suave[i] > otra) otra = suave[i];
-    if (global > ajustes.global) return null;
-    return suave[mejor] >= ajustes.activa && suave[mejor] >= ajustes.dominio * otra ? mejor : null;
-  }
-
-  const informe = (fase, progreso = 0) => ({ fase, zona, progreso: Math.max(0, Math.min(1, progreso)), niveles: suave.slice() });
-  const descansa = (t) => { pausaHasta = t + ajustes.pausa; armado = false; zona = null; modo = null; quietaDesde = null; };
-
-  return {
-    alimentar(fracciones, global, t) {
-      if (inicio === null) inicio = t;
-      const z = zonaActiva(fracciones, global);
-      if (t - inicio < ajustes.calentamiento) return informe('calentando');
-      if (t < pausaHasta) return informe('pausa');
-
-      if (z === null) {
-        if (quietaDesde === null) quietaDesde = t;
-        const quieta = t - quietaDesde;
-        if (!armado) { if (quieta >= ajustes.rearme) armado = true; return informe(armado ? 'quieta' : 'rearmando'); }
-        if (zona !== null && t - vista <= ajustes.hueco) return informe(modo === 'sellar' ? 'marcada' : modo === 'seguir' ? 'siguiendo' : 'apuntando');
-        if (modo === 'sellar') {
-          if (quieta < ajustes.tSuelta) return informe('marcada');
-          intenciones.soltar();
-        }
-        zona = null; modo = null;
-        return informe('quieta');
-      }
-
-      quietaDesde = null;
-      if (!armado) return informe('rearmando');
-      if (z !== zona) {
-        if (modo === 'sellar') intenciones.soltar();
-        zona = z; desde = t; modo = null;
-      }
-      vista = t;
-      const llevo = t - desde;
-
-      if (modo === null) {
-        if (llevo < ajustes.tMarca) return informe('apuntando', llevo / ajustes.tMarca);
-        modo = intenciones.marcar(zona + 1) ? 'sellar' : 'seguir';
-      }
-      if (modo === 'sellar') {
-        const resto = llevo - ajustes.tMarca;
-        if (resto < ajustes.tSello) return informe('marcada', resto / ajustes.tSello);
-        intenciones.sellar();
-        descansa(t);
-        return informe('pausa', 1);
-      }
-      if (llevo < ajustes.tSeguir) return informe('siguiendo', llevo / ajustes.tSeguir);
-      intenciones.seguir();
-      descansa(t);
-      return informe('pausa', 1);
-    },
-  };
+const suave = [0, 0, 0, 0];
+let inicio = null;
+let zona = null;
+let desde = 0;
+let vista = 0;
+let modo = null;         // null: aún no ha pasado nada · 'sellar': está marcada · 'seguir': no había nada que marcar
+let quietaDesde = null;
+let pausaHasta = 0;
+let armado = true;
+function zonaActiva(fracciones, global) {
+let mejor = 0; let otra = 0;
+for (let i = 0; i < 4; i++) {
+suave[i] = ajustes.alfa * fracciones[i] + (1 - ajustes.alfa) * suave[i];
+if (suave[i] > suave[mejor]) mejor = i;
 }
-
-const TEXTO_MOVIMIENTO = {
-  calentando: 'Preparando la cámara…',
-  quieta: 'Agita la mano en una esquina.',
-  apuntando: 'Te veo. Sigue…',
-  marcada: 'Marcada. Sigue agitando para sellar; para y se suelta.',
-  siguiendo: 'Sigue agitando para continuar…',
-  pausa: 'Hecho.',
-  rearmando: 'Baja la mano un momento.',
+for (let i = 0; i < 4; i++) if (i !== mejor && suave[i] > otra) otra = suave[i];
+if (global > ajustes.global) return null;
+return suave[mejor] >= ajustes.activa && suave[mejor] >= ajustes.dominio * otra ? mejor : null;
+}
+const informe = (fase, progreso = 0) => ({ fase, zona, progreso: Math.max(0, Math.min(1, progreso)), niveles: suave.slice() });
+const descansa = (t) => { pausaHasta = t + ajustes.pausa; armado = false; zona = null; modo = null; quietaDesde = null; };
+return {
+alimentar(fracciones, global, t) {
+if (inicio === null) inicio = t;
+const z = zonaActiva(fracciones, global);
+if (t - inicio < ajustes.calentamiento) return informe('calentando');
+if (t < pausaHasta) return informe('pausa');
+if (z === null) {
+if (quietaDesde === null) quietaDesde = t;
+const quieta = t - quietaDesde;
+if (!armado) { if (quieta >= ajustes.rearme) armado = true; return informe(armado ? 'quieta' : 'rearmando'); }
+if (zona !== null && t - vista <= ajustes.hueco) return informe(modo === 'sellar' ? 'marcada' : modo === 'seguir' ? 'siguiendo' : 'apuntando');
+if (modo === 'sellar') {
+if (quieta < ajustes.tSuelta) return informe('marcada');
+intenciones.soltar();
+}
+zona = null; modo = null;
+return informe('quieta');
+}
+quietaDesde = null;
+if (!armado) return informe('rearmando');
+if (z !== zona) {
+if (modo === 'sellar') intenciones.soltar();
+zona = z; desde = t; modo = null;
+}
+vista = t;
+const llevo = t - desde;
+if (modo === null) {
+if (llevo < ajustes.tMarca) return informe('apuntando', llevo / ajustes.tMarca);
+modo = intenciones.marcar(zona + 1) ? 'sellar' : 'seguir';
+}
+if (modo === 'sellar') {
+const resto = llevo - ajustes.tMarca;
+if (resto < ajustes.tSello) return informe('marcada', resto / ajustes.tSello);
+intenciones.sellar();
+descansa(t);
+return informe('pausa', 1);
+}
+if (llevo < ajustes.tSeguir) return informe('siguiendo', llevo / ajustes.tSeguir);
+intenciones.seguir();
+descansa(t);
+return informe('pausa', 1);
+},
 };
-
+}
+const TEXTO_MOVIMIENTO = {
+calentando: 'Preparando la cámara…',
+quieta: 'Agita la mano en una esquina.',
+apuntando: 'Te veo. Sigue…',
+marcada: 'Marcada. Sigue agitando para sellar; para y se suelta.',
+siguiendo: 'Sigue agitando para continuar…',
+pausa: 'Hecho.',
+rearmando: 'Baja la mano un momento.',
+};
 function conectarMovimiento(intenciones, contexto) {
-  if (!hayApiDeCamara()) return null; // donde no hay cámara posible, no se ofrece
-  const ajustes = contexto.ajustes(MOVIMIENTO);
-  let flujo = null; let reloj = null; let visor = null; let lector = null; let antes = null;
-  let fase = 'apagada'; let zonas = []; let registro = null; let ultimaMuestra = 0;
-  const lienzo = document.createElement('canvas');
-  lienzo.width = ajustes.ancho; lienzo.height = ajustes.alto;
-  const ctx = lienzo.getContext('2d', { willReadFrequently: true });
-
-  const salida = {};
-  ['marcar', 'sellar', 'soltar', 'seguir'].forEach((nombre) => {
-    salida[nombre] = (...a) => { const r = intenciones[nombre](...a); if (registro) registro.apunta(nombre, { n: a[0], vale: Boolean(r) }); return r; };
-  });
-
-  const interruptor = contexto.interruptor('movimiento', 'Agitar', 'Manejar el juego agitando la mano ante la cámara, sin modelo',
-    () => { if (visor) apagar(); else encender(); });
-
-  function pinta(info, cambio) {
-    fase = info.fase;
-    visor.fase(info.fase);
-    visor.dice(TEXTO_MOVIMIENTO[info.fase] || '');
-    visor.progreso(info.progreso);
-    zonas.forEach((z, i) => { z.classList.toggle('activa', info.zona === i); });
-    if (!registro) return;
-    visor.numeros('zonas  ' + info.niveles.map((v) => v.toFixed(2)).join(' ') + '\nglobal ' + cambio.global.toFixed(2) + '  ' + info.fase);
-    const t = performance.now();
-    if (t - ultimaMuestra > 500) {
-      ultimaMuestra = t;
-      registro.apunta('muestra', { zonas: info.niveles.map((v) => Number(v.toFixed(3))), global: Number(cambio.global.toFixed(3)), fase: info.fase });
-    }
-  }
-
-  function paso() {
-    const video = visor && visor.video;
-    if (!video || video.readyState < 2) return;
-    ctx.save();
-    ctx.setTransform(-1, 0, 0, 1, ajustes.ancho, 0); // en espejo, como se ve uno
-    ctx.drawImage(video, 0, 0, ajustes.ancho, ajustes.alto);
-    ctx.restore();
-    const ahora = luminancia(ctx.getImageData(0, 0, ajustes.ancho, ajustes.alto).data);
-    if (antes) {
-      const cambio = cambioPorZona(antes, ahora, ajustes.ancho, ajustes.alto, ajustes.umbralPixel);
-      pinta(lector.alimentar(cambio.zonas, cambio.global, performance.now()), cambio);
-    }
-    antes = ahora;
-  }
-
-  async function encender() {
-    if (visor) return false;
-    registro = contexto.ajuste ? crearRegistro() : null;
-    if (registro) registro.apunta('ajustes', ajustes);
-    const mio = crearVisor({ ajuste: contexto.ajuste, registro });
-    visor = mio;
-    zonas = ZONAS.map((_, i) => el('span', { class: 'zona z' + (i + 1), 'aria-hidden': 'true' }, String(i + 1)));
-    visor.capa.append(...zonas);
-    interruptor.setAttribute('aria-pressed', 'true');
-    contexto.toma('camara', apagar);
-    const abierto = await encenderCamara(mio, pierde);
-    if (visor !== mio) { apagarCamara(abierto, pierde); return false; } // se apagó mientras se pedía permiso
-    if (!abierto) { fase = 'sin-camara'; return false; }
-    flujo = abierto;
-    lector = crearLector(salida, ajustes);
-    antes = null;
-    reloj = setInterval(paso, 66);
-    return true;
-  }
-
-  function para() {
-    if (reloj) clearInterval(reloj);
-    reloj = null;
-    apagarCamara(flujo, pierde);
-    flujo = null; lector = null; antes = null;
-    if (visor) visor.video.srcObject = null;
-    intenciones.soltar();
-  }
-
-  function pierde() {
-    para();
-    fase = 'sin-camara';
-    if (visor) { visor.fase('sin-camara'); visor.dice(SIN_CAMARA.perdida + ' El juego sigue con el teclado.'); }
-  }
-
-  function apagar() {
-    para();
-    fase = 'apagada';
-    if (visor) visor.cerrar();
-    visor = null;
-    interruptor.setAttribute('aria-pressed', 'false');
-    contexto.deja('camara', apagar);
-  }
-
-  return {
-    encender, apagar,
-    estado: () => ({ encendida: Boolean(flujo), fase, pistasVivas: flujo ? flujo.getTracks().filter((p) => p.readyState === 'live').length : 0 }),
-  };
+if (!hayApiDeCamara()) return null;
+const ajustes = contexto.ajustes(MOVIMIENTO);
+let flujo = null; let reloj = null; let visor = null; let lector = null; let antes = null;
+let fase = 'apagada'; let zonas = []; let registro = null; let ultimaMuestra = 0;
+const lienzo = document.createElement('canvas');
+lienzo.width = ajustes.ancho; lienzo.height = ajustes.alto;
+const ctx = lienzo.getContext('2d', { willReadFrequently: true });
+const salida = {};
+['marcar', 'sellar', 'soltar', 'seguir'].forEach((nombre) => {
+salida[nombre] = (...a) => { const r = intenciones[nombre](...a); if (registro) registro.apunta(nombre, { n: a[0], vale: Boolean(r) }); return r; };
+});
+const interruptor = contexto.interruptor('movimiento', 'Agitar', 'Manejar el juego agitando la mano ante la cámara, sin modelo',
+() => { if (visor) apagar(); else encender(); });
+function pinta(info, cambio) {
+fase = info.fase;
+visor.fase(info.fase);
+visor.dice(TEXTO_MOVIMIENTO[info.fase] || '');
+visor.progreso(info.progreso);
+zonas.forEach((z, i) => { z.classList.toggle('activa', info.zona === i); });
+if (!registro) return;
+visor.numeros('zonas  ' + info.niveles.map((v) => v.toFixed(2)).join(' ') + '\nglobal ' + cambio.global.toFixed(2) + '  ' + info.fase);
+const t = performance.now();
+if (t - ultimaMuestra > 500) {
+ultimaMuestra = t;
+registro.apunta('muestra', { zonas: info.niveles.map((v) => Number(v.toFixed(3))), global: Number(cambio.global.toFixed(3)), fase: info.fase });
+}
+}
+function paso() {
+const video = visor && visor.video;
+if (!video || video.readyState < 2) return;
+ctx.save();
+ctx.setTransform(-1, 0, 0, 1, ajustes.ancho, 0);
+ctx.drawImage(video, 0, 0, ajustes.ancho, ajustes.alto);
+ctx.restore();
+const ahora = luminancia(ctx.getImageData(0, 0, ajustes.ancho, ajustes.alto).data);
+if (antes) {
+const cambio = cambioPorZona(antes, ahora, ajustes.ancho, ajustes.alto, ajustes.umbralPixel);
+pinta(lector.alimentar(cambio.zonas, cambio.global, performance.now()), cambio);
+}
+antes = ahora;
+}
+async function encender() {
+if (visor) return false;
+registro = contexto.ajuste ? crearRegistro() : null;
+if (registro) registro.apunta('ajustes', ajustes);
+const mio = crearVisor({ ajuste: contexto.ajuste, registro });
+visor = mio;
+zonas = ZONAS.map((_, i) => el('span', { class: 'zona z' + (i + 1), 'aria-hidden': 'true' }, String(i + 1)));
+visor.capa.append(...zonas);
+interruptor.setAttribute('aria-pressed', 'true');
+contexto.toma('camara', apagar);
+const abierto = await encenderCamara(mio, pierde);
+if (visor !== mio) { apagarCamara(abierto, pierde); return false; } // se apagó mientras se pedía permiso
+if (!abierto) { fase = 'sin-camara'; return false; }
+flujo = abierto;
+lector = crearLector(salida, ajustes);
+antes = null;
+reloj = setInterval(paso, 66);
+return true;
+}
+function para() {
+if (reloj) clearInterval(reloj);
+reloj = null;
+apagarCamara(flujo, pierde);
+flujo = null; lector = null; antes = null;
+if (visor) visor.video.srcObject = null;
+intenciones.soltar();
+}
+function pierde() {
+para();
+fase = 'sin-camara';
+if (visor) { visor.fase('sin-camara'); visor.dice(SIN_CAMARA.perdida + ' El juego sigue con el teclado.'); }
+}
+function apagar() {
+para();
+fase = 'apagada';
+if (visor) visor.cerrar();
+visor = null;
+interruptor.setAttribute('aria-pressed', 'false');
+contexto.deja('camara', apagar);
+}
+return {
+encender, apagar,
+estado: () => ({ encendida: Boolean(flujo), fase, pistasVivas: flujo ? flujo.getTracks().filter((p) => p.readyState === 'live').length : 0 }),
+};
 }
 
 // ── entradas/manos.mjs
 const MANOS = {
-  margen: 1.15,      // un dedo está en alto si su punta queda este tanto más lejos de la muñeca que su nudillo medio
-  confianza: 0.5,    // puntuación mínima para creerse un gesto del clasificador
-  tMarca: 500,       // ms con la misma cuenta de dedos para marcar
-  tGesto: 350,       // ms con el puño o el pulgar para que cuenten
-  tSuelta: 600,      // ms sin mano para soltar la marca
-  pausa: 1200,       // ms sin hacer caso a nada tras una acción
-  rearme: 300,       // ms sin puño ni pulgar que hacen falta antes de la siguiente
-  cadaMs: 66,        // cada cuánto se mira un fotograma
+margen: 1.15,      // un dedo está en alto si su punta queda este tanto más lejos de la muñeca que su nudillo medio
+confianza: 0.5,    // puntuación mínima para creerse un gesto del clasificador
+tMarca: 500,       // ms con la misma cuenta de dedos para marcar
+tGesto: 350,       // ms con el puño o el pulgar para que cuenten
+tSuelta: 600,      // ms sin mano para soltar la marca
+pausa: 1200,       // ms sin hacer caso a nada tras una acción
+rearme: 300,       // ms sin puño ni pulgar que hacen falta antes de la siguiente
+cadaMs: 66,        // cada cuánto se mira un fotograma
 };
-
 const MOTOR_DE_MANOS = { carpeta: 'terceros/mediapipe/', biblioteca: 'vision_bundle.mjs', cargador: 'wasm/vision_wasm_internal.js', binario: 'wasm/vision_wasm_internal.wasm', modelo: 'gesture_recognizer.task' };
-
 const DEDOS = [[8, 6], [12, 10], [16, 14], [20, 18]];
-
 function dedosEnAlto(puntos, margen = MANOS.margen, aspecto = 1) {
-  if (!puntos || puntos.length < 21) return null;
-  const m = puntos[0];
-  const lejos = (p) => Math.hypot((p.x - m.x) * aspecto, p.y - m.y, (p.z || 0) - (m.z || 0));
-  return DEDOS.filter(([punta, nudillo]) => lejos(puntos[punta]) > lejos(puntos[nudillo]) * margen).length;
+if (!puntos || puntos.length < 21) return null;
+const m = puntos[0];
+const lejos = (p) => Math.hypot((p.x - m.x) * aspecto, p.y - m.y, (p.z || 0) - (m.z || 0));
+return DEDOS.filter(([punta, nudillo]) => lejos(puntos[punta]) > lejos(puntos[nudillo]) * margen).length;
 }
-
 function leerMano(resultado, margen = MANOS.margen) {
-  const mundo = resultado && resultado.worldLandmarks && resultado.worldLandmarks[0];
-  const imagen = resultado && resultado.landmarks && resultado.landmarks[0];
-  const dedos = mundo ? dedosEnAlto(mundo, margen) : dedosEnAlto(imagen, margen, 4 / 3);
-  const mejor = resultado && resultado.gestures && resultado.gestures[0] && resultado.gestures[0][0];
-  return { dedos, gesto: mejor ? mejor.categoryName : null, puntuacion: mejor ? mejor.score : 0, puntos: imagen || null };
+const mundo = resultado && resultado.worldLandmarks && resultado.worldLandmarks[0];
+const imagen = resultado && resultado.landmarks && resultado.landmarks[0];
+const dedos = mundo ? dedosEnAlto(mundo, margen) : dedosEnAlto(imagen, margen, 4 / 3);
+const mejor = resultado && resultado.gestures && resultado.gestures[0] && resultado.gestures[0][0];
+return { dedos, gesto: mejor ? mejor.categoryName : null, puntuacion: mejor ? mejor.score : 0, puntos: imagen || null };
 }
-
 function crearLectorDeManos(intenciones, ajustes = MANOS) {
-  let cuenta = null; let desdeCuenta = 0;   // dedos que se ven y desde cuándo
-  let rechazada = null;                     // cuenta que el juego no quiso marcar: no se insiste
-  let orden = null; let desdeOrden = 0;     // 'sellar' (puño) o 'seguir' (pulgar) y desde cuándo
-  let sinManoDesde = null; let libreDesde = null; let pausaHasta = 0; let armado = true;
-
-  const informe = (fase, progreso = 0) => ({ fase, progreso: Math.max(0, Math.min(1, progreso)), dedos: cuenta });
-  const descansa = (t) => { pausaHasta = t + ajustes.pausa; armado = false; libreDesde = null; orden = null; cuenta = null; rechazada = null; };
-
-  return {
-    alimentar({ dedos, gesto, puntuacion }, t) {
-      const hayMano = dedos !== null && dedos !== undefined;
-      const creo = hayMano && puntuacion >= ajustes.confianza ? gesto : null;
-      const ahora = creo === 'Thumb_Up' ? 'seguir' : (creo === 'Closed_Fist' && dedos === 0 ? 'sellar' : null);
-      if (t < pausaHasta) return informe('pausa');
-      if (!armado) {
-        if (ahora === null) { if (libreDesde === null) libreDesde = t; if (t - libreDesde >= ajustes.rearme) armado = true; } else libreDesde = null;
-        if (!armado) return informe('rearmando');
-      }
-
-      if (!hayMano) {
-        cuenta = null; orden = null; rechazada = null;
-        if (sinManoDesde === null) sinManoDesde = t;
-        if (intenciones.marcada() !== null) {
-          if (t - sinManoDesde < ajustes.tSuelta) return informe('marcada');
-          intenciones.soltar();
-        }
-        return informe('sin-mano');
-      }
-      sinManoDesde = null;
-
-      if (ahora !== orden) { orden = ahora; desdeOrden = t; }
-      if (orden === 'sellar' && intenciones.marcada() === null) return informe('viendo');
-      if (orden) {
-        const llevo = t - desdeOrden;
-        if (llevo < ajustes.tGesto) return informe(orden === 'sellar' ? 'sellando' : 'siguiendo', llevo / ajustes.tGesto);
-        if (orden === 'sellar') intenciones.sellar(); else intenciones.seguir();
-        descansa(t);
-        return informe('pausa', 1);
-      }
-
-      if (dedos !== cuenta) { cuenta = dedos; desdeCuenta = t; rechazada = null; }
-      const marcada = intenciones.marcada();
-      if (dedos >= 1 && dedos <= 4 && dedos !== marcada && dedos !== rechazada) {
-        const llevo = t - desdeCuenta;
-        if (llevo < ajustes.tMarca) return informe('apuntando', llevo / ajustes.tMarca);
-        if (!intenciones.marcar(dedos)) rechazada = dedos;
-      }
-      return informe(intenciones.marcada() !== null ? 'marcada' : 'viendo');
-    },
-  };
+let cuenta = null; let desdeCuenta = 0;
+let rechazada = null;
+let orden = null; let desdeOrden = 0;     // 'sellar' (puño) o 'seguir' (pulgar) y desde cuándo
+let sinManoDesde = null; let libreDesde = null; let pausaHasta = 0; let armado = true;
+const informe = (fase, progreso = 0) => ({ fase, progreso: Math.max(0, Math.min(1, progreso)), dedos: cuenta });
+const descansa = (t) => { pausaHasta = t + ajustes.pausa; armado = false; libreDesde = null; orden = null; cuenta = null; rechazada = null; };
+return {
+alimentar({ dedos, gesto, puntuacion }, t) {
+const hayMano = dedos !== null && dedos !== undefined;
+const creo = hayMano && puntuacion >= ajustes.confianza ? gesto : null;
+const ahora = creo === 'Thumb_Up' ? 'seguir' : (creo === 'Closed_Fist' && dedos === 0 ? 'sellar' : null);
+if (t < pausaHasta) return informe('pausa');
+if (!armado) {
+if (ahora === null) { if (libreDesde === null) libreDesde = t; if (t - libreDesde >= ajustes.rearme) armado = true; } else libreDesde = null;
+if (!armado) return informe('rearmando');
 }
-
-const TEXTO_MANOS = {
-  'sin-mano': 'Enseña la mano a la cámara.',
-  viendo: 'Te veo. De uno a cuatro dedos para marcar; pulgar arriba para seguir.',
-  apuntando: 'Aguanta…',
-  marcada: 'Marcada. Cierra el puño para sellar; quita la mano y se suelta.',
-  sellando: 'Puño: sellando…',
-  siguiendo: 'Pulgar arriba: siguiendo…',
-  pausa: 'Hecho.',
-  rearmando: 'Abre la mano un momento.',
+if (!hayMano) {
+cuenta = null; orden = null; rechazada = null;
+if (sinManoDesde === null) sinManoDesde = t;
+if (intenciones.marcada() !== null) {
+if (t - sinManoDesde < ajustes.tSuelta) return informe('marcada');
+intenciones.soltar();
+}
+return informe('sin-mano');
+}
+sinManoDesde = null;
+if (ahora !== orden) { orden = ahora; desdeOrden = t; }
+if (orden === 'sellar' && intenciones.marcada() === null) return informe('viendo');
+if (orden) {
+const llevo = t - desdeOrden;
+if (llevo < ajustes.tGesto) return informe(orden === 'sellar' ? 'sellando' : 'siguiendo', llevo / ajustes.tGesto);
+if (orden === 'sellar') intenciones.sellar(); else intenciones.seguir();
+descansa(t);
+return informe('pausa', 1);
+}
+if (dedos !== cuenta) { cuenta = dedos; desdeCuenta = t; rechazada = null; }
+const marcada = intenciones.marcada();
+if (dedos >= 1 && dedos <= 4 && dedos !== marcada && dedos !== rechazada) {
+const llevo = t - desdeCuenta;
+if (llevo < ajustes.tMarca) return informe('apuntando', llevo / ajustes.tMarca);
+if (!intenciones.marcar(dedos)) rechazada = dedos;
+}
+return informe(intenciones.marcada() !== null ? 'marcada' : 'viendo');
+},
 };
-
-function pegaDeManos() {
-  if (location.protocol === 'file:') return 'Con doble clic no se pueden usar las manos: el motor hay que servirlo. Arranca «node servir.mjs» y abre la dirección que dice.';
-  try { new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); } catch (_) { return 'Este sitio no deja usar WebAssembly, y el motor de manos lo necesita.'; }
-  return null;
 }
-
+const TEXTO_MANOS = {
+'sin-mano': 'Enseña la mano a la cámara.',
+viendo: 'Te veo. De uno a cuatro dedos para marcar; pulgar arriba para seguir.',
+apuntando: 'Aguanta…',
+marcada: 'Marcada. Cierra el puño para sellar; quita la mano y se suelta.',
+sellando: 'Puño: sellando…',
+siguiendo: 'Pulgar arriba: siguiendo…',
+pausa: 'Hecho.',
+rearmando: 'Abre la mano un momento.',
+};
+function pegaDeManos() {
+if (location.protocol === 'file:') return 'Con doble clic no se pueden usar las manos: el motor hay que servirlo. Arranca «node servir.mjs» y abre la dirección que dice.';
+try { new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); } catch (_) { return 'Este sitio no deja usar WebAssembly, y el motor de manos lo necesita.'; }
+return null;
+}
 function conectarManos(intenciones, contexto) {
-  if (!hayApiDeCamara()) return null;
-  const ajustes = contexto.ajustes(MANOS);
-  const base = new URL(MOTOR_DE_MANOS.carpeta, location.href).href;
-  let visor = null; let flujo = null; let reloj = null; let reconocedor = null; let lector = null;
-  let fase = 'apagada'; let motivo = null; let lienzo = null; let cifra = null; let registro = null; let ultimaMuestra = 0;
-
-  const salida = { marcada: () => intenciones.marcada() };
-  ['marcar', 'sellar', 'soltar', 'seguir'].forEach((nombre) => {
-    salida[nombre] = (...a) => { const r = intenciones[nombre](...a); if (registro) registro.apunta(nombre, { n: a[0], vale: Boolean(r) }); return r; };
-  });
-
-  const interruptor = contexto.interruptor('manos', 'Dedos', 'Manejar el juego con los dedos ante la cámara (MediaPipe)',
-    () => { if (visor) apagar(); else encender(); });
-
-  function nopuede(porque) {
-    fase = 'no-se-puede'; motivo = porque;
-    if (visor) { visor.fase('sin-camara'); visor.dice(porque + ' El juego sigue con el teclado.'); }
-    return false;
-  }
-
-  async function cargaMotor() {
-    const hay = async (fichero) => { try { return (await fetch(base + fichero, { method: 'HEAD' })).ok; } catch (_) { return false; } };
-    if (!(await hay(MOTOR_DE_MANOS.biblioteca)) || !(await hay(MOTOR_DE_MANOS.binario))) throw new Error('Falta el motor de manos (terceros/mediapipe/).');
-    if (!(await hay(MOTOR_DE_MANOS.modelo))) throw new Error('Falta el modelo de gestos. En la carpeta del repo: «node terceros/traer-modelo.mjs».');
-    const mp = await import(base + MOTOR_DE_MANOS.biblioteca);
-    const ficheros = { wasmLoaderPath: base + MOTOR_DE_MANOS.cargador, wasmBinaryPath: base + MOTOR_DE_MANOS.binario };
-    const crea = (delegado) => mp.GestureRecognizer.createFromOptions(ficheros, {
-      baseOptions: { modelAssetPath: base + MOTOR_DE_MANOS.modelo, delegate: delegado }, runningMode: 'VIDEO', numHands: 1,
-    });
-    try { return await crea('GPU'); } catch (_) { return crea('CPU'); } // sin tarjeta gráfica que valga, a mano
-  }
-
-  function dibuja(puntos) {
-    const c = lienzo.getContext('2d');
-    c.clearRect(0, 0, lienzo.width, lienzo.height);
-    if (!puntos) return;
-    c.fillStyle = '#FFA500';
-    puntos.forEach((p) => { c.beginPath(); c.arc((1 - p.x) * lienzo.width, p.y * lienzo.height, 3, 0, 6.3); c.fill(); }); // en espejo
-  }
-
-  function paso() {
-    const video = visor && visor.video;
-    if (!video || video.readyState < 2 || !reconocedor) return;
-    let mano;
-    try { mano = leerMano(reconocedor.recognizeForVideo(video, performance.now()), ajustes.margen); } catch (e) {
-      para(); nopuede('El motor de manos ha fallado: ' + String((e && e.message) || e).slice(0, 80) + '.'); return;
-    }
-    const info = lector.alimentar(mano, performance.now());
-    fase = info.fase;
-    visor.fase(info.fase);
-    visor.dice(TEXTO_MANOS[info.fase] || '');
-    visor.progreso(info.progreso);
-    cifra.textContent = mano.dedos === null ? '' : String(mano.dedos);
-    dibuja(mano.puntos);
-    if (!registro) return;
-    visor.numeros('dedos ' + (mano.dedos === null ? '—' : mano.dedos) + '  ' + (mano.gesto || '—') + ' ' + mano.puntuacion.toFixed(2) + '\n' + info.fase);
-    const t = performance.now();
-    if (t - ultimaMuestra > 500) { ultimaMuestra = t; registro.apunta('muestra', { dedos: mano.dedos, gesto: mano.gesto, p: Number(mano.puntuacion.toFixed(2)), fase: info.fase }); }
-  }
-
-  async function encender() {
-    if (visor) return false;
-    registro = contexto.ajuste ? crearRegistro() : null;
-    if (registro) registro.apunta('ajustes', ajustes);
-    const mio = crearVisor({ ajuste: contexto.ajuste, registro });
-    visor = mio;
-    lienzo = el('canvas', { class: 'visor-puntos', width: '320', height: '240', 'aria-hidden': 'true' });
-    cifra = el('span', { class: 'visor-cifra', 'aria-hidden': 'true' });
-    visor.capa.append(lienzo, cifra);
-    interruptor.setAttribute('aria-pressed', 'true');
-    contexto.toma('camara', apagar);
-    motivo = null;
-
-    const pega = pegaDeManos();
-    if (pega) return nopuede(pega);
-    visor.fase('pidiendo');
-    visor.dice('Cargando el motor de manos (15 MB)…');
-    let motor;
-    try { motor = await cargaMotor(); } catch (e) { if (visor !== mio) return false; return nopuede(String((e && e.message) || e)); }
-    if (visor !== mio) { motor.close(); return false; }
-    reconocedor = motor;
-
-    const abierto = await encenderCamara(mio, pierde);
-    if (visor !== mio) { apagarCamara(abierto, pierde); return false; }
-    if (!abierto) { fase = 'sin-camara'; motivo = 'sin cámara'; return false; }
-    flujo = abierto;
-    lector = crearLectorDeManos(salida, ajustes);
-    reloj = setInterval(paso, ajustes.cadaMs);
-    return true;
-  }
-
-  function para() {
-    if (reloj) clearInterval(reloj);
-    reloj = null;
-    apagarCamara(flujo, pierde);
-    flujo = null; lector = null;
-    if (reconocedor) { try { reconocedor.close(); } catch (_) { /* ya estaba cerrado */ } }
-    reconocedor = null;
-    if (visor) visor.video.srcObject = null;
-    intenciones.soltar();
-  }
-
-  function pierde() {
-    para();
-    fase = 'sin-camara';
-    if (visor) { visor.fase('sin-camara'); visor.dice(SIN_CAMARA.perdida + ' El juego sigue con el teclado.'); }
-  }
-
-  function apagar() {
-    para();
-    fase = 'apagada';
-    if (visor) visor.cerrar();
-    visor = null;
-    interruptor.setAttribute('aria-pressed', 'false');
-    contexto.deja('camara', apagar);
-  }
-
-  return { encender, apagar, estado: () => ({ encendida: Boolean(flujo), fase, motivo }) };
+if (!hayApiDeCamara()) return null;
+const ajustes = contexto.ajustes(MANOS);
+const base = new URL(MOTOR_DE_MANOS.carpeta, location.href).href;
+let visor = null; let flujo = null; let reloj = null; let reconocedor = null; let lector = null;
+let fase = 'apagada'; let motivo = null; let lienzo = null; let cifra = null; let registro = null; let ultimaMuestra = 0;
+const salida = { marcada: () => intenciones.marcada() };
+['marcar', 'sellar', 'soltar', 'seguir'].forEach((nombre) => {
+salida[nombre] = (...a) => { const r = intenciones[nombre](...a); if (registro) registro.apunta(nombre, { n: a[0], vale: Boolean(r) }); return r; };
+});
+const interruptor = contexto.interruptor('manos', 'Dedos', 'Manejar el juego con los dedos ante la cámara (MediaPipe)',
+() => { if (visor) apagar(); else encender(); });
+function nopuede(porque) {
+fase = 'no-se-puede'; motivo = porque;
+if (visor) { visor.fase('sin-camara'); visor.dice(porque + ' El juego sigue con el teclado.'); }
+return false;
+}
+async function cargaMotor() {
+const hay = async (fichero) => { try { return (await fetch(base + fichero, { method: 'HEAD' })).ok; } catch (_) { return false; } };
+if (!(await hay(MOTOR_DE_MANOS.biblioteca)) || !(await hay(MOTOR_DE_MANOS.binario))) throw new Error('Falta el motor de manos (terceros/mediapipe/).');
+if (!(await hay(MOTOR_DE_MANOS.modelo))) throw new Error('Falta el modelo de gestos. En la carpeta del repo: «node terceros/traer-modelo.mjs».');
+const mp = await import(base + MOTOR_DE_MANOS.biblioteca);
+const ficheros = { wasmLoaderPath: base + MOTOR_DE_MANOS.cargador, wasmBinaryPath: base + MOTOR_DE_MANOS.binario };
+const crea = (delegado) => mp.GestureRecognizer.createFromOptions(ficheros, {
+baseOptions: { modelAssetPath: base + MOTOR_DE_MANOS.modelo, delegate: delegado }, runningMode: 'VIDEO', numHands: 1,
+});
+try { return await crea('GPU'); } catch (_) { return crea('CPU'); } // sin tarjeta gráfica que valga, a mano
+}
+function dibuja(puntos) {
+const c = lienzo.getContext('2d');
+c.clearRect(0, 0, lienzo.width, lienzo.height);
+if (!puntos) return;
+c.fillStyle = '#FFA500';
+puntos.forEach((p) => { c.beginPath(); c.arc((1 - p.x) * lienzo.width, p.y * lienzo.height, 3, 0, 6.3); c.fill(); });
+}
+function paso() {
+const video = visor && visor.video;
+if (!video || video.readyState < 2 || !reconocedor) return;
+let mano;
+try { mano = leerMano(reconocedor.recognizeForVideo(video, performance.now()), ajustes.margen); } catch (e) {
+para(); nopuede('El motor de manos ha fallado: ' + String((e && e.message) || e).slice(0, 80) + '.'); return;
+}
+const info = lector.alimentar(mano, performance.now());
+fase = info.fase;
+visor.fase(info.fase);
+visor.dice(TEXTO_MANOS[info.fase] || '');
+visor.progreso(info.progreso);
+cifra.textContent = mano.dedos === null ? '' : String(mano.dedos);
+dibuja(mano.puntos);
+if (!registro) return;
+visor.numeros('dedos ' + (mano.dedos === null ? '—' : mano.dedos) + '  ' + (mano.gesto || '—') + ' ' + mano.puntuacion.toFixed(2) + '\n' + info.fase);
+const t = performance.now();
+if (t - ultimaMuestra > 500) { ultimaMuestra = t; registro.apunta('muestra', { dedos: mano.dedos, gesto: mano.gesto, p: Number(mano.puntuacion.toFixed(2)), fase: info.fase }); }
+}
+async function encender() {
+if (visor) return false;
+registro = contexto.ajuste ? crearRegistro() : null;
+if (registro) registro.apunta('ajustes', ajustes);
+const mio = crearVisor({ ajuste: contexto.ajuste, registro });
+visor = mio;
+lienzo = el('canvas', { class: 'visor-puntos', width: '320', height: '240', 'aria-hidden': 'true' });
+cifra = el('span', { class: 'visor-cifra', 'aria-hidden': 'true' });
+visor.capa.append(lienzo, cifra);
+interruptor.setAttribute('aria-pressed', 'true');
+contexto.toma('camara', apagar);
+motivo = null;
+const pega = pegaDeManos();
+if (pega) return nopuede(pega);
+visor.fase('pidiendo');
+visor.dice('Cargando el motor de manos (15 MB)…');
+let motor;
+try { motor = await cargaMotor(); } catch (e) { if (visor !== mio) return false; return nopuede(String((e && e.message) || e)); }
+if (visor !== mio) { motor.close(); return false; }
+reconocedor = motor;
+const abierto = await encenderCamara(mio, pierde);
+if (visor !== mio) { apagarCamara(abierto, pierde); return false; }
+if (!abierto) { fase = 'sin-camara'; motivo = 'sin cámara'; return false; }
+flujo = abierto;
+lector = crearLectorDeManos(salida, ajustes);
+reloj = setInterval(paso, ajustes.cadaMs);
+return true;
+}
+function para() {
+if (reloj) clearInterval(reloj);
+reloj = null;
+apagarCamara(flujo, pierde);
+flujo = null; lector = null;
+if (reconocedor) { try { reconocedor.close(); } catch (_) { /* ya estaba cerrado */ } }
+reconocedor = null;
+if (visor) visor.video.srcObject = null;
+intenciones.soltar();
+}
+function pierde() {
+para();
+fase = 'sin-camara';
+if (visor) { visor.fase('sin-camara'); visor.dice(SIN_CAMARA.perdida + ' El juego sigue con el teclado.'); }
+}
+function apagar() {
+para();
+fase = 'apagada';
+if (visor) visor.cerrar();
+visor = null;
+interruptor.setAttribute('aria-pressed', 'false');
+contexto.deja('camara', apagar);
+}
+return { encender, apagar, estado: () => ({ encendida: Boolean(flujo), fase, motivo }) };
 }
 
 // ── entradas/voz.mjs
 const VOZ = { idioma: 'es-ES', maxPalabras: 4 };
-
 const NUMEROS = {
-  uno: 1, una: 1, primera: 1, primero: 1, 1: 1, dos: 2, segunda: 2, segundo: 2, 2: 2,
-  tres: 3, tercera: 3, tercero: 3, 3: 3, cuatro: 4, cuarta: 4, cuarto: 4, 4: 4,
+uno: 1, una: 1, primera: 1, primero: 1, 1: 1, dos: 2, segunda: 2, segundo: 2, 2: 2,
+tres: 3, tercera: 3, tercero: 3, 3: 3, cuatro: 4, cuarta: 4, cuarto: 4, 4: 4,
 };
 const ORDENES = {
-  sello: 'sellar', sella: 'sellar', sellar: 'sellar', confirmo: 'sellar', confirmar: 'sellar',
-  suelta: 'soltar', soltar: 'soltar', cancela: 'soltar', cancelar: 'soltar',
-  siguiente: 'seguir', sigue: 'seguir', seguir: 'seguir', continua: 'seguir', continuar: 'seguir', adelante: 'seguir',
+sello: 'sellar', sella: 'sellar', sellar: 'sellar', confirmo: 'sellar', confirmar: 'sellar',
+suelta: 'soltar', soltar: 'soltar', cancela: 'soltar', cancelar: 'soltar',
+siguiente: 'seguir', sigue: 'seguir', seguir: 'seguir', continua: 'seguir', continuar: 'seguir', adelante: 'seguir',
 };
 const RELLENO = new Set(['la', 'el', 'opcion', 'numero', 'y', 'por', 'favor', 'respuesta', 'marca', 'marcar']);
 const PALABRAS_DE_ORDEN = ['uno', 'dos', 'tres', 'cuatro', 'sello', 'suelta', 'siguiente', 'pregunta'];
-
 function interpretar(frase) {
-  const dicho = String(frase || '').trim();
-  const pregunta = dicho.match(/^preg[uú]nta(?:r|le)?(?:\s+a\s+(?:42|cuarenta\s+y\s+dos))?[\s,:]+(.+)$/i);
-  if (pregunta) return [{ tipo: 'preguntar', texto: pregunta[1].trim() }];
-  const palabras = normalizar(dicho).split(' ').filter(Boolean);
-  if (!palabras.length || palabras.length > VOZ.maxPalabras) return [];
-  const pasos = [];
-  for (const p of palabras) {
-    if (NUMEROS[p]) pasos.push({ tipo: 'marcar', n: NUMEROS[p] });
-    else if (ORDENES[p]) pasos.push({ tipo: ORDENES[p] });
-    else if (!RELLENO.has(p)) return [];
-  }
-  return pasos;
+const dicho = String(frase || '').trim();
+const pregunta = dicho.match(/^preg[uú]nta(?:r|le)?(?:\s+a\s+(?:42|cuarenta\s+y\s+dos))?[\s,:]+(.+)$/i);
+if (pregunta) return [{ tipo: 'preguntar', texto: pregunta[1].trim() }];
+const palabras = normalizar(dicho).split(' ').filter(Boolean);
+if (!palabras.length || palabras.length > VOZ.maxPalabras) return [];
+const pasos = [];
+for (const p of palabras) {
+if (NUMEROS[p]) pasos.push({ tipo: 'marcar', n: NUMEROS[p] });
+else if (ORDENES[p]) pasos.push({ tipo: ORDENES[p] });
+else if (!RELLENO.has(p)) return [];
 }
-
+return pasos;
+}
 const FALLO_DE_VOZ = {
-  'not-allowed': 'No hay permiso para usar el micrófono.',
-  'service-not-allowed': 'El navegador no deja usar el reconocimiento de voz aquí.',
-  'audio-capture': 'No hay ningún micrófono conectado.',
-  network: 'No se llega al servicio de voz.',
-  'language-not-supported': 'Este navegador no reconoce el castellano.',
+'not-allowed': 'No hay permiso para usar el micrófono.',
+'service-not-allowed': 'El navegador no deja usar el reconocimiento de voz aquí.',
+'audio-capture': 'No hay ningún micrófono conectado.',
+network: 'No se llega al servicio de voz.',
+'language-not-supported': 'Este navegador no reconoce el castellano.',
 };
-
 function conectarVoz(intenciones, contexto) {
-  const Reconocedor = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Reconocedor) return null; // el navegador no reconoce voz: no se ofrece
-  let rec = null; let caja = null; let escuchando = false; let fase = 'apagada'; let local = null;
-
-  const interruptor = contexto.interruptor('voz', 'Voz', 'Manejar el juego hablando', () => { if (caja) apagar(); else encender(); });
-
-  async function sabeEnLocal() {
-    if (typeof Reconocedor.available !== 'function') return 'no';
-    try {
-      const r = await Reconocedor.available({ langs: [VOZ.idioma], processLocally: true });
-      return r === 'available' ? 'si' : (r === 'downloadable' || r === 'downloading') ? 'descargable' : 'no';
-    } catch (_) { return 'no'; }
-  }
-
-  function monta() {
-    const estado = el('p', { class: 'oido-estado', role: 'status' }, 'Preparando la voz…');
-    const frase = el('p', { class: 'oido-frase' });
-    const acciones = el('div', { class: 'oido-acciones' });
-    const raiz = el('aside', { class: 'oido', 'aria-label': 'Voz' }, estado, frase, acciones,
-      el('p', { class: 'oido-ordenes' }, 'Di «uno» a «cuatro» para marcar, «sello», «suelta», «siguiente» o «pregunta» y tu pregunta.'));
-    document.getElementById('pantalla').after(raiz); // una franja bajo el juego
-    return { raiz, estado, frase, acciones };
-  }
-
-  function ejecuta(dicho) {
-    const pasos = interpretar(dicho);
-    const hecho = pasos.map((p) => {
-      if (p.tipo === 'marcar') return intenciones.marcar(p.n) ? 'marcada la ' + p.n : 'la ' + p.n + ' no se puede marcar ahora';
-      if (p.tipo === 'preguntar') return intenciones.preguntar(p.texto) ? 'preguntado a 42' : '42 solo escucha al cerrar cada nivel';
-      return intenciones[p.tipo]() ? p.tipo : 'nada que ' + p.tipo;
-    });
-    caja.frase.textContent = 'He oído «' + dicho + '»: ' + (hecho.length ? hecho.join(', ') + '.' : 'no es una orden.');
-  }
-
-  function para(porque) {
-    escuchando = false;
-    if (rec) { rec.onend = null; rec.onerror = null; rec.onresult = null; try { rec.abort(); } catch (_) { /* ya estaba parado */ } }
-    rec = null;
-    if (porque && caja) { fase = 'no-se-puede'; caja.raiz.className = 'oido fase-fallo'; caja.estado.textContent = porque + ' El juego sigue con el teclado.'; }
-  }
-
-  function escucha(enLocal) {
-    caja.acciones.textContent = '';
-    rec = new Reconocedor();
-    rec.lang = VOZ.idioma; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
-    if (enLocal) rec.processLocally = true;
-    try { if (window.SpeechRecognitionPhrase) rec.phrases = PALABRAS_DE_ORDEN.map((p) => new window.SpeechRecognitionPhrase(p, 5)); } catch (_) { /* sin refuerzo */ }
-    const donde = enLocal ? 'La voz se reconoce en este equipo.' : 'La voz se reconoce en un servicio externo.';
-    rec.onstart = () => { fase = 'escuchando'; caja.raiz.className = 'oido fase-escuchando'; caja.estado.textContent = 'Escuchando. ' + donde; };
-    rec.onresult = (ev) => {
-      for (let i = ev.resultIndex; i < ev.results.length; i++) {
-        const dicho = ev.results[i][0].transcript.trim();
-        if (ev.results[i].isFinal) ejecuta(dicho); else caja.frase.textContent = '… ' + dicho;
-      }
-    };
-    rec.onerror = (ev) => { if (FALLO_DE_VOZ[ev.error]) para(FALLO_DE_VOZ[ev.error]); }; // «no-speech» y «aborted» no son fallos
-    rec.onend = () => { if (escuchando) setTimeout(() => { if (escuchando && rec) { try { rec.start(); } catch (_) { /* ya está en marcha */ } } }, 250); };
-    escuchando = true;
-    try { rec.start(); } catch (_) { para('No se ha podido arrancar el reconocimiento de voz.'); }
-  }
-
-  async function encender() {
-    if (caja) return false;
-    const mia = monta();
-    caja = mia;
-    interruptor.setAttribute('aria-pressed', 'true');
-    local = await sabeEnLocal();
-    if (caja !== mia) return false; // se apagó mientras tanto
-    if (local === 'si') { escucha(true); return true; }
-    fase = 'pidiendo';
-    caja.estado.textContent = 'En este navegador, para reconocer la voz el audio se manda a un servicio externo.'
-      + (local === 'descargable' ? ' Puede hacerlo en el equipo si se descarga el idioma en los ajustes del navegador.' : '');
-    caja.acciones.append(boton('Encender así', 'oido-boton', () => escucha(false)), boton('No', 'oido-boton', apagar));
-    return true;
-  }
-
-  function apagar() {
-    para(null);
-    fase = 'apagada';
-    if (caja) caja.raiz.remove();
-    caja = null;
-    interruptor.setAttribute('aria-pressed', 'false');
-  }
-
-  return { encender, apagar, estado: () => ({ encendida: escuchando, fase, local }) };
+const Reconocedor = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Reconocedor) return null;
+let rec = null; let caja = null; let escuchando = false; let fase = 'apagada'; let local = null;
+const interruptor = contexto.interruptor('voz', 'Voz', 'Manejar el juego hablando', () => { if (caja) apagar(); else encender(); });
+async function sabeEnLocal() {
+if (typeof Reconocedor.available !== 'function') return 'no';
+try {
+const r = await Reconocedor.available({ langs: [VOZ.idioma], processLocally: true });
+return r === 'available' ? 'si' : (r === 'downloadable' || r === 'downloading') ? 'descargable' : 'no';
+} catch (_) { return 'no'; }
+}
+function monta() {
+const estado = el('p', { class: 'oido-estado', role: 'status' }, 'Preparando la voz…');
+const frase = el('p', { class: 'oido-frase' });
+const acciones = el('div', { class: 'oido-acciones' });
+const raiz = el('aside', { class: 'oido', 'aria-label': 'Voz' }, estado, frase, acciones,
+el('p', { class: 'oido-ordenes' }, 'Di «uno» a «cuatro» para marcar, «sello», «suelta», «siguiente» o «pregunta» y tu pregunta.'));
+document.getElementById('pantalla').after(raiz);
+return { raiz, estado, frase, acciones };
+}
+function ejecuta(dicho) {
+const pasos = interpretar(dicho);
+const hecho = pasos.map((p) => {
+if (p.tipo === 'marcar') return intenciones.marcar(p.n) ? 'marcada la ' + p.n : 'la ' + p.n + ' no se puede marcar ahora';
+if (p.tipo === 'preguntar') return intenciones.preguntar(p.texto) ? 'preguntado a 42' : '42 solo escucha al cerrar cada nivel';
+return intenciones[p.tipo]() ? p.tipo : 'nada que ' + p.tipo;
+});
+caja.frase.textContent = 'He oído «' + dicho + '»: ' + (hecho.length ? hecho.join(', ') + '.' : 'no es una orden.');
+}
+function para(porque) {
+escuchando = false;
+if (rec) { rec.onend = null; rec.onerror = null; rec.onresult = null; try { rec.abort(); } catch (_) { /* ya estaba parado */ } }
+rec = null;
+if (porque && caja) { fase = 'no-se-puede'; caja.raiz.className = 'oido fase-fallo'; caja.estado.textContent = porque + ' El juego sigue con el teclado.'; }
+}
+function escucha(enLocal) {
+caja.acciones.textContent = '';
+rec = new Reconocedor();
+rec.lang = VOZ.idioma; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+if (enLocal) rec.processLocally = true;
+try { if (window.SpeechRecognitionPhrase) rec.phrases = PALABRAS_DE_ORDEN.map((p) => new window.SpeechRecognitionPhrase(p, 5)); } catch (_) { /* sin refuerzo */ }
+const donde = enLocal ? 'La voz se reconoce en este equipo.' : 'La voz se reconoce en un servicio externo.';
+rec.onstart = () => { fase = 'escuchando'; caja.raiz.className = 'oido fase-escuchando'; caja.estado.textContent = 'Escuchando. ' + donde; };
+rec.onresult = (ev) => {
+for (let i = ev.resultIndex; i < ev.results.length; i++) {
+const dicho = ev.results[i][0].transcript.trim();
+if (ev.results[i].isFinal) ejecuta(dicho); else caja.frase.textContent = '… ' + dicho;
+}
+};
+rec.onerror = (ev) => { if (FALLO_DE_VOZ[ev.error]) para(FALLO_DE_VOZ[ev.error]); };
+rec.onend = () => { if (escuchando) setTimeout(() => { if (escuchando && rec) { try { rec.start(); } catch (_) { /* ya está en marcha */ } } }, 250); };
+escuchando = true;
+try { rec.start(); } catch (_) { para('No se ha podido arrancar el reconocimiento de voz.'); }
+}
+async function encender() {
+if (caja) return false;
+const mia = monta();
+caja = mia;
+interruptor.setAttribute('aria-pressed', 'true');
+local = await sabeEnLocal();
+if (caja !== mia) return false;
+if (local === 'si') { escucha(true); return true; }
+fase = 'pidiendo';
+caja.estado.textContent = 'En este navegador, para reconocer la voz el audio se manda a un servicio externo.'
++ (local === 'descargable' ? ' Puede hacerlo en el equipo si se descarga el idioma en los ajustes del navegador.' : '');
+caja.acciones.append(boton('Encender así', 'oido-boton', () => escucha(false)), boton('No', 'oido-boton', apagar));
+return true;
+}
+function apagar() {
+para(null);
+fase = 'apagada';
+if (caja) caja.raiz.remove();
+caja = null;
+interruptor.setAttribute('aria-pressed', 'false');
+}
+return { encender, apagar, estado: () => ({ encendida: escuchando, fase, local }) };
 }
 
 // ── ia/local.mjs
 const EQUIPO = ['localhost', '127.0.0.1', '[::1]'];
 const AVISO_MODELO = 'Nadie ha comprobado esta respuesta.';
-
 function crearVozLocal({ pack, modelo, pedir, base = '' }) {
-  return {
-    id: 'local',
-    rotulo: 'Preguntar al modelo de este equipo',
-    preguntar(texto) {
-      return pedir(base + '42', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pack, input: texto }) })
-        .then((r) => {
-          if (!r.ok) return { answer: '42 no ha podido responder ahora (error ' + r.status + ').', nota: '' };
-          return r.json().then((d) => ({
-            ...d,
-            nota: d.source === 'model' ? 'Modelo en vivo (' + modelo + '). ' + AVISO_MODELO
-              : d.warning ? 'El modelo no ha respondido: esto es el guion.' : '',
-          }));
-        })
-        .catch(() => ({ answer: 'No se ha podido llegar al servidor de este equipo.', nota: '' }));
-    },
-  };
+return {
+id: 'local',
+rotulo: 'Preguntar al modelo de este equipo',
+preguntar(texto) {
+return pedir(base + '42', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pack, input: texto }) })
+.then((r) => {
+if (!r.ok) return { answer: '42 no ha podido responder ahora (error ' + r.status + ').', nota: '' };
+return r.json().then((d) => ({
+...d,
+nota: d.source === 'model' ? 'Modelo en vivo (' + modelo + '). ' + AVISO_MODELO
+: d.warning ? 'El modelo no ha respondido: esto es el guion.' : '',
+}));
+})
+.catch(() => ({ answer: 'No se ha podido llegar al servidor de este equipo.', nota: '' }));
+},
+};
 }
-
 function buscarVozLocal(pack, { sitio = location, pedir = (u, o) => fetch(u, o) } = {}) {
-  if (!/^https?:$/.test(sitio.protocol) || !EQUIPO.includes(sitio.hostname)) return Promise.resolve(null);
-  return pedir('42/estado')
-    .then((r) => (r.ok ? r.json() : null))
-    .then((e) => (e && e.modelo ? crearVozLocal({ pack, modelo: e.modelo, pedir }) : null))
-    .catch(() => null);
+if (!/^https?:$/.test(sitio.protocol) || !EQUIPO.includes(sitio.hostname)) return Promise.resolve(null);
+return pedir('42/estado')
+.then((r) => (r.ok ? r.json() : null))
+.then((e) => (e && e.modelo ? crearVozLocal({ pack, modelo: e.modelo, pedir }) : null))
+.catch(() => null);
 }
 
 // ── anfitriones/suelto.mjs
 function crearAnfitrion({ C, motor, guion }) {
-  const CLAVE = 'juego:' + C.id + ':mejor';
-  const mejorGuardada = () => {
-    try { const v = Number(localStorage.getItem(CLAVE)); return Number.isFinite(v) && v > 0 ? v : 0; } catch (_) { return 0; }
-  };
-  const guarda = (v) => { try { localStorage.setItem(CLAVE, String(v)); return true; } catch (_) { return false; } };
-
-  const voces = [guion];
-  buscarVozLocal(C.id).then((voz) => { if (voz) voces.push(voz); });
-
-  return {
-    id: 'suelto',
-    voces,
-    pintaFinal(hoja) {
-      const puntos = motor.E.puntos;
-      const antes = mejorGuardada();
-      let linea;
-      if (puntos > antes) {
-        linea = !guarda(puntos) ? 'No se ha podido guardar la marca en este navegador.'
-          : antes ? 'Nueva mejor marca en este navegador. La anterior era ' + antes + '.'
-            : 'Marca guardada en este navegador.';
-      } else {
-        linea = 'Tu mejor marca en este navegador sigue siendo ' + antes + '.';
-      }
-      hoja.append(parrafo(linea, 'tenue marca-local'), parrafo('La puntuación no se envía a ningún sitio.', 'tenue'));
-    },
-    alReiniciar() {},
-  };
+const CLAVE = 'juego:' + C.id + ':mejor';
+const mejorGuardada = () => {
+try { const v = Number(localStorage.getItem(CLAVE)); return Number.isFinite(v) && v > 0 ? v : 0; } catch (_) { return 0; }
+};
+const guarda = (v) => { try { localStorage.setItem(CLAVE, String(v)); return true; } catch (_) { return false; } };
+const voces = [guion];
+buscarVozLocal(C.id).then((voz) => { if (voz) voces.push(voz); });
+return {
+id: 'suelto',
+voces,
+pintaFinal(hoja) {
+const puntos = motor.E.puntos;
+const antes = mejorGuardada();
+let linea;
+if (puntos > antes) {
+linea = !guarda(puntos) ? 'No se ha podido guardar la marca en este navegador.'
+: antes ? 'Nueva mejor marca en este navegador. La anterior era ' + antes + '.'
+: 'Marca guardada en este navegador.';
+} else {
+linea = 'Tu mejor marca en este navegador sigue siendo ' + antes + '.';
+}
+hoja.append(parrafo(linea, 'tenue marca-local'), parrafo('La puntuación no se envía a ningún sitio.', 'tenue'));
+},
+alReiniciar() {},
+};
 }
 
 // ── nucleo/arranque.mjs
 function arrancar(crearAnfitrion, conectores = {}, tipo = { crearMotor, crearPantallas }) {
-  const lee = (id) => JSON.parse(document.getElementById(id).textContent);
-  const C = lee('contenido');
-  const motor = tipo.crearMotor(C);
-  const intenciones = crearIntenciones(motor);
-  const anfitrion = crearAnfitrion({ C, motor, guion: crearGuion(lee('intercambios').intercambios) });
-  tipo.crearPantallas({ motor, intenciones, anfitrion });
-  conectarTeclado(intenciones);
-
-  const enDireccion = new URLSearchParams(location.search);
-  const turnos = {};
-  let grupo = null;
-  const contexto = {
-    ajuste: enDireccion.has('ajuste'),
-    ajustes(porDefecto) {
-      const a = { ...porDefecto };
-      Object.keys(a).forEach((k) => { const v = Number(enDireccion.get(k)); if (enDireccion.has(k) && Number.isFinite(v)) a[k] = v; });
-      return a;
-    },
-    interruptor(id, texto, titulo, alPulsar) {
-      if (!grupo) {
-        grupo = el('span', { class: 'entradas' }, el('span', { class: 'entradas-rotulo' }, 'manejar con'));
-        document.getElementById('topbar').insertBefore(grupo, document.getElementById('marcador'));
-      }
-      const b = boton(texto, 'interruptor', alPulsar);
-      b.id = 'entrada-' + id;
-      b.title = titulo;
-      b.setAttribute('aria-pressed', 'false');
-      grupo.append(b);
-      return b;
-    },
-    toma(recurso, soltar) { const otro = turnos[recurso]; if (otro && otro !== soltar) otro(); turnos[recurso] = soltar; },
-    deja(recurso, soltar) { if (turnos[recurso] === soltar) turnos[recurso] = null; },
-  };
-  const entradas = {};
-  Object.keys(conectores).forEach((nombre) => { entradas[nombre] = conectores[nombre](intenciones, contexto); });
-
-  motor.ir('portada');
-  return { motor, intenciones, anfitrion, entradas };
+const lee = (id) => JSON.parse(document.getElementById(id).textContent);
+const C = lee('contenido');
+const motor = tipo.crearMotor(C);
+const intenciones = crearIntenciones(motor);
+const anfitrion = crearAnfitrion({ C, motor, guion: crearGuion(lee('intercambios').intercambios) });
+tipo.crearPantallas({ motor, intenciones, anfitrion });
+conectarTeclado(intenciones);
+const enDireccion = new URLSearchParams(location.search);
+const turnos = {};
+let grupo = null;
+const contexto = {
+ajuste: enDireccion.has('ajuste'),
+ajustes(porDefecto) {
+const a = { ...porDefecto };
+Object.keys(a).forEach((k) => { const v = Number(enDireccion.get(k)); if (enDireccion.has(k) && Number.isFinite(v)) a[k] = v; });
+return a;
+},
+interruptor(id, texto, titulo, alPulsar) {
+if (!grupo) {
+grupo = el('span', { class: 'entradas' }, el('span', { class: 'entradas-rotulo' }, 'manejar con'));
+document.getElementById('topbar').insertBefore(grupo, document.getElementById('marcador'));
+}
+const b = boton(texto, 'interruptor', alPulsar);
+b.id = 'entrada-' + id;
+b.title = titulo;
+b.setAttribute('aria-pressed', 'false');
+grupo.append(b);
+return b;
+},
+toma(recurso, soltar) { const otro = turnos[recurso]; if (otro && otro !== soltar) otro(); turnos[recurso] = soltar; },
+deja(recurso, soltar) { if (turnos[recurso] === soltar) turnos[recurso] = null; },
+};
+const entradas = {};
+Object.keys(conectores).forEach((nombre) => { entradas[nombre] = conectores[nombre](intenciones, contexto); });
+motor.ir(tipo.inicio || 'portada');
+return { motor, intenciones, anfitrion, entradas };
 }
 
 window.juego = arrancar(crearAnfitrion, { movimiento: conectarMovimiento, manos: conectarManos, voz: conectarVoz });

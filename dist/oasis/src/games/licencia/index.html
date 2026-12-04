@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Licenciando el consenso</title>
+<style>
+/* Dos voces, dos materiales: lo que 42 afirma va en papel blanco; el comprobador habla en negro. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body { background: #000; color: #eee; font-family: 'Courier New', Courier, monospace; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; }
+code { font: inherit; font-weight: bold; }
+a { color: #FFA500; }
+
+#topbar { flex: none; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; background: #111; border-bottom: 1px solid #333; font-size: 14px; }
+#topbar a { text-decoration: none; }
+#topbar a:hover { text-decoration: underline; }
+#topbar .marca { color: #FFA500; font-weight: bold; }
+#marcador { margin-left: auto; color: #aaa; }
+#marcador b { color: #FFA500; font-weight: bold; }
+
+#pantalla { flex: 1; overflow-y: auto; padding: 24px 16px 48px; outline: none; }
+.hoja { max-width: 46rem; margin: 0 auto; }
+
+h1 { color: #FFA500; font-size: clamp(2.2rem, 9vw, 3.6rem); line-height: 1; letter-spacing: -1px; }
+h2 { color: #fff; font-size: 1.45rem; line-height: 1.2; }
+h3 { color: #FFA500; font-size: 1rem; }
+.lema { font-size: 1.25rem; color: #fff; margin: 10px 0 18px; }
+.hoja > p { margin-top: 10px; }
+.tenue { color: #aaa; font-size: 14px; }
+.caso { color: #FFA500; margin-top: 4px; }
+
+.niveles { list-style: none; margin: 18px 0; border-top: 1px solid #333; }
+.niveles li { padding: 10px 0; border-bottom: 1px solid #333; }
+.niveles b { color: #fff; }
+
+.marcas { color: #777; font-size: 14px; letter-spacing: 3px; margin-bottom: 6px; }
+.marcas .primera { color: #FFA500; }
+.marcas .conFallos { color: #bbb; }
+.marcas .actual { color: #fff; }
+.marcas .corte { margin-right: 10px; }
+
+/* El papel: lo que 42 afirma */
+.papel { position: relative; background: #fff; color: #000; border: 2.5px solid #000; outline: 1.5px dashed #fff; outline-offset: 4px; padding: 16px 18px 20px; margin: 22px 6px 30px; transform: rotate(-0.4deg); }
+.papel::before { content: ''; position: absolute; top: -11px; left: 22px; width: 62px; height: 18px; background: #d6d6d6; border: 1px solid #000; transform: rotate(-3deg); }
+.quien { font-size: 13px; color: #444; margin-bottom: 6px; }
+.dice { font-size: 17px; font-weight: bold; }
+.contexto { font-size: 14px; border-left: 4px solid #000; padding-left: 10px; margin-bottom: 12px; }
+pre.codigo { background: #000; color: #fff; padding: 12px; margin-top: 12px; overflow-x: auto; font: inherit; font-size: 14px; line-height: 1.45; }
+.cita { margin-top: 12px; border: 1.5px solid #000; padding: 10px 12px; }
+.cita q { font-size: 16px; quotes: '«' '»'; }
+.cita cite { display: block; font-size: 12.5px; font-style: normal; color: #444; margin-top: 4px; }
+.dato { margin-top: 12px; font-size: 14px; background: #efefef; border-left: 4px solid #000; padding: 8px 10px; }
+.sello { position: absolute; right: 14px; bottom: -17px; background: #fff; border: 3px solid currentColor; padding: 2px 10px; font-weight: bold; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; transform: rotate(-5deg); animation: sellar 0.18s ease-out; }
+.sello.ok { color: #1b6e20; }
+.sello.no { color: #b3261e; }
+.sello.ojo { color: #7a4f00; }
+@keyframes sellar { from { transform: rotate(-5deg) scale(1.9); opacity: 0; } to { transform: rotate(-5deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sello { animation: none; } }
+
+/* El comprobador: tu veredicto */
+.pregunta { font-size: 17px; font-weight: bold; color: #fff; margin-bottom: 12px; }
+.pregunta::before { content: '> '; color: #FFA500; }
+.opciones { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.opcion { width: 100%; text-align: left; font: inherit; color: #eee; background: #111; border: 1px solid #444; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; min-height: 44px; }
+.opcion .tecla { color: #FFA500; flex: none; }
+.opcion:hover:not(:disabled) { border-color: #FFA500; background: #1a1200; }
+.opcion:disabled { cursor: default; }
+.opcion.fallada { color: #999; border-style: dashed; }
+.opcion.fallada .tecla { color: #ff7b6e; }
+.opcion.acertada { border-color: #4CAF50; color: #fff; }
+.opcion.acertada .tecla { color: #4CAF50; }
+/* Marcada: un gesto o la voz la han señalado, pero todavía no se ha respondido. */
+.opcion.marcada { border-color: #FFA500; background: #1a1200; box-shadow: inset 4px 0 0 #FFA500; }
+:focus-visible { outline: 2px solid #FFA500; outline-offset: 2px; }
+/* Los títulos reciben el foco al cambiar de pantalla, para lectores de pantalla; no son controles. */
+h1:focus, h2:focus { outline: none; }
+
+.veredicto { margin-top: 14px; min-height: 1.5em; }
+.veredicto p { margin-top: 8px; }
+.linea { font-weight: bold; }
+.linea.bien { color: #4CAF50; }
+.linea.mal { color: #ff7b6e; }
+.leccion { margin-top: 12px; border: 1px solid #FFA500; padding: 10px 12px; color: #fff; }
+
+.accion { margin-top: 18px; font: inherit; font-weight: bold; font-size: 16px; background: #FFA500; color: #000; border: 1px solid #FFA500; padding: 11px 22px; cursor: pointer; min-height: 44px; }
+.accion:hover { background: #ffb700; }
+.accion.secundaria { background: #000; color: #FFA500; }
+.accion.secundaria:hover { background: #1a1200; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0 12px; }
+
+/* Entradas y cierres de nivel */
+.equivalencias { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+.equivalencias th, .equivalencias td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top; }
+.equivalencias th { color: #FFA500; }
+.tres { margin: 14px 0 0 1.6em; }
+.tres li { margin-top: 6px; color: #fff; }
+.bloques { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 22px; margin-top: 20px; }
+.bloque { border-top: 2px solid #FFA500; padding-top: 8px; }
+.bloque p { margin-top: 4px; }
+.nota { margin-top: 18px; border-left: 4px solid #777; padding-left: 12px; color: #ccc; }
+details { margin-top: 20px; border: 1px solid #333; }
+summary { cursor: pointer; padding: 8px 12px; color: #FFA500; }
+details ul { list-style: none; padding: 4px 12px 12px; font-size: 14px; }
+details li { margin-top: 8px; }
+details li span { color: #aaa; }
+
+/* 42 en directo */
+.caja42 { margin-top: 24px; border: 1px dashed #777; padding: 14px; }
+.caja42 p { margin-top: 8px; }
+.caja42 form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.caja42 input { flex: 1 1 240px; font: inherit; background: #000; color: #eee; border: 1px solid #777; padding: 9px 10px; min-height: 44px; }
+.caja42 .accion { margin-top: 0; }
+.sugerencias { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sugerencia { font: inherit; font-size: 13px; background: #000; color: #ccc; border: 1px solid #444; padding: 6px 8px; cursor: pointer; text-align: left; }
+.sugerencia:hover { border-color: #FFA500; color: #fff; }
+.respuesta42 { margin-top: 12px; }
+.respuesta42 .texto { color: #fff; border-left: 3px solid #FFA500; padding-left: 10px; }
+.respuesta42 .fuente { color: #aaa; font-size: 13px; }
+
+/* Final */
+.puntuacion { font-size: clamp(2.6rem, 12vw, 4.4rem); font-weight: bold; color: #FFA500; line-height: 1; margin-top: 14px; }
+.resumen { list-style: none; margin-top: 14px; }
+.resumen li { margin-top: 4px; }
+/* Recorridos: el elenco habla en burbujas; el texto legal, en tres capas */
+.separado { margin-top: 22px; }
+.elenco { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 18px; margin-top: 10px; font-size: 14px; }
+.ficha { display: flex; gap: 10px; align-items: flex-start; }
+.avatar { flex: none; min-width: 34px; height: 34px; padding: 0 4px; border: 2px solid #777; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; background: #111; }
+.charla { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.burbuja { display: flex; gap: 12px; align-items: flex-start; background: #fff; color: #000; border: 2px solid #000; border-left: 8px solid #777; padding: 10px 12px; }
+.burbuja .avatar { color: #000; background: #fff; }
+.burbuja .dice { font-size: 16px; }
+.burbuja.tu { background: #111; color: #eee; border-color: #444; border-left-color: #FFA500; margin-left: 12%; }
+.burbuja.tu .quien { color: #aaa; }
+.burbuja.tu .avatar { background: #000; color: #FFA500; border-color: #FFA500; font-size: 12px; }
+.cola { margin-top: 6px; }
+.capas { margin-top: 18px; border: 2px solid #FFA500; padding: 12px 14px; }
+.capa-icono { display: flex; gap: 12px; align-items: center; font-weight: bold; color: #fff; }
+.capa-icono .simbolo { font-size: 1.5rem; border: 2px solid #FFA500; padding: 2px 10px; color: #FFA500; white-space: nowrap; }
+.capa-resumen { margin-top: 10px; color: #fff; }
+.capas details { margin-top: 10px; }
+.capa-original { padding: 8px 12px 12px; font-size: 13.5px; color: #ccc; }
+.aprendes { margin-top: 8px; font-size: 14px; }
+.aprendes dt { color: #FFA500; font-weight: bold; margin-top: 8px; }
+.aprendes dd { margin-left: 1.2em; }
+.llevas { margin: 10px 0 0 1.4em; }
+.llevas li { margin-top: 6px; color: #fff; }
+.camino { margin: 6px 0 0 1.4em; font-size: 14px; }
+.respuesta42 .burbuja { margin-top: 4px; }
+/* Deslinde: cuatro zonas en fila, lo fallado tachado y el acta, que se baja con un enlace */
+.mesa { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.opcion.fallada b { text-decoration: line-through; }
+a.accion { display: inline-block; text-decoration: none; }
+.acta code { color: #aaa; }
+#scoreSubmit { margin-top: 20px; }
+#scoreSubmit[hidden] { display: none; }
+#scoreSubmit form button { font: inherit; font-size: 15px; font-weight: bold; background: #1a3a1a; border: 1px solid #FFA500; color: #FFA500; padding: 10px 18px; cursor: pointer; min-height: 44px; }
+#scoreSubmit form button:hover { background: #245224; }
+.aviso { margin-top: 12px; border-left: 4px solid #ff7b6e; padding-left: 12px; color: #fff; }
+
+/* La cámara: un interruptor en la barra y un visor en la esquina */
+.interruptor { font: inherit; font-size: 13px; background: #000; color: #ccc; border: 1px solid #555; padding: 3px 10px; cursor: pointer; }
+.interruptor:hover { border-color: #FFA500; color: #fff; }
+.interruptor[aria-pressed="true"] { background: #FFA500; border-color: #FFA500; color: #000; font-weight: bold; }
+.visor { position: fixed; right: 12px; bottom: 12px; width: 184px; background: #000; border: 2px solid #555; padding: 6px; font-size: 12px; line-height: 1.35; z-index: 5; }
+.entradas { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.entradas-rotulo { color: #888; font-size: 13px; }
+.visor-imagen { position: relative; aspect-ratio: 4 / 3; background: #111; overflow: hidden; }
+.visor-capa { position: absolute; inset: 0; }
+.visor-puntos { position: absolute; inset: 0; width: 100%; height: 100%; }
+.visor-cifra { position: absolute; right: 6px; top: 2px; color: #FFA500; font-size: 30px; font-weight: bold; line-height: 1; text-shadow: 0 0 3px #000; }
+.visor-datos { margin-top: 5px; color: #9f9; font: inherit; font-size: 10.5px; white-space: pre-wrap; }
+.visor-boton, .oido-boton { font: inherit; margin-top: 5px; background: #000; color: #FFA500; border: 1px solid #FFA500; padding: 3px 8px; cursor: pointer; }
+.visor-copia { width: 100%; margin-top: 5px; font: inherit; font-size: 10px; background: #111; color: #ccc; border: 1px solid #444; }
+/* La voz: una franja al pie, que ocupa su sitio y no tapa nada */
+.oido { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; background: #111; border-top: 2px solid #555; padding: 6px 16px; font-size: 13px; line-height: 1.4; }
+.oido-estado { color: #fff; }
+.oido-frase { color: #FFA500; }
+.oido-acciones { display: flex; gap: 6px; }
+.oido-acciones .oido-boton { margin-top: 0; }
+.oido-ordenes { color: #999; flex-basis: 100%; }
+body.con-camara .oido { padding-right: 212px; }
+.oido.fase-escuchando { border-color: #4CAF50; }
+.oido.fase-fallo { border-color: #ff7b6e; }
+.visor video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.zona { position: absolute; width: 30%; height: 36%; border: 1px dashed #fff; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.35); }
+.zona.z1 { left: 0; top: 0; }
+.zona.z2 { right: 0; top: 0; }
+.zona.z3 { left: 0; bottom: 0; }
+.zona.z4 { right: 0; bottom: 0; }
+.zona.activa { background: rgba(255, 165, 0, 0.78); color: #000; border-style: solid; border-color: #FFA500; }
+.visor-progreso { height: 5px; background: #222; margin-top: 5px; }
+.visor-progreso span { display: block; height: 100%; width: 0; background: #FFA500; }
+.visor-estado { margin-top: 5px; color: #fff; min-height: 2.7em; }
+.visor-nota { color: #999; }
+.visor.fase-apuntando, .visor.fase-siguiendo, .visor.fase-viendo { border-color: #fff; }
+.visor.fase-marcada, .visor.fase-sellando { border-color: #FFA500; }
+.visor.fase-pausa { border-color: #4CAF50; }
+.visor.fase-rearmando { border-color: #777; }
+.visor.fase-sin-camara { border-color: #ff7b6e; }
+/* Con el visor abierto, el juego le hace sitio: nada queda debajo. */
+body.con-camara #pantalla { padding-right: 212px; }
+@media (max-width: 700px) {
+  .visor { width: 150px; }
+  body.con-camara #pantalla { padding-right: 10px; padding-bottom: 240px; }
+}
+
+@media (max-width: 520px) {
+  body { font-size: 14px; }
+  #pantalla { padding: 16px 10px 40px; }
+  .papel { margin: 20px 4px 30px; padding: 14px 12px 20px; }
+  .dice, .pregunta { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <a id="volver" href="/games" target="_top">&#8592; Volver a Juegos</a>
+  <span class="marca">LICENCIANDO EL CONSENSO</span>
+  <span id="marcador"></span>
+</div>
+<main id="pantalla" tabindex="-1"></main>
+<div id="scoreSubmit" hidden>
+  <form method="POST" action="/games/submit-score" target="_top">
+    <input type="hidden" name="game" value="licencia">
+    <input type="hidden" id="scoreInput" name="score" value="0">
+    <button type="submit">Enviar al Salón de la fama</button>
+  </form>
+</div>
+<script type="application/json" id="contenido">{"id":"licencia","tipo":"deslinde","titulo":"Licenciando el consenso","lema":"De y entre los límites privativo/libre","obra":"ENYE_SDK","corte":"2026-12-04","avisoGuion":"42 es la IA de Oasis. En este juego sus frases son un guion escrito de antemano, no el modelo.","portada":["Traes un repositorio publicado. Cada pieza es una carta, y jugar es decidir en qué zona cae. El juego no receta una licencia: ayuda a elegirla."],"conduce":"42","elenco":[{"id":"42","nombre":"42","rol":"la anfitriona","inicial":"42","color":"#ffa500","hace":"Conduce y da los turnos."},{"id":"glosa","nombre":"Glosa","rol":"jurista","color":"#4a4a4a","hace":"Anota qué obliga y a quién."},{"id":"llana","nombre":"Llana","rol":"lenguaje llano","inicial":"Ll","color":"#1f7bbf","hace":"Lo dice llano."},{"id":"trazo","nombre":"Trazo","rol":"diseño legal","color":"#c2368f","hace":"Lo dibuja."},{"id":"fiel","nombre":"Fiel","rol":"el fiel de la balanza","color":"#2e8b3e","hace":"Pone la norma al lado."},{"id":"eco","nombre":"Eco","rol":"accesibilidad y lenguas","color":"#b8860b","hace":"Mira quién se queda fuera."},{"id":"nodo","nombre":"Nodo","rol":"publicación","color":"#6a4fc7","hace":"Lo publica."},{"id":"censo","nombre":"Censo","rol":"recuento","color":"#d2552d","hace":"Lleva el marcador."}],"zonas":[{"id":"privativo","nombre":"Privativo","es":"De otro, con sus condiciones."},{"id":"comun","nombre":"Terreno común","es":"Donde lo libre y lo ajeno se tocan."},{"id":"libre","nombre":"Libre","es":"Se puede copiar, cambiar y repartir."},{"id":"niebla","nombre":"Niebla","es":"Todavía no se sabe."}],"cobertura":{"inicial":100,"fallo":10},"cartas":[{"id":"licencia","n":1,"titulo":"LICENSE.md","origen":"Hoy: GPL-3.0-or-later con la capa «Animus Iocandi».","clase":"decision","pregunta":"¿Qué licencia lleva el código?","consecuencias":[{"quien":"glosa","dice":"La GPL obliga a repartir con el código fuente y bajo la misma licencia. La capa añade condiciones: la sección 7 de la GPL-3.0 dice cuáles caben y deja quitar las demás. La AIPL dice que no obliga a nada."},{"quien":"llana","dice":"La GPL se entiende con tres letras. La capa quiere llevar la protesta: que se entrenen modelos con código copyleft sin respetarlo y que haya obra generada sin autor. La AIPL lo dice en broma, y avisa."},{"quien":"trazo","dice":"GPL sola: un sello conocido. Con capa: el sello y una nota al pie. AIPL: un guiño, sin sello."},{"quien":"fiel","dice":"SPDX tiene nombre para la GPL: GPL-3.0-or-later. La capa pide un LicenseRef, un nombre fuera de su lista. La AIPL se llama a sí misma parodia."},{"quien":"eco","dice":"La GPL sola deja fuera la protesta. La capa, a quien no lee una licencia hasta el final. La AIPL, a quien necesita certeza para usar el código."},{"quien":"nodo","dice":"El alojamiento de código reconoce la GPL sola. La compuesta no: la marca como no declarada. Con la AIPL no se ha probado."},{"quien":"censo","dice":"Con la GPL sola, el repo cuenta como libre. Con la capa, como «sin declarar». Con la AIPL no hay nada que cumplir: no hay qué contar."}],"opciones":[{"texto":"GPL sola (GPL-3.0-or-later)","motivo":"Se reconoce sin leer más.","clausula":"El código va bajo GPL-3.0-or-later, sin capas."},{"texto":"GPL con la capa Animus Iocandi (lo de hoy)","motivo":"Que la protesta viaje con el código.","clausula":"El código va bajo GPL-3.0-or-later con la capa Animus Iocandi."},{"texto":"AIPL v1.0, la parodia declarada","motivo":"Decirlo en broma también es decirlo.","clausula":"El código va bajo AIPL v1.0, que dice no crear obligaciones."}]},{"id":"paquete","n":2,"titulo":"package.json","origen":"El paquete dice «SEE LICENSE IN LICENSE.md» en vez de un nombre de licencia.","clase":"hecho","zona":"libre","frases":[{"quien":"glosa","dice":"El paquete no nombra su licencia: manda a LICENSE.md. Allí la base es GPL-3.0-or-later."},{"quien":"fiel","dice":"«SEE LICENSE IN» es la forma admitida cuando la licencia no tiene identificador SPDX propio."},{"quien":"llana","dice":"Libre, con un paso más para saberlo."}]},{"id":"ia","n":8,"titulo":"Lo que escribe una IA","origen":"Los commits con la línea Co-Authored-By.","clase":"hecho","zona":"niebla","frases":[{"quien":"glosa","dice":"Los commits llevan la línea Co-Authored-By: los firma una persona y los coescribe una IA generativa."},{"quien":"42","dice":"Niebla. Vamos a andarla: es corta y acaba en tu elección."}],"niebla":{"inicio":"n1","pasos":[{"id":"n1","titulo":"Tu mano y la suya","lineas":[{"quien":"fiel","dice":"La Ley de Propiedad Intelectual española, artículo 5, llama autor a la persona natural que crea la obra. Lo generado sin aportación humana queda fuera de esa definición."},{"quien":"llana","dice":"Puedes licenciar tu mano, no la suya."}],"opciones":[{"texto":"¿Y de dónde aprendió la máquina?","va":"n2"},{"texto":"Quiero elegir","va":"n3"}]},{"id":"n2","titulo":"Lo que leyó","lineas":[{"quien":"nodo","dice":"El modelo aprendió de código copyleft, y esa linde no se ve."},{"quien":"trazo","dice":"[ tu mano ]──?──[ la suya ]──?──[ lo que leyó ]"},{"quien":"eco","dice":"Esa es la protesta: modelos entrenados con código copyleft sin respetarlo, y obra que sale sin autor."}],"opciones":[{"texto":"Quiero elegir","va":"n3"}]},{"id":"n3","titulo":"La elección","lineas":[{"quien":"42","dice":"Cuatro salidas y ninguna es la buena. Elige, y queda escrito con su motivo."}],"opciones":[{"texto":"Declararlo: fichero de procedencia + las firmas de los commits","va":"nfin","motivo":"Que se vea qué hizo cada mano.","clausula":"Lo generado con una IA se declara: fichero de procedencia y Co-Authored-By en los commits."},{"texto":"Todo mío: lo dirigí yo, va bajo la licencia del repo sin más","va":"nfin","motivo":"Lo pedí, lo revisé y lo firmé yo.","clausula":"Quien firma los commits responde de todo el código."},{"texto":"Terreno común: lo de la máquina no lo reclamo","va":"nfin","motivo":"No reclamo lo que no escribí.","clausula":"Sobre lo generado por una IA no se reclama autoría."},{"texto":"Se queda en la niebla, y eso es la protesta","va":"nfin","motivo":"Hoy no se sabe, y decirlo es la protesta.","clausula":"La autoría de lo generado por una IA queda sin resolver, y así se declara."}]},{"id":"nfin","titulo":"Elegido en la niebla","lineas":[{"quien":"42","dice":"Apuntado. La niebla sigue ahí; tu elección consta."}],"fin":{"titulo":"Sigue en la niebla","texto":"Nadie ha resuelto de quién es lo que escribe una IA. Tú has dicho qué haces mientras tanto.","llevas":["Tu elección va al acta y su cláusula, al papel."]}}]}}],"papel":{"icono":"📦→📄 · 🤖 ? · ⚖ tú","resumen":"El paquete remite a LICENSE.md: libre. Lo que escribe una IA sigue en la niebla, con tu elección apuntada. La licencia la eliges tú. Debajo, lo que añade cada elección.","original":"ACUERDO DE DESLINDE. Primero. «package.json» declara su licencia por remisión a LICENSE.md: zona libre. Segundo. Lo generado con una IA generativa, señalado con la línea Co-Authored-By, queda en la niebla; consta la elección de quien juega. Tercero. La licencia del código es la elegida en la carta «LICENSE.md». Las cláusulas de cada elección son parte de este acuerdo. Es el papel de un juego, no asesoramiento."},"fuentes":[{"nombre":"GNU GPL, versión 3","url":"https://www.gnu.org/licenses/gpl-3.0.html","sostiene":"repartir con el código fuente y bajo la misma licencia; sección 7: las condiciones añadidas"},{"nombre":"SPDX: lista de licencias","url":"https://spdx.org/licenses/","sostiene":"el identificador GPL-3.0-or-later; LicenseRef para lo que no está en la lista"},{"nombre":"Ley de Propiedad Intelectual","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930","sostiene":"artículo 5: quién es autor"}]}</script>
+<script type="application/json" id="intercambios">{"nota":"Lo que sabe el elenco de guion. Cada intercambio lleva «quien»: el agente que lo responde. Escritos por una IA generativa como maqueta; fecha de corte 2026-12-04. Es un juego: para decidir de verdad, consulta a una jurista.","intercambios":[{"question":"¿Qué es deslindar?","answer":"Poner lindes: decidir, pieza a pieza, qué es libre, qué es de otro y dónde se tocan. Cada pieza del repo es una carta y tú la llevas a su zona.","quien":"42","tags":["juego"],"rating":5,"lang":"es"},{"question":"¿Qué es la niebla?","answer":"Una zona más: la de lo que todavía no se sabe. Una carta de niebla se acierta sellándola ahí, y abre un recorrido corto que acaba en tu elección.","quien":"trazo","tags":["juego"],"rating":5,"lang":"es"},{"question":"¿Por qué una carta de decisión no tiene acierto?","answer":"Porque no pregunta qué es, sino qué quieres. El elenco enseña consecuencias, eliges tú y queda escrito con tu motivo.","quien":"llana","tags":["juego"],"rating":5,"lang":"es"},{"question":"¿Qué es el acta?","answer":"El boletín de la partida. Solo se le añade: la apertura, cada carta sellada, cada elección, el acuerdo y el cierre.","quien":"nodo","tags":["juego"],"rating":5,"lang":"es"},{"question":"¿Qué diferencia hay entre la GPL sola y la GPL con la capa Animus Iocandi?","answer":"La base es la misma, GPL-3.0-or-later. La capa añade condiciones propias y lleva una protesta. La sección 7 de la GPL-3.0 dice qué condiciones caben y deja quitar las demás.","quien":"glosa","tags":["licencia"],"rating":5,"lang":"es"},{"question":"¿Qué significa «SEE LICENSE IN»?","answer":"«Mira la licencia en ese fichero». Es la forma que admite el campo de licencia de un paquete cuando la licencia no tiene identificador SPDX propio.","quien":"fiel","tags":["licencia"],"rating":5,"lang":"es"},{"question":"¿Quién es autor de lo que genera una IA?","answer":"La Ley de Propiedad Intelectual española, artículo 5, llama autor a la persona natural que crea la obra. De lo generado sin mano humana, el juego dice lo que sabe: está en la niebla.","quien":"fiel","tags":["ia"],"rating":5,"lang":"es"},{"question":"¿Qué denuncia la protesta?","answer":"Dos cosas, como mínimo: que se entrenen modelos con código copyleft sin respetar su licencia, y que haya obra generada sin autor. La lista sigue abierta.","quien":"eco","tags":["ia"],"rating":5,"lang":"es"},{"question":"¿Esto es asesoramiento jurídico?","answer":"No. Es un juego con guion y ninguna jurista lo ha revisado. Lo que vayas a publicar, llévalo antes a una.","quien":"42","tags":["juego"],"rating":5,"lang":"es"},{"question":"¿Puedo licenciar lo que genera una IA?","answer":"Puedes licenciar tu mano, no la suya. Tu mano es lo que tú eliges, ordenas y corriges: eso sí es tuyo y sí se puede licenciar.","quien":"llana","tags":["ia"],"rating":5,"lang":"es"},{"question":"¿Qué pasa con el código copyleft con el que se entrenó el modelo?","answer":"El modelo aprendió de código copyleft. Si lo que escribe se le parece demasiado, la linde que cruzó no la ves tú.","quien":"nodo","tags":["ia","protesta"],"rating":5,"lang":"es"},{"question":"¿Qué opciones tengo con la carta de la IA?","answer":"Cuatro, y ninguna es la buena: declararlo con un fichero de procedencia y las firmas; decir que todo es tuyo y va bajo la licencia del repositorio; dejar lo de la máquina en terreno común; o dejarlo en la niebla y decirlo.","quien":"42","tags":["ia"],"rating":5,"lang":"es"},{"question":"¿Qué licencia debería elegir?","answer":"El juego no receta una licencia: ayuda a elegirla. El elenco enseña las consecuencias de cada opción y decide quien juega, con su motivo.","quien":"42","tags":["licencia"],"rating":5,"lang":"es"}],"presentacion":"Eres 42. Respondes en castellano, con frases cortas. No decides por quien juega ni dices qué opción es mejor: enseñas lo que hay y devuelves la pregunta."}</script>
+<script>
+// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.
+(function () {
+'use strict';
+
+// ── nucleo/dom.mjs
+function el(tag, attrs, ...hijos) {
+const n = document.createElement(tag);
+if (attrs) Object.keys(attrs).forEach((k) => { if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
+hijos.forEach((h) => { if (h != null) n.append(h); });
+return n;
+}
+function rico(texto) {
+const f = document.createDocumentFragment();
+String(texto).split('`').forEach((trozo, i) => {
+if (!trozo) return;
+f.append(i % 2 ? el('code', null, trozo) : document.createTextNode(trozo));
+});
+return f;
+}
+function parrafo(texto, clase) { return el('p', clase ? { class: clase } : null, rico(texto)); }
+function boton(texto, clase, alPulsar) {
+const b = el('button', { type: 'button', class: clase }, texto);
+b.addEventListener('click', alPulsar);
+return b;
+}
+
+// ── ia/guion.mjs
+const RESPUESTA_DIRECTA = 0.92;
+const CONTEXTO_MINIMO = 0.35;
+const MAX_ENTRADA = 5000;
+const PESO_VALORACION = 0.03;
+const VACIAS = new Set(('que cual cuales como cuando donde quien quienes ' +
+'los las del una uno unos unas por para con sin sobre entre esta este esto estos estas ese esa eso ' +
+'hay son ser estan era fue han has hace mas menos muy tambien pero porque puede pueden ' +
+'podre podra podran puedo tendra tendran sera seran tiene tienen dice the and').split(' '));
+const normalizar = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '')
+.replace(/[^\p{L}\p{N}\s]+/gu, ' ').replace(/\s+/g, ' ').trim();
+const terminos = (s) => [...new Set(normalizar(s).split(' ').filter((t) => t.length > 2 && !VACIAS.has(t)))];
+const recorta = (s, n) => String(s || '').slice(0, n);
+function ordenar(pregunta, intercambios, k = 5) {
+const quiero = normalizar(pregunta);
+const ts = terminos(pregunta);
+if (!ts.length) return [];
+const puntuados = [];
+for (const ex of intercambios) {
+const enPregunta = normalizar(ex.question);
+const texto = `${enPregunta} ${normalizar(ex.answer)}`;
+const aciertos = ts.filter((t) => texto.includes(t)).length;
+if (!aciertos) continue;
+const exacta = enPregunta === quiero;
+const parecido = exacta ? 1 : aciertos / ts.length;
+const enTitulo = ts.filter((t) => enPregunta.includes(t)).length;
+const nota = parecido + PESO_VALORACION * (Number(ex.rating) || 0) + (exacta ? 1 : 0) + 0.001 * enTitulo;
+puntuados.push({ ...ex, parecido, exacta, nota });
+}
+puntuados.sort((a, b) => b.nota - a.nota);
+return puntuados.filter((x) => x.parecido >= CONTEXTO_MINIMO).slice(0, k);
+}
+function buscar(entrada, intercambios) {
+const pregunta = recorta(entrada, MAX_ENTRADA).trim();
+if (!pregunta) throw new Error('empty_input');
+const cercanos = ordenar(pregunta, intercambios);
+const mejor = cercanos[0] || null;
+const directa = Boolean(mejor && (mejor.exacta || (mejor.parecido >= RESPUESTA_DIRECTA && terminos(pregunta).length >= 2)));
+return { pregunta, cercanos, mejor, directa };
+}
+const SIN_RESPUESTA = 'No tengo nada aprobado sobre eso. Aquí solo sé lo que está en los intercambios del pack.';
+function responderConGuion(entrada, intercambios) {
+const { mejor, directa } = buscar(entrada, intercambios);
+const quien = mejor && mejor.quien ? { quien: mejor.quien } : {};
+if (directa) return { answer: mejor.answer, source: 'trained', similarity: mejor.parecido, matched: mejor.question, ...quien };
+if (mejor) return { answer: mejor.answer, source: 'closest', similarity: mejor.parecido, matched: mejor.question, ...quien };
+return { answer: SIN_RESPUESTA, source: 'none', similarity: 0, matched: null };
+}
+function crearGuion(intercambios) {
+return {
+id: 'guion',
+rotulo: 'Preguntar a 42',
+nota: 'Guion dentro de la página: no sale nada de aquí.',
+preguntar: (texto) => Promise.resolve().then(() => responderConGuion(texto, intercambios)),
+};
+}
+
+// ── nucleo/recorrido.mjs
+function crearMotorRecorridos(C) {
+const NUEVO = () => ({ vista: 'portada', k: null, paso: null, lineas: 0, camino: [], dicho: null, marcada: null, hechos: [] });
+const E = NUEVO();
+const oyentes = [];
+const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
+const recorrido = () => C.recorridos[E.k];
+const paso = () => recorrido().pasos.find((p) => p.id === E.paso);
+const agente = (id) => C.elenco.find((a) => a.id === id) || null;
+const entero = () => E.vista === 'paso' && E.lineas >= paso().lineas.length;
+function opciones() {
+if (E.vista === 'portada') return C.recorridos;
+if (entero()) return paso().opciones || [];
+return [];
+}
+const libre = (pos) => Number.isInteger(pos) && pos >= 0 && pos < opciones().length;
+function ir(vista) {
+E.vista = vista; E.marcada = null;
+avisa({ tipo: 'vista', vista });
+}
+function entrarEn(id, dicho) {
+E.paso = id; E.dicho = dicho || null; E.camino.push(id);
+E.lineas = Math.min(1, paso().lineas.length);
+ir('paso');
+}
+function responder(pos) {
+if (!libre(pos)) return null;
+E.marcada = null;
+if (E.vista === 'portada') {
+E.k = pos; E.camino = []; E.paso = null; E.dicho = null;
+const s = avisa({ tipo: 'eleccion', pos, recorrido: recorrido() });
+ir('elenco');
+return s;
+}
+const opcion = paso().opciones[pos];
+const s = avisa({ tipo: 'eleccion', pos, opcion });
+entrarEn(opcion.va, opcion.texto);
+return s;
+}
+function marcar(pos) {
+if (!libre(pos)) return false;
+if (E.marcada !== pos) { E.marcada = pos; avisa({ tipo: 'marca', pos }); }
+return true;
+}
+function soltar() {
+if (E.marcada === null) return false;
+E.marcada = null; avisa({ tipo: 'marca', pos: null });
+return true;
+}
+function sellar() { return E.marcada === null ? null : responder(E.marcada); }
+function seguir() {
+switch (E.vista) {
+case 'portada': {
+const k = C.recorridos.findIndex((_, i) => !E.hechos.includes(i));
+return Boolean(responder(k < 0 ? 0 : k));
+}
+case 'elenco': entrarEn(recorrido().inicio, null); return true;
+case 'paso':
+if (!entero()) { E.lineas += 1; avisa({ tipo: 'linea', i: E.lineas - 1, entero: entero() }); return true; }
+if (paso().fin) { if (!E.hechos.includes(E.k)) E.hechos.push(E.k); ir('fin'); return true; }
+return false;
+case 'fin': ir('portada'); return true;
+default: return false;
+}
+}
+function todo() {
+if (E.vista !== 'paso' || entero()) return false;
+E.lineas = paso().lineas.length;
+avisa({ tipo: 'linea', i: E.lineas - 1, entero: true, todo: true });
+return true;
+}
+function cuaderno() {
+const vistos = new Map();
+if (E.k === null) return [];
+E.camino.forEach((id) => {
+const p = recorrido().pasos.find((x) => x.id === id);
+(p && p.aprendes || []).forEach((t) => { if (!vistos.has(t.termino)) vistos.set(t.termino, t); });
+});
+return [...vistos.values()];
+}
+function reiniciar() { const hechos = E.hechos; Object.assign(E, NUEVO(), { hechos }); ir('portada'); }
+return {
+C, E, recorrido, paso, agente, entero, opciones, cuaderno,
+ir, responder, marcar, soltar, sellar, seguir, todo, reiniciar,
+suscribir(f) { oyentes.push(f); },
+};
+}
+
+// ── nucleo/deslinde.mjs
+function crearMotorDeslinde(C) {
+const ACTO = { inventario: 1, mesa: 2, carta: 2, sellada: 2, niebla: 2, decision: 3, papel: 4, sello: 5, fin: 5 };
+const NUEVA = () => ({ vista: 'inventario', acto: 1, marcada: null, cobertura: C.cobertura.inicial, fallos: 0, carta: null, falladas: [], selladas: [], apartadas: [], elegidas: [], capa: 0 });
+const E = NUEVA();
+const oyentes = [];
+const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
+const asienta = (clase, quien, contenido, sobre) => avisa({ tipo: 'asiento', asiento: sobre ? { clase, quien, sobre, contenido } : { clase, quien, contenido } });
+const nieblas = C.cartas.filter((c) => c.niebla);
+const niebla = crearMotorRecorridos({ elenco: C.elenco, recorridos: nieblas.map((c) => ({ id: c.id, ...c.niebla })) });
+let ultima = null;
+const carta = () => C.cartas.find((c) => c.id === E.carta) || null;
+const mazo = () => C.cartas.filter((c) => !E.selladas.includes(c.id) && !E.apartadas.includes(c.id));
+const mano = () => mazo().slice(0, 4);
+function opciones() {
+if (E.vista === 'mesa') return mano();
+if (E.vista === 'carta') return C.zonas;
+if (E.vista === 'niebla') return niebla.opciones();
+if (E.vista === 'decision') return carta().opciones;
+return [];
+}
+const libre = (pos) => Number.isInteger(pos) && pos >= 0 && pos < opciones().length && !(E.vista === 'carta' && E.falladas.includes(pos));
+function ir(vista) {
+E.vista = vista; E.acto = ACTO[vista]; E.marcada = null;
+avisa({ tipo: 'vista', vista });
+}
+function trasCarta() {
+E.carta = null;
+if (mazo().some((c) => c.clase === 'hecho')) return ir('mesa');
+const d = C.cartas.find((c) => c.clase === 'decision' && !E.elegidas.some((x) => x.carta === c.id));
+if (d) { E.carta = d.id; return ir('decision'); }
+E.capa = 1; ir('papel');
+}
+function guarda(hecho) {
+E.elegidas.push(hecho);
+asienta('eleccion', 'jugador', hecho, hecho.carta);
+return avisa({ tipo: 'eleccion', ...hecho });
+}
+niebla.suscribir((s) => {
+if (E.vista !== 'niebla') return;
+E.marcada = niebla.E.marcada;
+if (s.tipo === 'eleccion') ultima = { opciones: niebla.paso().opciones.map((o) => o.texto), elegida: s.opcion.texto, motivo: s.opcion.motivo, clausula: s.opcion.clausula };
+if (s.tipo !== 'vista') avisa(s);
+else if (s.vista === 'paso') avisa({ tipo: 'paso', paso: niebla.paso() });
+else if (s.vista === 'fin') { guarda({ carta: E.carta, ...ultima }); avisa({ tipo: 'fin', fin: niebla.paso().fin }); } else trasCarta();
+});
+function responder(pos) {
+if (!libre(pos)) return null;
+if (E.vista === 'niebla') return niebla.responder(pos);
+E.marcada = null;
+if (E.vista === 'mesa') {
+const c = mano()[pos];
+if (c.clase === 'decision') { E.apartadas.push(c.id); const s = avisa({ tipo: 'apartada', carta: c }); trasCarta(); return s; }
+E.carta = c.id; E.falladas = [];
+const s = avisa({ tipo: 'saca', carta: c });
+ir('carta');
+return s;
+}
+const c = carta();
+if (E.vista === 'decision') {
+const o = c.opciones[pos];
+const s = guarda({ carta: c.id, opciones: c.opciones.map((x) => x.texto), elegida: o.texto, motivo: o.motivo, clausula: o.clausula });
+trasCarta();
+return s;
+}
+const zona = C.zonas[pos].id;
+if (zona !== c.zona) {
+E.fallos += 1; E.falladas.push(pos); E.cobertura = Math.max(0, E.cobertura - C.cobertura.fallo);
+return avisa({ tipo: 'fallo', pos, carta: c, zona, cobertura: E.cobertura });
+}
+E.selladas.push(c.id);
+asienta('hecho', 'jugador', { carta: c.id, zona, fallos: E.falladas.length }, c.id);
+const s = avisa({ tipo: 'acierto', pos, carta: c, zona, cobertura: E.cobertura });
+ir('sellada');
+return s;
+}
+function marcar(pos) {
+if (!libre(pos)) return false;
+if (E.vista === 'niebla') return niebla.marcar(pos);
+if (E.marcada !== pos) { E.marcada = pos; avisa({ tipo: 'marca', pos }); }
+return true;
+}
+function soltar() {
+if (E.vista === 'niebla') return niebla.soltar();
+if (E.marcada === null) return false;
+E.marcada = null; avisa({ tipo: 'marca', pos: null });
+return true;
+}
+function sellar() { return E.marcada === null ? null : responder(E.marcada); }
+const resumen = () => ({ cobertura: E.cobertura, selladas: E.selladas.length, fallos: E.fallos, elegidas: E.elegidas.length });
+function seguir() {
+switch (E.vista) {
+case 'inventario':
+asienta('apertura', C.conduce, { cartas: C.cartas.map((c) => c.id), cobertura: C.cobertura });
+trasCarta(); return true;
+case 'mesa': return Boolean(responder(0));
+case 'sellada':
+if (!carta().niebla) { trasCarta(); return true; }
+niebla.reiniciar(); niebla.responder(nieblas.indexOf(carta())); niebla.seguir();
+ir('niebla'); avisa({ tipo: 'paso', paso: niebla.paso() });
+return true;
+case 'niebla': return niebla.seguir();
+case 'papel':
+if (E.capa < 3) { E.capa += 1; avisa({ tipo: 'capa', i: E.capa }); return true; }
+asienta('acuerdo', C.conduce, { ...C.papel, elecciones: E.elegidas.map((x) => ({ carta: x.carta, elegida: x.elegida, motivo: x.motivo, clausula: x.clausula })) });
+ir('sello'); return true;
+case 'sello': asienta('cierre', C.conduce, resumen()); ir('fin'); return true;
+default: return false;
+}
+}
+function reiniciar() { Object.assign(E, NUEVA()); ir('inventario'); }
+return {
+C, E, niebla, carta, mazo, mano, opciones, resumen,
+ir, responder, marcar, soltar, sellar, seguir, reiniciar,
+suscribir(f) { oyentes.push(f); },
+};
+}
+
+// ── nucleo/acta.mjs
+const CLASES_CON_REGLA = ['apertura', 'cierre', 'reemplazo', 'lapida'];
+const SIN_ENMIENDA = ['apertura', 'cierre', 'lapida'];
+const FORMATO_DE_ACTA = 'acta/1';
+const FECHA_ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+const UN_PAPEL = /^[\p{L}\p{N}]{1,24}$/u;
+const canonico = (v) => {
+if (Array.isArray(v)) return `[${v.map(canonico).join(',')}]`;
+if (v && typeof v === 'object') return `{${Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonico(v[k])}`).join(',')}}`;
+return JSON.stringify(v) || 'null';
+};
+async function sha256(texto) {
+const bytes = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+return `sha256:${[...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
+async function huellaDe(asiento) {
+const { huella, ...resto } = asiento;
+return sha256(canonico(resto));
+}
+const huellaDeRegistro = (registro) => sha256(registro.asientos.map((a) => a.huella).join('\n'));
+const enOrden = (asientos) => [...asientos].sort((a, b) => (a.fecha + a.huella < b.fecha + b.huella ? -1 : 1));
+const porHuella = (registro) => new Map(registro.asientos.map((a) => [a.huella, a]));
+const niega = (registro, fallo) => ({ registro, asiento: null, fallo });
+const nuevoRegistro = (obra) => ({ obra, asientos: [] });
+const cuenta = (x, h) => {
+const t = h.get(x.de);
+return Boolean(t) && t.quien === x.quien && !SIN_ENMIENDA.includes(t.clase) && (!t.de || cuenta(t, h));
+};
+function vigentes(registro) {
+const h = porHuella(registro);
+const tocados = new Set(registro.asientos.filter((x) => x.de && cuenta(x, h)).map((x) => x.de));
+return registro.asientos.filter((a) => a.clase !== 'lapida' && !tocados.has(a.huella) && (!a.de || cuenta(a, h)));
+}
+function asuntos(a, h) {
+let r = a;
+while (r.clase === 'reemplazo' && h.has(r.de)) r = h.get(r.de);
+const de = [`el identificador ${a.id}`];
+if (r.clase === 'apertura' || r.clase === 'cierre') de.push(`${r.clase} de la partida ${a.partida}`);
+if (a.sobre !== undefined) de.push(`${r.clase} sobre ${a.sobre}`);
+return de;
+}
+function conflictos(registro) {
+const h = porHuella(registro);
+const grupos = new Map();
+vigentes(registro).forEach((a) => asuntos(a, h).forEach((s) => grupos.set(s, [...(grupos.get(s) || []), a.huella])));
+const vistos = new Set();
+return [...grupos].filter(([, hs]) => hs.length > 1 && !vistos.has(hs.join()) && vistos.add(hs.join())).map(([sobre, huellas]) => ({ sobre, huellas }));
+}
+const pega = (a) => (!FECHA_ISO.test(a.fecha) && 'la fecha se da desde fuera y como la escribe toISOString()')
+|| (!UN_PAPEL.test(a.quien || '') && '«quien» es solo un papel: ni identidad ni clave')
+|| ((typeof a.partida !== 'string' || !a.partida) && 'falta la partida') || null;
+async function anota(registro, campos, fecha) {
+const a = { ...campos, obra: registro.obra, fecha };
+const fallo = pega(a) || (registro.asientos.some((x) => x.clase === 'cierre' && x.partida === a.partida) && `la partida ${a.partida} ya está cerrada`);
+if (fallo) return niega(registro, fallo);
+a.huella = await huellaDe(a);
+return { registro: { obra: registro.obra, asientos: enOrden([...registro.asientos, a]) }, asiento: a, fallo: null };
+}
+async function alta(registro, { partida, clase, quien, id, sobre, contenido = {} }, fecha) {
+if (!/^[a-z]+$/.test(clase || '') || clase === 'reemplazo' || clase === 'lapida') return niega(registro, `la clase «${clase}» no se da de alta`);
+const a = { partida, clase, quien, id: id || [registro.obra, partida, clase, sobre, fecha].filter(Boolean).join('-'), sobre, contenido };
+if (clase === 'cierre') a.contenido = { ...contenido, registro: await huellaDeRegistro(registro) };
+const h = porHuella(registro);
+const mios = asuntos(a, h);
+let choque = registro.asientos.some((x) => x.id === a.id) && mios[0];
+vigentes(registro).forEach((v) => { choque = choque || asuntos(v, h).find((s) => mios.includes(s)); });
+return choque ? niega(registro, `ya hay un asiento sobre ${choque}: eso sería un reemplazo, no un alta`) : anota(registro, a, fecha);
+}
+async function enmienda(registro, clase, de, campos, fecha) {
+const t = porHuella(registro).get(de);
+if (!t) return niega(registro, 'no hay ningún asiento con esa huella');
+if (SIN_ENMIENDA.includes(t.clase)) return niega(registro, `un asiento de ${t.clase} no admite reemplazo ni lápida`);
+if (t.quien !== campos.quien) return niega(registro, `solo «${t.quien}», que escribió el asiento, puede enmendarlo`);
+if (!vigentes(registro).includes(t)) return niega(registro, 'ese asiento ya no está vigente');
+return anota(registro, { ...campos, clase, id: t.id, de, sobre: clase === 'reemplazo' ? t.sobre : undefined }, fecha);
+}
+async function reemplazo(registro, huella, { partida, quien, contenido = {} }, fecha) {
+return enmienda(registro, 'reemplazo', huella, { partida, quien, contenido }, fecha);
+}
+async function lapida(registro, huella, { partida, quien, motivo = '' }, fecha) {
+return enmienda(registro, 'lapida', huella, { partida, quien, contenido: { motivo } }, fecha);
+}
+function fusionar(a, b) {
+if (a.obra !== b.obra) return niega(a, `no se fusionan registros de obras distintas («${a.obra}» y «${b.obra}»)`);
+const h = porHuella(a);
+b.asientos.forEach((x) => { if (!h.has(x.huella)) h.set(x.huella, x); });
+return { registro: { obra: a.obra, asientos: enOrden([...h.values()]) }, fallo: null };
+}
+const exportarRegistro = (registro) => JSON.parse(JSON.stringify({ formato: FORMATO_DE_ACTA, obra: registro.obra, asientos: registro.asientos }));
+async function cargarRegistro(objeto) {
+const o = objeto || {};
+if (o.formato !== FORMATO_DE_ACTA || typeof o.obra !== 'string' || !Array.isArray(o.asientos)) return { registro: null, fallos: [`no es un registro «${FORMATO_DE_ACTA}»: falta el formato, la obra o los asientos`] };
+const fallos = [];
+for (const [i, a] of o.asientos.entries()) {
+if (a.obra !== o.obra) fallos.push(`asiento ${i + 1} (${a.id}): es de otra obra`);
+if (a.huella !== await huellaDe(a)) fallos.push(`asiento ${i + 1} (${a.id}): la huella no cuadra con el contenido`);
+if (pega(a)) fallos.push(`asiento ${i + 1} (${a.id}): ${pega(a)}`);
+}
+return fallos.length ? { registro: null, fallos } : { registro: fusionar(nuevoRegistro(o.obra), o).registro, fallos };
+}
+
+// ── nucleo/libro.mjs
+const sesion = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function crearLibro(motor, { obra = motor.C.obra, ahora = () => Date.now(), nuevaPartida = sesion } = {}) {
+let registro = nuevoRegistro(obra);
+let partida = null; let ultima = 0; let cola = Promise.resolve();
+const fallos = [];
+const oyentes = [];
+const clase = (a) => { let r = a; while (r.de) r = registro.asientos.find((x) => x.huella === r.de) || {}; return r.clase; };
+async function escribe(a, campos, fecha) {
+let r = await alta(registro, { ...a, ...campos }, fecha);
+const previo = r.fallo && a.sobre && vigentes(registro).find((v) => v.sobre === a.sobre && v.quien === a.quien && clase(v) === a.clase);
+if (previo) r = await reemplazo(registro, previo.huella, { ...campos, quien: a.quien, contenido: a.contenido }, fecha);
+if (r.fallo) fallos.push(r.fallo); else registro = r.registro;
+oyentes.forEach((f) => f());
+}
+motor.suscribir((s) => {
+if (s.tipo !== 'asiento') return;
+if (s.asiento.clase === 'apertura') partida = nuevaPartida();
+ultima = Math.max(ahora(), ultima + 1);
+const campos = { partida }; const fecha = new Date(ultima).toISOString();
+cola = cola.then(() => escribe(s.asiento, campos, fecha));
+});
+return {
+fallos,
+registro: () => registro,
+exportar: () => exportarRegistro(registro),
+alDia: () => cola,
+suscribir(f) { oyentes.push(f); },
+};
+}
+
+// ── nucleo/intenciones.mjs
+const INTENCIONES = ['elegir', 'marcar', 'sellar', 'soltar', 'seguir', 'preguntar'];
+function crearIntenciones(motor) {
+const opcion = (n) => (Number.isInteger(n) && n >= 1 && n <= 4 ? n - 1 : null);
+let destinoDePreguntas = null;
+return {
+elegir(n) { const pos = opcion(n); return pos === null ? null : motor.responder(pos); },
+marcar(n) { const pos = opcion(n); return pos === null ? false : motor.marcar(pos); },
+sellar() { return motor.sellar(); },
+soltar() { return motor.soltar(); },
+seguir() { return motor.seguir(); },
+preguntar(texto) {
+const t = String(texto == null ? '' : texto).trim();
+return t && destinoDePreguntas ? destinoDePreguntas(t) : false;
+},
+marcada() { return motor.E.marcada === null ? null : motor.E.marcada + 1; },
+recibePreguntas(fn) { destinoDePreguntas = fn; },
+};
+}
+
+// ── nucleo/charla.mjs
+const FIABILIDAD = {
+trained: 'Respuesta del guion, igual que tu pregunta.',
+closest: 'Respuesta del guion más parecida a tu pregunta.',
+model: 'Redactada por un modelo con las respuestas del guion. Nadie la ha comprobado.',
+none: 'Sin respuesta en el guion.',
+};
+function crearCharla({ R, intenciones, deOpcion = (o) => rico(o.texto), conduce = '42', trae = () => [] }) {
+let enPaso = null;
+let botones = [];
+let caja = null;
+const seguir = () => intenciones.seguir();
+function hojaNueva(vista) {
+const pantalla = document.getElementById('pantalla');
+pantalla.textContent = '';
+enPaso = null; botones = []; caja = null;
+const hoja = el('div', { class: 'hoja' });
+pantalla.append(hoja);
+vista(hoja);
+pantalla.scrollTop = 0;
+const titulo = hoja.querySelector('h1, h2');
+if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus({ preventScroll: true }); }
+}
+function avatar(a) {
+const n = el('span', { class: 'avatar', 'aria-hidden': 'true' }, a ? (a.inicial || a.nombre[0]) : 'tú');
+if (a) n.style.borderColor = a.color;
+return n;
+}
+function burbuja(quien, dice) {
+const a = quien === 'tu' ? null : R.agente(quien);
+const b = el('div', { class: 'burbuja' + (a ? '' : ' tu') }, avatar(a),
+el('div', null, el('p', { class: 'quien' }, a ? a.nombre + ' · ' + a.rol : 'Tú'), parrafo(dice, 'dice')));
+if (a) b.style.borderLeftColor = a.color;
+return b;
+}
+function opcionesDe(lista, texto) {
+const ol = el('ol', { class: 'opciones' });
+botones = lista.map((x, pos) => {
+const b = el('button', { type: 'button', class: 'opcion', 'data-pos': String(pos) },
+el('span', { class: 'tecla' }, '[' + (pos + 1) + ']'), el('span', null, texto(x)));
+b.addEventListener('click', () => { intenciones.elegir(pos + 1); });
+ol.append(el('li', null, b));
+return b;
+});
+return ol;
+}
+function vistaPaso(hoja) {
+const p = R.paso();
+hoja.append(el('h2', null, p.titulo));
+const charla = el('section', { class: 'charla', 'aria-label': 'Conversación', 'aria-live': 'polite' });
+if (R.E.dicho) charla.append(burbuja('tu', R.E.dicho));
+for (let i = 0; i < R.E.lineas; i++) charla.append(burbuja(p.lineas[i].quien, p.lineas[i].dice));
+const cola = el('div', { class: 'cola' });
+hoja.append(charla, cola);
+enPaso = { charla, cola };
+pintaCola();
+}
+function pintaCola() {
+const p = R.paso();
+const { cola } = enPaso;
+cola.textContent = '';
+botones = [];
+if (!R.entero()) {
+const fila = el('div', { class: 'acciones' }, boton('Sigue  [Enter]', 'accion', seguir), boton('Verlo todo', 'accion secundaria', () => R.todo()));
+cola.append(fila);
+return;
+}
+cola.append(...trae(p));
+if (p.fin) { cola.append(boton('Ver lo que te llevas', 'accion', seguir)); return; }
+cola.append(el('p', { class: 'pregunta separado' }, '¿Y ahora?'), opcionesDe(p.opciones, deOpcion));
+if (botones[0]) botones[0].focus({ preventScroll: true });
+cola.scrollIntoView({ block: 'nearest' });
+}
+function alLinea(s) {
+if (!enPaso) return;
+const p = R.paso();
+const desde = s.todo ? enPaso.charla.querySelectorAll('.burbuja:not(.tu)').length : s.i;
+for (let i = desde; i <= s.i; i++) {
+const b = burbuja(p.lineas[i].quien, p.lineas[i].dice);
+enPaso.charla.append(b);
+b.scrollIntoView({ block: 'nearest' });
+}
+pintaCola();
+}
+function alMarcar(pos) {
+botones.forEach((b, i) => {
+b.classList.toggle('marcada', i === pos);
+if (i === pos) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+});
+if (pos !== null && botones[pos]) botones[pos].scrollIntoView({ block: 'nearest' });
+}
+function fuentesDe(lista, rotulo) {
+const fuentes = el('details', null, el('summary', null, rotulo));
+const ul = el('ul');
+lista.forEach((f) => { ul.append(el('li', null, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.nombre), el('br'), el('span', null, 'Sostiene: ' + f.sostiene + '.'))); });
+fuentes.append(ul);
+return fuentes;
+}
+function cajaElenco(voces, sugerencias) {
+const seccion = el('section', { class: 'caja42', 'aria-label': 'Preguntar al elenco' }, el('h3', null, '¿Te queda algo? Pregunta al elenco'));
+const campo = el('input', { type: 'text', name: 'input', maxlength: '300', 'aria-label': 'Tu pregunta al elenco', autocomplete: 'off' });
+const form = el('form', null, campo, el('button', { type: 'submit', class: 'accion secundaria' }, 'Preguntar'));
+const salida = el('div', { class: 'respuesta42', role: 'status', 'aria-live': 'polite' });
+const pregunta = (texto, i) => preguntar(texto, voces[i || 0], salida);
+voces.slice(1).forEach((voz, i) => { form.append(boton(voz.rotulo, 'accion secundaria', () => { if (campo.value.trim()) pregunta(campo.value.trim(), i + 1); })); });
+const lista = el('div', { class: 'sugerencias' });
+(sugerencias || []).forEach((s) => { lista.append(boton(s, 'sugerencia', () => { campo.value = s; pregunta(s, 0); })); });
+form.addEventListener('submit', (ev) => { ev.preventDefault(); if (campo.value.trim()) pregunta(campo.value.trim(), 0); });
+seccion.append(form, lista, salida);
+caja = { campo, pregunta, seccion };
+return seccion;
+}
+function preguntar(texto, voz, salida) {
+salida.textContent = '';
+salida.append(el('p', { class: 'fuente' }, 'El elenco está pensando…'));
+voz.preguntar(texto).then((d) => {
+salida.textContent = '';
+const a = R.agente(d.quien || conduce);
+salida.append(burbuja(a ? a.id : conduce, d.answer));
+const nota = d.nota != null ? d.nota : (voz.nota || '');
+salida.append(el('p', { class: 'fuente' }, [FIABILIDAD[d.source] || '', nota].filter(Boolean).join(' ')));
+}).catch(() => {
+salida.textContent = '';
+salida.append(parrafo('El elenco no ha podido responder ahora.', 'texto'));
+});
+}
+intenciones.recibePreguntas((texto) => {
+if (!caja) return false;
+caja.campo.value = texto;
+caja.pregunta(texto, 0);
+caja.seccion.scrollIntoView({ block: 'nearest' });
+return true;
+});
+return { hojaNueva, avatar, burbuja, opcionesDe, vistaPaso, alLinea, alMarcar, fuentesDe, cajaElenco, botones: () => botones };
+}
+
+// ── nucleo/mesa.mjs
+const ACTOS = ['Inventario', 'Deslinde', 'La elección', 'Papel', 'Sello'];
+const EN_MEMORIA = 'El acta vive solo en la memoria de esta página: al recargar se pierde. No se envía a ningún sitio.';
+function crearMesa({ motor, intenciones, anfitrion, libro }) {
+const C = motor.C;
+const E = motor.E;
+const N = motor.niebla;
+const marcador = document.getElementById('marcador');
+const hechos = C.cartas.filter((c) => c.clase === 'hecho').length;
+let veredicto = null;
+let acta = null;
+let apartada = null;
+let fichero = null;
+const seguir = () => intenciones.seguir();
+const dos = (a, b, rotulo = '') => {
+const f = document.createDocumentFragment();
+f.append(el('b', null, rico(a)));
+if (b) f.append(el('br'), el('span', { class: 'tenue' }, rotulo, rico(b)));
+return f;
+};
+const conMotivo = (o) => dos(o.texto, o.motivo, 'Motivo: ');
+const charla = crearCharla({ R: N, intenciones, deOpcion: conMotivo, conduce: C.conduce });
+const { burbuja, opcionesDe } = charla;
+const titulo = (c) => (c.n ? 'Carta ' + c.n + ' · ' : '') + c.titulo;
+const zonaDe = (c) => C.zonas.find((z) => z.id === c.zona);
+const hablan = (lineas) => el('section', { class: 'charla', 'aria-label': 'Lo que dice el elenco' }, ...lineas.map((l) => burbuja(l.quien, l.dice)));
+const pregunta = (t) => el('p', { class: 'pregunta separado' }, t);
+function pintaMarcador() {
+marcador.textContent = '';
+['acto ', E.acto + '/5 ' + ACTOS[E.acto - 1], '  selladas ', E.selladas.length + '/' + hechos, '  cobertura ', String(E.cobertura)]
+.forEach((t, i) => { marcador.append(i % 2 ? el('b', null, t) : document.createTextNode(t)); });
+}
+const zonas = () => el('div', { class: 'bloques mesa' }, ...C.zonas.map((z) => el('div', { class: 'bloque' }, el('h3', null, z.nombre), parrafo(z.es, 'tenue'),
+...C.cartas.filter((c) => c.zona === z.id && E.selladas.includes(c.id)).map((c) => parrafo('■ ' + titulo(c))))));
+const naipe = (c, sellada) => el('section', { class: 'papel', 'aria-label': 'La carta' },
+parrafo('Sale de', 'quien'), parrafo(c.origen, 'dice'), sellada ? el('span', { class: 'sello ok' }, zonaDe(c).nombre) : null);
+const escrito = (x) => el('div', { class: 'leccion' }, dos(x.elegida, x.motivo, titulo(C.cartas.find((c) => c.id === x.carta)) + '. Motivo: '),
+x.clausula ? parrafo('Añade al papel: ' + x.clausula) : null);
+function pinta() {
+veredicto = null; acta = null;
+if (fichero) URL.revokeObjectURL(fichero);
+fichero = null;
+charla.hojaNueva(VISTAS[E.vista]);
+apartada = null;
+pintaMarcador();
+}
+function vistaInventario(hoja) {
+hoja.append(el('h1', null, C.titulo), parrafo(C.lema, 'lema'));
+[].concat(C.portada || []).forEach((t) => { hoja.append(parrafo(t)); });
+const lista = el('ul', { class: 'niveles' });
+C.cartas.forEach((c) => { lista.append(el('li', null, dos(titulo(c), c.origen))); });
+hoja.append(el('h3', { class: 'separado' }, 'Traes ' + C.cartas.length + ' cartas'), lista, el('h3', null, 'Cuatro zonas'), zonas());
+if (C.avisoGuion) hoja.append(parrafo(C.avisoGuion + (C.corte ? ' Guion a fecha de ' + C.corte + '.' : ''), 'tenue'));
+hoja.append(parrafo(EN_MEMORIA, 'tenue'), boton('Empezar el deslinde', 'accion', seguir));
+}
+function vistaMesa(hoja) {
+hoja.append(el('h2', null, 'La mesa'));
+if (apartada) hoja.append(parrafo('«' + titulo(apartada) + '» es de decisión: no tiene zona. Queda apartada para la elección. No cuesta cobertura.', 'aviso'));
+hoja.append(zonas());
+if (E.apartadas.length) hoja.append(parrafo('Apartadas para la elección: ' + E.apartadas.map((id) => titulo(C.cartas.find((c) => c.id === id))).join(' · ') + '.', 'nota'));
+hoja.append(pregunta('¿Qué carta sacas?'), opcionesDe(motor.mano(), (c) => dos(titulo(c), c.origen)));
+const resto = motor.mazo().length - motor.mano().length;
+if (resto) hoja.append(parrafo('Quedan ' + resto + ' más en el mazo.', 'tenue'));
+if (anfitrion.voces && anfitrion.voces.length) hoja.append(charla.cajaElenco(anfitrion.voces, C.sugerencias));
+}
+function vistaCarta(hoja) {
+const c = motor.carta();
+veredicto = el('div', { class: 'veredicto', role: 'status', 'aria-live': 'polite' });
+hoja.append(el('h2', null, titulo(c)), naipe(c), pregunta('¿En qué zona cae?'), opcionesDe(C.zonas, (z) => dos(z.nombre, z.es)), veredicto);
+E.falladas.forEach(tacha);
+}
+function tacha(pos) {
+const b = charla.botones()[pos];
+b.disabled = true; b.classList.add('fallada'); b.classList.remove('marcada');
+b.querySelector('.tecla').textContent = '[✕]';
+}
+function alFallar(s) {
+if (!veredicto) return;
+tacha(s.pos);
+veredicto.textContent = '';
+veredicto.append(el('p', { class: 'linea mal' }, '✕ No es «' + C.zonas[s.pos].nombre + '». Cobertura: −' + C.cobertura.fallo + ', queda ' + s.cobertura + '.'));
+pintaMarcador();
+}
+function vistaSellada(hoja) {
+const c = motor.carta();
+const n = E.falladas.length;
+hoja.append(el('h2', null, titulo(c)), naipe(c, true),
+el('p', { class: 'linea bien' }, '✓ Sellada en «' + zonaDe(c).nombre + '»' + (n ? ', con ' + n + (n > 1 ? ' fallos' : ' fallo') : ', a la primera') + '. Queda escrito en el acta.'),
+hablan(c.frases), boton(c.niebla ? 'Entrar en la niebla' : 'Seguir', 'accion', seguir));
+}
+function vistaNiebla(hoja) {
+hoja.append(parrafo('En la niebla · ' + titulo(motor.carta()), 'caso'));
+if (N.E.vista !== 'fin') { charla.vistaPaso(hoja); return; }
+const fin = N.paso().fin;
+const llevas = el('ul', { class: 'llevas' });
+fin.llevas.forEach((t) => { llevas.append(el('li', null, rico(t))); });
+hoja.append(el('h2', null, fin.titulo), parrafo(fin.texto), llevas, el('h3', { class: 'separado' }, 'Queda escrito en el acta'), escrito(E.elegidas[E.elegidas.length - 1]), boton('Seguir', 'accion', seguir));
+}
+function vistaDecision(hoja) {
+const c = motor.carta();
+hoja.append(el('h2', null, titulo(c)), naipe(c),
+parrafo('Aquí no hay acierto ni fallo. Cada cual enseña una consecuencia; eliges tú, y queda escrito con su motivo.', 'nota'),
+hablan(c.consecuencias), pregunta(c.pregunta), opcionesDe(c.opciones, conMotivo));
+}
+function vistaPapel(hoja) {
+const P = C.papel;
+const capas = el('section', { class: 'capas', 'aria-label': 'El papel, en tres capas' },
+el('div', { class: 'capa-icono' }, el('span', { class: 'simbolo' }, P.icono), el('span', null, 'Capa ' + E.capa + ' de 3')));
+if (E.capa > 1) capas.append(el('p', { class: 'capa-resumen' }, rico(P.resumen)));
+if (E.capa > 2) capas.append(el('p', { class: 'capa-original' }, rico(P.original)));
+hoja.append(el('h2', null, 'El papel'), capas, el('h3', { class: 'separado' }, 'Lo que has elegido'), ...E.elegidas.map(escrito),
+boton(E.capa < 3 ? 'Siguiente capa  [Enter]' : 'Sellar el acuerdo', 'accion', seguir));
+}
+function vistaCierre(hoja) {
+const r = motor.resumen();
+const fin = E.vista === 'fin';
+hoja.append(el('h2', null, fin ? 'Partida cerrada' : 'El sello'), el('p', { class: 'puntuacion' }, String(r.cobertura)), parrafo('de cobertura, sobre ' + C.cobertura.inicial, 'tenue'),
+el('ul', { class: 'resumen' }, el('li', null, 'Cartas selladas: ' + r.selladas + ' de ' + hechos + '.'), el('li', null, 'Fallos: ' + r.fallos + '.'), el('li', null, 'Elecciones con su motivo: ' + r.elegidas + '.')));
+acta = el('section', { class: 'acta', 'aria-label': 'El acta' });
+hoja.append(acta);
+pintaActa();
+if (!fin) { hoja.append(boton('Cerrar la partida', 'accion', seguir)); return; }
+hoja.append(charla.fuentesDe(C.fuentes, 'Fuentes' + (C.corte ? ' (a ' + C.corte + ')' : '')));
+if (anfitrion.voces && anfitrion.voces.length) hoja.append(charla.cajaElenco(anfitrion.voces, C.sugerencias));
+hoja.append(boton('Otra partida', 'accion secundaria', () => { anfitrion.alReiniciar(); motor.reiniciar(); }));
+}
+function pintaActa() {
+if (!acta) return;
+const r = libro.registro();
+const lista = el('ol', { class: 'camino' });
+r.asientos.forEach((a) => { lista.append(el('li', null, el('b', null, a.clase), ' · ' + a.quien + (a.sobre ? ' · ' + a.sobre : '') + ' · ', el('code', null, a.huella.slice(7, 19) + '…'))); });
+if (fichero) URL.revokeObjectURL(fichero);
+fichero = URL.createObjectURL(new Blob([JSON.stringify(libro.exportar(), null, 1)], { type: 'application/json' }));
+acta.textContent = '';
+acta.append(el('h3', { class: 'separado' }, 'El acta de «' + r.obra + '»: ' + r.asientos.length + ' asientos'), lista,
+...libro.fallos.map((f) => parrafo('No ha entrado en el acta: ' + f, 'aviso')), parrafo(EN_MEMORIA, 'tenue'),
+el('a', { class: 'accion secundaria', href: fichero, download: 'acta-' + r.obra.replace(/[^\w.-]+/g, '-') + '.json' }, 'Descargar el acta'));
+}
+const VISTAS = { inventario: vistaInventario, mesa: vistaMesa, carta: vistaCarta, sellada: vistaSellada, niebla: vistaNiebla, decision: vistaDecision, papel: vistaPapel, sello: vistaCierre, fin: vistaCierre };
+motor.suscribir((s) => {
+if (s.tipo === 'vista' ? s.vista !== 'niebla' : ['paso', 'fin', 'capa'].includes(s.tipo)) pinta();
+else if (s.tipo === 'linea') charla.alLinea(s);
+else if (s.tipo === 'marca') charla.alMarcar(s.pos);
+else if (s.tipo === 'fallo') alFallar(s);
+else if (s.tipo === 'apartada') apartada = s.carta;
+});
+libro.suscribir(pintaActa);
+}
+
+// ── entradas/teclado.mjs
+function conectarTeclado(intenciones, { documento = document } = {}) {
+documento.addEventListener('keydown', (ev) => {
+if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+const donde = ev.target && ev.target.tagName;
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(donde || '')) return;
+const pos = '1234'.indexOf(ev.key);
+if (pos >= 0) {
+if (intenciones.elegir(pos + 1)) ev.preventDefault();
+return;
+}
+if (ev.key === 'Enter' && !/^(BUTTON|A|SUMMARY)$/.test(donde || '')) {
+if (intenciones.seguir()) ev.preventDefault();
+}
+});
+}
+
+// ── entradas/camara.mjs
+const SIN_CAMARA = {
+'sin-api': 'Este sitio no deja usar la cámara.',
+'sin-camara': 'No hay ninguna cámara conectada.',
+'sin-permiso': 'No hay permiso para usar la cámara. Se cambia en los permisos del navegador para esta página.',
+ocupada: 'La cámara no responde. Puede que la esté usando otro programa.',
+perdida: 'La cámara se ha desconectado.',
+otro: 'No se ha podido abrir la cámara.',
+};
+function motivoDeCamara(error) {
+const nombre = (error && error.name) || '';
+if (/^(NotFoundError|DevicesNotFoundError|OverconstrainedError)$/.test(nombre)) return 'sin-camara';
+if (/^(NotAllowedError|PermissionDeniedError|SecurityError)$/.test(nombre)) return 'sin-permiso';
+if (/^(NotReadableError|TrackStartError|AbortError)$/.test(nombre)) return 'ocupada';
+return 'otro';
+}
+const hayApiDeCamara = () => typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+async function camarasALaVista() {
+try {
+const aparatos = await navigator.mediaDevices.enumerateDevices();
+return aparatos.filter((a) => a.kind === 'videoinput').length;
+} catch (_) { return null; }
+}
+async function abrirCamara() {
+const falla = (motivo) => Object.assign(new Error(SIN_CAMARA[motivo]), { motivo });
+if (!hayApiDeCamara()) throw falla('sin-api');
+if ((await camarasALaVista()) === 0) throw falla('sin-camara');
+try {
+return await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false });
+} catch (e) { throw falla(motivoDeCamara(e)); }
+}
+function crearRegistro(tope = 400) {
+const lineas = [];
+const t0 = Date.now();
+return {
+apunta(que, datos) {
+lineas.push({ t: Date.now() - t0, que, ...datos });
+if (lineas.length > tope) lineas.shift();
+},
+texto: () => lineas.map((l) => JSON.stringify(l)).join('\n'),
+};
+}
+function crearVisor({ ajuste = false, registro = null, nota = 'La imagen no sale de esta página.' } = {}) {
+const video = el('video', { playsinline: '' });
+video.muted = true;
+const capa = el('div', { class: 'visor-capa' });
+const relleno = el('span');
+const estado = el('p', { class: 'visor-estado', role: 'status' });
+const numeros = ajuste ? el('pre', { class: 'visor-datos' }) : null;
+const copia = ajuste && registro ? el('textarea', { class: 'visor-copia', readonly: '', rows: '3', 'aria-label': 'Registro para copiar', hidden: '' }) : null;
+const copiar = copia ? boton('Copiar registro', 'visor-boton', () => {
+copia.value = registro.texto();
+copia.hidden = false;
+copia.select();
+const hecho = () => { copiar.textContent = 'Copiado'; };
+if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copia.value).then(hecho, () => {});
+}) : null;
+const raiz = el('aside', { class: 'visor' + (ajuste ? ' con-ajuste' : ''), 'aria-label': 'Cámara' },
+el('div', { class: 'visor-imagen' }, video, capa), el('div', { class: 'visor-progreso' }, relleno),
+estado, numeros, copiar, copia, nota ? el('p', { class: 'visor-nota' }, nota) : null);
+document.body.append(raiz);
+document.body.classList.add('con-camara');
+const base = raiz.className;
+return {
+raiz, video, capa,
+dice(texto) { estado.textContent = texto; },
+fase(nombre) { raiz.className = base + ' fase-' + nombre; },
+progreso(p) { relleno.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; },
+numeros(texto) { if (numeros) numeros.textContent = texto; },
+cerrar() { raiz.remove(); document.body.classList.remove('con-camara'); },
+};
+}
+async function encenderCamara(visor, alPerderla) {
+visor.fase('pidiendo');
+visor.dice('Pidiendo permiso para la cámara…');
+let flujo;
+try { flujo = await abrirCamara(); } catch (e) {
+visor.fase('sin-camara');
+visor.dice((SIN_CAMARA[e.motivo] || SIN_CAMARA.otro) + ' El juego sigue con el teclado.');
+return null;
+}
+flujo.getVideoTracks().forEach((pista) => { pista.addEventListener('ended', alPerderla); });
+visor.video.srcObject = flujo;
+try { await visor.video.play(); } catch (_) { /* el navegador ya lo reproducirá */ }
+return flujo;
+}
+function apagarCamara(flujo, alPerderla) {
+if (!flujo) return;
+flujo.getTracks().forEach((pista) => { pista.removeEventListener('ended', alPerderla); pista.stop(); });
+}
+
+// ── entradas/movimiento.mjs
+const MOVIMIENTO = {
+ancho: 64, alto: 48,     // la imagen se mira en pequeño: sobra para saber dónde se mueve algo
+umbralPixel: 24,         // cuánto tiene que cambiar un píxel (de 0 a 255) para contar
+activa: 0.08,            // fracción de la zona que tiene que cambiar para darla por activa
+dominio: 2,              // y tiene que cambiar al menos el doble que cualquier otra
+global: 0.5,             // si cambia media imagen es la luz o la cámara, no una mano
+alfa: 0.4,               // suavizado exponencial
+hueco: 250,              // ms que una zona aguanta sin movimiento: al agitar, la mano se para al dar la vuelta
+tMarca: 500,             // ms agitando para marcar
+tSello: 1000,            // ms más para sellar
+tSeguir: 1000,           // ms agitando para seguir, cuando no hay nada que marcar
+tSuelta: 600,            // ms sin movimiento para soltar la marca
+pausa: 1200,             // ms sin hacer caso a nada tras una acción
+rearme: 300,             // ms de quietud que hacen falta antes de la siguiente
+calentamiento: 1000,     // ms al encender, mientras la cámara ajusta la luz
+};
+const ZONAS = [
+{ x: 0, y: 0, w: 0.3, h: 0.36 }, { x: 0.7, y: 0, w: 0.3, h: 0.36 },
+{ x: 0, y: 0.64, w: 0.3, h: 0.36 }, { x: 0.7, y: 0.64, w: 0.3, h: 0.36 },
+];
+function luminancia(rgba) {
+const n = rgba.length >> 2;
+const y = new Uint8Array(n);
+for (let i = 0, j = 0; i < n; i++, j += 4) y[i] = (rgba[j] * 3 + rgba[j + 1] * 6 + rgba[j + 2]) / 10;
+return y;
+}
+function cambioPorZona(antes, ahora, ancho, alto, umbral = MOVIMIENTO.umbralPixel) {
+const cambia = (i) => Math.abs(ahora[i] - antes[i]) > umbral;
+let total = 0;
+for (let i = 0; i < ahora.length; i++) if (cambia(i)) total += 1;
+const zonas = ZONAS.map((z) => {
+const x0 = Math.round(z.x * ancho); const x1 = Math.round((z.x + z.w) * ancho);
+const y0 = Math.round(z.y * alto); const y1 = Math.round((z.y + z.h) * alto);
+let n = 0;
+for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (cambia(y * ancho + x)) n += 1;
+return n / ((x1 - x0) * (y1 - y0));
+});
+return { zonas, global: total / ahora.length };
+}
+function crearLector(intenciones, ajustes = MOVIMIENTO) {
+const suave = [0, 0, 0, 0];
+let inicio = null;
+let zona = null;
+let desde = 0;
+let vista = 0;
+let modo = null;         // null: aún no ha pasado nada · 'sellar': está marcada · 'seguir': no había nada que marcar
+let quietaDesde = null;
+let pausaHasta = 0;
+let armado = true;
+function zonaActiva(fracciones, global) {
+let mejor = 0; let otra = 0;
+for (let i = 0; i < 4; i++) {
+suave[i] = ajustes.alfa * fracciones[i] + (1 - ajustes.alfa) * suave[i];
+if (suave[i] > suave[mejor]) mejor = i;
+}
+for (let i = 0; i < 4; i++) if (i !== mejor && suave[i] > otra) otra = suave[i];
+if (global > ajustes.global) return null;
+return suave[mejor] >= ajustes.activa && suave[mejor] >= ajustes.dominio * otra ? mejor : null;
+}
+const informe = (fase, progreso = 0) => ({ fase, zona, progreso: Math.max(0, Math.min(1, progreso)), niveles: suave.slice() });
+const descansa = (t) => { pausaHasta = t + ajustes.pausa; armado = false; zona = null; modo = null; quietaDesde = null; };
+return {
+alimentar(fracciones, global, t) {
+if (inicio === null) inicio = t;
+const z = zonaActiva(fracciones, global);
+if (t - inicio < ajustes.calentamiento) return informe('calentando');
+if (t < pausaHasta) return informe('pausa');
+if (z === null) {
+if (quietaDesde === null) quietaDesde = t;
+const quieta = t - quietaDesde;
+if (!armado) { if (quieta >= ajustes.rearme) armado = true; return informe(armado ? 'quieta' : 'rearmando'); }
+if (zona !== null && t - vista <= ajustes.hueco) return informe(modo === 'sellar' ? 'marcada' : modo === 'seguir' ? 'siguiendo' : 'apuntando');
+if (modo === 'sellar') {
+if (quieta < ajustes.tSuelta) return informe('marcada');
+intenciones.soltar();
+}
+zona = null; modo = null;
+return informe('quieta');
+}
+quietaDesde = null;
+if (!armado) return informe('rearmando');
+if (z !== zona) {
+if (modo === 'sellar') intenciones.soltar();
+zona = z; desde = t; modo = null;
+}
+vista = t;
+const llevo = t - desde;
+if (modo === null) {
+if (llevo < ajustes.tMarca) return informe('apuntando', llevo / ajustes.tMarca);
+modo = intenciones.marcar(zona + 1) ? 'sellar' : 'seguir';
+}
+if (modo === 'sellar') {
+const resto = llevo - ajustes.tMarca;
+if (resto < ajustes.tSello) return informe('marcada', resto / ajustes.tSello);
+intenciones.sellar();
+descansa(t);
+return informe('pausa', 1);
+}
+if (llevo < ajustes.tSeguir) return informe('siguiendo', llevo / ajustes.tSeguir);
+intenciones.seguir();
+descansa(t);
+return informe('pausa', 1);
+},
+};
+}
+const TEXTO_MOVIMIENTO = {
+calentando: 'Preparando la cámara…',
+quieta: 'Agita la mano en una esquina.',
+apuntando: 'Te veo. Sigue…',
+marcada: 'Marcada. Sigue agitando para sellar; para y se suelta.',
+siguiendo: 'Sigue agitando para continuar…',
+pausa: 'Hecho.',
+rearmando: 'Baja la mano un momento.',
+};
+function conectarMovimiento(intenciones, contexto) {
+if (!hayApiDeCamara()) return null;
+const ajustes = contexto.ajustes(MOVIMIENTO);
+let flujo = null; let reloj = null; let visor = null; let lector = null; let antes = null;
+let fase = 'apagada'; let zonas = []; let registro = null; let ultimaMuestra = 0;
+const lienzo = document.createElement('canvas');
+lienzo.width = ajustes.ancho; lienzo.height = ajustes.alto;
+const ctx = lienzo.getContext('2d', { willReadFrequently: true });
+const salida = {};
+['marcar', 'sellar', 'soltar', 'seguir'].forEach((nombre) => {
+salida[nombre] = (...a) => { const r = intenciones[nombre](...a); if (registro) registro.apunta(nombre, { n: a[0], vale: Boolean(r) }); return r; };
+});
+const interruptor = contexto.interruptor('movimiento', 'Agitar', 'Manejar el juego agitando la mano ante la cámara, sin modelo',
+() => { if (visor) apagar(); else encender(); });
+function pinta(info, cambio) {
+fase = info.fase;
+visor.fase(info.fase);
+visor.dice(TEXTO_MOVIMIENTO[info.fase] || '');
+visor.progreso(info.progreso);
+zonas.forEach((z, i) => { z.classList.toggle('activa', info.zona === i); });
+if (!registro) return;
+visor.numeros('zonas  ' + info.niveles.map((v) => v.toFixed(2)).join(' ') + '\nglobal ' + cambio.global.toFixed(2) + '  ' + info.fase);
+const t = performance.now();
+if (t - ultimaMuestra > 500) {
+ultimaMuestra = t;
+registro.apunta('muestra', { zonas: info.niveles.map((v) => Number(v.toFixed(3))), global: Number(cambio.global.toFixed(3)), fase: info.fase });
+}
+}
+function paso() {
+const video = visor && visor.video;
+if (!video || video.readyState < 2) return;
+ctx.save();
+ctx.setTransform(-1, 0, 0, 1, ajustes.ancho, 0);
+ctx.drawImage(video, 0, 0, ajustes.ancho, ajustes.alto);
+ctx.restore();
+const ahora = luminancia(ctx.getImageData(0, 0, ajustes.ancho, ajustes.alto).data);
+if (antes) {
+const cambio = cambioPorZona(antes, ahora, ajustes.ancho, ajustes.alto, ajustes.umbralPixel);
+pinta(lector.alimentar(cambio.zonas, cambio.global, performance.now()), cambio);
+}
+antes = ahora;
+}
+async function encender() {
+if (visor) return false;
+registro = contexto.ajuste ? crearRegistro() : null;
+if (registro) registro.apunta('ajustes', ajustes);
+const mio = crearVisor({ ajuste: contexto.ajuste, registro });
+visor = mio;
+zonas = ZONAS.map((_, i) => el('span', { class: 'zona z' + (i + 1), 'aria-hidden': 'true' }, String(i + 1)));
+visor.capa.append(...zonas);
+interruptor.setAttribute('aria-pressed', 'true');
+contexto.toma('camara', apagar);
+const abierto = await encenderCamara(mio, pierde);
+if (visor !== mio) { apagarCamara(abierto, pierde); return false; } // se apagó mientras se pedía permiso
+if (!abierto) { fase = 'sin-camara'; return false; }
+flujo = abierto;
+lector = crearLector(salida, ajustes);
+antes = null;
+reloj = setInterval(paso, 66);
+return true;
+}
+function para() {
+if (reloj) clearInterval(reloj);
+reloj = null;
+apagarCamara(flujo, pierde);
+flujo = null; lector = null; antes = null;
+if (visor) visor.video.srcObject = null;
+intenciones.soltar();
+}
+function pierde() {
+para();
+fase = 'sin-camara';
+if (visor) { visor.fase('sin-camara'); visor.dice(SIN_CAMARA.perdida + ' El juego sigue con el teclado.'); }
+}
+function apagar() {
+para();
+fase = 'apagada';
+if (visor) visor.cerrar();
+visor = null;
+interruptor.setAttribute('aria-pressed', 'false');
+contexto.deja('camara', apagar);
+}
+return {
+encender, apagar,
+estado: () => ({ encendida: Boolean(flujo), fase, pistasVivas: flujo ? flujo.getTracks().filter((p) => p.readyState === 'live').length : 0 }),
+};
+}
+
+// ── anfitriones/oasis/anfitrion.mjs
+function crearAnfitrion({ C, motor, guion }) {
+const ALOJADO = /^https?:$/.test(location.protocol) && location.pathname.indexOf('/game-assets/') === 0;
+const pantalla = document.getElementById('pantalla');
+const cajaEnvio = document.getElementById('scoreSubmit');
+const campoPuntos = document.getElementById('scoreInput');
+let sellado = false;
+if (!ALOJADO) document.getElementById('volver').hidden = true;
+document.addEventListener('securitypolicyviolation', (ev) => {
+const directiva = String(ev.violatedDirective || ev.effectiveDirective || '');
+if (directiva.indexOf('connect-src') === 0) sellado = true;
+if (directiva.indexOf('form-action') === 0 && motor.E.vista === 'final' && !pantalla.querySelector('.aviso')) {
+cajaEnvio.after(parrafo('Este Oasis ha bloqueado el envío: su política no deja que un juego mande formularios. Tu marca son ' + motor.E.puntos + ' puntos; no se ha guardado.', 'aviso'));
+}
+});
+const enSuPagina = { nota: 'Puedes preguntarle en su página:', enlace: { href: '/ai', texto: 'abrir 42' } };
+const espera = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
+const nodo = {
+id: 'nodo',
+rotulo: 'Preguntar al 42 de este nodo',
+preguntar(texto) {
+return fetch('/games/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ game: C.id, input: texto }) })
+.then((r) => {
+if (r.status === 404) return { answer: 'Este Oasis no tiene todavía una ruta para que los juegos pregunten a 42.', ...enSuPagina };
+if (!r.ok) return { answer: '42 no ha podido responder ahora (error ' + r.status + ').', ...enSuPagina };
+return r.json().then((d) => ({ ...d, nota: d.simulada ? '42 simulada.' : '' }));
+})
+.catch(() => espera(60).then(() => ({
+answer: sellado
+? 'Este Oasis sirve los juegos sellados: no pueden llamar a 42 desde dentro.'
+: 'No se ha podido llegar a 42 desde el juego.',
+...enSuPagina,
+})));
+},
+};
+return {
+id: 'oasis',
+voces: ALOJADO ? [guion, nodo] : [guion],
+pintaFinal(hoja) {
+campoPuntos.value = String(motor.E.puntos);
+hoja.append(cajaEnvio);
+cajaEnvio.hidden = !ALOJADO;
+if (!ALOJADO) hoja.append(parrafo('Abierto fuera de Oasis: la puntuación no se envía a ningún sitio.', 'tenue'));
+},
+alReiniciar() {
+document.body.append(cajaEnvio);
+cajaEnvio.hidden = true;
+},
+};
+}
+
+// ── nucleo/arranque.mjs
+function arrancar(crearAnfitrion, conectores = {}, tipo = { crearMotor, crearPantallas }) {
+const lee = (id) => JSON.parse(document.getElementById(id).textContent);
+const C = lee('contenido');
+const motor = tipo.crearMotor(C);
+const intenciones = crearIntenciones(motor);
+const anfitrion = crearAnfitrion({ C, motor, guion: crearGuion(lee('intercambios').intercambios) });
+tipo.crearPantallas({ motor, intenciones, anfitrion });
+conectarTeclado(intenciones);
+const enDireccion = new URLSearchParams(location.search);
+const turnos = {};
+let grupo = null;
+const contexto = {
+ajuste: enDireccion.has('ajuste'),
+ajustes(porDefecto) {
+const a = { ...porDefecto };
+Object.keys(a).forEach((k) => { const v = Number(enDireccion.get(k)); if (enDireccion.has(k) && Number.isFinite(v)) a[k] = v; });
+return a;
+},
+interruptor(id, texto, titulo, alPulsar) {
+if (!grupo) {
+grupo = el('span', { class: 'entradas' }, el('span', { class: 'entradas-rotulo' }, 'manejar con'));
+document.getElementById('topbar').insertBefore(grupo, document.getElementById('marcador'));
+}
+const b = boton(texto, 'interruptor', alPulsar);
+b.id = 'entrada-' + id;
+b.title = titulo;
+b.setAttribute('aria-pressed', 'false');
+grupo.append(b);
+return b;
+},
+toma(recurso, soltar) { const otro = turnos[recurso]; if (otro && otro !== soltar) otro(); turnos[recurso] = soltar; },
+deja(recurso, soltar) { if (turnos[recurso] === soltar) turnos[recurso] = null; },
+};
+const entradas = {};
+Object.keys(conectores).forEach((nombre) => { entradas[nombre] = conectores[nombre](intenciones, contexto); });
+motor.ir(tipo.inicio || 'portada');
+return { motor, intenciones, anfitrion, entradas };
+}
+
+window.juego = arrancar(crearAnfitrion, { movimiento: conectarMovimiento }, { crearMotor: crearMotorDeslinde, crearPantallas: (p) => crearMesa({ ...p, libro: crearLibro(p.motor) }), inicio: 'inventario' });
+})();
+</script>
+</body>
+</html>

@@ -1,26 +1,22 @@
 // escenario.mjs — lo que se ve en un pack de recorridos. Escucha a recorrido.mjs y pinta.
 //
 // Es a los recorridos lo que pantallas.mjs es al juego de preguntas: no decide nada, y lo que se pulsa
-// sale como intención. Pinta la conversación con el elenco línea a línea, las tres capas de un texto
-// legal (icono, resumen, original) cuando un paso las trae, y el cuaderno de lo aprendido.
+// sale como intención. La conversación con el elenco línea a línea, las opciones y la caja de
+// preguntas las pinta charla.mjs, que comparte con el deslinde; aquí quedan la portada con los
+// perfiles, el elenco de cada recorrido, las tres capas de un texto legal (icono, resumen, original)
+// y el fin, con el cuaderno de lo aprendido.
 
 import { el, rico, parrafo, boton } from './dom.mjs';
-
-const FIABILIDAD = {
-  trained: 'Respuesta del guion, igual que tu pregunta.',
-  closest: 'Respuesta del guion más parecida a tu pregunta.',
-  model: 'Redactada por un modelo con las respuestas del guion. Nadie la ha comprobado.',
-  none: 'Sin respuesta en el guion.',
-};
+import { crearCharla } from './charla.mjs';
 
 export function crearEscenario({ motor, intenciones, anfitrion }) {
   const C = motor.C;
   const E = motor.E;
-  const pantalla = document.getElementById('pantalla');
   const marcador = document.getElementById('marcador');
-  let enPaso = null; // las piezas del paso que se está viendo
-  let botones = [];  // lo que se puede elegir ahora, en orden
-  let caja = null;   // la caja de preguntas al elenco, si está a la vista
+  // La conversación, las opciones y la caja de preguntas las pinta charla.mjs, que también usa el deslinde.
+  const charla = crearCharla({ R: motor, intenciones, trae });
+  const { avatar, opcionesDe } = charla;
+  const VISTAS = { portada: vistaPortada, elenco: vistaElenco, paso: charla.vistaPaso, fin: vistaFin };
 
   const seguir = () => intenciones.seguir();
 
@@ -33,29 +29,8 @@ export function crearEscenario({ motor, intenciones, anfitrion }) {
   }
 
   function pinta(vista) {
-    pantalla.textContent = '';
-    enPaso = null; botones = []; caja = null;
-    const hoja = el('div', { class: 'hoja' });
-    pantalla.append(hoja);
-    ({ portada: vistaPortada, elenco: vistaElenco, paso: vistaPaso, fin: vistaFin })[vista](hoja);
+    charla.hojaNueva(VISTAS[vista]);
     pintaMarcador();
-    pantalla.scrollTop = 0;
-    const titulo = hoja.querySelector('h1, h2');
-    if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus({ preventScroll: true }); }
-  }
-
-  // La ficha de un agente: su inicial en un cuadro de su color.
-  function avatar(a) {
-    const n = el('span', { class: 'avatar', 'aria-hidden': 'true' }, a ? (a.inicial || a.nombre[0]) : 'tú');
-    if (a) n.style.borderColor = a.color;
-    return n;
-  }
-  function burbuja(quien, dice) {
-    const a = quien === 'tu' ? null : motor.agente(quien);
-    const b = el('div', { class: 'burbuja' + (a ? '' : ' tu') }, avatar(a),
-      el('div', null, el('p', { class: 'quien' }, a ? a.nombre + ' · ' + a.rol : 'Tú'), parrafo(dice, 'dice')));
-    if (a) b.style.borderLeftColor = a.color;
-    return b;
   }
 
   const fichas = (ids) => {
@@ -63,22 +38,26 @@ export function crearEscenario({ motor, intenciones, anfitrion }) {
     ids.forEach((id) => { const a = motor.agente(id); grupo.append(el('div', { class: 'ficha' }, avatar(a), el('div', null, el('b', null, a.nombre), ' · ' + a.rol, el('br'), el('span', { class: 'tenue' }, a.hace)))); });
     return grupo;
   };
+
   const glosario = (lista) => {
     const dl = el('dl', { class: 'aprendes' });
     lista.forEach((t) => { dl.append(el('dt', null, t.termino), el('dd', null, rico(t.es))); });
     return dl;
   };
 
-  function opcionesDe(lista, texto) {
-    const ol = el('ol', { class: 'opciones' });
-    botones = lista.map((x, pos) => {
-      const b = el('button', { type: 'button', class: 'opcion', 'data-pos': String(pos) },
-        el('span', { class: 'tecla' }, '[' + (pos + 1) + ']'), el('span', null, texto(x)));
-      b.addEventListener('click', () => { intenciones.elegir(pos + 1); });
-      ol.append(el('li', null, b));
-      return b;
-    });
-    return ol;
+  // Las tres capas de un texto legal: lo que se ve antes de leer, el resumen y el texto que vale.
+  function capas(c) {
+    const s = el('section', { class: 'capas', 'aria-label': 'El texto en tres capas' });
+    s.append(el('div', { class: 'capa-icono' }, el('span', { class: 'simbolo' }, c.icono), el('span', null, c.rotulo)));
+    s.append(el('p', { class: 'capa-resumen' }, rico(c.resumen)));
+    const d = el('details', null, el('summary', null, 'Texto original'), el('p', { class: 'capa-original' }, rico(c.original)));
+    s.append(d);
+    return s;
+  }
+
+  // Lo que un paso trae cuando ya se ha dicho entero: el texto en capas y lo que va al cuaderno.
+  function trae(p) {
+    return [p.capas ? capas(p.capas) : null, ...(p.aprendes && p.aprendes.length ? [el('h3', { class: 'separado' }, 'Al cuaderno'), glosario(p.aprendes)] : [])].filter(Boolean);
   }
 
   // ---------- portada: el elenco y los perfiles
@@ -105,68 +84,6 @@ export function crearEscenario({ motor, intenciones, anfitrion }) {
     hoja.append(papel, el('h3', null, 'Te acompañan'), fichas(r.elenco), boton('Empezar', 'accion', seguir));
   }
 
-  // ---------- un paso: la conversación y, al acabar, lo que trae y qué hacer después
-  function vistaPaso(hoja) {
-    const p = motor.paso();
-    hoja.append(el('h2', null, p.titulo));
-    const charla = el('section', { class: 'charla', 'aria-label': 'Conversación', 'aria-live': 'polite' });
-    if (E.dicho) charla.append(burbuja('tu', E.dicho));
-    for (let i = 0; i < E.lineas; i++) charla.append(burbuja(p.lineas[i].quien, p.lineas[i].dice));
-    const cola = el('div', { class: 'cola' });
-    hoja.append(charla, cola);
-    enPaso = { charla, cola };
-    pintaCola();
-  }
-
-  function pintaCola() {
-    const p = motor.paso();
-    const { cola } = enPaso;
-    cola.textContent = '';
-    botones = [];
-    if (!motor.entero()) {
-      const fila = el('div', { class: 'acciones' }, boton('Sigue  [Enter]', 'accion', seguir), boton('Verlo todo', 'accion secundaria', () => motor.todo()));
-      cola.append(fila);
-      return;
-    }
-    if (p.capas) cola.append(capas(p.capas));
-    if (p.aprendes && p.aprendes.length) cola.append(el('h3', { class: 'separado' }, 'Al cuaderno'), glosario(p.aprendes));
-    if (p.fin) { cola.append(boton('Ver lo que te llevas', 'accion', seguir)); return; }
-    cola.append(el('p', { class: 'pregunta separado' }, '¿Y ahora?'), opcionesDe(p.opciones, (o) => rico(o.texto)));
-    if (botones[0]) botones[0].focus({ preventScroll: true });
-    cola.scrollIntoView({ block: 'nearest' });
-  }
-
-  // Las tres capas de un texto legal: lo que se ve antes de leer, el resumen y el texto que vale.
-  function capas(c) {
-    const s = el('section', { class: 'capas', 'aria-label': 'El texto en tres capas' });
-    s.append(el('div', { class: 'capa-icono' }, el('span', { class: 'simbolo' }, c.icono), el('span', null, c.rotulo)));
-    s.append(el('p', { class: 'capa-resumen' }, rico(c.resumen)));
-    const d = el('details', null, el('summary', null, 'Texto original'), el('p', { class: 'capa-original' }, rico(c.original)));
-    s.append(d);
-    return s;
-  }
-
-  function alLinea(s) {
-    if (!enPaso) return;
-    const p = motor.paso();
-    const desde = s.todo ? enPaso.charla.querySelectorAll('.burbuja:not(.tu)').length : s.i;
-    for (let i = desde; i <= s.i; i++) {
-      const b = burbuja(p.lineas[i].quien, p.lineas[i].dice);
-      enPaso.charla.append(b);
-      b.scrollIntoView({ block: 'nearest' });
-    }
-    pintaCola();
-    pintaMarcador();
-  }
-
-  function alMarcar(pos) {
-    botones.forEach((b, i) => {
-      b.classList.toggle('marcada', i === pos);
-      if (i === pos) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-    });
-    if (pos !== null && botones[pos]) botones[pos].scrollIntoView({ block: 'nearest' });
-  }
-
   // ---------- fin: lo que te llevas, tu camino, el cuaderno y preguntas al elenco
   function vistaFin(hoja) {
     const r = motor.recorrido();
@@ -187,61 +104,17 @@ export function crearEscenario({ motor, intenciones, anfitrion }) {
     const cuaderno = motor.cuaderno();
     if (cuaderno.length) hoja.append(el('h3', { class: 'separado' }, 'Tu cuaderno: ' + cuaderno.length + ' palabras del mundo legal'), glosario(cuaderno));
 
-    const fuentes = el('details', null, el('summary', null, 'Fuentes de este recorrido (a ' + C.corte + ')'));
-    const ul = el('ul');
-    r.fuentes.forEach((f) => { ul.append(el('li', null, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.nombre), el('br'), el('span', null, 'Sostiene: ' + f.sostiene + '.'))); });
-    fuentes.append(ul);
-    hoja.append(fuentes);
+    hoja.append(charla.fuentesDe(r.fuentes, 'Fuentes de este recorrido (a ' + C.corte + ')'));
 
-    if (anfitrion.voces && anfitrion.voces.length) hoja.append(cajaElenco(r));
+    if (anfitrion.voces && anfitrion.voces.length) hoja.append(charla.cajaElenco(anfitrion.voces, r.sugerencias));
     hoja.append(parrafo(C.avisoGuion, 'tenue'));
     hoja.append(el('div', { class: 'acciones' }, boton('Otro perfil', 'accion', seguir),
       boton('Repetir este recorrido', 'accion secundaria', () => { const k = E.k; motor.reiniciar(); intenciones.elegir(k + 1); })));
   }
 
-  // Preguntas al elenco: responde la primera voz del anfitrión, y se dice qué agente contesta.
-  function cajaElenco(r) {
-    const voces = anfitrion.voces;
-    const seccion = el('section', { class: 'caja42', 'aria-label': 'Preguntar al elenco' }, el('h3', null, '¿Te queda algo? Pregunta al elenco'));
-    const campo = el('input', { type: 'text', name: 'input', maxlength: '300', 'aria-label': 'Tu pregunta al elenco', autocomplete: 'off' });
-    const form = el('form', null, campo, el('button', { type: 'submit', class: 'accion secundaria' }, 'Preguntar'));
-    const salida = el('div', { class: 'respuesta42', role: 'status', 'aria-live': 'polite' });
-    const pregunta = (texto, i) => preguntar(texto, voces[i || 0], salida);
-    voces.slice(1).forEach((voz, i) => { form.append(boton(voz.rotulo, 'accion secundaria', () => { if (campo.value.trim()) pregunta(campo.value.trim(), i + 1); })); });
-    const sugerencias = el('div', { class: 'sugerencias' });
-    (r.sugerencias || []).forEach((s) => { sugerencias.append(boton(s, 'sugerencia', () => { campo.value = s; pregunta(s, 0); })); });
-    form.addEventListener('submit', (ev) => { ev.preventDefault(); if (campo.value.trim()) pregunta(campo.value.trim(), 0); });
-    seccion.append(form, sugerencias, salida);
-    caja = { campo, pregunta, seccion };
-    return seccion;
-  }
-
-  function preguntar(texto, voz, salida) {
-    salida.textContent = '';
-    salida.append(el('p', { class: 'fuente' }, 'El elenco está pensando…'));
-    voz.preguntar(texto).then((d) => {
-      salida.textContent = '';
-      const a = d.quien ? motor.agente(d.quien) : motor.agente('42');
-      salida.append(burbuja(a ? a.id : '42', d.answer));
-      const nota = d.nota != null ? d.nota : (voz.nota || '');
-      salida.append(el('p', { class: 'fuente' }, [FIABILIDAD[d.source] || '', nota].filter(Boolean).join(' ')));
-    }).catch(() => {
-      salida.textContent = '';
-      salida.append(parrafo('El elenco no ha podido responder ahora.', 'texto'));
-    });
-  }
-
   motor.suscribir((s) => {
     if (s.tipo === 'vista') pinta(s.vista);
-    else if (s.tipo === 'linea') alLinea(s);
-    else if (s.tipo === 'marca') alMarcar(s.pos);
-  });
-
-  intenciones.recibePreguntas((texto) => {
-    if (!caja) return false;
-    caja.campo.value = texto;
-    caja.pregunta(texto, 0);
-    caja.seccion.scrollIntoView({ block: 'nearest' });
-    return true;
+    else if (s.tipo === 'linea') { charla.alLinea(s); pintaMarcador(); }
+    else if (s.tipo === 'marca') charla.alMarcar(s.pos);
   });
 }

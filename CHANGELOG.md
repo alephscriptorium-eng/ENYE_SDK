@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+- «Licenciando el consenso», rebanada jugable: pack `licencia` con tres cartas de las once (una de
+  hecho, una en la niebla y una de decisión), la pantalla del deslinde (`nucleo/mesa.mjs`), el acta en
+  la página con su botón de descarga (`nucleo/libro.mjs`) y 42 con la voz de guion. En el catálogo y en
+  la portada. Lo que la pantalla de recorridos y la de la mesa comparten pasa a `nucleo/charla.mjs`.
+- `construir.mjs` quita al empaquetar la sangría, las líneas en blanco y los comentarios de cola: las
+  páginas de «¿Compila?» y «Fabricando consenso» pesan unos 4 KB menos y pintan lo mismo.
+- Un pack puede traer en `intercambios.json` la `presentacion` de 42 para un modelo local.
 - El contrato del juego 3, sin pack ni pantalla: tipo de pack «deslinde» (`revisarDeslinde`), su motor
   (`nucleo/deslinde.mjs`, cinco actos; la niebla la anda el motor de recorridos) y el acta
   (`nucleo/acta.mjs`, un registro al que solo se añade, con huellas SHA-256). `construir.mjs` reconoce

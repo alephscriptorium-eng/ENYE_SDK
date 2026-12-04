@@ -7,6 +7,30 @@ Lo que dice este fichero es lo que había ese día. Antes de tocar, mídelo.
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+## La rebanada jugable del juego 3 (4 de diciembre de 2026)
+
+Rama `licencia`. Se juega de principio a fin: `dist/licencia.html` (doble clic) o `node servir.mjs`.
+
+- **Qué hay.** Pack `packs/licencia/` con tres cartas (1 `LICENSE.md`, de decisión; 2 `package.json`,
+  de hecho; 8 «lo que escribe una IA», de hecho en la niebla), el elenco, el papel y 13 intercambios.
+  Pantalla `nucleo/mesa.mjs`, montaje del acta `nucleo/libro.mjs`, lo común con los recorridos en
+  `nucleo/charla.mjs`. Ficha en `docs/catalogo.html` y en la portada.
+- **Medido.** `node probar.mjs` → 117 bien, 0 mal. `dist/licencia.html` pesa 94 316 bytes de 102 400.
+  Abierta con Firefox sin ventana y conducida con las intenciones: mesa, carta, fallo, sellada, niebla,
+  elección, decisión, sello y fin se pintan; el acta sale con sus asientos y sus huellas.
+- **Pendiente de comprobar a mano.** Nadie la ha jugado con teclado y ratón en un navegador con
+  ventana. Voz y gestos, sin probar. La descarga del acta, sin pulsar. El foco y el desplazamiento.
+- **Cambio en lo común, pendiente de una segunda mirada.** `escenario.mjs` usa ahora `charla.mjs` y
+  `empaquetar` adelgaza todas las páginas. Comparado contra lo anterior con un DOM de mentira: 745
+  pantallas de «Fabricando consenso» y 119 de «¿Compila?» idénticas byte a byte, y la misma captura de
+  portada. No cubre foco, desplazamiento, voz ni gestos. Riesgo estimado de que algo visible haya
+  cambiado en los dos juegos publicados: bajo (menos de un 3 %), y de haberlo estaría en el orden de
+  foco al cambiar de paso. No está publicado: nada sube sin `push`.
+- **Lo jurídico.** Los textos los escribió una IA generativa. Las frases sobre la GPL (§7), SPDX y el
+  artículo 5 de la Ley de Propiedad Intelectual se contrastaron con sus textos, no con una jurista.
+- **Faltan.** Ocho cartas; el peso con las once irá justo (unos 101 KB estimados). La capa legal
+  montada, el plugin de enviar y recibir, y el modelo local detrás de 42 en esta página.
+
 ## El contrato del juego 3, «Licenciando el consenso» (4 de diciembre de 2026)
 
 Rama `licencia`. Está **solo el contrato**, para que lo revise otra persona antes de seguir.

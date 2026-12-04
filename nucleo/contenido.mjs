@@ -107,6 +107,11 @@ export function revisarRecorridos(c) {
 // acierto ni fallo (el elenco enseña consecuencias y elige quien juega, con su motivo). El esquema:
 //
 //   id, titulo, lema   como en los demás packs. «tipo» es «deslinde».
+//   obra               de qué es el acta: el repositorio que se deslinda. Varias partidas sobre la
+//                      misma obra escriben en el mismo registro (nucleo/acta.mjs).
+//   portada, corte,    opcionales, como en los recorridos: los párrafos de la portada (uno o una
+//   avisoGuion         lista), la fecha del guion y el aviso de que lo es.
+//   sugerencias        opcional: preguntas ya escritas para la caja del elenco.
 //   elenco             quién habla: { id, nombre, rol, hace, color }, igual que en los recorridos.
 //   conduce            el id del elenco que lleva la partida. Firma con su papel lo que no hace quien
 //                      juega (apertura, acuerdo y cierre) y es el único que no enseña consecuencia.
@@ -116,7 +121,7 @@ export function revisarRecorridos(c) {
 //   cobertura          { inicial, fallo }: los puntos con los que se empieza y los que cuesta sellar
 //                      una carta de hecho en la zona que no es. Qué mide la cobertura no está decidido:
 //                      por eso es un número simple que pone el pack.
-//   cartas             { id, titulo, origen, clase } y, según la clase:
+//   cartas             { id, titulo, origen, clase }, si se quiere «n» (su número: «Carta 8») y, según la clase:
 //     «hecho»          zona (la cierta; puede ser «niebla») y frases: lo que dice el elenco al sellarla,
 //                      [{ quien, dice }]. Si la zona es «niebla», además niebla: { inicio, pasos }, un
 //                      recorrido como los de un pack de recorridos (pasos con líneas, opciones y fin),
@@ -127,6 +132,7 @@ export function revisarRecorridos(c) {
 //                      correcta.
 //   opciones           { texto, motivo }: cada opción lleva su motivo, porque el kit no tiene una
 //                      intención de texto libre. La misma salida por otro motivo es otra opción.
+//                      Puede traer «clausula»: lo que elegirla añade al papel.
 //   papel              el acuerdo en tres capas: { icono, resumen, original }.
 //   fuentes            [{ nombre, url (https), sostiene }], como en los recorridos.
 const ZONAS_DE_DESLINDE = ['privativo', 'comun', 'libre', 'niebla'];
@@ -137,7 +143,7 @@ export function revisarDeslinde(c) {
   const texto = (t, donde) => pide(typeof t === 'string' && t.trim().length > 0, `${donde}: texto vacío`);
   const lista = (l) => (Array.isArray(l) ? l : []);
   pide(/^[a-z0-9]+$/.test(c.id || ''), 'id: solo minúsculas y cifras');
-  texto(c.titulo, 'título'); texto(c.lema, 'lema');
+  texto(c.titulo, 'título'); texto(c.lema, 'lema'); texto(c.obra, 'obra');
   const elenco = new Set();
   pide(lista(c.elenco).length > 0, 'falta el elenco');
   lista(c.elenco).forEach((a, i) => {
