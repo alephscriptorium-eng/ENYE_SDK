@@ -20,12 +20,17 @@ uno sobre validar demostraciones con Lean y otro sobre el euro digital.
 **Portal → [alephscriptorium-eng.github.io/ENYE_SDK](https://alephscriptorium-eng.github.io/ENYE_SDK/)**:
 el juego para probarlo en el navegador y los esquemas de la puesta en marcha.
 
-Hay tres juegos (ver el [catálogo](https://alephscriptorium-eng.github.io/ENYE_SDK/catalogo.html)):
-«¿Compila?», de preguntas; **«Fabricando consenso»**, del otro tipo de pack, los *recorridos*: eliges
-un perfil, conoces a un elenco de agentes con guion y fabricas con ellos un acuerdo que se entiende, se
-firma y se publica; y «¿Compila? #LaLigaGate», una página suelta (`sueltos/`). «Fabricando consenso» es
-una demostración de Aleph Scriptorium para redes P2P y cuerpo legal. Puede convivir con una **capa
-legal** (p. ej. TECOUS): lo suyo está aparte, en `anfitriones/tecous/`.
+Hay cuatro juegos (ver el [catálogo](https://alephscriptorium-eng.github.io/ENYE_SDK/catalogo.html)) y
+tres tipos de pack: «¿Compila?», de preguntas; **«Fabricando consenso»**, de *recorridos*: eliges un
+perfil, conoces a un elenco de agentes con guion y fabricas con ellos un acuerdo que se entiende, se
+firma y se publica; **«Licenciando el consenso»**, de *deslinde*: cada pieza de un repositorio es una
+carta que se coloca entre privativo, terreno común, libre y niebla, y lo decidido queda en un acta; y
+«¿Compila? #LaLigaGate», una página suelta (`sueltos/`). Los dos del consenso son demostraciones de
+Aleph Scriptorium para redes P2P y cuerpo legal. Pueden convivir con una **capa legal** (p. ej. TECOUS):
+lo suyo está aparte, en `anfitriones/tecous/`.
+
+Qué periféricos enchufar, qué servicios arrancar y qué voz darle a 42 para cada forma de jugar:
+[puesta en marcha](https://alephscriptorium-eng.github.io/ENYE_SDK/puesta-en-marcha/esquemas.html).
 
 Sin dependencias: ni `npm install`, ni empaquetador, ni CDN. Cómo está hecho y por qué:
 [`ARQUITECTURA.md`](ARQUITECTURA.md).

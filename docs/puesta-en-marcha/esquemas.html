@@ -3,28 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Esquemas de la puesta en marcha de ñ</title>
+<title>Puesta en marcha de ñ</title>
+<meta name="description" content="Puesta en marcha de Ñ_SDK: qué periféricos se enchufan, qué servicios se arrancan, quién responde como 42 y qué pide cada preset y cada tipo de juego.">
 <link rel="stylesheet" href="fanzine.css">
 <link rel="stylesheet" href="esquemas.css">
 </head>
 <body>
 
 <header class="header elegida-siempre">
-  <span class="stamp"><span aria-hidden="true">● </span>PLAN</span>
+  <span class="stamp"><span aria-hidden="true">● </span>GUÍA</span>
   <h1>Puesta en marcha</h1>
-  <p class="sub">Ñ_SDK · los esquemas del plan</p>
-  <p class="sub2">qué se enchufa · qué se arranca · cómo se comprueba</p>
-  <span class="issue">3 dic 2026 · v.000</span>
+  <p class="sub">Ñ_SDK · periféricos, conexiones y presets</p>
+  <p class="sub2">qué se enchufa · qué se arranca · quién responde · cómo se comprueba</p>
+  <span class="issue">4 dic 2026 · v.001</span>
 </header>
 
-<p class="callout">Esto es un plan: aquí nada comprueba nada todavía</p>
-<p class="txt">Qué tiene que estar enchufado y arrancado para cada forma de usar ñ, y cómo sería la página que lo comprueba. Las piezas que ya existen en Ñ_SDK van con su nombre de fichero; lo que habría que construir se dice en la figura 3.</p>
+<p class="callout">Clona, enchufa, arranca y haz crecer tu puesto</p>
+<p class="txt">Un puesto es un equipo preparado para jugar: periféricos enchufados, servicios arrancados y una voz para 42. Esta guía enseña qué pide cada forma de jugar y te deja el protocolo para montar el tuyo desde un <code>git clone</code>. Cada pieza lleva su marca: <span class="kw-inv">hay</span> existe en el repo y está probada, <span class="kw-trazo">a medias</span> existe con cabos sueltos, <span class="kw-trazo">por pedir</span> está diseñada y espera a quien la construya.</p>
+<p class="txt"><a href="../index.html">← Ñ_SDK</a> · <a href="#mapa">Mapa</a> · <a href="#perifericos">Periféricos</a> · <a href="#conexiones">Conexiones</a> · <a href="#voces">Voces de 42</a> · <a href="#presets">Presets</a> · <a href="#protocolo">Protocolo</a> · <a href="#pedir">Por pedir</a></p>
 <div class="washi"></div>
 
 <section class="sec" id="mapa" aria-labelledby="t-mapa">
   <h2 id="t-mapa">1 · El mapa del puesto</h2>
-  <p class="txt">El operador delante del navegador. A la izquierda, lo que se enchufa. A la derecha, lo que se arranca. Elige un preset para ver qué pide.</p>
-  <div class="fichas" role="group" aria-label="Presets">
+  <p class="txt">Quien juega, delante del navegador. A la izquierda, lo que se enchufa. A la derecha, lo que se arranca. En el centro, lo que el juego deja. Elige un tipo de juego y un preset para ver qué se enciende.</p>
+  <div class="fichas" id="tipos" role="group" aria-label="Tipo de juego">
+    <span class="etq">Tipo de juego</span>
+    <button type="button" class="kw" data-tipo="todos" aria-pressed="true">Todos</button>
+    <button type="button" class="kw" data-tipo="test" aria-pressed="false">Test</button>
+    <button type="button" class="kw" data-tipo="recorrido" aria-pressed="false">Recorrido</button>
+    <button type="button" class="kw" data-tipo="deslinde" aria-pressed="false">Deslinde</button>
+  </div>
+  <div class="fichas" id="presets-botones" role="group" aria-label="Presets">
+    <span class="etq">Preset</span>
     <button type="button" class="kw" data-preset="todo" aria-pressed="true">Todo</button>
     <button type="button" class="kw" data-preset="chat" aria-pressed="false">Solo chat</button>
     <button type="button" class="kw" data-preset="caracter" aria-pressed="false">Carácter</button>
@@ -32,12 +42,17 @@
     <button type="button" class="kw" data-preset="modal" aria-pressed="false">Modal</button>
     <button type="button" class="kw" data-preset="gestual" aria-pressed="false">Gestual básico</button>
     <button type="button" class="kw" data-preset="dedos" aria-pressed="false">Gestual completo</button>
+    <button type="button" class="kw" data-preset="acta" aria-pressed="false">Con acta</button>
+    <button type="button" class="kw" data-preset="agente" aria-pressed="false">Agente en la terminal</button>
+    <button type="button" class="kw" data-preset="legal" aria-pressed="false">Capa legal</button>
+    <button type="button" class="kw" data-preset="red" aria-pressed="false">Acta en la red</button>
   </div>
-  <p class="txt" id="lectura" role="status">Se ve el puesto entero: seis periféricos, el navegador y seis servicios. Ningún preset los pide todos.</p>
+  <p class="txt" id="lectura" role="status">Se ve el puesto entero: seis periféricos, el navegador, la terminal y siete servicios. Ningún preset los pide todos.</p>
+  <p class="txt" id="lectura-tipo">Tres tipos de juego sobre el mismo puesto: el test deja puntos, el recorrido deja un camino y el deslinde deja un acta.</p>
   <figure class="cutout">
     <span class="tape tape-tl"></span><span class="tape tape-br"></span>
     <div class="lienzo">
-    <svg id="dibujo-mapa" viewBox="0 0 1000 530" role="img" aria-label="Mapa del puesto: seis periféricos entran al navegador; el navegador pide el estado de los servicios a servir.mjs, que pregunta a cada uno.">
+    <svg id="dibujo-mapa" viewBox="0 0 1000 620" role="img" aria-label="Mapa del puesto: seis periféricos entran al navegador; el navegador pide el estado de los servicios al servidor del juego, que pregunta a cada uno; el juego deja puntos, un camino o un acta; un agente puede llevar el juego en la terminal.">
       <defs>
         <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker>
       </defs>
@@ -50,7 +65,7 @@
       <path id="l-camara"    class="cable hilo" d="M230 302 L400 278" marker-end="url(#flecha)"/>
       <path id="l-micro"     class="cable hilo" d="M230 382 L400 292" marker-end="url(#flecha)"/>
       <path id="l-altavoces" class="cable hilo" d="M230 462 L400 306" marker-end="url(#flecha)"/>
-      <text class="menor" x="250" y="502">el navegador los abre solo al pulsar «Probar»</text>
+      <text class="menor" x="40" y="508">el navegador los abre al pulsar su entrada</text>
 
       <g id="n-pantalla" class="nodo"><rect class="caja" x="40" y="40" width="190" height="44"/><text x="54" y="67">Pantalla</text></g>
       <g id="n-teclado" class="nodo"><rect class="caja" x="40" y="120" width="190" height="44"/><text x="54" y="147">Teclado</text></g>
@@ -60,16 +75,25 @@
       <g id="n-altavoces" class="nodo"><rect class="caja" x="40" y="440" width="190" height="44"/><text x="54" y="467">Altavoces</text></g>
 
       <rect class="caja" x="430" y="60" width="160" height="44" rx="22"/>
-      <text x="510" y="86" text-anchor="middle" font-weight="bold">Operador de UX</text>
+      <text x="510" y="86" text-anchor="middle" font-weight="bold">Quien juega</text>
       <path class="hilo" d="M510 104 L510 196" marker-end="url(#flecha)"/>
-      <text class="menor" x="520" y="146">elige preset</text>
-      <text class="menor" x="520" y="160">y pulsa «Probar»</text>
+      <text class="menor" x="520" y="146">elige juego</text>
+      <text class="menor" x="520" y="160">y preset</text>
       <rect class="negra" x="402" y="200" width="216" height="150"/>
       <text class="en-negro" x="510" y="226" text-anchor="middle" font-weight="bold">NAVEGADOR</text>
-      <text class="en-negro menor" x="510" y="243" text-anchor="middle">la página de comprobación</text>
+      <text class="en-negro menor" x="510" y="243" text-anchor="middle">la página del juego</text>
       <text id="c-wasm" class="capacidad en-negro" x="420" y="276">· WebAssembly</text>
       <text id="c-voz" class="capacidad en-negro" x="420" y="298">· Reconocimiento de voz</text>
       <text id="c-guardar" class="capacidad en-negro" x="420" y="320">· Guardar en el navegador</text>
+
+      <path id="l-salida" class="cable hilo" d="M510 350 L510 396" marker-end="url(#flecha)"/>
+      <g id="n-salida" class="nodo"><rect class="caja" x="402" y="400" width="216" height="44"/><text x="416" y="420" font-weight="bold">LO QUE DEJA</text><text id="t-salida" class="menor" x="416" y="436">puntos · un camino · un acta</text></g>
+      <path id="l-acta" class="cable hilo punteada" d="M618 422 L720 422 L720 382 L768 382" marker-end="url(#flecha)"/>
+      <text class="menor" x="624" y="440">subir y bajar el acta</text>
+      <text class="menor" x="624" y="454">por pedir</text>
+
+      <g id="n-terminal" class="nodo"><rect class="caja" x="402" y="510" width="216" height="60"/><text x="416" y="530" font-weight="bold">TERMINAL</text><text class="menor" x="416" y="546">42 con un agente que lee el pack</text><text class="menor" x="416" y="560">p. ej. Claude Code y una skill</text></g>
+      <text class="menor" x="402" y="500">o se juega aquí, sin navegador</text>
 
       <path id="l-servir" class="cable hilo" d="M618 220 L700 220 L700 62 L768 62" marker-end="url(#flecha)"/>
       <text class="menor" x="708" y="120">pide el</text>
@@ -77,53 +101,168 @@
       <text class="menor" x="708" y="148">servicios</text>
       <path id="l-gestos" class="cable hilo" d="M618 262 L740 262 L740 222 L768 222" marker-end="url(#flecha)"/>
       <text class="menor" x="624" y="278">al encender «Dedos»</text>
+      <path id="l-legal" class="cable hilo" d="M618 302 L768 302" marker-end="url(#flecha)"/>
+      <text class="menor" x="624" y="318">carga su widget</text>
 
-      <path id="l-ollama" class="cable hilo" d="M960 62 L982 62 L982 142 L962 142" marker-end="url(#flecha)"/>
-      <path id="l-osdk"   class="cable hilo" d="M982 142 L982 302 L962 302" marker-end="url(#flecha)"/>
-      <path id="l-sim"    class="cable hilo" d="M982 302 L982 382 L962 382" marker-end="url(#flecha)"/>
-      <path id="l-otros"  class="cable hilo punteada" d="M982 382 L982 462 L962 462" marker-end="url(#flecha)"/>
-      <text class="menor" x="770" y="504">servir.mjs pregunta a cada uno</text>
-      <text class="menor" x="770" y="518">su dirección de salud</text>
+      <path id="l-modelo" class="cable hilo" d="M960 62 L982 62 L982 142 L962 142" marker-end="url(#flecha)"/>
+      <path id="l-red"    class="cable hilo" d="M982 142 L982 382 L962 382" marker-end="url(#flecha)"/>
+      <path id="l-sim"    class="cable hilo" d="M982 382 L982 462 L962 462" marker-end="url(#flecha)"/>
+      <path id="l-otros"  class="cable hilo punteada" d="M982 462 L982 542 L962 542" marker-end="url(#flecha)"/>
+      <text class="menor" x="770" y="590">el servidor pregunta a cada uno</text>
+      <text class="menor" x="770" y="604">su dirección de salud</text>
 
-      <g id="n-servir" class="nodo"><rect class="caja" x="770" y="40" width="190" height="44"/><text x="784" y="60">servir.mjs</text><text class="menor" x="784" y="76">localhost:3000 · ya existe</text></g>
-      <g id="n-ollama" class="nodo"><rect class="caja" x="770" y="120" width="190" height="44"/><text x="784" y="140">Ollama</text><text class="menor" x="784" y="156">el modelo que hace de 42</text></g>
-      <g id="n-gestos" class="nodo"><rect class="caja" x="770" y="200" width="190" height="44"/><text x="784" y="220">Motor y modelo de gestos</text><text class="menor" x="784" y="236">terceros/mediapipe/</text></g>
-      <g id="n-osdk" class="nodo"><rect class="caja" x="770" y="280" width="190" height="44"/><text x="784" y="300">Red P2P en Docker</text><text class="menor" x="784" y="316">p. ej. Oasis, vía O_SDK</text></g>
-      <g id="n-sim" class="nodo"><rect class="caja" x="770" y="360" width="190" height="44"/><text x="784" y="380">Simulador de red P2P</text><text class="menor" x="784" y="396">el de Oasis · ya existe</text></g>
-      <g id="n-otros" class="nodo"><rect class="caja punteada" x="770" y="440" width="190" height="44"/><text x="784" y="460">Otros servicios</text><text class="menor" x="784" y="476">los que el operador añada</text></g>
+      <g id="n-servir" class="nodo"><rect class="caja" x="770" y="40" width="190" height="44"/><text x="784" y="60">Servidor del juego</text><text class="menor" x="784" y="76">servir.mjs · hay</text></g>
+      <g id="n-modelo" class="nodo"><rect class="caja" x="770" y="120" width="190" height="44"/><text x="784" y="140">Modelo local</text><text class="menor" x="784" y="156">p. ej. Ollama · a medias</text></g>
+      <g id="n-gestos" class="nodo"><rect class="caja" x="770" y="200" width="190" height="44"/><text x="784" y="220">Motor y modelo de gestos</text><text class="menor" x="784" y="236">terceros/mediapipe/ · hay</text></g>
+      <g id="n-legal" class="nodo"><rect class="caja" x="770" y="280" width="190" height="44"/><text x="784" y="300">Capa legal</text><text class="menor" x="784" y="316">p. ej. TECOUS · simulada</text></g>
+      <g id="n-red" class="nodo"><rect class="caja" x="770" y="360" width="190" height="44"/><text x="784" y="380">Red P2P en contenedores</text><text class="menor" x="784" y="396">p. ej. Oasis</text></g>
+      <g id="n-sim" class="nodo"><rect class="caja" x="770" y="440" width="190" height="44"/><text x="784" y="460">Simulador de red P2P</text><text class="menor" x="784" y="476">el de Oasis · hay</text></g>
+      <g id="n-otros" class="nodo"><rect class="caja punteada" x="770" y="520" width="190" height="44"/><text x="784" y="540">Tu siguiente vendor</text><text class="menor" x="784" y="556">el que tú conectes</text></g>
     </svg>
     </div>
     <div class="leyenda" aria-hidden="true"><span class="kw-inv">lo exige</span><span class="kw-trazo">opcional</span><span class="kw kw-apagado">no hace falta</span></div>
-    <figcaption class="pie">El navegador puede probar por sí mismo los periféricos y sus propias capacidades. Los servicios no: los pregunta el servidor local, y por eso con doble clic esa mitad se marca a mano.</figcaption>
+    <figcaption class="pie">El navegador prueba por sí mismo los periféricos y sus capacidades. Los servicios los pregunta el servidor local: con doble clic, esa mitad queda fuera. Los nombres de producto son ejemplos; cada caja es una función y admite otro.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="perifericos" aria-labelledby="t-perifericos">
+  <h2 id="t-perifericos">2 · Periféricos: lo multimedia</h2>
+  <p class="txt">Cada forma de manejar el juego es una entrada que se enciende desde la barra de la página. Todas mandan las mismas órdenes al juego, así que se combinan y se cambian en mitad de la partida.</p>
+  <figure class="cutout tilt-r">
+    <span class="tape tape-tr"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Entrada</th><th>Se enchufa</th><th>Pide al navegador</th><th>Dónde vale</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Teclado y ratón</th><td>Teclado; el ratón es opcional</td><td>Nada</td><td>Doble clic, servido y web</td><td><span class="kw-inv">hay</span></td></tr>
+        <tr><th scope="row">«Agitar»</th><td>Cámara</td><td>Permiso de cámara. Mira el movimiento, sin modelo</td><td>Doble clic, servido y web</td><td><span class="kw-trazo">a medias</span> a falta de probarla con personas</td></tr>
+        <tr><th scope="row">«Dedos»</th><td>Cámara</td><td>Permiso de cámara y WebAssembly, más el motor y el modelo de gestos</td><td>Servido en tu equipo</td><td><span class="kw-trazo">a medias</span> a falta de probarla con cámara de verdad</td></tr>
+        <tr><th scope="row">«Voz»</th><td>Micrófono</td><td>Permiso de micrófono y reconocimiento de voz</td><td>Doble clic, servido y web</td><td><span class="kw-trazo">a medias</span> a falta de probarla con personas</td></tr>
+        <tr><th scope="row">Leer en alto a 42</th><td>Altavoces</td><td>Síntesis de voz</td><td></td><td><span class="kw-trazo">por pedir</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">Para saber si tu equipo está listo para «Dedos»: <code>npm run modelo</code> baja el modelo de gestos una vez y <code>npm run listo</code> dice qué falta.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="conexiones" aria-labelledby="t-conexiones">
+  <h2 id="t-conexiones">3 · Servicios y conexiones</h2>
+  <p class="txt">Lo que se arranca fuera de la página. El kit nombra la función; el producto es un ejemplo que vive en su carpeta, <code>anfitriones/&lt;suyo&gt;/</code>, y se declara en <code>externos.json</code>. Así el juego funciona entero sin ninguno y cada conexión se añade o se retira sola.</p>
+  <figure class="cutout tilt-l">
+    <span class="tape tape-tl"></span><span class="tape tape-tr"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Función</th><th>Ejemplo</th><th>Cómo se arranca</th><th>Cómo se comprueba</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Servidor del juego</th><td>El del kit</td><td><code>node servir.mjs --puerto 3011</code></td><td>Abre <code>http://localhost:3011/</code>: lista las páginas construidas</td><td><span class="kw-inv">hay</span></td></tr>
+        <tr><th scope="row">Modelo local para 42</th><td>Ollama</td><td>Con el modelo bajado y su servicio en marcha: <code>OLLAMA_MODEL=&lt;modelo&gt; node servir.mjs</code></td><td><code>/42/estado</code> dice qué modelo hay detrás</td><td><span class="kw-trazo">a medias</span> responde, y a veces afirma de más</td></tr>
+        <tr><th scope="row">Motor y modelo de gestos</th><td>MediaPipe</td><td><code>npm run modelo</code>, una vez</td><td><code>npm run listo</code></td><td><span class="kw-inv">hay</span></td></tr>
+        <tr><th scope="row">Capa legal</th><td>TECOUS</td><td>Nada: el kit trae un puente con su interfaz pública y una cola simulada</td><td>Página <code>dist/tecous/licencia.html</code>: una franja enseña el documento cargado</td><td><span class="kw-trazo">a medias</span> simulada. Con el producto real: <span class="kw-trazo">por pedir</span></td></tr>
+        <tr><th scope="row">Red P2P en contenedores</th><td>Oasis</td><td>Sus contenedores, con tu propio arrancador</td><td>Su interfaz responde en tu equipo</td><td><span class="kw-trazo">a medias</span> el juego se sirve dentro; subir el acta, <span class="kw-trazo">por pedir</span></td></tr>
+        <tr><th scope="row">Simulador de red P2P</th><td>El de Oasis</td><td><code>npm run red-p2p</code></td><td>Abre <code>http://localhost:3100/games</code></td><td><span class="kw-inv">hay</span></td></tr>
+        <tr class="duda"><th scope="row">Tu siguiente vendor</th><td>El que conectes</td><td>Con tu arrancador</td><td>Con su dirección de salud</td><td>Ver el <a href="#protocolo">protocolo</a>, paso 6</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">El servidor del juego escucha solo en tu equipo. El modelo local y los contenedores son servicios pesados: conviene que arranquen cuando hacen falta y se apaguen después.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="voces" aria-labelledby="t-voces">
+  <h2 id="t-voces">4 · Las voces de 42</h2>
+  <p class="txt">42 es la anfitriona de los juegos y tiene tres voces. Las tres beben del mismo conocimiento aprobado, los intercambios del pack, y se distinguen por dónde corren y por lo que cuestan.</p>
+  <figure class="cutout tilt-r">
+    <span class="tape tape-bl"></span>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Voz</th><th>Dónde corre</th><th>Qué pide</th><th>Medido</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Guion</th><td>Dentro de la página</td><td>Nada</td><td>Responde al instante, con el intercambio aprobado más parecido</td><td><span class="kw-inv">hay</span></td></tr>
+        <tr><th scope="row">Modelo local (p. ej. Ollama)</th><td>En tu equipo: un botón más en la página, o un mando de terminal</td><td>El servidor del juego y el modelo en marcha. Con tarjeta gráfica, mejor</td><td>En un portátil con 6 GB de memoria gráfica: unos 58 tokens por segundo en caliente; la primera respuesta del día tarda decenas de segundos mientras carga</td><td><span class="kw-trazo">a medias</span> afirma de más o se apoya en el intercambio equivocado</td></tr>
+        <tr><th scope="row">Agente en la terminal (p. ej. Claude Code con una skill)</th><td>En la terminal, fuera del navegador</td><td>El repo clonado y una skill que le dice cómo llevar el juego</td><td>Unos 8 segundos por respuesta. Mira el repositorio de verdad, pinta las pantallas y guarda la partida</td><td><span class="kw-trazo">a medias</span> montado en un puesto; la skill, <span class="kw-trazo">por pedir</span> en este repo</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption class="pie">Las cifras son de un solo puesto y de una tarde: sirven para entender qué cuesta cada voz. Una velocidad se apunta en caliente, con el modelo ya cargado.</figcaption>
   </figure>
 </section>
 
 <section class="sec" id="presets" aria-labelledby="t-presets">
-  <h2 id="t-presets">2 · Qué pide cada preset</h2>
-  <p class="txt">Los mismos datos del mapa, en tabla. Los presets salen de lo que ñ ya sabe hacer, no de un diseño anterior: las dos filas con doble raya son una lectura por confirmar.</p>
+  <h2 id="t-presets">5 · Qué pide cada preset</h2>
+  <p class="txt">Un preset es una combinación con nombre: periféricos, servicios y voz. Los mismos datos del mapa, en tabla. Los seis primeros valen para cualquier tipo de juego; los cuatro últimos nacen con el deslinde.</p>
   <figure class="cutout tilt-r">
     <span class="tape tape-tr"></span>
     <div class="tbl-wrap">
     <table class="tbl">
       <thead>
-        <tr><th>Preset</th><th>Qué es</th><th class="c">Teclado</th><th class="c">Cámara</th><th class="c">Micro</th><th class="c">Altavoces</th><th class="c">servir.mjs</th><th>Además</th></tr>
+        <tr><th>Preset</th><th>Qué es</th><th class="c">Teclado</th><th class="c">Cámara</th><th class="c">Micro</th><th class="c">Altavoces</th><th class="c">Servidor</th><th>Además</th><th>Tipo de juego</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Solo chat</th><td>Teclado y 42 de guion</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td>Nada. Vale con doble clic</td></tr>
-        <tr class="duda"><th scope="row">Carácter</th><td>42 con un modelo detrás y su presentación de personaje</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">●</td><td>Ollama con un modelo bajado</td></tr>
-        <tr><th scope="row">Audio</th><td>Mandar con la voz y dictar la pregunta</td><td class="c">○</td><td class="c">·</td><td class="c">●</td><td class="c">○</td><td class="c">·</td><td>Reconocimiento de voz en el navegador</td></tr>
-        <tr class="duda"><th scope="row">Modal</th><td>El juego incrustado en el marco de una red P2P</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td>Una red P2P en Docker (p. ej. Oasis, vía O_SDK), o su simulador</td></tr>
-        <tr><th scope="row">Gestual básico</th><td>«Agitar» la mano, sin modelo</td><td class="c">○</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td>Nada. Vale con doble clic</td></tr>
-        <tr><th scope="row">Gestual completo</th><td>«Dedos»: contar dedos y puño</td><td class="c">○</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">●</td><td>WebAssembly, motor y modelo de gestos</td></tr>
+        <tr><th scope="row">Solo chat</th><td>Teclado y 42 de guion</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td>Nada. Vale con doble clic</td><td>Todos</td></tr>
+        <tr class="duda"><th scope="row">Carácter</th><td>42 con un modelo detrás y su presentación de personaje</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">●</td><td>Un modelo local en marcha</td><td>Todos</td></tr>
+        <tr><th scope="row">Audio</th><td>Mandar con la voz y dictar la pregunta</td><td class="c">○</td><td class="c">·</td><td class="c">●</td><td class="c">○</td><td class="c">·</td><td>Reconocimiento de voz en el navegador</td><td>Todos</td></tr>
+        <tr class="duda"><th scope="row">Modal</th><td>El juego incrustado en el marco de una red P2P</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td>Una red P2P en contenedores, o su simulador</td><td>Test</td></tr>
+        <tr><th scope="row">Gestual básico</th><td>«Agitar» la mano, sin modelo</td><td class="c">○</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td>Nada. Vale con doble clic</td><td>Todos</td></tr>
+        <tr><th scope="row">Gestual completo</th><td>«Dedos»: contar dedos y puño</td><td class="c">○</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">●</td><td>WebAssembly, motor y modelo de gestos</td><td>Todos</td></tr>
+        <tr><th scope="row">Con acta</th><td>El deslinde con guion: al cerrar, el acta se descarga</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td>Nada. Vale con doble clic</td><td>Deslinde</td></tr>
+        <tr><th scope="row">Agente en la terminal</th><td>Un agente mueve a 42 y al elenco mirando el repositorio de verdad</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td>Terminal, el repo clonado y la skill del juego</td><td>Deslinde</td></tr>
+        <tr class="duda"><th scope="row">Capa legal</th><td>El acuerdo se monta junto al documento que custodia la capa legal</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td>Hoy, la cola simulada. Con el producto real, su clave y su dominio</td><td>Recorrido y deslinde</td></tr>
+        <tr class="duda"><th scope="row">Acta en la red</th><td>El acta sube a una red P2P y otra partida la baja</td><td class="c">●</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">●</td><td>Una red P2P o su simulador, y un plugin que está por pedir</td><td>Deslinde</td></tr>
       </tbody>
     </table>
     </div>
-    <figcaption class="pie">● lo exige · ○ opcional · la pantalla la piden todos. Los altavoces son opcionales en Audio porque leer en alto lo que dice 42 todavía no existe en ñ.</figcaption>
+    <figcaption class="pie">● lo exige · ○ opcional · la pantalla la piden todos. Las filas con doble raya esperan una confirmación o una pieza. Los presets se suman: «Con acta» más «Carácter» es el deslinde con 42 en un modelo local.</figcaption>
   </figure>
+  <p class="txt">Por tipo de juego: el <strong>test</strong> («¿Compila?») deja puntos y racha; el <strong>recorrido</strong> («Fabricando consenso») deja el camino seguido; el <strong>deslinde</strong> («Licenciando el consenso») deja un acta, un registro al que solo se añade. Cómo se juega, se construye y se comprueba el deslinde está en sus cuatro documentos: <a href="../licenciando/juego.html">juego</a>, <a href="../licenciando/construccion.html">construcción</a>, <a href="../licenciando/acta.html">acta</a> y <a href="../licenciando/comprobaciones.html">comprobaciones</a>.</p>
 </section>
 
+<section class="sec" id="protocolo" aria-labelledby="t-protocolo">
+  <h2 id="t-protocolo">6 · Protocolo para tu puesto</h2>
+  <p class="txt">Seis pasos, del <code>git clone</code> a un puesto propio. Cada paso funciona solo y deja el siguiente a tu criterio: los arrancadores y los presets de tu equipo los escribes tú.</p>
+  <ol class="rejilla">
+    <li class="cutout tilt-l"><strong>Clona y juega</strong>Abre <code>dist/compila.html</code> con doble clic. Teclado, ratón y 42 de guion: ningún servicio.</li>
+    <li class="cutout tilt-r"><strong>Sirve el juego</strong><code>npm start</code>. Mira <code>/42/estado</code>: dice qué voz tiene 42.</li>
+    <li class="cutout tilt-l"><strong>Enchufa un periférico</strong>Cámara o micrófono. Enciende su entrada en la barra y da el permiso.</li>
+    <li class="cutout tilt-r"><strong>Arranca un servicio</strong>Escribe su arrancador con tres órdenes, <code>on</code>, <code>off</code> y <code>status</code>, y apunta su dirección de salud.</li>
+    <li class="cutout tilt-l"><strong>Escribe tu preset</strong>Qué periféricos y servicios pide y qué juego abre. Un nombre y una lista.</li>
+    <li class="cutout tilt-r"><strong>Conecta un vendor</strong>Su carpeta en <code>anfitriones/</code>, su línea en <code>externos.json</code> y su caja en este mapa.</li>
+  </ol>
+  <p class="txt">Un puesto ya montado, como ejemplo. Es un portátil con tarjeta gráfica donde nada pesado arranca con el sistema: cada servicio tiene su mando y un duende lleva la bitácora de lo que se instala. Los mandos son de ese equipo; aquí sirve su forma.</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Mando</th><th>Qué arranca</th><th>Qué comprueba</th><th>Depende de</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>ia on | off | status</code></th><td>El modelo local y el motor de contenedores</td><td>Qué servicios están activos y qué contenedores corren</td><td>Se niega a apagar si la red P2P sigue encendida</td></tr>
+      <tr><th scope="row"><code>oasis on | off | status | abrir</code></th><td>El cliente de la red P2P, en contenedores</td><td>Que su interfaz responde</td><td>El motor de contenedores</td></tr>
+      <tr><th scope="row"><code>enye on | off | status | abrir | log</code></th><td>El servidor del juego, como servicio de usuario con su puerto</td><td>Que la página responde, qué voz tiene 42 y si el modelo de gestos está bajado</td><td>Node. Con una variable, el modelo local</td></tr>
+      <tr><th scope="row"><code>ox-cuadre</code></th><td>Nada: solo mira</td><td>Que el sistema y el controlador de la tarjeta gráfica cuadran</td><td>Se pasa antes de cargar un modelo</td></tr>
+      <tr><th scope="row"><code>licenciando-ollama</code></th><td>42 con el modelo local, en la terminal</td><td>Seis puntos al abrir; al pie de cada respuesta, tokens, segundos y carga de la gráfica</td><td><code>ia</code> y <code>ox-cuadre</code></td></tr>
+      <tr><th scope="row">Skill <code>licenciando</code></th><td>42 y el elenco con un agente, en la terminal</td><td>Lee el pack y el repositorio antes de afirmar; guarda la partida</td><td>El repo clonado</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sec" id="pedir" aria-labelledby="t-pedir">
+  <h2 id="t-pedir">7 · Por pedir</h2>
+  <p class="txt">Las piezas diseñadas que esperan a quien las construya. Cada una es un encargo que cabe en una tarde.</p>
+  <ul class="dudas">
+    <li class="key-concept"><strong>El mando de preset.</strong> Una orden que, dado un preset, arranca lo que pide, comprueba periféricos y servicios y abre el juego: <code>puesto &lt;preset&gt; on | off | status</code>, con los presets como datos.</li>
+    <li class="key-concept"><strong>La página de comprobación.</strong> Un HTML autónomo que prueba cada periférico y pregunta a cada servicio. Su plan está en el anexo.</li>
+    <li class="key-concept"><strong>La skill del agente, en el repo.</strong> Hoy vive en un puesto. Aquí iría como plantilla: cómo llevar un pack desde la terminal.</li>
+    <li class="key-concept"><strong>El plugin del acta.</strong> Subir y bajar el acta por una red P2P. Su vocabulario está en el documento del <a href="../licenciando/acta.html">acta</a>.</li>
+    <li class="key-concept"><strong>La capa legal de verdad.</strong> Probar el puente con el producto real: pide ser cliente, con clave y dominio.</li>
+    <li class="key-concept"><strong>Dos lecturas por confirmar.</strong> «Carácter» se lee como 42 con un modelo detrás y una presentación de personaje. «Modal», como el juego incrustado en el marco de un anfitrión.</li>
+    <li class="key-concept"><strong>Las imágenes.</strong> Las de <code>img/</code> son del 3 de diciembre: se rehacen con <code>capturar.mjs</code>.</li>
+  </ul>
+</section>
+
+<div class="washi"></div>
+<p class="callout">Anexo · la página de comprobación, en plan</p>
+
 <section class="sec" id="fabrica" aria-labelledby="t-fabrica">
-  <h2 id="t-fabrica">3 · De dónde saldría la página</h2>
+  <h2 id="t-fabrica">A · De dónde saldría la página</h2>
   <p class="txt">El mismo método que el juego: datos y módulos entran en <code>construir.mjs</code> y sale un HTML que se abre solo. El catálogo es la unidad documental; el canvas y los documentos se generan de él.</p>
   <figure class="cutout tilt-l">
     <span class="tape tape-tl"></span><span class="tape tape-tr"></span>
@@ -184,8 +323,8 @@
 </section>
 
 <section class="sec" id="donde" aria-labelledby="t-donde">
-  <h2 id="t-donde">4 · Qué se puede medir en cada sitio</h2>
-  <p class="txt">La misma página se porta distinto según dónde se abra. Lo que no puede medir, lo dice y deja marcarlo a mano.</p>
+  <h2 id="t-donde">B · Qué se puede medir en cada sitio</h2>
+  <p class="txt">La misma página se porta distinto según dónde se abra. Lo que queda fuera de su alcance lo dice y deja marcarlo a mano.</p>
   <figure class="cutout tilt-r">
     <span class="tape tape-bl"></span>
     <div class="tbl-wrap">
@@ -194,7 +333,7 @@
       <tbody>
         <tr><th scope="row">Doble clic</th><td><span class="kw-inv">en vivo</span></td><td><span class="kw-inv">en vivo</span></td><td><span class="kw-trazo">a mano</span></td></tr>
         <tr><th scope="row">Servida por servir.mjs</th><td><span class="kw-inv">en vivo</span></td><td><span class="kw-inv">en vivo</span></td><td><span class="kw-inv">en vivo</span> los pregunta el servidor</td></tr>
-        <tr><th scope="row">Artefacto de claude.ai</th><td><span class="kw-trazo">a mano</span> allí no hay cámara ni micrófono</td><td><span class="kw-trazo">a mano</span></td><td><span class="kw-trazo">a mano</span></td></tr>
+        <tr><th scope="row">Artefacto de claude.ai</th><td><span class="kw-trazo">a mano</span> allí faltan cámara y micrófono</td><td><span class="kw-trazo">a mano</span></td><td><span class="kw-trazo">a mano</span></td></tr>
       </tbody>
     </table>
     </div>
@@ -203,63 +342,57 @@
 </section>
 
 <section class="sec" id="guia" aria-labelledby="t-guia">
-  <h2 id="t-guia">5 · La guía, paso a paso</h2>
-  <p class="txt">Lo que haría el operador delante de la página. El informe del último paso es la evidencia: fecha, preset y resultado de cada punto.</p>
+  <h2 id="t-guia">C · La comprobación, paso a paso</h2>
+  <p class="txt">Lo que haría quien monta el puesto delante de esa página. El informe del último paso es la evidencia: fecha, preset y resultado de cada punto.</p>
   <ol class="rejilla">
-    <li class="cutout tilt-l"><strong>Elige el preset</strong>El mapa apaga lo que no hace falta y la lista se queda en lo que pide.</li>
+    <li class="cutout tilt-l"><strong>Elige el preset</strong>El mapa apaga lo que sobra y la lista se queda en lo que pide.</li>
     <li class="cutout tilt-r"><strong>Prueba lo enchufado</strong>Un botón por periférico. La cámara enseña su imagen; los altavoces dan un tono y preguntan si se ha oído.</li>
-    <li class="cutout tilt-l"><strong>Prueba lo arrancado</strong>Cada servicio dice si responde y, si no, con qué orden se arranca.</li>
+    <li class="cutout tilt-l"><strong>Prueba lo arrancado</strong>Cada servicio dice si responde y con qué orden se arranca.</li>
     <li class="cutout tilt-r"><strong>Lee el veredicto</strong>«Listo para Audio», o «Falta: micrófono sin permiso», con el remedio al lado.</li>
     <li class="cutout tilt-l"><strong>Copia el informe</strong>La lista en Markdown, para pegarla donde se lleve el control de los puestos.</li>
   </ol>
 </section>
 
-<section class="sec" id="conexiones" aria-labelledby="t-conexiones">
-  <h2 id="t-conexiones">6 · El tercer juego y sus conexiones</h2>
-  <p class="txt">Añadido el 4 de diciembre de 2026. Las figuras 1 a 5 son anteriores al tercer tipo de pack y esperan su puesta al día. Desde «Licenciando el consenso» hay tres tipos de pack: test, recorridos y deslinde. El tercero deja además un <strong>acta</strong>: un registro al que solo se añade, que se descarga al cerrar. Esto pide cada forma de abrirlo.</p>
-  <div class="tbl-wrap">
-  <table class="tbl">
-    <thead><tr><th>Cómo se abre</th><th>Qué hace falta arrancar</th><th>Qué conecta</th><th>Estado</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Doble clic en <code>dist/licencia.html</code></th><td>Nada</td><td>42 con su guion; el acta vive en la página</td><td>Hecho</td></tr>
-      <tr><th scope="row"><code>node servir.mjs --puerto 3011</code></th><td><code>servir.mjs</code></td><td>Lo mismo, servido</td><td>Hecho</td></tr>
-      <tr class="duda"><th scope="row"><code>OLLAMA_MODEL=qwen3.5:4b node servir.mjs --puerto 3011</code></th><td><code>servir.mjs</code>, Ollama</td><td>42 con un modelo local en un botón más, con la presentación del pack</td><td>Responde por <code>POST /42</code>, pero afirma de más o se apoya en el intercambio equivocado; el botón, sin ver con ventana</td></tr>
-      <tr class="duda"><th scope="row">Página del destino de la capa legal (p. ej. TECOUS)</th><td>Nada: la cola es simulada</td><td>Franja con el documento cargado; su <code>snapshotId</code> va al cierre del acta</td><td>Simulada; sin probar con el producto real</td></tr>
-      <tr class="duda"><th scope="row">Una red P2P (p. ej. Oasis)</th><td>Su simulador, o la red</td><td>Subir y bajar el acta</td><td>Sin hacer: no hay plugin</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p class="txt">Las conexiones con productos de otros viven en <code>anfitriones/&lt;suyo&gt;/</code> y están en <code>externos.json</code>.</p>
-</section>
-
-<section class="sec" id="dudas" aria-labelledby="t-dudas">
-  <h2 id="t-dudas">Por confirmar antes de construir</h2>
-  <ul class="dudas">
-    <li class="key-concept"><strong>«Carácter».</strong> Se lee como 42 con un modelo detrás y una presentación de personaje. Si era otra cosa (42 leyendo en alto, un avatar), cambian sus requisitos.</li>
-    <li class="key-concept"><strong>«Modal».</strong> Se lee como el juego incrustado en el marco de un anfitrión. No como «multimodal» ni como «quiosco».</li>
-    <li class="key-concept"><strong>Los servicios.</strong> De serie: servir.mjs, Ollama, una red P2P (p. ej. Oasis, vía O_SDK) y su simulador. Cualquier otro contenedor se añadiría al catálogo con su dirección de salud.</li>
-  </ul>
-</section>
-
-<p class="footer">Ñ_SDK · plan «canvas de puesta en marcha» · fuente: docs/puesta-en-marcha/ · piel fanzine de la familia</p>
+<p class="footer">Ñ_SDK · puesta en marcha · fuente: docs/puesta-en-marcha/ · piel fanzine de la familia</p>
 
 <script>
 (function () {
   'use strict';
   // Qué pide cada preset: e = lo exige, o = opcional. Los nombres casan con los id del dibujo.
+  // `tipo` fija el tipo de juego cuando el preset solo existe para uno.
   var PRESETS = {
     todo: null,
-    chat: { e: ['pantalla', 'teclado'], o: ['raton'], texto: 'Solo chat: teclado y 42 de guion. No hay nada que arrancar; vale con doble clic.' },
-    caracter: { e: ['pantalla', 'teclado', 'servir', 'ollama'], o: ['raton'], texto: 'Carácter: 42 responde con un modelo. Hace falta servir.mjs y Ollama con un modelo bajado. Lectura por confirmar.' },
-    audio: { e: ['pantalla', 'micro', 'voz'], o: ['teclado', 'altavoces'], texto: 'Audio: se manda con la voz y se dicta la pregunta. Pide micrófono y que el navegador reconozca voz.' },
-    modal: { e: ['pantalla', 'teclado'], o: ['raton', 'osdk', 'sim'], texto: 'Modal: el juego dentro del marco de un anfitrión. Hace falta uno de los dos: una red P2P en Docker (p. ej. Oasis, vía O_SDK) o su simulador. Lectura por confirmar.' },
-    gestual: { e: ['pantalla', 'camara'], o: ['teclado'], texto: 'Gestual básico: «Agitar» la mano ante la cámara, sin modelo. Vale con doble clic.' },
-    dedos: { e: ['pantalla', 'camara', 'wasm', 'servir', 'gestos'], o: ['teclado'], texto: 'Gestual completo: «Dedos». Pide cámara, WebAssembly, la página servida y el motor y el modelo de gestos.' }
+    chat: { e: ['pantalla', 'teclado', 'salida'], o: ['raton'], texto: 'Solo chat: teclado y 42 de guion. Nada que arrancar; vale con doble clic. Hay.' },
+    caracter: { e: ['pantalla', 'teclado', 'servir', 'modelo', 'salida'], o: ['raton'], texto: 'Carácter: 42 responde con un modelo local. Pide el servidor del juego y el modelo en marcha. A medias: responde, y a veces afirma de más.' },
+    audio: { e: ['pantalla', 'micro', 'voz', 'salida'], o: ['teclado', 'altavoces'], texto: 'Audio: se manda con la voz y se dicta la pregunta. Pide micrófono y que el navegador reconozca voz. A medias: a falta de probarlo con personas.' },
+    modal: { e: ['pantalla', 'teclado', 'salida'], o: ['raton', 'red', 'sim'], tipo: 'test', texto: 'Modal: el juego dentro del marco de un anfitrión. Pide uno de los dos: una red P2P en contenedores o su simulador. Lectura por confirmar.' },
+    gestual: { e: ['pantalla', 'camara', 'salida'], o: ['teclado'], texto: 'Gestual básico: «Agitar» la mano ante la cámara, sin modelo. Vale con doble clic. A medias: a falta de probarlo con personas.' },
+    dedos: { e: ['pantalla', 'camara', 'wasm', 'servir', 'gestos', 'salida'], o: ['teclado'], texto: 'Gestual completo: «Dedos». Pide cámara, WebAssembly, la página servida y el motor y el modelo de gestos.' },
+    acta: { e: ['pantalla', 'teclado', 'salida'], o: ['raton', 'guardar'], tipo: 'deslinde', texto: 'Con acta: el deslinde con guion. Nada que arrancar; al cerrar la partida, el acta se descarga. Hay.' },
+    agente: { e: ['pantalla', 'teclado', 'terminal'], o: [], tipo: 'deslinde', texto: 'Agente en la terminal: un agente mueve a 42 y al elenco leyendo el pack y el repositorio de verdad, y guarda la partida. Montado en un puesto; la skill en este repo, por pedir.' },
+    legal: { e: ['pantalla', 'teclado', 'legal', 'salida'], o: ['raton'], tipo: 'deslinde', texto: 'Capa legal: una franja enseña el documento que custodia y su identificador va al cierre del acta. Hoy, con la cola simulada. Con el producto real, por pedir.' },
+    red: { e: ['pantalla', 'teclado', 'servir', 'salida', 'acta'], o: ['red', 'sim'], tipo: 'deslinde', texto: 'Acta en la red: el acta sube a una red P2P y otra partida la baja. Pide la red o su simulador y un plugin. Por pedir.' }
   };
-  var TODO = 'Se ve el puesto entero: seis periféricos, el navegador y seis servicios. Ningún preset los pide todos.';
+  // Qué deja cada tipo de juego y con qué juego se ve.
+  var TIPOS = {
+    todos: { salida: 'puntos · un camino · un acta', texto: 'Tres tipos de juego sobre el mismo puesto: el test deja puntos, el recorrido deja un camino y el deslinde deja un acta.' },
+    test: { salida: 'puntos y racha', texto: 'Test («¿Compila?»): 42 afirma y tú decides. Deja puntos y racha, que se quedan en la página.' },
+    recorrido: { salida: 'el camino seguido', texto: 'Recorrido («Fabricando consenso»): eliges un perfil y avanzas con el elenco. Deja el camino seguido y un acuerdo en tres capas.' },
+    deslinde: { salida: 'un acta, con sus huellas', texto: 'Deslinde («Licenciando el consenso»): cada pieza de un repositorio es una carta. Deja un acta: cada carta sellada y cada elección, con su motivo.' }
+  };
+  var TODO = 'Se ve el puesto entero: seis periféricos, el navegador, la terminal y siete servicios. Ningún preset los pide todos.';
   var mapa = document.getElementById('dibujo-mapa');
   var lectura = document.getElementById('lectura');
-  var botones = document.querySelectorAll('.fichas button');
+  var lecturaTipo = document.getElementById('lectura-tipo');
+  var salida = document.getElementById('t-salida');
+  var botones = document.querySelectorAll('#presets-botones button');
+  var botonesTipo = document.querySelectorAll('#tipos button');
+  function pintaTipo(nombre) {
+    var t = TIPOS[nombre];
+    salida.textContent = t.salida;
+    lecturaTipo.textContent = t.texto;
+    botonesTipo.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tipo === nombre)); });
+  }
   function pinta(nombre) {
     var p = PRESETS[nombre];
     mapa.querySelectorAll('.exige, .opcional').forEach(function (n) { n.classList.remove('exige', 'opcional'); });
@@ -271,14 +404,17 @@
           ['n-', 'l-', 'c-'].forEach(function (pre) { var n = document.getElementById(pre + id); if (n) n.classList.add(par[1]); });
         });
       });
+      if (p.tipo) pintaTipo(p.tipo);
     }
     botones.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.preset === nombre)); });
   }
   botones.forEach(function (b) { b.addEventListener('click', function () { pinta(b.dataset.preset); }); });
+  botonesTipo.forEach(function (b) { b.addEventListener('click', function () { pintaTipo(b.dataset.tipo); }); });
 
-  // Para las capturas (capturar.mjs): ?solo=<id de sección> deja esa sección sola y ?preset=<nombre>
-  // elige un preset. La altura queda apuntada en el documento para saber cuánto fotografiar.
+  // Para las capturas (capturar.mjs): ?solo=<id de sección> deja esa sección sola, ?preset=<nombre>
+  // elige un preset y ?tipo=<nombre> un tipo de juego. La altura queda apuntada en el documento.
   var q = new URLSearchParams(location.search);
+  if (Object.prototype.hasOwnProperty.call(TIPOS, q.get('tipo') || '')) pintaTipo(q.get('tipo'));
   if (Object.prototype.hasOwnProperty.call(PRESETS, q.get('preset') || '')) pinta(q.get('preset'));
   var sola = q.get('solo') && document.getElementById(q.get('solo'));
   if (sola) { sola.classList.add('elegida'); document.documentElement.classList.add('solo-una'); }

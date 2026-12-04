@@ -23,16 +23,20 @@ const ESCALA = 2;       // imágenes nítidas en pantallas densas y al ampliar
 const MARCO = 90;       // lo que Chrome sin ventana se guarda de alto para un marco que no pinta
 
 // Una imagen por sección; del mapa, además, una por preset.
-const PRESETS = ['chat', 'caracter', 'audio', 'modal', 'gestual', 'dedos'];
+const PRESETS = ['chat', 'caracter', 'audio', 'modal', 'gestual', 'dedos', 'acta', 'agente', 'legal', 'red'];
 export const TOMAS = [
   { nombre: '0-entero', consulta: '' },
   { nombre: '1-mapa', consulta: '?solo=mapa' },
   ...PRESETS.map((p) => ({ nombre: `1-mapa-${p}`, consulta: `?solo=mapa&preset=${p}` })),
-  { nombre: '2-presets', consulta: '?solo=presets' },
-  { nombre: '3-fabrica', consulta: '?solo=fabrica' },
-  { nombre: '4-donde', consulta: '?solo=donde' },
-  { nombre: '5-guia', consulta: '?solo=guia' },
-  { nombre: '6-por-confirmar', consulta: '?solo=dudas' },
+  { nombre: '2-perifericos', consulta: '?solo=perifericos' },
+  { nombre: '3-conexiones', consulta: '?solo=conexiones' },
+  { nombre: '4-voces', consulta: '?solo=voces' },
+  { nombre: '5-presets', consulta: '?solo=presets' },
+  { nombre: '6-protocolo', consulta: '?solo=protocolo' },
+  { nombre: '7-por-pedir', consulta: '?solo=pedir' },
+  { nombre: 'a-fabrica', consulta: '?solo=fabrica' },
+  { nombre: 'b-donde', consulta: '?solo=donde' },
+  { nombre: 'c-guia', consulta: '?solo=guia' },
 ];
 
 function navegador() {

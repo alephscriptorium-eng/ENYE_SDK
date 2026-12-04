@@ -24,6 +24,9 @@ code { font-family: inherit; font-weight: bold; }
 .fichas button:hover { background: #000; color: #fff; }
 .fichas button[aria-pressed="true"] { background: #000; color: #fff; }
 #lectura { min-height: 2.8em; font-weight: bold; }
+/* Dos filas de fichas (tipo de juego y preset), cada una con su rótulo delante */
+.fichas .etq { align-self: center; min-width: 11ch; margin: 0 6px 0 0; }
+#lectura-tipo { min-height: 2.8em; }
 
 /* Los dibujos */
 .lienzo { overflow-x: auto; }
