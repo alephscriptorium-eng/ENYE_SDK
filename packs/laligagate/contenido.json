@@ -13,7 +13,7 @@
     "mar 2025. El juzgado rechaza las nulidades de Cloudflare y RootedCON.",
     "may 2025. RootedCON anuncia recurso de amparo.",
     "27 nov 2026. El Constitucional no lo admite a trámite.",
-    "Hechos: comunicado de RootedCON y prensa del 3 dic 2026, sin enlace."
+    "Hechos: comunicado de RootedCON; prensa del 3 dic 2026, sin enlace."
   ],
   "reglas": "Teclas 1 a 4 para responder, Intro para seguir. A la primera, 100 puntos.",
   "puntos": {
@@ -217,7 +217,7 @@
                 {
                   "texto": "No compila. No fuiste parte: te queda pedir la nulidad al mismo juzgado.",
                   "correcta": true,
-                  "porque": "Quien no fue parte pide la nulidad, no recurre."
+                  "porque": "No eras parte: aquí quedó la nulidad, no el recurso."
                 }
               ],
               "sello": {
@@ -276,7 +276,7 @@
                 {
                   "texto": "A medias. Puede condenar a España, pero no anula la sentencia.",
                   "correcta": true,
-                  "porque": "Declara la vulneración; no anula sentencias."
+                  "porque": "Si hay vulneración, la declara; no anula sentencias."
                 },
                 {
                   "texto": "No compila. Hace falta permiso del TC.",
@@ -412,7 +412,7 @@
                 },
                 {
                   "quien": "censo",
-                  "dice": "Mismo destino. Has gastado un mes y vuelves al mismo cruce."
+                  "dice": "Mismo destino. Las súplicas del fiscal son escasas y prosperan pocas. Has gastado un mes y vuelves al mismo cruce."
                 }
               ],
               "opciones": [
@@ -429,11 +429,15 @@
               "lineas": [
                 {
                   "quien": "42",
-                  "dice": "2027 y 2028. La vía española está cerrada."
+                  "dice": "2027 y 2028. La vía española está cerrada. Los bloqueos siguen cada jornada. Algo tiene que cambiar para que dejen de caer inocentes, o no cambia nada."
                 },
                 {
                   "quien": "nodo",
                   "dice": "Una IP compartida es un portal: cada bloqueo lo tapia entero. Afinar la puntería es dejar de tapiarlo."
+                },
+                {
+                  "quien": "censo",
+                  "dice": "Estimaciones, no datos."
                 },
                 {
                   "quien": "42",
@@ -467,11 +471,15 @@
               "lineas": [
                 {
                   "quien": "42",
-                  "dice": "2027. Tres despachos, tres estrategias."
+                  "dice": "2027. Tres despachos, tres estrategias. La asociación perdió por no acreditar daño y por no importar lo bastante. La siguiente jugada tiene que corregir una de las dos cosas."
                 },
                 {
                   "quien": "fiel",
                   "dice": "Leo dos precedentes: Yıldırım contra Turquía (2012) y Kharitonov contra Rusia (2020). En los dos, Estrasburgo vio violado el art. 10."
+                },
+                {
+                  "quien": "censo",
+                  "dice": "Estimaciones, no datos."
                 },
                 {
                   "quien": "42",
