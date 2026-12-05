@@ -51,7 +51,7 @@ flowchart LR
     niebla["NIEBLA<br>una zona más: aún no se sabe<br>8 · Lo que escribe una IA<br>10 · Licencia no reconocida"]
   end
   subgraph fuera["Fuera de las zonas"]
-    decision["CARTAS DE DECISIÓN<br>sin acierto ni fallo: el elenco enseña<br>consecuencias y elige quien juega<br>1 · LICENSE.md<br>9 · «Intención de bromear»<br>11 · Código de un proveedor"]
+    decision["CARTAS DE DECISIÓN<br>sin acierto ni fallo: el elenco enseña<br>consecuencias y elige quien juega<br>1 · LICENSE.md<br>9 · «Intención de bromear»<br>11 · Código de un proveedor<br>12 · El kit publicado sin licencia"]
   end
   juega([Quien juega]) -->|"marca una zona y después sella"| mesa
   juega -->|"también es una zona: se marca y se sella"| duda
@@ -80,12 +80,12 @@ teclado, la voz y los gestos sin añadir nada; no está probado, y así consta e
 [Comprobaciones](comprobaciones.md#sin-comprobar). Marcar y sellar van separados a propósito: un gesto
 mal leído no puede costarle una carta a nadie.
 
-## 2 · Las once cartas del caso de ejemplo
+## 2 · Las doce cartas del caso de ejemplo
 
 El caso se llama «un SDK libre en GitHub». Casi todas sus cartas salen de un repositorio de verdad, el
 de Ñ_SDK, y se pueden ir a mirar. La 9 sale de repositorios hermanos. De la 6 el repo solo guarda la
 nota: el material es privado, de mecenas. La 11 no está en el repositorio: está en el disco de quien
-juega.
+juega. La 12 sale de un repo hermano, público y sin `LICENSE`.
 
 | N.º | Carta | De dónde sale | Clase | Zona prevista |
 |:-:|---|---|---|---|
@@ -100,9 +100,10 @@ juega.
 | 9 | Una licencia que declara «intención de bromear» | La AIPL v1.0 («Animus Iocandi Public License») de otros repositorios del Scriptorium, p. ej. [aleph-scriptorium](https://github.com/escrivivir-co/aleph-scriptorium/tree/integration/beta/scriptorium). No es la de la carta 1, aunque el `LICENSE.md` de Ñ_SDK llame «AIPLv1» a la suya | **De decisión** | Ninguna: se elige |
 | 10 | GitHub no reconoce la licencia y la marca `NOASSERTION` | La ficha del repositorio en GitHub | De hecho | Niebla |
 | 11 | Código de un proveedor en tu disco. Quien juega decide cómo alojarlo o qué hacer con él | El disco de quien juega, fuera del repositorio | **De decisión** | Ninguna: se elige |
+| 12 | El kit publicado sin licencia. Quien juega elige con qué licencia sale | Un repo hermano, público y sin `LICENSE`: un starter kit recién subido | **De decisión** | Ninguna: se elige |
 
 Las cartas 8 y 10 son de hecho y su zona es la niebla: se aciertan sellándolas ahí, y cada una abre
-después su recorrido corto. Las tres cartas de decisión se juegan en el acto 3
+después su recorrido corto. Las cuatro cartas de decisión se juegan en el acto 3
 ([apartado 4](#4--la-elección-y-la-protesta)). Cada carta llevaría además las frases del elenco;
 todavía no están escritas.
 

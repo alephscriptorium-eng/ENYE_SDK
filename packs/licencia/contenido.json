@@ -615,6 +615,54 @@
           "clausula": "Consta qué se consultó de la copia; lo compatible lo escribe quien no la ha visto."
         }
       ]
+    },
+    {
+      "id": "kit",
+      "n": 12,
+      "titulo": "El kit publicado sin licencia",
+      "origen": "Un repo hermano, público y sin LICENSE: un starter kit recién subido.",
+      "clase": "decision",
+      "pregunta": "¿Con qué licencia sale el kit?",
+      "consecuencias": [
+        {
+          "quien": "glosa",
+          "dice": "Sin licencia, publicado quiere decir que se puede leer. Copiar, cambiar y repartir siguen reservados a quien lo escribió."
+        },
+        {
+          "quien": "llana",
+          "dice": "Un kit es para que otra persona empiece con él. Sin permiso escrito, quien lo baja no sabe hasta dónde llega."
+        },
+        {
+          "quien": "fiel",
+          "dice": "La licencia de este repo, GPL-3.0-or-later con su capa, pide que lo derivado salga igual. Una permisiva pide conservar el aviso."
+        },
+        {
+          "quien": "nodo",
+          "dice": "El alojamiento de código lo marca como «no declarada». Quien filtra por licencia libre no lo encuentra."
+        }
+      ],
+      "opciones": [
+        {
+          "texto": "Publicarlo sin licencia y poner fecha a la decisión",
+          "motivo": "Primero que se vea; la licencia se elige con calma.",
+          "clausula": "El kit sale sin licencia; su LEEME dice que está por decidir y cuándo se decide."
+        },
+        {
+          "texto": "La de la casa: GPL con la capa Animus Iocandi",
+          "motivo": "Que los repos hermanos lleven lo mismo.",
+          "clausula": "El kit va bajo GPL-3.0-or-later con la capa Animus Iocandi."
+        },
+        {
+          "texto": "Una permisiva: MIT",
+          "motivo": "Un kit sirve si se puede empezar con él sin preguntar.",
+          "clausula": "El kit va bajo MIT."
+        },
+        {
+          "texto": "Partirlo: los textos con una y el código con otra",
+          "motivo": "Las guías y el código se usan de forma distinta.",
+          "clausula": "Los textos del kit van bajo una licencia de textos y el código, bajo una de código."
+        }
+      ]
     }
   ],
   "papel": {

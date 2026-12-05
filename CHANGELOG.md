@@ -1,5 +1,10 @@
 # Changelog — Ñ_SDK
 
+## Sin publicar
+
+- «Licenciando el consenso»: carta 12, «El kit publicado sin licencia» (de decisión, cuatro voces y cuatro
+  opciones). El pack pasa a trece cartas; `dist/licencia.html` pesa 101 167 bytes de 102 400.
+
 ## 0.4.0 — 2026-12-04
 
 Un cuarto tipo de pack, `tramos`, y #LaLigaGate como pack. Publicado sin validar.

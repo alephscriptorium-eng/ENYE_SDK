@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Licenciando el consenso · el juego</title>
-<meta name="description" content="Plan del juego 3 de Ñ_SDK, «Licenciando el consenso»: a qué se juega. La mesa y sus zonas, las once cartas (de hecho y de decisión), los cinco actos, la elección y la protesta, el reparto y el acta.">
+<meta name="description" content="Plan del juego 3 de Ñ_SDK, «Licenciando el consenso»: a qué se juega. La mesa y sus zonas, las doce cartas (de hecho y de decisión), los cinco actos, la elección y la protesta, el reparto y el acta.">
 <link rel="stylesheet" href="../puesta-en-marcha/fanzine.css">
 <link rel="stylesheet" href="../puesta-en-marcha/esquemas.css">
 <link rel="stylesheet" href="licenciando.css">
@@ -63,12 +63,13 @@
     <button type="button" class="kw" data-carta="9" aria-pressed="false">9 · «Intención de bromear» (decisión)</button>
     <button type="button" class="kw" data-carta="10" aria-pressed="false">10 · Licencia no reconocida</button>
     <button type="button" class="kw" data-carta="11" aria-pressed="false">11 · Código de un proveedor (decisión)</button>
+    <button type="button" class="kw" data-carta="12" aria-pressed="false">12 · El kit sin licencia (decisión)</button>
   </div>
-  <p class="txt" id="lectura" role="status">Se ve la mesa entera: cuatro zonas (la cuarta es la niebla) y, debajo, las cartas de decisión. Son once cartas: ocho de hecho, cada una en la zona que el plan le tiene prevista, y tres de decisión, sin zona.</p>
+  <p class="txt" id="lectura" role="status">Se ve la mesa entera: cuatro zonas (la cuarta es la niebla) y, debajo, las cartas de decisión. Son doce cartas: ocho de hecho, cada una en la zona que el plan le tiene prevista, y cuatro de decisión, sin zona.</p>
   <figure class="cutout">
     <span class="tape tape-tl"></span><span class="tape tape-br"></span>
     <div class="lienzo">
-    <svg id="dibujo-mesa" viewBox="0 0 1000 440" role="img" aria-label="La mesa del juego: tres zonas seguidas, privativo, terreno común y libre, y una cuarta aparte, la niebla, que también es una zona. Cada una lleva dentro las cartas de hecho que el plan le tiene previstas: una en privativo, una en terreno común, cuatro en libre y dos en la niebla. Una carta sellada en niebla abre un recorrido corto, que acaba en una elección con su motivo. Debajo, el marcador de cobertura que lleva Censo. Al pie, fuera de las zonas, las tres cartas de decisión.">
+    <svg id="dibujo-mesa" viewBox="0 0 1000 440" role="img" aria-label="La mesa del juego: tres zonas seguidas, privativo, terreno común y libre, y una cuarta aparte, la niebla, que también es una zona. Cada una lleva dentro las cartas de hecho que el plan le tiene previstas: una en privativo, una en terreno común, cuatro en libre y dos en la niebla. Una carta sellada en niebla abre un recorrido corto, que acaba en una elección con su motivo. Debajo, el marcador de cobertura que lleva Censo. Al pie, fuera de las zonas, las cuatro cartas de decisión.">
       <defs>
         <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker>
       </defs>
@@ -121,8 +122,9 @@
         <text x="34" y="378" font-weight="bold">CARTAS DE DECISIÓN</text>
         <text class="menor" x="190" y="378">sin acierto ni fallo: el elenco enseña consecuencias y elige quien juega</text>
         <text id="c-1" class="menor carta" x="34" y="406">1 · LICENSE.md</text>
-        <text id="c-9" class="menor carta" x="300" y="406">9 · «Intención de bromear»</text>
-        <text id="c-11" class="menor carta" x="620" y="406">11 · Código de un proveedor</text>
+        <text id="c-9" class="menor carta" x="240" y="406">9 · «Intención de bromear»</text>
+        <text id="c-11" class="menor carta" x="470" y="406">11 · Código de un proveedor</text>
+        <text id="c-12" class="menor carta" x="710" y="406">12 · El kit publicado sin licencia</text>
       </g>
     </svg>
     </div>
@@ -134,8 +136,8 @@
 </section>
 
 <section class="sec" id="cartas" aria-labelledby="t-cartas">
-  <h2 id="t-cartas">2 · Las once cartas del caso de ejemplo</h2>
-  <p class="txt">El caso se llama «un SDK libre en GitHub». Casi todas sus cartas salen de un repositorio de verdad, el de Ñ_SDK, y se pueden ir a mirar. La 9 sale de repositorios hermanos. De la 6 el repo solo guarda la nota: el material es privado, de mecenas. La 11 no está en el repositorio: está en el disco de quien juega.</p>
+  <h2 id="t-cartas">2 · Las doce cartas del caso de ejemplo</h2>
+  <p class="txt">El caso se llama «un SDK libre en GitHub». Casi todas sus cartas salen de un repositorio de verdad, el de Ñ_SDK, y se pueden ir a mirar. La 9 sale de repositorios hermanos. De la 6 el repo solo guarda la nota: el material es privado, de mecenas. La 11 no está en el repositorio: está en el disco de quien juega. La 12 sale de un repo hermano, público y sin <code>LICENSE</code>.</p>
   <figure class="cutout tilt-r">
     <span class="tape tape-tr"></span>
     <div class="tbl-wrap">
@@ -153,10 +155,11 @@
         <tr><th scope="row">9</th><td>Una licencia que declara «intención de bromear»</td><td>La AIPL v1.0 («Animus Iocandi Public License») de otros repositorios del Scriptorium, p. ej. <a href="https://github.com/escrivivir-co/aleph-scriptorium/tree/integration/beta/scriptorium">aleph-scriptorium</a>. No es la de la carta 1, aunque el <code>LICENSE.md</code> de Ñ_SDK llame «AIPLv1» a la suya</td><td><strong>De decisión</strong></td><td>Ninguna: se elige</td></tr>
         <tr class="duda"><th scope="row">10</th><td>GitHub no reconoce la licencia y la marca <code>NOASSERTION</code></td><td>La ficha del repositorio en GitHub</td><td>De hecho</td><td><span class="kw-trazo">niebla</span></td></tr>
         <tr><th scope="row">11</th><td>Código de un proveedor en tu disco. Quien juega decide cómo alojarlo o qué hacer con él</td><td>El disco de quien juega, fuera del repositorio</td><td><strong>De decisión</strong></td><td>Ninguna: se elige</td></tr>
+        <tr><th scope="row">12</th><td>El kit publicado sin licencia: quien juega elige con qué licencia sale</td><td>Un repo hermano, público y sin <code>LICENSE</code>: un starter kit recién subido</td><td><strong>De decisión</strong></td><td>Ninguna: se elige</td></tr>
       </tbody>
     </table>
     </div>
-    <figcaption class="pie">Las dos filas con doble raya son las cartas 8 y 10: son de hecho y su zona es la niebla. Se aciertan sellándolas ahí, y cada una abre después su recorrido corto. Las tres cartas de decisión se juegan en el acto 3 (<a href="#eleccion">apartado 4</a>). Cada carta llevaría además las frases del elenco; todavía no están escritas.</figcaption>
+    <figcaption class="pie">Las dos filas con doble raya son las cartas 8 y 10: son de hecho y su zona es la niebla. Se aciertan sellándolas ahí, y cada una abre después su recorrido corto. Las cuatro cartas de decisión se juegan en el acto 3 (<a href="#eleccion">apartado 4</a>). Cada carta llevaría además las frases del elenco; todavía no están escritas.</figcaption>
   </figure>
   <p class="txt">El juego no nombra a ningún producto ajeno: dice «capa legal» (p. ej. TECOUS) y «red P2P» (p. ej. Oasis). Mañana podrían ser otros.</p>
 </section>
@@ -351,7 +354,7 @@
 <script>
 (function () {
   'use strict';
-  // Las once cartas del caso de ejemplo. Los números casan con los id del dibujo (c-1…c-11).
+  // Las doce cartas del caso de ejemplo. Los números casan con los id del dibujo (c-1…c-12).
   // z = zona prevista (cartas de hecho). Las de decisión no llevan z: no iluminan ninguna zona.
   var DECISION = ' Carta de decisión: no tiene zona, ni acierto ni fallo. Cada miembro del elenco enseña una consecuencia, elige quien juega y la elección queda en el acta con su motivo.';
   var CARTAS = [
@@ -366,9 +369,10 @@
     { z: 'niebla', texto: 'Carta 8 · Lo que escribe una IA generativa. Sale de los commits con la línea Co-Authored-By. Carta de hecho. Zona prevista: niebla. Se acierta sellándola en niebla; al sellarla abre un recorrido corto, que acaba en una elección.' },
     { texto: 'Carta 9 · Una licencia que declara «intención de bromear». Sale de la AIPL v1.0 de otros repositorios del Scriptorium; no es la de la carta 1.' + DECISION },
     { z: 'niebla', texto: 'Carta 10 · GitHub no reconoce la licencia y la marca NOASSERTION. Sale de la ficha del repositorio. Carta de hecho. Zona prevista: niebla. Se acierta sellándola en niebla; al sellarla abre un recorrido corto, que acaba en una elección.' },
-    { texto: 'Carta 11 · Código de un proveedor en tu disco: quien juega decide cómo alojarlo o qué hacer con él. No sale del repositorio.' + DECISION }
+    { texto: 'Carta 11 · Código de un proveedor en tu disco: quien juega decide cómo alojarlo o qué hacer con él. No sale del repositorio.' + DECISION },
+    { texto: 'Carta 12 · El kit publicado sin licencia: quien juega elige con qué licencia sale. Sale de un repo hermano, público y sin LICENSE: un starter kit recién subido.' + DECISION }
   ];
-  var TODA = 'Se ve la mesa entera: cuatro zonas (la cuarta es la niebla) y, debajo, las cartas de decisión. Son once cartas: ocho de hecho, cada una en la zona que el plan le tiene prevista, y tres de decisión, sin zona.';
+  var TODA = 'Se ve la mesa entera: cuatro zonas (la cuarta es la niebla) y, debajo, las cartas de decisión. Son doce cartas: ocho de hecho, cada una en la zona que el plan le tiene prevista, y cuatro de decisión, sin zona.';
   var mesa = document.getElementById('dibujo-mesa');
   var lectura = document.getElementById('lectura');
   var botones = document.querySelectorAll('.fichas button');
