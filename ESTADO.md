@@ -6,12 +6,18 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
-> **Nota del 5 de diciembre de 2026 · carta 12, sin publicar.** En la rama `carta/kit-sin-licencia`, por
-> encargo de aleph vía Jaime-SDK, entra en `packs/licencia/` la carta 12, «El kit publicado sin licencia»
-> (de decisión: glosa, llana, fiel y nodo; cuatro opciones). Recuentos al día en el portal, el catálogo y
-> `docs/licenciando/juego.*`. Se comprueba con `node probar.mjs` (129 pruebas bien, 0 mal) y `node
-> construir.mjs`: `dist/licencia.html` pesa 101 167 bytes de 102 400; la siguiente carta probablemente no
-> cabe. Queda: jugarla a mano, y decidir el merge a `main` y la publicación.
+> **Nota del 5 de diciembre de 2026 · carta 12, en `main`, sin publicar.** Por encargo de aleph (parte de
+> Jaime-SDK), `packs/licencia/` lleva la carta 12, «El kit publicado sin licencia» (de decisión: glosa, llana,
+> fiel y nodo; cuatro opciones). Entró por la rama `carta/kit-sin-licencia` y está fusionada en `main`. Recuentos
+> al día en el portal, el catálogo y `docs/licenciando/juego.*`.
+> **Comprobado:** `node probar.mjs` → «129 pruebas bien, 0 mal.» · `node construir.mjs` → trece cartas,
+> `dist/licencia.html` en 101 167 bytes de 102 400 · cuatro partidas enteras con el motor y las intenciones
+> sobre el pack real, una por opción de la carta: las cuatro llegan al fin, sin fallos, cobertura 100, 18
+> asientos, y la elección de `kit` queda en el acta con su motivo y su cláusula.
+> **Sin comprobar:** la carta en un navegador (aquí no hay Playwright: `pruebas/navegador.py` no se pasó), ni
+> con voz o gestos; lo jurídico no lo ha revisado una jurista.
+> **Queda:** publicar (push y Pages), con permiso expreso de aleph. Y el peso: quedan unos 1,2 KB hasta el tope,
+> así que una carta 13 pide aligerar antes la página.
 
 
 ## Raíles: lo que dijo la revisión, aplicados los mínimos (rama `fondo`, 4 de diciembre de 2026)
