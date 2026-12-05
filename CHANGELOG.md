@@ -1,6 +1,6 @@
 # Changelog — Ñ_SDK
 
-## Sin publicar
+## 0.4.1 — 2026-12-05
 
 - «Licenciando el consenso»: carta 12, «El kit publicado sin licencia» (de decisión, cuatro voces y cuatro
   opciones). El pack pasa a trece cartas; `dist/licencia.html` pesa 101 167 bytes de 102 400.

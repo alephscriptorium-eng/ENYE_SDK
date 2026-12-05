@@ -6,7 +6,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
-> **Nota del 5 de diciembre de 2026 · carta 12, en `main`, sin publicar.** Por encargo de aleph (parte de
+> **Nota del 5 de diciembre de 2026 · carta 12, publicada en la 0.4.1.** Por encargo de aleph (parte de
 > Jaime-SDK), `packs/licencia/` lleva la carta 12, «El kit publicado sin licencia» (de decisión: glosa, llana,
 > fiel y nodo; cuatro opciones). Entró por la rama `carta/kit-sin-licencia` y está fusionada en `main`. Recuentos
 > al día en el portal, el catálogo y `docs/licenciando/juego.*`.
@@ -16,7 +16,8 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > asientos, y la elección de `kit` queda en el acta con su motivo y su cláusula.
 > **Sin comprobar:** la carta en un navegador (aquí no hay Playwright: `pruebas/navegador.py` no se pasó), ni
 > con voz o gestos; lo jurídico no lo ha revisado una jurista.
-> **Queda:** publicar (push y Pages), con permiso expreso de aleph. Y el peso: quedan unos 1,2 KB hasta el tope,
+> **Publicada** el 5 de diciembre de 2026 con permiso expreso de aleph (push a `origin/main`; versión 0.4.1 en
+> `package.json`, `CHANGELOG.md` y el sello del portal). **Queda** el peso: quedan unos 1,2 KB hasta el tope,
 > así que una carta 13 pide aligerar antes la página.
 
 
