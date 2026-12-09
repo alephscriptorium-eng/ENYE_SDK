@@ -6,6 +6,32 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+> **Nota del 9 de diciembre de 2026 · 0.6.0, «Optimizando el pensamiento» (rama local `juego/pensamiento`, sin
+> publicar).** Sacada de `main` (`e0dd0ec`), **sin push**: no está en `main`, en `origin` ni en el portal.
+> - **Decisión del dueño (aleph, 9 de diciembre de 2026).** Descartó el contenido de «Moscas a cañonazos» y
+>   aprobó este rediseño: se retira del tipo `vueltas` el flujo creencia/máquina (creencia, máquina que
+>   sugiere, sincronía, mala lectura, paradigmas), se autoriza reescribir las pruebas que fijaban ese flujo y
+>   los datos de `moscas`, y se autoriza borrar el pack `moscas` y sus páginas. Las actas de `moscas` ya no
+>   valen. El guion del pack nuevo lo aprobó el dueño y está copiado tal cual en `packs/pensamiento/contenido.json`.
+> - **Qué hay.** Tipo `vueltas` rehecho: `nucleo/vueltas.mjs` aloja la visita en `recorrido.mjs` (sin
+>   tocarlo), funciones puras `movidas`, `autorDe` y `cerca`; `vueltas-pantalla.mjs` sin `escenario.mjs`;
+>   `revisarVueltas` nueva; `construir.mjs` pega `recorrido.mjs`. Pack `packs/pensamiento/` (tres nudos,
+>   visita de cinco pasos, diecinueve citas, seis intercambios de guion, miniatura). Fuera `packs/moscas/`,
+>   sus páginas y `docs/moscas/`. `anfitriones/vestidor/` traído de `moscas/vuelta-3` y adaptado.
+>   Portal: ficha, catálogo, fila «Vueltas», sello v0.6.0, `docs/pensamiento/sesion.*` y `vuelta-3.*`.
+>   CHANGELOG, `package.json`, README, ARQUITECTURA y PLAN al día. Ninguno de los módulos compartidos
+>   (`recorrido`, `charla`, `escenario`, `motor`, `pantallas`, `acta`, `libro`, `plantilla.html`) ha cambiado.
+>
+> **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.» · `node construir.mjs` → `dist/pensamiento.html`
+> 98 200 bytes (pack pegado 19 766: contenido 17 913 e intercambios 1 853; quedan 4 200 hasta 102 400),
+> `dist/oasis/src/games/pensamiento/index.html` 83 069, `dist/tecous/pensamiento.html` 92 033; las otras cuatro,
+> igual: 84 797, 95 551, 101 917 y 101 167. Lo nuevo de las vueltas pegado pesa 12 681 bytes de 14 500; la página
+> suelta de vueltas sin pack, 78 406 de un tope de 79 000 (margen corto: lo próximo que se pinte pide aligerar).
+> **Sin comprobar:** nadie lo ha jugado entero a mano ni lo ha visto en un navegador (Playwright no está
+> instalado; `pruebas/navegador.py` no se ha corrido); nadie ha llevado la guía de sesión a una sala; nadie ha
+> jugado la vuelta 3 con el traje puesto (no se ha instalado `@aleph/traje-sdk` desde el registro). Los
+> enlaces del catálogo a `packs/pensamiento` en GitHub no existirán hasta que se publique.
+
 > **Nota del 9 de diciembre de 2026 · la 0.5.0 pasa a `main` y se publica.** «Moscas a cañonazos» y el tipo
 > «vueltas» pasan de la rama local `juego/moscas` a `main` (avance directo, sin commit de fusión) y se suben
 > a `origin/main` con permiso expreso de aleph, dado ese día. Las dos notas de abajo se escribieron antes,

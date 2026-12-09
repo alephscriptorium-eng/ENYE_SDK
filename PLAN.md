@@ -93,21 +93,22 @@ La página no se fía de lo que le digan: comprueba al arrancar qué le deja hac
 mide la sonda) y solo ofrece los botones que pueden funcionar. Si las manos no caben, lo dice:
 «Aquí no se puede: este sitio no deja usar WebAssembly».
 
-### Tipo de pack «vueltas» (añadido el 9 de diciembre de 2026)
+### Tipo de pack «vueltas» (añadido el 9 de diciembre de 2026; rehecho el mismo día en la 0.6.0)
 
 Este plan se escribió con un solo tipo de juego. Los tipos que vinieron después (recorridos, deslinde,
 tramos) están contados en [`ARQUITECTURA.md`](ARQUITECTURA.md); el de «vueltas» se apunta aquí porque
-fija un contrato. Su primer pack es `packs/moscas/` («Moscas a cañonazos»).
+fija un contrato. El dueño retiró el primer contrato (creencia, máquina, sincronía, mala lectura) y su pack,
+«Moscas a cañonazos»; el de hoy es `packs/pensamiento/` («Optimizando el pensamiento»).
 
 | Parte | Contrato |
 |---|---|
-| Pack | `"tipo": "vueltas"`. Lo exige `revisarVueltas` (`nucleo/contenido.mjs`): `elenco` (quien conduce y los paradigmas, cada uno con `sostiene`, `origen` y `contra`), `piezas` (citas tal cual, con autor y url https), `citados`, `preguntas` (cuatro opciones `{ texto, de }`, cada una de un paradigma distinto), `creencia`, `taller`, `cierre` y `fuentes` (cada una con `nombre`, url https y `sostiene`). Opcional, `autoria`: quién escribió qué; la portada lo dice aunque un destino cambie el `avisoGuion` |
-| Vistas | portada → vuelta 1 (una por pregunta) → creencia → taller → vuelta 2 → ficha (con «¿vale la pena?») → «¿para qué?» → fin → portada |
-| Intenciones | Las de siempre: `elegir`/`responder`, `marcar`, `soltar`, `sellar`, `seguir`; el texto del «¿para qué?» entra por `escribir(texto)` o por la intención `preguntar` en esa vista. Nunca más de cuatro cosas que elegir a la vez. Entradas y voces no distinguen este motor de los otros |
-| Estado | `E.v1` y `E.v2` (la posición elegida en cada pregunta), `E.creencia` (un paradigma, o `null` con «No lo sé»), `E.vale` y `E.paraque` |
-| Cuentas | Funciones puras en `nucleo/vueltas.mjs`: `patron`, `sugerencia`, `desvios`, `sincronia`, `malaLectura`, `apoya` y `critica` |
-| Deja | Una ficha en pantalla y un acta (`acta.mjs` y `libro.mjs`) que se descarga como JSON. Sin puntos: en la red P2P no se pinta formulario de puntuación |
-| Peso | Motor, pantalla y estilos pegados caben en 14 500 bytes; la página, bajo 102 400 en los tres destinos. Lo vigilan las pruebas |
+| Pack | `"tipo": "vueltas"`. Lo exige `revisarVueltas` (`nucleo/contenido.mjs`): `elenco`, `piezas` (citas tal cual, con autor y url https), `nudos` (cada uno con una o dos piezas, `titulo`, `llano`, `saber`, `dice` opcional, cuatro `posiciones` `{ titular, razon, pieza }` y de 2 a 3 textos en `viste`), `visita` (un recorrido `{ inicio, pasos }`, revisado con `revisarRecorridos`), `cierre` (`vale` con `pregunta`, `pieza` y de 2 a 4 opciones `{ texto, razon }`; `paraque` con `pregunta` y `pieza`) y `fuentes` (cada una con `nombre`, url https y `sostiene`). Opcionales: `rotulos`, `sugerencias` y `autoria` |
+| Vistas | portada → vuelta 1 (una por nudo) → visita (sus pasos, sin portada ni elenco) → visto → vuelta 2 → ficha (con «¿vale la pena?») → «¿para qué?» → fin → portada |
+| Intenciones | Las de siempre: `elegir`/`responder`, `marcar`, `soltar`, `sellar`, `seguir`; en la visita van al motor de recorridos que el de vueltas aloja. El texto del «¿para qué?» entra por `escribir(texto)` o por la intención `preguntar` en esa vista. Nunca más de cuatro cosas que elegir a la vez. Entradas y voces no distinguen este motor de los otros |
+| Estado | `E.v1` y `E.v2` (la posición elegida en cada nudo), `E.n`, `E.camino` (los pasos de la visita), `E.vale` y `E.paraque` |
+| Cuentas | Funciones puras en `nucleo/vueltas.mjs`: `movidas`, `autorDe` y `cerca` |
+| Deja | Una ficha en pantalla y un acta (`acta.mjs` y `libro.mjs`) que se descarga como JSON: nueve asientos con tres nudos. Sin puntos: en la red P2P no se pinta formulario de puntuación |
+| Peso | Motor, pantalla y estilos pegados caben en 14 500 bytes; la página suelta sin pack, bajo 79 000; la página, bajo 102 400 en los tres destinos. Lo vigilan las pruebas |
 
 ## 3 · Qué funciona dónde
 

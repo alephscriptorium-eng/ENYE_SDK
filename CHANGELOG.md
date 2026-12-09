@@ -1,5 +1,31 @@
 # Changelog — Ñ_SDK
 
+## 0.6.0 — 2026-12-09 (en la rama local `juego/pensamiento`, sin publicar)
+
+Cambia el contrato del tipo `vueltas`, por decisión del dueño (aleph), y «Optimizando el pensamiento»
+sustituye a «Moscas a cañonazos».
+
+- **Tipo `vueltas`, contrato nuevo.** Se retira el flujo creencia/máquina: ya no hay creencia, máquina que
+  sugiere, sincronía, mala lectura ni paradigmas. El pack trae `nudos` (citas, «En llano», «Lo que hay que
+  saber», cuatro posiciones con titular, razón y la pieza de la que salen, y lo que se vio en la visita),
+  una `visita` (un recorrido) y un `cierre` con opciones `{ texto, razon }`. `nucleo/vueltas.mjs` aloja
+  la visita en `recorrido.mjs` sin tocarlo, como el deslinde su niebla; sus funciones puras son
+  `movidas`, `autorDe` y `cerca`. La pantalla ya no lleva `escenario.mjs`: dos charlas y «Al cuaderno».
+  `revisarVueltas` nueva; `construir.mjs` pega `recorrido.mjs` en las páginas de vueltas.
+- **Las actas de «Moscas a cañonazos» ya no valen**: el acta trae otros asientos (apertura con los nudos,
+  una elección por respuesta con el titular y el autor de su pieza, la del «¿vale la pena?» y un cierre con
+  el camino de la visita, las movidas y de quién son las posiciones finales).
+- **«Optimizando el pensamiento»** (`packs/pensamiento/`): tres nudos con las preguntas de Elizabeth Duval,
+  una visita de cinco pasos por dentro del programa de Evgeny Morozov y diecinueve citas, tal cual y con
+  enlace; seis intercambios de guion. Maqueta con guion: nadie la ha jugado entera a mano. `dist/pensamiento.html`
+  pesa 98 200 bytes de 102 400; en la red P2P, 83 069, y con la capa legal, 92 033.
+- **Se retira «Moscas a cañonazos»**: `packs/moscas/`, sus páginas y `docs/moscas/`.
+- **Vuelta 3**: `anfitriones/vestidor/exportar-mundo.mjs` (traído de la rama `moscas/vuelta-3`) exporta un
+  pack de vueltas y su acta a una carpeta para el traje «asistente-ensayistico» de traje-sdk, con el
+  esquema nuevo. Guías: `docs/pensamiento/sesion.md` (sesión-debate de 60 a 75 minutos) y
+  `docs/pensamiento/vuelta-3.md`, con sus `.html`.
+- Portal, catálogo y README al día; 149 pruebas. Las otras cuatro páginas pesan lo mismo que en la 0.5.0.
+
 ## 0.5.0 — 2026-12-09
 
 Un quinto tipo de pack, `vueltas`, y «Moscas a cañonazos» como pack. Publicada el 9 de diciembre de 2026
