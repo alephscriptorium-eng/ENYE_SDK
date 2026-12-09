@@ -1,0 +1,526 @@
+{
+  "id": "pensamiento",
+  "tipo": "vueltas",
+  "titulo": "Optimizando el pensamiento",
+  "lema": "¿Se piensa mejor con máquina?",
+  "corte": "2026-12-09",
+  "rotulos": [
+    "Con el titular",
+    "Con la herramienta vista"
+  ],
+  "avisoGuion": "Maqueta con guion. Las citas son de sus autores, tal cual y con enlace. Las posiciones, las explicaciones y lo que dice el elenco los escribió Claude para este juego.",
+  "portada": [
+    "Evgeny Morozov ha escrito un ensayo de 400 páginas con un programa que se hizo a medida durante dos años. Elizabeth Duval ha hecho siete preguntas sobre lo que significa pensar así.",
+    "Aquí las contestas dos veces. Primero con lo que cabe en un tuit, que es como se suele opinar. Después entras a ver la herramienta por dentro y vuelves a contestar. Al final ves si mirar te ha movido."
+  ],
+  "elenco": [
+    {
+      "id": "42",
+      "nombre": "42",
+      "rol": "la anfitriona",
+      "inicial": "42",
+      "color": "#ffa500",
+      "hace": "Conduce las dos vueltas y la visita."
+    },
+    {
+      "id": "glosa",
+      "nombre": "Glosa",
+      "rol": "lectora",
+      "inicial": "G",
+      "color": "#1f7bbf",
+      "hace": "Lee los papeles enteros y cuenta qué saca la herramienta de un autor."
+    },
+    {
+      "id": "censo",
+      "nombre": "Censo",
+      "rol": "recuento",
+      "inicial": "C",
+      "color": "#2e8b3e",
+      "hace": "Cuenta citas, personas y lo que cuesta."
+    },
+    {
+      "id": "fiel",
+      "nombre": "Fiel",
+      "rol": "el fiel de la balanza",
+      "inicial": "F",
+      "color": "#6a4fc7",
+      "hace": "Pone la regla al lado: qué está comprobado y qué es lectura."
+    },
+    {
+      "id": "llana",
+      "nombre": "Llana",
+      "rol": "lenguaje llano",
+      "inicial": "Ll",
+      "color": "#c2368f",
+      "hace": "Lo dice para que se entienda a la primera."
+    },
+    {
+      "id": "eco",
+      "nombre": "Eco",
+      "rol": "quién se queda fuera",
+      "inicial": "E",
+      "color": "#8a6d1f",
+      "hace": "Mira a quién le sirve y a quién no le llega."
+    }
+  ],
+  "piezas": [
+    {
+      "id": "m1",
+      "autor": "Evgeny Morozov",
+      "texto": "Many of you have asked about my techniques for producing a 400-page essay with 1800+ footnotes (and in several languages). It surely wouldn't be possible had I not spent the last two years building my own software to quickly reject hypotheses, study citation patterns, etc.",
+      "url": "https://x.com/evgenymorozov/status/2129533030402531358"
+    },
+    {
+      "id": "m2",
+      "autor": "Evgeny Morozov",
+      "texto": "Much of the pure mechanical work here is enabled by AI (e.g. verifying that ALL citations have been extracted correctly). Automating THAT is precisely what allows me to develop richer HUMAN interpretations -- and from a much larger pool of literature.",
+      "url": "https://x.com/evgenymorozov/status/2129533055127966005"
+    },
+    {
+      "id": "m3",
+      "autor": "Evgeny Morozov",
+      "texto": "Once reliable infrastructure for automating such checks is in place, I can focus on the creative and imaginative parts of the process, moving, in good Hegelian/Vygotskian fashion, to a higher level of abstraction in how I conceive of the essay's structure/narrative.",
+      "url": "https://x.com/evgenymorozov/status/2130112679608246754"
+    },
+    {
+      "id": "m5",
+      "autor": "Evgeny Morozov",
+      "texto": "You still need a solid draft -- produced after research! Having some structural and narrative imagination helps too - not to mention developing some faculty for abstract thinking.  (Capitalist) AI won't give you that and might take some of it away.  Contradictions throughout.",
+      "url": "https://x.com/evgenymorozov/status/2130112697207488888"
+    },
+    {
+      "id": "m6",
+      "autor": "Evgeny Morozov",
+      "texto": "Big Picture: -Can this all be done manually? Yes -Is it always done? No. -Do fancy publishing houses, academics with interns, etc have non-AI workflows for this? Yes. -Can inserting AI into this process make works by authors outside elite institutions more readable? Yes.",
+      "url": "https://x.com/evgenymorozov/status/2130050517997166725"
+    },
+    {
+      "id": "dc",
+      "autor": "Elizabeth Duval",
+      "texto": "En el extremo opuesto a este ejercicio estaría lo que hizo Auerbach con Mimesis, desde Estambul, al producir una obra con bibliografía y fuentes muy limitadas, y sólo por eso ser capaz de producirla.",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "d1",
+      "autor": "Elizabeth Duval",
+      "texto": "¿Nos parece bien que a la filosofía / humanidades se les aplique la misma optimización del pensamiento que al campo matemático?",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "d2",
+      "autor": "Elizabeth Duval",
+      "texto": "¿Un proceso así aumenta el disfrute de hacer filosofía o es una tendencia de psicosis de IA?",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "d3",
+      "autor": "Elizabeth Duval",
+      "texto": "¿Nos interesa un equivalente filosófico a las 18 millones de líneas de formalización en Lean de la hipótesis de Riemann?",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "d4",
+      "autor": "Elizabeth Duval",
+      "texto": "¿Puede, o debe, existir un equivalente filosófico semejante?",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "d5",
+      "autor": "Elizabeth Duval",
+      "texto": "¿Se puede hacer filosofía sin malas lecturas, desvíos o incomprensiones, adaptando la producción filosófica a las sugerencias de la máquina y a su análisis de la distribución de patrones en un texto?",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "d6",
+      "autor": "Elizabeth Duval",
+      "texto": "¿Vale la pena?",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "d7",
+      "autor": "Elizabeth Duval",
+      "texto": "Al final, ¿para qué?",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "h1",
+      "autor": "E.A. Glez.",
+      "texto": "Sinceramente me parece una pérdida de tiempo, y una perversión absoluta de lo que deberia ser un ensayo.",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "h2",
+      "autor": "Elizabeth Duval",
+      "texto": "Va desde luego muy en contra del essai montaignesco",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "h4",
+      "autor": "Clara de Limón",
+      "texto": "El problema es que las matemáticas son \"optimizables\" porque tenemos criterios objetivos que optimizar: las demostraciones o son ciertas o no lo son, y se valora la brevedad y generalidad. Y aún así, ni siquiera tenemos consenso sobre la utilidad de las pruebas automatizadas!",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "h5",
+      "autor": "Elizabeth Duval",
+      "texto": "por eso aplicarle la misma lógica a la filosofía me parece un poco querer matar moscas a cañonazos…",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "h6",
+      "autor": "Elizabeth Duval",
+      "texto": "pero hay gente muy de filosofía analítica que lo defenderá y te dirá que eso que dices de las matemáticas se aplica a toda filosofía (auténtica)!",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    },
+    {
+      "id": "h7",
+      "autor": "Clara de Limón",
+      "texto": "Sin ser yo filósofa, lo poco que he visto de filosofía analítica son debates sobre qué significa realmente cada proposición (su traducción a lenguaje lógico) y qué axiomas podemos asumir, y justamente esas dos son completamente subjetivas, así que volvemos a las mismas lol",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759"
+    }
+  ],
+  "nudos": [
+    {
+      "id": "n1",
+      "titulo": "¿Se puede optimizar el pensamiento?",
+      "piezas": [
+        "d1",
+        "d5"
+      ],
+      "llano": "En matemáticas una máquina puede comprobar si una demostración es correcta. ¿Puede hacerse algo parecido con un ensayo de filosofía: medirlo y corregirlo hasta que no queden malas lecturas?",
+      "saber": "Optimizar es acercarse a un objetivo que se puede medir. Una demostración tiene uno claro: es correcta o no lo es. Duval pregunta si un texto de humanidades tiene algo así, y si las malas lecturas y los desvíos son fallos que quitar o parte del trabajo.",
+      "dice": "Tres nudos con las preguntas de Duval. Quédate en cada uno con la posición que más se te parezca.",
+      "posiciones": [
+        {
+          "titular": "Solo donde hay un criterio",
+          "razon": "Se optimiza lo que tiene vara de medir. Las citas, las fechas y quién dijo qué la tienen. Lo que un texto significa, no.",
+          "pieza": "h4"
+        },
+        {
+          "titular": "Sí, la parte mecánica",
+          "razon": "Comprobar que todas las citas están bien sacadas es trabajo de máquina. Hacerlo deja más tiempo para interpretar.",
+          "pieza": "m2"
+        },
+        {
+          "titular": "No: la mala lectura también piensa",
+          "razon": "Muchas ideas salen de entender mal a otro o de no tener el libro a mano. Quitar el desvío es quitar de dónde nacen.",
+          "pieza": "dc"
+        },
+        {
+          "titular": "Es desproporcionado",
+          "razon": "Aunque se pudiera, tanta maquinaria para un ensayo es gastar mucho para ganar poco. Y nadie ha mostrado aún que el texto salga mejor.",
+          "pieza": "h5"
+        }
+      ],
+      "viste": [
+        "El programa cuenta 8.740 citas y pesa cada obra citada. Deja 269 «sin determinar» y 58 citas «sin resolver».",
+        "Señala 4 cambios de postura en un autor. Decidir si son giros o matices queda para quien lee.",
+        "Morozov reparte así: lo mecánico, la IA; interpretar, él."
+      ]
+    },
+    {
+      "id": "n2",
+      "titulo": "¿Queremos una filosofía que una máquina compruebe?",
+      "piezas": [
+        "d3",
+        "d4"
+      ],
+      "llano": "¿Nos interesa que un argumento filosófico pueda escribirse de forma que una máquina revise cada paso, como ya se hace con las demostraciones? Y si se puede, ¿se debe?",
+      "saber": "Lean es un programa que revisa demostraciones matemáticas paso a paso: si un paso no encaja, la rechaza. Duval pone un ejemplo, 18 millones de líneas así para la hipótesis de Riemann, y pregunta por «un equivalente filosófico».",
+      "posiciones": [
+        {
+          "titular": "Sí: lo válido se puede escribir paso a paso",
+          "razon": "Si un argumento aguanta, debe poder desmontarse en pasos que cualquiera compruebe. Lo que no lo resista era retórica.",
+          "pieza": "h6"
+        },
+        {
+          "titular": "No se puede: falta el criterio",
+          "razon": "Lean funciona porque en matemáticas se sabe qué cuenta como demostrado. En filosofía se discute justo eso: cómo traducir cada frase y de qué axiomas partir.",
+          "pieza": "h7"
+        },
+        {
+          "titular": "Como banco de pruebas, no como libro",
+          "razon": "No para escribir la filosofía, sino para tumbar deprisa las hipótesis flojas antes de escribirla.",
+          "pieza": "m1"
+        },
+        {
+          "titular": "No hace falta: un ensayo no es una demostración",
+          "razon": "Un ensayo es alguien probando una idea a la vista del lector. El rodeo forma parte de lo que dice.",
+          "pieza": "h1"
+        }
+      ],
+      "viste": [
+        "Ninguna pantalla demuestra nada: buscan, cuentan y resumen lo que un autor escribió.",
+        "Hay una caja para volver a leer una afirmación contra el texto del autor. Es cotejar, no demostrar.",
+        "Las fichas las lee un modelo de IA, y el programa apunta cuál y cuándo."
+      ]
+    },
+    {
+      "id": "n3",
+      "titulo": "¿Qué le hace a quien escribe?",
+      "piezas": [
+        "d2"
+      ],
+      "llano": "Escribir con una máquina que revisa cada cita y cada capítulo, ¿hace más gustoso pensar o ata a quien escribe a una rueda que no para?",
+      "saber": "«Psicosis de IA» es la expresión de Duval para el exceso: no poder dejar de pedirle cosas a la máquina. Enfrente pone el disfrute de hacer filosofía. Morozov cuenta que pasó dos años haciéndose el programa.",
+      "posiciones": [
+        {
+          "titular": "Libera para lo que importa",
+          "razon": "Si la máquina vigila nombres y citas, quien escribe gasta sus horas en la estructura y en la idea.",
+          "pieza": "m3"
+        },
+        {
+          "titular": "Iguala a quien no tiene editor",
+          "razon": "Las editoriales grandes ya hacen estas revisiones con personas. La máquina se las da a quien escribe sin ese equipo.",
+          "pieza": "m6"
+        },
+        {
+          "titular": "Se pierde el gusto de perderse",
+          "razon": "El placer del ensayo está en no saber adónde va. Con todo comprobado de antemano queda un informe.",
+          "pieza": "h2"
+        },
+        {
+          "titular": "Depende de quién mande",
+          "razon": "Ayuda mientras quien escribe decide qué pedirle. El propio Morozov avisa de que puede quitar parte de lo que hace falta para escribir.",
+          "pieza": "m5"
+        }
+      ],
+      "viste": [
+        "Dos años haciendo el programa. Leer los 75 textos de un autor costó 33,04 dólares.",
+        "Sobre su manuscrito revisa a más de 500 personas citadas: a quién presenta dos veces o ninguna.",
+        "Los avisos salen como notas al margen; él decide si los sigue."
+      ]
+    }
+  ],
+  "visita": {
+    "inicio": "a",
+    "pasos": [
+      {
+        "id": "a",
+        "titulo": "El fondo",
+        "lineas": [
+          {
+            "quien": "42",
+            "dice": "Antes de volver a opinar, entra a verla. Lo que sigue sale de cuatro capturas y cuatro hilos que publicó Morozov."
+          },
+          {
+            "quien": "glosa",
+            "dice": "Soy Glosa: leo los papeles enteros. Aquí el fondo es un autor al que Morozov estudia, Robert Brenner. En la búsqueda salen 95 piezas suyas: libros, artículos, entrevistas y hasta un pódcast."
+          },
+          {
+            "quien": "llana",
+            "dice": "Dicho llano: nadie lleva eso en la cabeza. La herramienta empieza por tenerlo todo junto y poder buscar dentro."
+          }
+        ],
+        "aprendes": [
+          {
+            "termino": "Fondo",
+            "es": "Todo lo que se tiene de un autor, reunido para buscar dentro."
+          }
+        ],
+        "opciones": [
+          {
+            "texto": "Ver qué saca de un autor",
+            "va": "b"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "titulo": "La ficha de autor",
+        "lineas": [
+          {
+            "quien": "glosa",
+            "dice": "De 62 obras saca 301 posiciones: lo que define (47), a quién critica (217) y sobre quién construye (137). Las ordena en 58 debates."
+          },
+          {
+            "quien": "fiel",
+            "dice": "Soy Fiel: pongo la regla al lado. La ficha dice quién la leyó: «read by claude». Es la lectura de un modelo de IA, no la de Morozov."
+          },
+          {
+            "quien": "42",
+            "dice": "Desde aquí hay dos cosas que mirar."
+          }
+        ],
+        "aprendes": [
+          {
+            "termino": "Posición",
+            "es": "Lo que un autor sostiene en un texto concreto, con su fecha."
+          }
+        ],
+        "opciones": [
+          {
+            "texto": "Dónde cambió de postura",
+            "va": "c"
+          },
+          {
+            "texto": "A quién cita",
+            "va": "d"
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "titulo": "Dónde se movió",
+        "lineas": [
+          {
+            "quien": "glosa",
+            "dice": "Encuentra 4 giros. Uno: en 1977 lo que definía el capitalismo era el trabajo asalariado; en 1999, depender del mercado."
+          },
+          {
+            "quien": "fiel",
+            "dice": "¿Giro o matiz? Eso ya es interpretar. La pantalla deja 3 posiciones «sin colocar» y un botón para volver a ordenarlo todo."
+          },
+          {
+            "quien": "llana",
+            "dice": "Dicho llano: la máquina señala dónde mirar. Decidir si ahí hubo un cambio de ideas sigue siendo cosa de quien lee."
+          }
+        ],
+        "aprendes": [
+          {
+            "termino": "Giro",
+            "es": "Cuando un autor sostiene algo distinto de lo que sostenía en un texto anterior."
+          }
+        ],
+        "opciones": [
+          {
+            "texto": "A quién cita",
+            "va": "d"
+          },
+          {
+            "texto": "Seguir hasta el manuscrito",
+            "va": "e"
+          }
+        ]
+      },
+      {
+        "id": "d",
+        "titulo": "El universo de citas",
+        "lineas": [
+          {
+            "quien": "censo",
+            "dice": "Soy Censo: cuento. 4.251 referencias, 8.740 citas, 1.367 personas. El más citado es Marx, 182 veces."
+          },
+          {
+            "quien": "censo",
+            "dice": "De 2.742 obras citadas pesa cada una: 20 centrales, 197 sustantivas, 1.515 de apoyo y 741 de pasada. Quedan 269 sin determinar."
+          },
+          {
+            "quien": "fiel",
+            "dice": "Y 58 citas sin resolver. La pantalla lo avisa: los juicios describen el corpus que se preparó, no más. Leer 75 textos costó 33,04 dólares."
+          },
+          {
+            "quien": "censo",
+            "dice": "Con dos autores a la vez saca lo que citan los dos y en qué se diferencia el uso que hacen."
+          }
+        ],
+        "aprendes": [
+          {
+            "termino": "Universo de citas",
+            "es": "A quién cita un autor, cuántas veces y con qué peso."
+          }
+        ],
+        "opciones": [
+          {
+            "texto": "Dónde cambió de postura",
+            "va": "c"
+          },
+          {
+            "texto": "Seguir hasta el manuscrito",
+            "va": "e"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "titulo": "El manuscrito",
+        "lineas": [
+          {
+            "quien": "glosa",
+            "dice": "Lo mismo, vuelto sobre su propio texto: unas 218.000 palabras y más de 500 personas citadas."
+          },
+          {
+            "quien": "censo",
+            "dice": "Cuenta a quién presenta dos veces o ninguna, y cuántos nombres nuevos caen sobre el lector en cada capítulo."
+          },
+          {
+            "quien": "eco",
+            "dice": "Soy Eco: miro quién se queda fuera. Morozov dice que las editoriales grandes ya hacen esto con personas, y que así le llega a quien escribe sin ese equipo."
+          },
+          {
+            "quien": "42",
+            "dice": "Y él mismo pone el límite: hace falta un buen borrador y cabeza para lo abstracto. Eso, dice, la IA no lo da y puede quitar parte."
+          }
+        ],
+        "fin": {
+          "titulo": "Lo que hace la herramienta",
+          "texto": "Reúne, cuenta, ficha y avisa. Lo hace un modelo de IA sobre textos que Morozov eligió. Interpretar y decidir se lo queda él.",
+          "llevas": [
+            "Un fondo: 95 piezas de un autor, para buscar dentro.",
+            "Una ficha: 301 posiciones y 4 giros, leídos por un modelo.",
+            "Un universo: 8.740 citas contadas y pesadas; 58 sin resolver.",
+            "Un revisor del manuscrito: nombres, presentaciones y notas al margen.",
+            "Dos años de trabajo para hacerla."
+          ]
+        }
+      }
+    ]
+  },
+  "cierre": {
+    "dice": "Esto es lo que mirar te ha movido.",
+    "vale": {
+      "pregunta": "Con lo que has visto, ¿vale la pena?",
+      "pieza": "d6",
+      "opciones": [
+        {
+          "texto": "Es legítimo, y con eso basta",
+          "razon": "No engaña a nadie y lo cuenta a las claras. Si el texto mejora es asunto de quien escribe."
+        },
+        {
+          "texto": "Es deseable",
+          "razon": "Más gente podrá escribir obras largas con rigor. Conviene que estas herramientas existan y se enseñen."
+        },
+        {
+          "texto": "Solo si el texto sale mejor",
+          "razon": "La prueba es el ensayo. Hasta que alguien lo lea y lo compare, no se sabe."
+        },
+        {
+          "texto": "No vale lo que cuesta",
+          "razon": "Dos años de taller para un libro. Ese tiempo, leyendo, daba otro libro."
+        }
+      ]
+    },
+    "paraque": {
+      "pregunta": "Al final, ¿para qué?",
+      "pieza": "d7",
+      "nota": "Se queda en tu navegador y en el acta que descargues."
+    }
+  },
+  "fuentes": [
+    {
+      "nombre": "Evgeny Morozov en X: el programa y sus cuatro capturas",
+      "url": "https://x.com/evgenymorozov/status/2129533030402531358",
+      "sostiene": "el hilo del 6 de diciembre de 2026; de sus capturas salen los números de la visita."
+    },
+    {
+      "nombre": "Evgeny Morozov en X: la revisión del manuscrito",
+      "url": "https://x.com/evgenymorozov/status/2130050491044528309",
+      "sostiene": "el hilo del 7 de diciembre de 2026: las personas citadas y los nombres nuevos por capítulo."
+    },
+    {
+      "nombre": "Evgeny Morozov en X: dónde ayuda la IA al revisar",
+      "url": "https://x.com/evgenymorozov/status/2130112650885599531",
+      "sostiene": "el hilo del 8 de diciembre de 2026: las notas al margen y lo que la IA no da."
+    },
+    {
+      "nombre": "Elizabeth Duval en X: las siete preguntas",
+      "url": "https://x.com/_elizabethduval/status/2130586280761192759",
+      "sostiene": "el tuit con las siete preguntas y, debajo, las respuestas que se citan."
+    },
+    {
+      "nombre": "Para seguir en la consola: el traje «asistente ensayístico» de traje-sdk",
+      "url": "https://git.alephscriptorium.eu/aleph/traje-sdk/src/branch/main/armarios/escribir-e-investigar/asistente-ensayistico",
+      "sostiene": "una skill que ficha a un autor, busca sus giros y coteja citas sobre una carpeta de textos. Sin interfaz, sin probar con textos de verdad y sin relación con el programa de Morozov."
+    }
+  ]
+}

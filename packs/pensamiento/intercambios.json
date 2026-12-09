@@ -1,0 +1,65 @@
+{
+  "nota": "Lo que sabe el elenco de guion. Cada intercambio lleva «quien»: el agente que lo responde. Escritos por Claude como maqueta, con fecha de corte 2026-12-09: las explicaciones son guion; lo único literal es la cita de Elizabeth Duval.",
+  "intercambios": [
+    {
+      "question": "¿Qué es Lean?",
+      "answer": "Un programa que revisa demostraciones de matemáticas paso a paso. Si un paso no encaja, la rechaza.",
+      "quien": "llana",
+      "tags": [
+        "lean"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Quién fue Auerbach y qué es Mimesis?",
+      "answer": "Erich Auerbach, filólogo alemán. Escribió Mimesis en Estambul, en el exilio, con pocos libros a mano. Duval lo pone en el extremo opuesto al programa de Morozov.",
+      "quien": "42",
+      "tags": [
+        "auerbach"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué es un essai en Montaigne?",
+      "answer": "De ahí viene «ensayo»: probar. Montaigne llamó Essais a sus textos porque en ellos ponía a prueba su juicio, sin cerrar la conclusión.",
+      "quien": "llana",
+      "tags": [
+        "montaigne"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Quién es Brenner?",
+      "answer": "Robert Brenner es el autor que sale en las capturas del programa de Morozov. En el juego no hay nada más de él.",
+      "quien": "42",
+      "tags": [
+        "brenner"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Dijo Duval si los textos con IA son mejores?",
+      "answer": "Elizabeth Duval: «no tengo tan claro que los textos (con) IA […] sean mejores que los textos sin ella. Tampoco tengo claro que sean peores».",
+      "quien": "42",
+      "tags": [
+        "duval"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Cómo sigo con una herramienta de verdad?",
+      "answer": "Con el traje «asistente ensayístico» de traje-sdk, en una consola: descargas el acta, la exportas con ñ y le pides cosas. Es una skill sin interfaz, aún sin probar con textos de verdad y sin relación con el programa de Morozov.",
+      "quien": "42",
+      "tags": [
+        "traje"
+      ],
+      "rating": 5,
+      "lang": "es"
+    }
+  ]
+}

@@ -3,30 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moscas a cañonazos</title>
+<title>Optimizando el pensamiento</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}body{background:#000;color:#eee;font-family:'Courier New',Courier,monospace;font-size:15px;line-height:1.5;display:flex;flex-direction:column}code{font:inherit;font-weight:bold}a{color:#FFA500}#topbar{flex:none;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;background:#111;border-bottom:1px solid #333;font-size:14px}#topbar a{text-decoration:none}#topbar a:hover{text-decoration:underline}#topbar .marca{color:#FFA500;font-weight:bold}#marcador{margin-left:auto;color:#aaa}#marcador b{color:#FFA500;font-weight:bold}#pantalla{flex:1;overflow-y:auto;padding:24px 16px 48px;outline:none}.hoja{max-width:46rem;margin:0 auto}h1{color:#FFA500;font-size:clamp(2.2rem,9vw,3.6rem);line-height:1;letter-spacing:-1px}h2{color:#fff;font-size:1.45rem;line-height:1.2}h3{color:#FFA500;font-size:1rem}.lema{font-size:1.25rem;color:#fff;margin:10px 0 18px}.hoja>p{margin-top:10px}.tenue{color:#aaa;font-size:14px}.caso{color:#FFA500;margin-top:4px}.niveles{list-style:none;margin:18px 0;border-top:1px solid #333}.niveles li{padding:10px 0;border-bottom:1px solid #333}.niveles b{color:#fff}.marcas{color:#777;font-size:14px;letter-spacing:3px;margin-bottom:6px}.marcas .primera{color:#FFA500}.marcas .conFallos{color:#bbb}.marcas .actual{color:#fff}.marcas .corte{margin-right:10px}.papel{position:relative;background:#fff;color:#000;border:2.5px solid #000;outline:1.5px dashed #fff;outline-offset:4px;padding:16px 18px 20px;margin:22px 6px 30px;transform:rotate(-0.4deg)}.papel::before{content:'';position:absolute;top:-11px;left:22px;width:62px;height:18px;background:#d6d6d6;border:1px solid #000;transform:rotate(-3deg)}.quien{font-size:13px;color:#444;margin-bottom:6px}.dice{font-size:17px;font-weight:bold}.contexto{font-size:14px;border-left:4px solid #000;padding-left:10px;margin-bottom:12px}pre.codigo{background:#000;color:#fff;padding:12px;margin-top:12px;overflow-x:auto;font:inherit;font-size:14px;line-height:1.45}.cita{margin-top:12px;border:1.5px solid #000;padding:10px 12px}.cita q{font-size:16px;quotes:'«' '»'}.cita cite{display:block;font-size:12.5px;font-style:normal;color:#444;margin-top:4px}.dato{margin-top:12px;font-size:14px;background:#efefef;border-left:4px solid #000;padding:8px 10px}.sello{position:absolute;right:14px;bottom:-17px;background:#fff;border:3px solid currentColor;padding:2px 10px;font-weight:bold;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;transform:rotate(-5deg);animation:sellar 0.18s ease-out}.sello.ok{color:#1b6e20}.sello.no{color:#b3261e}.sello.ojo{color:#7a4f00}@keyframes sellar{from{transform:rotate(-5deg) scale(1.9);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}@media (prefers-reduced-motion:reduce){.sello{animation:none}}.pregunta{font-size:17px;font-weight:bold;color:#fff;margin-bottom:12px}.pregunta::before{content:'> ';color:#FFA500}.opciones{list-style:none;display:flex;flex-direction:column;gap:8px}.opcion{width:100%;text-align:left;font:inherit;color:#eee;background:#111;border:1px solid #444;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:baseline;min-height:44px}.opcion .tecla{color:#FFA500;flex:none}.opcion:hover:not(:disabled){border-color:#FFA500;background:#1a1200}.opcion:disabled{cursor:default}.opcion.fallada{color:#999;border-style:dashed}.opcion.fallada .tecla{color:#ff7b6e}.opcion.acertada{border-color:#4CAF50;color:#fff}.opcion.acertada .tecla{color:#4CAF50}.opcion.marcada{border-color:#FFA500;background:#1a1200;box-shadow:inset 4px 0 0 #FFA500}:focus-visible{outline:2px solid #FFA500;outline-offset:2px}h1:focus,h2:focus{outline:none}.veredicto{margin-top:14px;min-height:1.5em}.veredicto p{margin-top:8px}.linea{font-weight:bold}.linea.bien{color:#4CAF50}.linea.mal{color:#ff7b6e}.leccion{margin-top:12px;border:1px solid #FFA500;padding:10px 12px;color:#fff}.accion{margin-top:18px;font:inherit;font-weight:bold;font-size:16px;background:#FFA500;color:#000;border:1px solid #FFA500;padding:11px 22px;cursor:pointer;min-height:44px}.accion:hover{background:#ffb700}.accion.secundaria{background:#000;color:#FFA500}.accion.secundaria:hover{background:#1a1200}.acciones{display:flex;flex-wrap:wrap;gap:0 12px}.equivalencias{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}.equivalencias th,.equivalencias td{border:1px solid #444;padding:8px 10px;text-align:left;vertical-align:top}.equivalencias th{color:#FFA500}.tres{margin:14px 0 0 1.6em}.tres li{margin-top:6px;color:#fff}.bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 22px;margin-top:20px}.bloque{border-top:2px solid #FFA500;padding-top:8px}.bloque p{margin-top:4px}.nota{margin-top:18px;border-left:4px solid #777;padding-left:12px;color:#ccc}details{margin-top:20px;border:1px solid #333}summary{cursor:pointer;padding:8px 12px;color:#FFA500}details ul{list-style:none;padding:4px 12px 12px;font-size:14px}details li{margin-top:8px}details li span{color:#aaa}.caja42{margin-top:24px;border:1px dashed #777;padding:14px}.caja42 p{margin-top:8px}.caja42 form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.caja42 input{flex:1 1 240px;font:inherit;background:#000;color:#eee;border:1px solid #777;padding:9px 10px;min-height:44px}.caja42 .accion{margin-top:0}.sugerencias{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sugerencia{font:inherit;font-size:13px;background:#000;color:#ccc;border:1px solid #444;padding:6px 8px;cursor:pointer;text-align:left}.sugerencia:hover{border-color:#FFA500;color:#fff}.respuesta42{margin-top:12px}.respuesta42 .texto{color:#fff;border-left:3px solid #FFA500;padding-left:10px}.respuesta42 .fuente{color:#aaa;font-size:13px}.puntuacion{font-size:clamp(2.6rem,12vw,4.4rem);font-weight:bold;color:#FFA500;line-height:1;margin-top:14px}.resumen{list-style:none;margin-top:14px}.resumen li{margin-top:4px}.separado{margin-top:22px}.elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px;margin-top:10px;font-size:14px}.ficha{display:flex;gap:10px;align-items:flex-start}.avatar{flex:none;min-width:34px;height:34px;padding:0 4px;border:2px solid #777;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;background:#111}.charla{display:flex;flex-direction:column;gap:10px;margin-top:16px}.burbuja{display:flex;gap:12px;align-items:flex-start;background:#fff;color:#000;border:2px solid #000;border-left:8px solid #777;padding:10px 12px}.burbuja .avatar{color:#000;background:#fff}.burbuja .dice{font-size:16px}.burbuja.tu{background:#111;color:#eee;border-color:#444;border-left-color:#FFA500;margin-left:12%}.burbuja.tu .quien{color:#aaa}.burbuja.tu .avatar{background:#000;color:#FFA500;border-color:#FFA500;font-size:12px}.cola{margin-top:6px}.capas{margin-top:18px;border:2px solid #FFA500;padding:12px 14px}.capa-icono{display:flex;gap:12px;align-items:center;font-weight:bold;color:#fff}.capa-icono .simbolo{font-size:1.5rem;border:2px solid #FFA500;padding:2px 10px;color:#FFA500;white-space:nowrap}.capa-resumen{margin-top:10px;color:#fff}.capas details{margin-top:10px}.capa-original{padding:8px 12px 12px;font-size:13.5px;color:#ccc}.aprendes{margin-top:8px;font-size:14px}.aprendes dt{color:#FFA500;font-weight:bold;margin-top:8px}.aprendes dd{margin-left:1.2em}.llevas{margin:10px 0 0 1.4em}.llevas li{margin-top:6px;color:#fff}.camino{margin:6px 0 0 1.4em;font-size:14px}.respuesta42 .burbuja{margin-top:4px}/* Vueltas: la ficha de autor, lo que elegiste en la vuelta 1, lo que sugiere la máquina y el acta */
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}body{background:#000;color:#eee;font-family:'Courier New',Courier,monospace;font-size:15px;line-height:1.5;display:flex;flex-direction:column}code{font:inherit;font-weight:bold}a{color:#FFA500}#topbar{flex:none;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;background:#111;border-bottom:1px solid #333;font-size:14px}#topbar a{text-decoration:none}#topbar a:hover{text-decoration:underline}#topbar .marca{color:#FFA500;font-weight:bold}#marcador{margin-left:auto;color:#aaa}#marcador b{color:#FFA500;font-weight:bold}#pantalla{flex:1;overflow-y:auto;padding:24px 16px 48px;outline:none}.hoja{max-width:46rem;margin:0 auto}h1{color:#FFA500;font-size:clamp(2.2rem,9vw,3.6rem);line-height:1;letter-spacing:-1px}h2{color:#fff;font-size:1.45rem;line-height:1.2}h3{color:#FFA500;font-size:1rem}.lema{font-size:1.25rem;color:#fff;margin:10px 0 18px}.hoja>p{margin-top:10px}.tenue{color:#aaa;font-size:14px}.caso{color:#FFA500;margin-top:4px}.niveles{list-style:none;margin:18px 0;border-top:1px solid #333}.niveles li{padding:10px 0;border-bottom:1px solid #333}.niveles b{color:#fff}.marcas{color:#777;font-size:14px;letter-spacing:3px;margin-bottom:6px}.marcas .primera{color:#FFA500}.marcas .conFallos{color:#bbb}.marcas .actual{color:#fff}.marcas .corte{margin-right:10px}.papel{position:relative;background:#fff;color:#000;border:2.5px solid #000;outline:1.5px dashed #fff;outline-offset:4px;padding:16px 18px 20px;margin:22px 6px 30px;transform:rotate(-0.4deg)}.papel::before{content:'';position:absolute;top:-11px;left:22px;width:62px;height:18px;background:#d6d6d6;border:1px solid #000;transform:rotate(-3deg)}.quien{font-size:13px;color:#444;margin-bottom:6px}.dice{font-size:17px;font-weight:bold}.contexto{font-size:14px;border-left:4px solid #000;padding-left:10px;margin-bottom:12px}pre.codigo{background:#000;color:#fff;padding:12px;margin-top:12px;overflow-x:auto;font:inherit;font-size:14px;line-height:1.45}.cita{margin-top:12px;border:1.5px solid #000;padding:10px 12px}.cita q{font-size:16px;quotes:'«' '»'}.cita cite{display:block;font-size:12.5px;font-style:normal;color:#444;margin-top:4px}.dato{margin-top:12px;font-size:14px;background:#efefef;border-left:4px solid #000;padding:8px 10px}.sello{position:absolute;right:14px;bottom:-17px;background:#fff;border:3px solid currentColor;padding:2px 10px;font-weight:bold;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;transform:rotate(-5deg);animation:sellar 0.18s ease-out}.sello.ok{color:#1b6e20}.sello.no{color:#b3261e}.sello.ojo{color:#7a4f00}@keyframes sellar{from{transform:rotate(-5deg) scale(1.9);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}@media (prefers-reduced-motion:reduce){.sello{animation:none}}.pregunta{font-size:17px;font-weight:bold;color:#fff;margin-bottom:12px}.pregunta::before{content:'> ';color:#FFA500}.opciones{list-style:none;display:flex;flex-direction:column;gap:8px}.opcion{width:100%;text-align:left;font:inherit;color:#eee;background:#111;border:1px solid #444;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:baseline;min-height:44px}.opcion .tecla{color:#FFA500;flex:none}.opcion:hover:not(:disabled){border-color:#FFA500;background:#1a1200}.opcion:disabled{cursor:default}.opcion.fallada{color:#999;border-style:dashed}.opcion.fallada .tecla{color:#ff7b6e}.opcion.acertada{border-color:#4CAF50;color:#fff}.opcion.acertada .tecla{color:#4CAF50}.opcion.marcada{border-color:#FFA500;background:#1a1200;box-shadow:inset 4px 0 0 #FFA500}:focus-visible{outline:2px solid #FFA500;outline-offset:2px}h1:focus,h2:focus{outline:none}.veredicto{margin-top:14px;min-height:1.5em}.veredicto p{margin-top:8px}.linea{font-weight:bold}.linea.bien{color:#4CAF50}.linea.mal{color:#ff7b6e}.leccion{margin-top:12px;border:1px solid #FFA500;padding:10px 12px;color:#fff}.accion{margin-top:18px;font:inherit;font-weight:bold;font-size:16px;background:#FFA500;color:#000;border:1px solid #FFA500;padding:11px 22px;cursor:pointer;min-height:44px}.accion:hover{background:#ffb700}.accion.secundaria{background:#000;color:#FFA500}.accion.secundaria:hover{background:#1a1200}.acciones{display:flex;flex-wrap:wrap;gap:0 12px}.equivalencias{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}.equivalencias th,.equivalencias td{border:1px solid #444;padding:8px 10px;text-align:left;vertical-align:top}.equivalencias th{color:#FFA500}.tres{margin:14px 0 0 1.6em}.tres li{margin-top:6px;color:#fff}.bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 22px;margin-top:20px}.bloque{border-top:2px solid #FFA500;padding-top:8px}.bloque p{margin-top:4px}.nota{margin-top:18px;border-left:4px solid #777;padding-left:12px;color:#ccc}details{margin-top:20px;border:1px solid #333}summary{cursor:pointer;padding:8px 12px;color:#FFA500}details ul{list-style:none;padding:4px 12px 12px;font-size:14px}details li{margin-top:8px}details li span{color:#aaa}.caja42{margin-top:24px;border:1px dashed #777;padding:14px}.caja42 p{margin-top:8px}.caja42 form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.caja42 input{flex:1 1 240px;font:inherit;background:#000;color:#eee;border:1px solid #777;padding:9px 10px;min-height:44px}.caja42 .accion{margin-top:0}.sugerencias{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sugerencia{font:inherit;font-size:13px;background:#000;color:#ccc;border:1px solid #444;padding:6px 8px;cursor:pointer;text-align:left}.sugerencia:hover{border-color:#FFA500;color:#fff}.respuesta42{margin-top:12px}.respuesta42 .texto{color:#fff;border-left:3px solid #FFA500;padding-left:10px}.respuesta42 .fuente{color:#aaa;font-size:13px}.puntuacion{font-size:clamp(2.6rem,12vw,4.4rem);font-weight:bold;color:#FFA500;line-height:1;margin-top:14px}.resumen{list-style:none;margin-top:14px}.resumen li{margin-top:4px}.separado{margin-top:22px}.elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px;margin-top:10px;font-size:14px}.ficha{display:flex;gap:10px;align-items:flex-start}.avatar{flex:none;min-width:34px;height:34px;padding:0 4px;border:2px solid #777;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;background:#111}.charla{display:flex;flex-direction:column;gap:10px;margin-top:16px}.burbuja{display:flex;gap:12px;align-items:flex-start;background:#fff;color:#000;border:2px solid #000;border-left:8px solid #777;padding:10px 12px}.burbuja .avatar{color:#000;background:#fff}.burbuja .dice{font-size:16px}.burbuja.tu{background:#111;color:#eee;border-color:#444;border-left-color:#FFA500;margin-left:12%}.burbuja.tu .quien{color:#aaa}.burbuja.tu .avatar{background:#000;color:#FFA500;border-color:#FFA500;font-size:12px}.cola{margin-top:6px}.capas{margin-top:18px;border:2px solid #FFA500;padding:12px 14px}.capa-icono{display:flex;gap:12px;align-items:center;font-weight:bold;color:#fff}.capa-icono .simbolo{font-size:1.5rem;border:2px solid #FFA500;padding:2px 10px;color:#FFA500;white-space:nowrap}.capa-resumen{margin-top:10px;color:#fff}.capas details{margin-top:10px}.capa-original{padding:8px 12px 12px;font-size:13.5px;color:#ccc}.aprendes{margin-top:8px;font-size:14px}.aprendes dt{color:#FFA500;font-weight:bold;margin-top:8px}.aprendes dd{margin-left:1.2em}.llevas{margin:10px 0 0 1.4em}.llevas li{margin-top:6px;color:#fff}.camino{margin:6px 0 0 1.4em;font-size:14px}.respuesta42 .burbuja{margin-top:4px}/* Vueltas: los nudos, lo visto, la ficha y el acta */
 .expediente { margin-top: 16px; border: 1px solid #777; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; }
 .expediente p + p { border-top: 1px dotted #444; padding-top: 3px; margin-top: 3px; }
 .opcion.estabas { border-style: dashed; }
-.opcion.sugerida .tecla::after { content: ' ◆'; }
-.maquina { border-top-color: #fff; }
-.firmas dd { margin: 0 0 6px 1.2em; }
-.firmas .cita { margin-top: 4px; border-color: #777; }
-.firmas .cita cite { color: #aaa; }
+.opcion .tuya { color: #ffa500; }
+.opcion .viene { display: block; margin-top: 4px; font-size: 12.5px; color: #aaa; }
+.opcion .viene q { font-style: italic; }
+.visto ul { margin: 4px 0 0 1.2em; }
 a.accion { display: inline-block; text-decoration: none; } .aviso{margin-top:12px;border-left:4px solid #ff7b6e;padding-left:12px;color:#fff}.interruptor{font:inherit;font-size:13px;background:#000;color:#ccc;border:1px solid #555;padding:3px 10px;cursor:pointer}.interruptor:hover{border-color:#FFA500;color:#fff}.interruptor[aria-pressed="true"]{background:#FFA500;border-color:#FFA500;color:#000;font-weight:bold}.visor{position:fixed;right:12px;bottom:12px;width:184px;background:#000;border:2px solid #555;padding:6px;font-size:12px;line-height:1.35;z-index:5}.entradas{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}.entradas-rotulo{color:#888;font-size:13px}.visor-imagen{position:relative;aspect-ratio:4 / 3;background:#111;overflow:hidden}.visor-capa{position:absolute;inset:0}.visor-puntos{position:absolute;inset:0;width:100%;height:100%}.visor-cifra{position:absolute;right:6px;top:2px;color:#FFA500;font-size:30px;font-weight:bold;line-height:1;text-shadow:0 0 3px #000}.visor-datos{margin-top:5px;color:#9f9;font:inherit;font-size:10.5px;white-space:pre-wrap}.visor-boton,.oido-boton{font:inherit;margin-top:5px;background:#000;color:#FFA500;border:1px solid #FFA500;padding:3px 8px;cursor:pointer}.visor-copia{width:100%;margin-top:5px;font:inherit;font-size:10px;background:#111;color:#ccc;border:1px solid #444}.oido{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;background:#111;border-top:2px solid #555;padding:6px 16px;font-size:13px;line-height:1.4}.oido-estado{color:#fff}.oido-frase{color:#FFA500}.oido-acciones{display:flex;gap:6px}.oido-acciones .oido-boton{margin-top:0}.oido-ordenes{color:#999;flex-basis:100%}body.con-camara .oido{padding-right:212px}.oido.fase-escuchando{border-color:#4CAF50}.oido.fase-fallo{border-color:#ff7b6e}.visor video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}.zona{position:absolute;width:30%;height:36%;border:1px dashed #fff;color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35)}.zona.z1{left:0;top:0}.zona.z2{right:0;top:0}.zona.z3{left:0;bottom:0}.zona.z4{right:0;bottom:0}.zona.activa{background:rgba(255,165,0,0.78);color:#000;border-style:solid;border-color:#FFA500}.visor-progreso{height:5px;background:#222;margin-top:5px}.visor-progreso span{display:block;height:100%;width:0;background:#FFA500}.visor-estado{margin-top:5px;color:#fff;min-height:2.7em}.visor-nota{color:#999}.visor.fase-apuntando,.visor.fase-siguiendo,.visor.fase-viendo{border-color:#fff}.visor.fase-marcada,.visor.fase-sellando{border-color:#FFA500}.visor.fase-pausa{border-color:#4CAF50}.visor.fase-rearmando{border-color:#777}.visor.fase-sin-camara{border-color:#ff7b6e}body.con-camara #pantalla{padding-right:212px}@media (max-width:700px){.visor{width:150px}body.con-camara #pantalla{padding-right:10px;padding-bottom:240px}}@media (max-width:520px){body{font-size:14px}#pantalla{padding:16px 10px 40px}.papel{margin:20px 4px 30px;padding:14px 12px 20px}.dice,.pregunta{font-size:16px}}
 </style>
 </head>
 <body>
 <div id="topbar">
   
-  <span class="marca">MOSCAS A CAÑONAZOS</span>
+  <span class="marca">OPTIMIZANDO EL PENSAMIENTO</span>
   <span id="marcador"></span>
 </div>
 <main id="pantalla" tabindex="-1"></main>
 
-<script type="application/json" id="contenido">{"id":"moscas","tipo":"vueltas","titulo":"Moscas a cañonazos","lema":"Al final, ¿para qué?","rotulos":["Estambul","El taller"],"corte":"2026-12-09","avisoGuion":"Maqueta con guion. Las citas son de sus autores, tal cual y con enlace. Las frases entre las que eliges y lo que dice 42 las escribió Claude para este juego.","autoria":"Las citas son de sus autores, tal cual y con enlace. Las frases entre las que eliges y lo que dice 42 las escribió Claude para este juego.","portada":["Evgeny Morozov ha enseñado el programa que se hizo para escribir un ensayo de 400 páginas. Elizabeth Duval ha hecho siete preguntas. Aquí se contestan dos veces.","Primero a pelo, como Auerbach en Estambul. Luego con una herramienta que te dice quién dijo qué. Al final ves dónde te has movido."],"elenco":[{"id":"42","nombre":"42","rol":"la anfitriona","inicial":"42","color":"#ffa500","hace":"Conduce las dos vueltas y, en la segunda, hace de máquina."},{"id":"ensayo","nombre":"El ensayo","rol":"el rodeo","inicial":"En","color":"#c2368f","sostiene":"Pensar es el rodeo. Optimizarlo es quitárselo.","origen":["h1","h2"],"contra":"taller","hace":"Sale del hilo: E.A. Glez. y Elizabeth Duval con el essai de Montaigne."},{"id":"criterio","nombre":"El criterio","rol":"la regla de medir","inicial":"Cr","color":"#1f7bbf","sostiene":"Solo se optimiza donde algo dice si está bien o mal.","origen":["h4","h7"],"contra":"formalizacion","hace":"Sale del hilo: las dos respuestas de Clara de Limón."},{"id":"proporcion","nombre":"La proporción","rol":"la medida de las cosas","inicial":"Pr","color":"#2e8b3e","sostiene":"Ni mejor ni peor: demasiado cañón para esta mosca.","origen":["h5","d0"],"contra":"taller","hace":"Sale de Elizabeth Duval: su tuit y las moscas del hilo."},{"id":"formalizacion","nombre":"La formalización","rol":"la prueba","inicial":"Fo","color":"#6a4fc7","sostiene":"Lo que no se deja comprobar no era filosofía del todo.","origen":["h6"],"contra":"ensayo","hace":"No está en el hilo: Elizabeth Duval le da voz a la gente muy de filosofía analítica que lo defendería."},{"id":"taller","nombre":"El taller","rol":"quien se hace la herramienta","inicial":"Ta","color":"#d2552d","sostiene":"Me hice la herramienta para descartar hipótesis deprisa.","origen":["m1"],"contra":"escasez","hace":"Sale del tuit de Evgeny Morozov."},{"id":"escasez","nombre":"La escasez","rol":"la biblioteca corta","inicial":"Es","color":"#8a6d1f","sostiene":"Pocos libros, y por eso el libro.","origen":["d0"],"contra":"taller","hace":"Sale de Auerbach en Estambul, como lo cuenta Elizabeth Duval."}],"piezas":[{"id":"m1","autor":"Evgeny Morozov","texto":"Many of you have asked about my techniques for producing a 400-page essay with 1800+ footnotes (and in several languages). It surely wouldn't be possible had I not spent the last two years building my own software to quickly reject hypotheses, study citation patterns, etc.","url":"https://x.com/evgenymorozov/status/2129533030402531358"},{"id":"d0","autor":"Elizabeth Duval","texto":"Morozov lleva días detallando el proceso que ha seguido y el software que ha montado con IA para su ensayo de 400 páginas (\"Max Weber in Silicon Valley?\"). Su transparencia es algo a celebrar; confieso que me interesan casi más las preguntas que el proceso abre que el ensayo de economía política en sí, aunque el propio ensayo, en realidad, sea también un ensayo sobre la IA. Vamos a ver más herramientas como esta, que prometan una optimización del estilo o la argumentación en base al análisis a través de IA de los textos; el proceso me parece interesante, no tengo tan claro que los textos (con) IA, o al menos con este grado tan alto de utilización de la IA, tan sincronizados con la máquina, sean mejores que los textos sin ella. Tampoco tengo claro que sean peores (tacharlos de ello inmediatamente sería síntoma de un romanticismo excesivo, a estas alturas cándido). En el extremo opuesto a este ejercicio estaría lo que hizo Auerbach con Mimesis, desde Estambul, al producir una obra con bibliografía y fuentes muy limitadas, y sólo por eso ser capaz de producirla.","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d1","autor":"Elizabeth Duval","texto":"¿Nos parece bien que a la filosofía / humanidades se les aplique la misma optimización del pensamiento que al campo matemático?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d2","autor":"Elizabeth Duval","texto":"¿Un proceso así aumenta el disfrute de hacer filosofía o es una tendencia de psicosis de IA?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d3","autor":"Elizabeth Duval","texto":"¿Nos interesa un equivalente filosófico a las 18 millones de líneas de formalización en Lean de la hipótesis de Riemann?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d4","autor":"Elizabeth Duval","texto":"¿Puede, o debe, existir un equivalente filosófico semejante?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d5","autor":"Elizabeth Duval","texto":"¿Se puede hacer filosofía sin malas lecturas, desvíos o incomprensiones, adaptando la producción filosófica a las sugerencias de la máquina y a su análisis de la distribución de patrones en un texto?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d6","autor":"Elizabeth Duval","texto":"¿Vale la pena?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d7","autor":"Elizabeth Duval","texto":"Al final, ¿para qué?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h1","autor":"E.A. Glez.","texto":"Sinceramente me parece una pérdida de tiempo, y una perversión absoluta de lo que deberia ser un ensayo.","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h2","autor":"Elizabeth Duval","texto":"Va desde luego muy en contra del essai montaignesco","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h3","autor":"E.A. Glez.","texto":"Una mezcla entre un esperpento y una boutade.","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h4","autor":"Clara de Limón","texto":"El problema es que las matemáticas son \"optimizables\" porque tenemos criterios objetivos que optimizar: las demostraciones o son ciertas o no lo son, y se valora la brevedad y generalidad. Y aún así, ni siquiera tenemos consenso sobre la utilidad de las pruebas automatizadas!","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h5","autor":"Elizabeth Duval","texto":"por eso aplicarle la misma lógica a la filosofía me parece un poco querer matar moscas a cañonazos…","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h6","autor":"Elizabeth Duval","texto":"pero hay gente muy de filosofía analítica que lo defenderá y te dirá que eso que dices de las matemáticas se aplica a toda filosofía (auténtica)!","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h7","autor":"Clara de Limón","texto":"Sin ser yo filósofa, lo poco que he visto de filosofía analítica son debates sobre qué significa realmente cada proposición (su traducción a lenguaje lógico) y qué axiomas podemos asumir, y justamente esas dos son completamente subjetivas, así que volvemos a las mismas lol","url":"https://x.com/_elizabethduval/status/2130586280761192759"}],"citados":[{"nombre":"Montaigne","piezas":["h2"]},{"nombre":"Auerbach","piezas":["d0"]},{"nombre":"Lean","piezas":["d3"]},{"nombre":"Riemann","piezas":["d3"]},{"nombre":"Max Weber","piezas":["d0"]}],"preguntas":[{"id":"p1","pieza":"d1","disputa":"Si la filosofía tiene criterio de acierto","dice":"Cinco preguntas de Elizabeth Duval. En cada una hay cuatro frases sin firma. Quédate con la que más se te parezca.","opciones":[{"texto":"Solo donde haya algo que diga si está bien o mal.","de":"criterio"},{"texto":"No. El ensayo es el rodeo, y optimizarlo es quitárselo.","de":"ensayo"},{"texto":"Sí. Lo que no se deja comprobar no era filosofía del todo.","de":"formalizacion"},{"texto":"Es mucho cañón para esta mosca.","de":"proporcion"}]},{"id":"p2","pieza":"d2","disputa":"Qué le pasa a quien escribe así","dice":"Segunda.","opciones":[{"texto":"Disfrute: hacerse la herramienta también es pensar.","de":"taller"},{"texto":"Se disfruta menos: el gusto estaba en perderse.","de":"ensayo"},{"texto":"Con todo a mano se disfruta menos que con cuatro libros.","de":"escasez"},{"texto":"Depende de la dosis. Ni fiesta ni psicosis.","de":"proporcion"}]},{"id":"p3","pieza":"d3","disputa":"El deseo: si lo querríamos aunque se pudiera","dice":"Tercera.","opciones":[{"texto":"Sí: sabríamos por fin qué argumentos aguantan.","de":"formalizacion"},{"texto":"Interesa en lógica. En lo demás no hay nada que verificar.","de":"criterio"},{"texto":"Interesa como banco de pruebas, no como libro.","de":"taller"},{"texto":"Dieciocho millones de líneas para decir qué, exactamente.","de":"proporcion"}]},{"id":"p4","pieza":"d4","disputa":"Poder y deber, por separado","dice":"Cuarta.","opciones":[{"texto":"Puede y debe: es el paso que falta.","de":"formalizacion"},{"texto":"Puede a trozos. Entera no: los axiomas se eligen.","de":"criterio"},{"texto":"Puede que pueda. No debe: no sería filosofía.","de":"ensayo"},{"texto":"Que exista. Lo que cuenta se seguirá escribiendo sin él.","de":"escasez"}]},{"id":"p5","pieza":"d5","disputa":"Si el error es ruido o es método","dice":"Quinta.","opciones":[{"texto":"No. De la biblioteca corta salen las lecturas propias.","de":"escasez"},{"texto":"No. La mala lectura es el método, no el fallo.","de":"ensayo"},{"texto":"Sí, y mejor: los errores que queden serán los míos.","de":"taller"},{"texto":"Sí. Una mala lectura es un error, y los errores se corrigen.","de":"formalizacion"}]}],"creencia":{"dice":"Has contestado las cinco. Antes de enseñarte nada: ¿con quién crees que has estado?","otro":"Otro","nose":"No lo sé"},"taller":{"dice":"Ahora, con herramienta. Cada frase lleva su firma y la cita de la que sale. Yo miro tu patrón y te digo qué sería lo coherente contigo. Hazme caso o no.","movio":{"rotulo":"En el hilo, Elizabeth Duval ocupa tres sitios:","piezas":["h2","h5","h6"]}},"cierre":{"dice":"Esto es lo que una herramienta así diría de ti.","vale":{"pieza":"d6","opciones":["Sí","No","Solo donde me moví","La pregunta sobra"]},"paraque":{"pieza":"d7","nota":"Se queda en tu navegador y en el acta que descargues."}},"fuentes":[{"nombre":"Evgeny Morozov en X: el programa del ensayo de 400 páginas","url":"https://x.com/evgenymorozov/status/2129533030402531358","sostiene":"el tuit de partida, con el programa que se hizo para escribir el ensayo"},{"nombre":"Elizabeth Duval en X: las siete preguntas","url":"https://x.com/_elizabethduval/status/2130586280761192759","sostiene":"su tuit con las siete preguntas y el hilo de respuestas que cuelga de él"}]}</script>
-<script type="application/json" id="intercambios">{"nota":"Citas literales de sus autores, reunidas por Claude para este juego; 42 no opina, solo cita. Fecha de corte 2026-12-09.","intercambios":[{"question":"¿Qué dijo Morozov?","answer":"Evgeny Morozov: «Many of you have asked about my techniques for producing a 400-page essay with 1800+ footnotes (and in several languages). It surely wouldn't be possible had I not spent the last two years building my own software to quickly reject hypotheses, study citation patterns, etc.»","quien":"42","tags":["taller"],"rating":5,"lang":"es"},{"question":"¿Qué pregunta Elizabeth Duval?","answer":"Elizabeth Duval: «¿Nos parece bien que a la filosofía / humanidades se les aplique la misma optimización del pensamiento que al campo matemático?» · Elizabeth Duval: «¿Un proceso así aumenta el disfrute de hacer filosofía o es una tendencia de psicosis de IA?» · Elizabeth Duval: «¿Nos interesa un equivalente filosófico a las 18 millones de líneas de formalización en Lean de la hipótesis de Riemann?» · Elizabeth Duval: «¿Puede, o debe, existir un equivalente filosófico semejante?» · Elizabeth Duval: «¿Se puede hacer filosofía sin malas lecturas, desvíos o incomprensiones, adaptando la producción filosófica a las sugerencias de la máquina y a su análisis de la distribución de patrones en un texto?» · Elizabeth Duval: «¿Vale la pena?» · Elizabeth Duval: «Al final, ¿para qué?»","quien":"42","tags":["preguntas"],"rating":5,"lang":"es"},{"question":"¿Quién habla de criterios objetivos?","answer":"Clara de Limón: «El problema es que las matemáticas son \"optimizables\" porque tenemos criterios objetivos que optimizar: las demostraciones o son ciertas o no lo son, y se valora la brevedad y generalidad. Y aún así, ni siquiera tenemos consenso sobre la utilidad de las pruebas automatizadas!»","quien":"42","tags":["criterio"],"rating":5,"lang":"es"},{"question":"¿Quién nombra a Montaigne?","answer":"Elizabeth Duval: «Va desde luego muy en contra del essai montaignesco»","quien":"42","tags":["ensayo"],"rating":5,"lang":"es"},{"question":"¿Qué es eso de matar moscas a cañonazos?","answer":"Elizabeth Duval: «por eso aplicarle la misma lógica a la filosofía me parece un poco querer matar moscas a cañonazos…»","quien":"42","tags":["proporcion"],"rating":5,"lang":"es"},{"question":"¿Quién es Auerbach aquí?","answer":"Elizabeth Duval: «Morozov lleva días detallando el proceso que ha seguido y el software que ha montado con IA para su ensayo de 400 páginas (\"Max Weber in Silicon Valley?\"). Su transparencia es algo a celebrar; confieso que me interesan casi más las preguntas que el proceso abre que el ensayo de economía política en sí, aunque el propio ensayo, en realidad, sea también un ensayo sobre la IA. Vamos a ver más herramientas como esta, que prometan una optimización del estilo o la argumentación en base al análisis a través de IA de los textos; el proceso me parece interesante, no tengo tan claro que los textos (con) IA, o al menos con este grado tan alto de utilización de la IA, tan sincronizados con la máquina, sean mejores que los textos sin ella. Tampoco tengo claro que sean peores (tacharlos de ello inmediatamente sería síntoma de un romanticismo excesivo, a estas alturas cándido). En el extremo opuesto a este ejercicio estaría lo que hizo Auerbach con Mimesis, desde Estambul, al producir una obra con bibliografía y fuentes muy limitadas, y sólo por eso ser capaz de producirla.»","quien":"42","tags":["escasez"],"rating":5,"lang":"es"},{"question":"¿Qué piensa E.A. Glez.?","answer":"E.A. Glez.: «Sinceramente me parece una pérdida de tiempo, y una perversión absoluta de lo que deberia ser un ensayo.» · E.A. Glez.: «Una mezcla entre un esperpento y una boutade.»","quien":"42","tags":["ensayo"],"rating":5,"lang":"es"},{"question":"¿Quién habla de filosofía analítica?","answer":"Elizabeth Duval: «pero hay gente muy de filosofía analítica que lo defenderá y te dirá que eso que dices de las matemáticas se aplica a toda filosofía (auténtica)!» · Clara de Limón: «Sin ser yo filósofa, lo poco que he visto de filosofía analítica son debates sobre qué significa realmente cada proposición (su traducción a lenguaje lógico) y qué axiomas podemos asumir, y justamente esas dos son completamente subjetivas, así que volvemos a las mismas lol»","quien":"42","tags":["formalizacion","criterio"],"rating":5,"lang":"es"},{"question":"¿Qué es eso de Lean y la hipótesis de Riemann?","answer":"Elizabeth Duval: «¿Nos interesa un equivalente filosófico a las 18 millones de líneas de formalización en Lean de la hipótesis de Riemann?»","quien":"42","tags":["formalizacion"],"rating":5,"lang":"es"},{"question":"¿Quién habla de axiomas?","answer":"Clara de Limón: «Sin ser yo filósofa, lo poco que he visto de filosofía analítica son debates sobre qué significa realmente cada proposición (su traducción a lenguaje lógico) y qué axiomas podemos asumir, y justamente esas dos son completamente subjetivas, así que volvemos a las mismas lol»","quien":"42","tags":["criterio"],"rating":5,"lang":"es"},{"question":"¿Son mejores los textos con IA?","answer":"Elizabeth Duval: «Morozov lleva días detallando el proceso que ha seguido y el software que ha montado con IA para su ensayo de 400 páginas (\"Max Weber in Silicon Valley?\"). Su transparencia es algo a celebrar; confieso que me interesan casi más las preguntas que el proceso abre que el ensayo de economía política en sí, aunque el propio ensayo, en realidad, sea también un ensayo sobre la IA. Vamos a ver más herramientas como esta, que prometan una optimización del estilo o la argumentación en base al análisis a través de IA de los textos; el proceso me parece interesante, no tengo tan claro que los textos (con) IA, o al menos con este grado tan alto de utilización de la IA, tan sincronizados con la máquina, sean mejores que los textos sin ella. Tampoco tengo claro que sean peores (tacharlos de ello inmediatamente sería síntoma de un romanticismo excesivo, a estas alturas cándido). En el extremo opuesto a este ejercicio estaría lo que hizo Auerbach con Mimesis, desde Estambul, al producir una obra con bibliografía y fuentes muy limitadas, y sólo por eso ser capaz de producirla.»","quien":"42","tags":["proporcion"],"rating":5,"lang":"es"},{"question":"¿Qué ensayo es el de Morozov?","answer":"Elizabeth Duval: «Morozov lleva días detallando el proceso que ha seguido y el software que ha montado con IA para su ensayo de 400 páginas (\"Max Weber in Silicon Valley?\"). Su transparencia es algo a celebrar; confieso que me interesan casi más las preguntas que el proceso abre que el ensayo de economía política en sí, aunque el propio ensayo, en realidad, sea también un ensayo sobre la IA. Vamos a ver más herramientas como esta, que prometan una optimización del estilo o la argumentación en base al análisis a través de IA de los textos; el proceso me parece interesante, no tengo tan claro que los textos (con) IA, o al menos con este grado tan alto de utilización de la IA, tan sincronizados con la máquina, sean mejores que los textos sin ella. Tampoco tengo claro que sean peores (tacharlos de ello inmediatamente sería síntoma de un romanticismo excesivo, a estas alturas cándido). En el extremo opuesto a este ejercicio estaría lo que hizo Auerbach con Mimesis, desde Estambul, al producir una obra con bibliografía y fuentes muy limitadas, y sólo por eso ser capaz de producirla.»","quien":"42","tags":["taller"],"rating":5,"lang":"es"}]}</script>
+<script type="application/json" id="contenido">{"id":"pensamiento","tipo":"vueltas","titulo":"Optimizando el pensamiento","lema":"¿Se piensa mejor con máquina?","corte":"2026-12-09","rotulos":["Con el titular","Con la herramienta vista"],"avisoGuion":"Maqueta con guion. Las citas son de sus autores, tal cual y con enlace. Las posiciones, las explicaciones y lo que dice el elenco los escribió Claude para este juego.","portada":["Evgeny Morozov ha escrito un ensayo de 400 páginas con un programa que se hizo a medida durante dos años. Elizabeth Duval ha hecho siete preguntas sobre lo que significa pensar así.","Aquí las contestas dos veces. Primero con lo que cabe en un tuit, que es como se suele opinar. Después entras a ver la herramienta por dentro y vuelves a contestar. Al final ves si mirar te ha movido."],"elenco":[{"id":"42","nombre":"42","rol":"la anfitriona","inicial":"42","color":"#ffa500","hace":"Conduce las dos vueltas y la visita."},{"id":"glosa","nombre":"Glosa","rol":"lectora","inicial":"G","color":"#1f7bbf","hace":"Lee los papeles enteros y cuenta qué saca la herramienta de un autor."},{"id":"censo","nombre":"Censo","rol":"recuento","inicial":"C","color":"#2e8b3e","hace":"Cuenta citas, personas y lo que cuesta."},{"id":"fiel","nombre":"Fiel","rol":"el fiel de la balanza","inicial":"F","color":"#6a4fc7","hace":"Pone la regla al lado: qué está comprobado y qué es lectura."},{"id":"llana","nombre":"Llana","rol":"lenguaje llano","inicial":"Ll","color":"#c2368f","hace":"Lo dice para que se entienda a la primera."},{"id":"eco","nombre":"Eco","rol":"quién se queda fuera","inicial":"E","color":"#8a6d1f","hace":"Mira a quién le sirve y a quién no le llega."}],"piezas":[{"id":"m1","autor":"Evgeny Morozov","texto":"Many of you have asked about my techniques for producing a 400-page essay with 1800+ footnotes (and in several languages). It surely wouldn't be possible had I not spent the last two years building my own software to quickly reject hypotheses, study citation patterns, etc.","url":"https://x.com/evgenymorozov/status/2129533030402531358"},{"id":"m2","autor":"Evgeny Morozov","texto":"Much of the pure mechanical work here is enabled by AI (e.g. verifying that ALL citations have been extracted correctly). Automating THAT is precisely what allows me to develop richer HUMAN interpretations -- and from a much larger pool of literature.","url":"https://x.com/evgenymorozov/status/2129533055127966005"},{"id":"m3","autor":"Evgeny Morozov","texto":"Once reliable infrastructure for automating such checks is in place, I can focus on the creative and imaginative parts of the process, moving, in good Hegelian/Vygotskian fashion, to a higher level of abstraction in how I conceive of the essay's structure/narrative.","url":"https://x.com/evgenymorozov/status/2130112679608246754"},{"id":"m5","autor":"Evgeny Morozov","texto":"You still need a solid draft -- produced after research! Having some structural and narrative imagination helps too - not to mention developing some faculty for abstract thinking.  (Capitalist) AI won't give you that and might take some of it away.  Contradictions throughout.","url":"https://x.com/evgenymorozov/status/2130112697207488888"},{"id":"m6","autor":"Evgeny Morozov","texto":"Big Picture: -Can this all be done manually? Yes -Is it always done? No. -Do fancy publishing houses, academics with interns, etc have non-AI workflows for this? Yes. -Can inserting AI into this process make works by authors outside elite institutions more readable? Yes.","url":"https://x.com/evgenymorozov/status/2130050517997166725"},{"id":"dc","autor":"Elizabeth Duval","texto":"En el extremo opuesto a este ejercicio estaría lo que hizo Auerbach con Mimesis, desde Estambul, al producir una obra con bibliografía y fuentes muy limitadas, y sólo por eso ser capaz de producirla.","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d1","autor":"Elizabeth Duval","texto":"¿Nos parece bien que a la filosofía / humanidades se les aplique la misma optimización del pensamiento que al campo matemático?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d2","autor":"Elizabeth Duval","texto":"¿Un proceso así aumenta el disfrute de hacer filosofía o es una tendencia de psicosis de IA?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d3","autor":"Elizabeth Duval","texto":"¿Nos interesa un equivalente filosófico a las 18 millones de líneas de formalización en Lean de la hipótesis de Riemann?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d4","autor":"Elizabeth Duval","texto":"¿Puede, o debe, existir un equivalente filosófico semejante?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d5","autor":"Elizabeth Duval","texto":"¿Se puede hacer filosofía sin malas lecturas, desvíos o incomprensiones, adaptando la producción filosófica a las sugerencias de la máquina y a su análisis de la distribución de patrones en un texto?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d6","autor":"Elizabeth Duval","texto":"¿Vale la pena?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d7","autor":"Elizabeth Duval","texto":"Al final, ¿para qué?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h1","autor":"E.A. Glez.","texto":"Sinceramente me parece una pérdida de tiempo, y una perversión absoluta de lo que deberia ser un ensayo.","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h2","autor":"Elizabeth Duval","texto":"Va desde luego muy en contra del essai montaignesco","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h4","autor":"Clara de Limón","texto":"El problema es que las matemáticas son \"optimizables\" porque tenemos criterios objetivos que optimizar: las demostraciones o son ciertas o no lo son, y se valora la brevedad y generalidad. Y aún así, ni siquiera tenemos consenso sobre la utilidad de las pruebas automatizadas!","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h5","autor":"Elizabeth Duval","texto":"por eso aplicarle la misma lógica a la filosofía me parece un poco querer matar moscas a cañonazos…","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h6","autor":"Elizabeth Duval","texto":"pero hay gente muy de filosofía analítica que lo defenderá y te dirá que eso que dices de las matemáticas se aplica a toda filosofía (auténtica)!","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h7","autor":"Clara de Limón","texto":"Sin ser yo filósofa, lo poco que he visto de filosofía analítica son debates sobre qué significa realmente cada proposición (su traducción a lenguaje lógico) y qué axiomas podemos asumir, y justamente esas dos son completamente subjetivas, así que volvemos a las mismas lol","url":"https://x.com/_elizabethduval/status/2130586280761192759"}],"nudos":[{"id":"n1","titulo":"¿Se puede optimizar el pensamiento?","piezas":["d1","d5"],"llano":"En matemáticas una máquina puede comprobar si una demostración es correcta. ¿Puede hacerse algo parecido con un ensayo de filosofía: medirlo y corregirlo hasta que no queden malas lecturas?","saber":"Optimizar es acercarse a un objetivo que se puede medir. Una demostración tiene uno claro: es correcta o no lo es. Duval pregunta si un texto de humanidades tiene algo así, y si las malas lecturas y los desvíos son fallos que quitar o parte del trabajo.","dice":"Tres nudos con las preguntas de Duval. Quédate en cada uno con la posición que más se te parezca.","posiciones":[{"titular":"Solo donde hay un criterio","razon":"Se optimiza lo que tiene vara de medir. Las citas, las fechas y quién dijo qué la tienen. Lo que un texto significa, no.","pieza":"h4"},{"titular":"Sí, la parte mecánica","razon":"Comprobar que todas las citas están bien sacadas es trabajo de máquina. Hacerlo deja más tiempo para interpretar.","pieza":"m2"},{"titular":"No: la mala lectura también piensa","razon":"Muchas ideas salen de entender mal a otro o de no tener el libro a mano. Quitar el desvío es quitar de dónde nacen.","pieza":"dc"},{"titular":"Es desproporcionado","razon":"Aunque se pudiera, tanta maquinaria para un ensayo es gastar mucho para ganar poco. Y nadie ha mostrado aún que el texto salga mejor.","pieza":"h5"}],"viste":["El programa cuenta 8.740 citas y pesa cada obra citada. Deja 269 «sin determinar» y 58 citas «sin resolver».","Señala 4 cambios de postura en un autor. Decidir si son giros o matices queda para quien lee.","Morozov reparte así: lo mecánico, la IA; interpretar, él."]},{"id":"n2","titulo":"¿Queremos una filosofía que una máquina compruebe?","piezas":["d3","d4"],"llano":"¿Nos interesa que un argumento filosófico pueda escribirse de forma que una máquina revise cada paso, como ya se hace con las demostraciones? Y si se puede, ¿se debe?","saber":"Lean es un programa que revisa demostraciones matemáticas paso a paso: si un paso no encaja, la rechaza. Duval pone un ejemplo, 18 millones de líneas así para la hipótesis de Riemann, y pregunta por «un equivalente filosófico».","posiciones":[{"titular":"Sí: lo válido se puede escribir paso a paso","razon":"Si un argumento aguanta, debe poder desmontarse en pasos que cualquiera compruebe. Lo que no lo resista era retórica.","pieza":"h6"},{"titular":"No se puede: falta el criterio","razon":"Lean funciona porque en matemáticas se sabe qué cuenta como demostrado. En filosofía se discute justo eso: cómo traducir cada frase y de qué axiomas partir.","pieza":"h7"},{"titular":"Como banco de pruebas, no como libro","razon":"No para escribir la filosofía, sino para tumbar deprisa las hipótesis flojas antes de escribirla.","pieza":"m1"},{"titular":"No hace falta: un ensayo no es una demostración","razon":"Un ensayo es alguien probando una idea a la vista del lector. El rodeo forma parte de lo que dice.","pieza":"h1"}],"viste":["Ninguna pantalla demuestra nada: buscan, cuentan y resumen lo que un autor escribió.","Hay una caja para volver a leer una afirmación contra el texto del autor. Es cotejar, no demostrar.","Las fichas las lee un modelo de IA, y el programa apunta cuál y cuándo."]},{"id":"n3","titulo":"¿Qué le hace a quien escribe?","piezas":["d2"],"llano":"Escribir con una máquina que revisa cada cita y cada capítulo, ¿hace más gustoso pensar o ata a quien escribe a una rueda que no para?","saber":"«Psicosis de IA» es la expresión de Duval para el exceso: no poder dejar de pedirle cosas a la máquina. Enfrente pone el disfrute de hacer filosofía. Morozov cuenta que pasó dos años haciéndose el programa.","posiciones":[{"titular":"Libera para lo que importa","razon":"Si la máquina vigila nombres y citas, quien escribe gasta sus horas en la estructura y en la idea.","pieza":"m3"},{"titular":"Iguala a quien no tiene editor","razon":"Las editoriales grandes ya hacen estas revisiones con personas. La máquina se las da a quien escribe sin ese equipo.","pieza":"m6"},{"titular":"Se pierde el gusto de perderse","razon":"El placer del ensayo está en no saber adónde va. Con todo comprobado de antemano queda un informe.","pieza":"h2"},{"titular":"Depende de quién mande","razon":"Ayuda mientras quien escribe decide qué pedirle. El propio Morozov avisa de que puede quitar parte de lo que hace falta para escribir.","pieza":"m5"}],"viste":["Dos años haciendo el programa. Leer los 75 textos de un autor costó 33,04 dólares.","Sobre su manuscrito revisa a más de 500 personas citadas: a quién presenta dos veces o ninguna.","Los avisos salen como notas al margen; él decide si los sigue."]}],"visita":{"inicio":"a","pasos":[{"id":"a","titulo":"El fondo","lineas":[{"quien":"42","dice":"Antes de volver a opinar, entra a verla. Lo que sigue sale de cuatro capturas y cuatro hilos que publicó Morozov."},{"quien":"glosa","dice":"Soy Glosa: leo los papeles enteros. Aquí el fondo es un autor al que Morozov estudia, Robert Brenner. En la búsqueda salen 95 piezas suyas: libros, artículos, entrevistas y hasta un pódcast."},{"quien":"llana","dice":"Dicho llano: nadie lleva eso en la cabeza. La herramienta empieza por tenerlo todo junto y poder buscar dentro."}],"aprendes":[{"termino":"Fondo","es":"Todo lo que se tiene de un autor, reunido para buscar dentro."}],"opciones":[{"texto":"Ver qué saca de un autor","va":"b"}]},{"id":"b","titulo":"La ficha de autor","lineas":[{"quien":"glosa","dice":"De 62 obras saca 301 posiciones: lo que define (47), a quién critica (217) y sobre quién construye (137). Las ordena en 58 debates."},{"quien":"fiel","dice":"Soy Fiel: pongo la regla al lado. La ficha dice quién la leyó: «read by claude». Es la lectura de un modelo de IA, no la de Morozov."},{"quien":"42","dice":"Desde aquí hay dos cosas que mirar."}],"aprendes":[{"termino":"Posición","es":"Lo que un autor sostiene en un texto concreto, con su fecha."}],"opciones":[{"texto":"Dónde cambió de postura","va":"c"},{"texto":"A quién cita","va":"d"}]},{"id":"c","titulo":"Dónde se movió","lineas":[{"quien":"glosa","dice":"Encuentra 4 giros. Uno: en 1977 lo que definía el capitalismo era el trabajo asalariado; en 1999, depender del mercado."},{"quien":"fiel","dice":"¿Giro o matiz? Eso ya es interpretar. La pantalla deja 3 posiciones «sin colocar» y un botón para volver a ordenarlo todo."},{"quien":"llana","dice":"Dicho llano: la máquina señala dónde mirar. Decidir si ahí hubo un cambio de ideas sigue siendo cosa de quien lee."}],"aprendes":[{"termino":"Giro","es":"Cuando un autor sostiene algo distinto de lo que sostenía en un texto anterior."}],"opciones":[{"texto":"A quién cita","va":"d"},{"texto":"Seguir hasta el manuscrito","va":"e"}]},{"id":"d","titulo":"El universo de citas","lineas":[{"quien":"censo","dice":"Soy Censo: cuento. 4.251 referencias, 8.740 citas, 1.367 personas. El más citado es Marx, 182 veces."},{"quien":"censo","dice":"De 2.742 obras citadas pesa cada una: 20 centrales, 197 sustantivas, 1.515 de apoyo y 741 de pasada. Quedan 269 sin determinar."},{"quien":"fiel","dice":"Y 58 citas sin resolver. La pantalla lo avisa: los juicios describen el corpus que se preparó, no más. Leer 75 textos costó 33,04 dólares."},{"quien":"censo","dice":"Con dos autores a la vez saca lo que citan los dos y en qué se diferencia el uso que hacen."}],"aprendes":[{"termino":"Universo de citas","es":"A quién cita un autor, cuántas veces y con qué peso."}],"opciones":[{"texto":"Dónde cambió de postura","va":"c"},{"texto":"Seguir hasta el manuscrito","va":"e"}]},{"id":"e","titulo":"El manuscrito","lineas":[{"quien":"glosa","dice":"Lo mismo, vuelto sobre su propio texto: unas 218.000 palabras y más de 500 personas citadas."},{"quien":"censo","dice":"Cuenta a quién presenta dos veces o ninguna, y cuántos nombres nuevos caen sobre el lector en cada capítulo."},{"quien":"eco","dice":"Soy Eco: miro quién se queda fuera. Morozov dice que las editoriales grandes ya hacen esto con personas, y que así le llega a quien escribe sin ese equipo."},{"quien":"42","dice":"Y él mismo pone el límite: hace falta un buen borrador y cabeza para lo abstracto. Eso, dice, la IA no lo da y puede quitar parte."}],"fin":{"titulo":"Lo que hace la herramienta","texto":"Reúne, cuenta, ficha y avisa. Lo hace un modelo de IA sobre textos que Morozov eligió. Interpretar y decidir se lo queda él.","llevas":["Un fondo: 95 piezas de un autor, para buscar dentro.","Una ficha: 301 posiciones y 4 giros, leídos por un modelo.","Un universo: 8.740 citas contadas y pesadas; 58 sin resolver.","Un revisor del manuscrito: nombres, presentaciones y notas al margen.","Dos años de trabajo para hacerla."]}}]},"cierre":{"dice":"Esto es lo que mirar te ha movido.","vale":{"pregunta":"Con lo que has visto, ¿vale la pena?","pieza":"d6","opciones":[{"texto":"Es legítimo, y con eso basta","razon":"No engaña a nadie y lo cuenta a las claras. Si el texto mejora es asunto de quien escribe."},{"texto":"Es deseable","razon":"Más gente podrá escribir obras largas con rigor. Conviene que estas herramientas existan y se enseñen."},{"texto":"Solo si el texto sale mejor","razon":"La prueba es el ensayo. Hasta que alguien lo lea y lo compare, no se sabe."},{"texto":"No vale lo que cuesta","razon":"Dos años de taller para un libro. Ese tiempo, leyendo, daba otro libro."}]},"paraque":{"pregunta":"Al final, ¿para qué?","pieza":"d7","nota":"Se queda en tu navegador y en el acta que descargues."}},"fuentes":[{"nombre":"Evgeny Morozov en X: el programa y sus cuatro capturas","url":"https://x.com/evgenymorozov/status/2129533030402531358","sostiene":"el hilo del 6 de diciembre de 2026; de sus capturas salen los números de la visita."},{"nombre":"Evgeny Morozov en X: la revisión del manuscrito","url":"https://x.com/evgenymorozov/status/2130050491044528309","sostiene":"el hilo del 7 de diciembre de 2026: las personas citadas y los nombres nuevos por capítulo."},{"nombre":"Evgeny Morozov en X: dónde ayuda la IA al revisar","url":"https://x.com/evgenymorozov/status/2130112650885599531","sostiene":"el hilo del 8 de diciembre de 2026: las notas al margen y lo que la IA no da."},{"nombre":"Elizabeth Duval en X: las siete preguntas","url":"https://x.com/_elizabethduval/status/2130586280761192759","sostiene":"el tuit con las siete preguntas y, debajo, las respuestas que se citan."},{"nombre":"Para seguir en la consola: el traje «asistente ensayístico» de traje-sdk","url":"https://git.alephscriptorium.eu/aleph/traje-sdk/src/branch/main/armarios/escribir-e-investigar/asistente-ensayistico","sostiene":"una skill que ficha a un autor, busca sus giros y coteja citas sobre una carpeta de textos. Sin interfaz, sin probar con textos de verdad y sin relación con el programa de Morozov."}]}</script>
+<script type="application/json" id="intercambios">{"nota":"Lo que sabe el elenco de guion. Cada intercambio lleva «quien»: el agente que lo responde. Escritos por Claude como maqueta, con fecha de corte 2026-12-09: las explicaciones son guion; lo único literal es la cita de Elizabeth Duval.","intercambios":[{"question":"¿Qué es Lean?","answer":"Un programa que revisa demostraciones de matemáticas paso a paso. Si un paso no encaja, la rechaza.","quien":"llana","tags":["lean"],"rating":5,"lang":"es"},{"question":"¿Quién fue Auerbach y qué es Mimesis?","answer":"Erich Auerbach, filólogo alemán. Escribió Mimesis en Estambul, en el exilio, con pocos libros a mano. Duval lo pone en el extremo opuesto al programa de Morozov.","quien":"42","tags":["auerbach"],"rating":5,"lang":"es"},{"question":"¿Qué es un essai en Montaigne?","answer":"De ahí viene «ensayo»: probar. Montaigne llamó Essais a sus textos porque en ellos ponía a prueba su juicio, sin cerrar la conclusión.","quien":"llana","tags":["montaigne"],"rating":5,"lang":"es"},{"question":"¿Quién es Brenner?","answer":"Robert Brenner es el autor que sale en las capturas del programa de Morozov. En el juego no hay nada más de él.","quien":"42","tags":["brenner"],"rating":5,"lang":"es"},{"question":"¿Dijo Duval si los textos con IA son mejores?","answer":"Elizabeth Duval: «no tengo tan claro que los textos (con) IA […] sean mejores que los textos sin ella. Tampoco tengo claro que sean peores».","quien":"42","tags":["duval"],"rating":5,"lang":"es"},{"question":"¿Cómo sigo con una herramienta de verdad?","answer":"Con el traje «asistente ensayístico» de traje-sdk, en una consola: descargas el acta, la exportas con ñ y le pides cosas. Es una skill sin interfaz, aún sin probar con textos de verdad y sin relación con el programa de Morozov.","quien":"42","tags":["traje"],"rating":5,"lang":"es"}]}</script>
 <script>
 // El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.
 (function () {
@@ -111,51 +110,19 @@ preguntar: (texto) => Promise.resolve().then(() => responderConGuion(texto, inte
 };
 }
 
-// ── nucleo/vueltas.mjs
-const paradigmasDe = (C) => C.elenco.map((a) => a.id).filter((id) => id !== (C.conduce || '42'));
-const deOpcion = (C, p, pos) => C.preguntas[p].opciones[pos].de;
-const recuento = (C, v) => paradigmasDe(C).map((de) => ({ de, n: v.filter((pos, p) => pos != null && deOpcion(C, p, pos) === de).length }));
-function cabeza(C, v) {
-const r = recuento(C, v); const m = Math.max(0, ...r.map((x) => x.n));
-return m ? r.filter((x) => x.n === m).map((x) => x.de) : [];
-}
-const patron = (C, v1) => recuento(C, v1).reduce((a, x) => (x.n > a.n ? x : a), { de: null, n: 0 });
-function sugerencia(C, v1, p) {
-const r = recuento(C, v1);
-const veces = C.preguntas[p].opciones.map((o) => (r.find((x) => x.de === o.de) || { n: 0 }).n);
-const m = Math.max(...veces);
-return veces[v1[p]] === m ? v1[p] : veces.indexOf(m);
-}
-const desvios = (v1, v2) => v2.filter((b, p) => b != null && v1[p] != null && b !== v1[p]).length;
-const sincronia = (C, v1, v2) => v2.filter((b, p) => b != null && b === sugerencia(C, v1, p)).length;
-const malaLectura = (C, v1, creencia) => (creencia == null ? null : !cabeza(C, v1).includes(creencia));
-const apoya = (C, v2) => recuento(C, v2).filter((x) => x.n);
-function critica(C, v2) {
-const contra = (de) => [].concat(C.elenco.find((a) => a.id === de).contra || []);
-return paradigmasDe(C).map((de) => ({ de, n: v2.filter((pos, p) => pos != null && contra(deOpcion(C, p, pos)).includes(de)).length })).filter((x) => x.n);
-}
-function crearMotorVueltas(C) {
-const conduce = C.conduce || '42';
-const ids = paradigmasDe(C);
-const hojas = Math.ceil(ids.length / 3);
-const nada = () => C.preguntas.map(() => null);
-const NUEVA = () => ({ vista: 'portada', p: 0, hoja: 0, marcada: null, v1: nada(), v2: nada(), creencia: null, creida: false, vale: null, paraque: '' });
-const E = NUEVA();
+// ── nucleo/recorrido.mjs
+function crearMotorRecorridos(C) {
+const NUEVO = () => ({ vista: 'portada', k: null, paso: null, lineas: 0, camino: [], dicho: null, marcada: null, hechos: [] });
+const E = NUEVO();
 const oyentes = [];
 const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
-const asienta = (clase, quien, contenido) => avisa({ tipo: 'asiento', asiento: { clase, quien, contenido } });
+const recorrido = () => C.recorridos[E.k];
+const paso = () => recorrido().pasos.find((p) => p.id === E.paso);
 const agente = (id) => C.elenco.find((a) => a.id === id) || null;
-const pieza = (id) => C.piezas.find((x) => x.id === id) || null;
-const pregunta = () => C.preguntas[E.p];
-const vuelta = () => (E.vista === 'v1' ? 1 : E.vista === 'v2' ? 2 : 0);
-function creencias() {
-const ultima = E.hoja >= hojas - 1;
-return [...ids.slice(E.hoja * 3, E.hoja * 3 + 3).map(agente), ultima ? { id: null, nombre: C.creencia.nose } : { otro: true, nombre: C.creencia.otro }];
-}
+const entero = () => E.vista === 'paso' && E.lineas >= paso().lineas.length;
 function opciones() {
-if (vuelta()) return pregunta().opciones;
-if (E.vista === 'creencia') return creencias();
-if (E.vista === 'ficha') return C.cierre.vale.opciones;
+if (E.vista === 'portada') return C.recorridos;
+if (entero()) return paso().opciones || [];
 return [];
 }
 const libre = (pos) => Number.isInteger(pos) && pos >= 0 && pos < opciones().length;
@@ -163,37 +130,23 @@ function ir(vista) {
 E.vista = vista; E.marcada = null;
 avisa({ tipo: 'vista', vista });
 }
-function ficha() {
-const { v1, v2 } = E;
-return {
-patron: patron(C, v1), cabeza: cabeza(C, v1), desvios: desvios(v1, v2), sincronia: sincronia(C, v1, v2),
-malaLectura: E.creida ? malaLectura(C, v1, E.creencia) : null, apoya: apoya(C, v2), critica: critica(C, v2),
-movidas: v2.map((b, p) => ({ p, a: v1[p], b })).filter((m) => m.a != null && m.b != null && m.a !== m.b),
-};
-}
-function guarda(pos, opcion, contenido) {
-asienta('eleccion', 'jugador', contenido);
-return avisa({ tipo: 'eleccion', pos, opcion, ...contenido });
+function entrarEn(id, dicho) {
+E.paso = id; E.dicho = dicho || null; E.camino.push(id);
+E.lineas = Math.min(1, paso().lineas.length);
+ir('paso');
 }
 function responder(pos) {
 if (!libre(pos)) return null;
 E.marcada = null;
-const o = opciones()[pos];
-if (E.vista === 'creencia') {
-if (o.otro) { const s = avisa({ tipo: 'eleccion', pos, opcion: o }); E.hoja += 1; ir('creencia'); return s; }
-E.creencia = o.id; E.creida = true;
-const s = guarda(pos, o, { pregunta: 'creencia', de: o.id });
-ir('taller'); return s;
+if (E.vista === 'portada') {
+E.k = pos; E.camino = []; E.paso = null; E.dicho = null;
+const s = avisa({ tipo: 'eleccion', pos, recorrido: recorrido() });
+ir('elenco');
+return s;
 }
-if (E.vista === 'ficha') {
-E.vale = pos;
-const s = guarda(pos, o, { pregunta: C.cierre.vale.pieza, pos, texto: o });
-ir('paraque'); return s;
-}
-const v = vuelta();
-E['v' + v][E.p] = pos;
-const s = guarda(pos, o, { vuelta: v, pregunta: pregunta().id, pos, texto: o.texto, de: o.de, ...(v === 2 ? { sugerida: sugerencia(C, E.v1, E.p) } : {}) });
-if (E.p + 1 < C.preguntas.length) { E.p += 1; ir(E.vista); } else ir(v === 1 ? 'creencia' : 'ficha');
+const opcion = paso().opciones[pos];
+const s = avisa({ tipo: 'eleccion', pos, opcion });
+entrarEn(opcion.va, opcion.dicho || opcion.texto);
 return s;
 }
 function marcar(pos) {
@@ -207,20 +160,144 @@ E.marcada = null; avisa({ tipo: 'marca', pos: null });
 return true;
 }
 function sellar() { return E.marcada === null ? null : responder(E.marcada); }
+function seguir() {
+switch (E.vista) {
+case 'portada': {
+const k = C.recorridos.findIndex((_, i) => !E.hechos.includes(i));
+return Boolean(responder(k < 0 ? 0 : k));
+}
+case 'elenco': entrarEn(recorrido().inicio, null); return true;
+case 'paso':
+if (!entero()) { E.lineas += 1; avisa({ tipo: 'linea', i: E.lineas - 1, entero: entero() }); return true; }
+if (paso().fin) { if (!E.hechos.includes(E.k)) E.hechos.push(E.k); ir('fin'); return true; }
+return false;
+case 'fin': ir('portada'); return true;
+default: return false;
+}
+}
+function todo() {
+if (E.vista !== 'paso' || entero()) return false;
+E.lineas = paso().lineas.length;
+avisa({ tipo: 'linea', i: E.lineas - 1, entero: true, todo: true });
+return true;
+}
+function cuaderno() {
+const vistos = new Map();
+if (E.k === null) return [];
+E.camino.forEach((id) => {
+const p = recorrido().pasos.find((x) => x.id === id);
+(p && p.aprendes || []).forEach((t) => { if (!vistos.has(t.termino)) vistos.set(t.termino, t); });
+});
+return [...vistos.values()];
+}
+function reiniciar() { const hechos = E.hechos; Object.assign(E, NUEVO(), { hechos }); ir('portada'); }
+return {
+C, E, recorrido, paso, agente, entero, opciones, cuaderno,
+ir, responder, marcar, soltar, sellar, seguir, todo, reiniciar,
+suscribir(f) { oyentes.push(f); },
+};
+}
+
+// ── nucleo/vueltas.mjs
+const movidas = (v1, v2) => v2.map((b, n) => ({ n, a: v1[n], b })).filter((m) => m.a != null && m.b != null && m.a !== m.b);
+function autorDe(C, n, pos) {
+const o = C.nudos[n] && C.nudos[n].posiciones[pos];
+const x = o && C.piezas.find((p) => p.id === o.pieza);
+return x ? x.autor : null;
+}
+function cerca(C, v) {
+const r = [];
+v.forEach((pos, n) => {
+const autor = pos == null ? null : autorDe(C, n, pos);
+if (!autor) return;
+const x = r.find((y) => y.autor === autor);
+if (x) x.n += 1; else r.push({ autor, n: 1 });
+});
+return r.sort((a, b) => b.n - a.n);
+}
+function crearMotorVueltas(C) {
+const conduce = C.conduce || '42';
+const nada = () => C.nudos.map(() => null);
+const NUEVA = () => ({ vista: 'portada', n: 0, marcada: null, v1: nada(), v2: nada(), camino: [], vale: null, paraque: '' });
+const E = NUEVA();
+const oyentes = [];
+const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
+const asienta = (clase, quien, contenido) => avisa({ tipo: 'asiento', asiento: { clase, quien, contenido } });
+const sub = crearMotorRecorridos({ ...C, recorridos: [{ fuentes: C.fuentes, ...C.visita }] });
+const agente = (id) => C.elenco.find((a) => a.id === id) || null;
+const pieza = (id) => C.piezas.find((x) => x.id === id) || null;
+const nudo = () => C.nudos[E.n];
+const vuelta = () => (E.vista === 'v1' ? 1 : E.vista === 'v2' ? 2 : 0);
+function opciones() {
+if (vuelta()) return nudo().posiciones;
+if (E.vista === 'visita') return sub.opciones();
+if (E.vista === 'ficha') return C.cierre.vale.opciones;
+return [];
+}
+const libre = (pos) => Number.isInteger(pos) && pos >= 0 && pos < opciones().length;
+function ir(vista) {
+E.vista = vista; E.marcada = null;
+avisa({ tipo: 'vista', vista });
+}
+sub.suscribir((s) => {
+if (E.vista !== 'visita') return;
+E.marcada = sub.E.marcada;
+if (s.tipo !== 'vista') avisa(s);
+else if (s.vista === 'paso') avisa({ tipo: 'paso', paso: sub.paso() });
+else if (s.vista === 'fin') { E.camino = [...sub.E.camino]; ir('visto'); }
+});
+function entrarEnVisita() {
+sub.reiniciar(); sub.responder(0);
+ir('visita'); sub.seguir();
+}
+const resumen = () => ({ v1: [...E.v1], v2: [...E.v2], camino: [...E.camino], movidas: movidas(E.v1, E.v2), cerca: cerca(C, E.v2), vale: E.vale, paraque: E.paraque });
+function guarda(pos, opcion, contenido) {
+asienta('eleccion', 'jugador', contenido);
+return avisa({ tipo: 'eleccion', pos, opcion, ...contenido });
+}
+function responder(pos) {
+if (!libre(pos)) return null;
+if (E.vista === 'visita') return sub.responder(pos);
+E.marcada = null;
+const o = opciones()[pos];
+if (E.vista === 'ficha') {
+E.vale = pos;
+const s = guarda(pos, o, { pregunta: 'vale', pos, texto: o.texto });
+ir('paraque'); return s;
+}
+const v = vuelta();
+E['v' + v][E.n] = pos;
+const s = guarda(pos, o, { vuelta: v, nudo: nudo().id, pos, texto: o.titular, de: autorDe(C, E.n, pos) });
+if (E.n + 1 < C.nudos.length) { E.n += 1; ir(E.vista); } else if (v === 1) entrarEnVisita(); else ir('ficha');
+return s;
+}
+function marcar(pos) {
+if (!libre(pos)) return false;
+if (E.vista === 'visita') return sub.marcar(pos);
+if (E.marcada !== pos) { E.marcada = pos; avisa({ tipo: 'marca', pos }); }
+return true;
+}
+function soltar() {
+if (E.vista === 'visita') return sub.soltar();
+if (E.marcada === null) return false;
+E.marcada = null; avisa({ tipo: 'marca', pos: null });
+return true;
+}
+function sellar() { return E.marcada === null ? null : responder(E.marcada); }
 function escribir(texto) {
 if (E.vista !== 'paraque') return false;
 E.paraque = Array.from(String(texto == null ? '' : texto).trim()).slice(0, 300).join('');
 avisa({ tipo: 'paraque', texto: E.paraque });
 return true;
 }
-const resumen = () => ({ v1: [...E.v1], v2: [...E.v2], creencia: E.creencia, ...ficha(), vale: E.vale, paraque: E.paraque });
 function seguir() {
 switch (E.vista) {
 case 'portada':
 Object.assign(E, NUEVA());
-asienta('apertura', conduce, { pack: C.id, preguntas: C.preguntas.map((q) => q.id) });
+asienta('apertura', conduce, { pack: C.id, nudos: C.nudos.map((q) => q.id) });
 ir('v1'); return true;
-case 'taller': E.p = 0; ir('v2'); return true;
+case 'visita': return sub.seguir();
+case 'visto': E.n = 0; ir('v2'); return true;
 case 'paraque': asienta('cierre', conduce, resumen()); ir('fin'); return true;
 case 'fin': reiniciar(); return true;
 default: return false;
@@ -228,8 +305,7 @@ default: return false;
 }
 function reiniciar() { Object.assign(E, NUEVA()); ir('portada'); }
 return {
-C, E, agente, pieza, pregunta, opciones, creencias, ficha, resumen,
-sugerencia: () => sugerencia(C, E.v1, E.p),
+C, E, visita: sub, agente, pieza, nudo, opciones, resumen,
 ir, responder, marcar, soltar, sellar, seguir, escribir, reiniciar,
 suscribir(f) { oyentes.push(f); },
 };
@@ -529,15 +605,19 @@ return { hojaNueva, avatar, burbuja, opcionesDe, vistaPaso, alLinea, alMarcar, f
 const VUELTAS_EN_MEMORIA = 'Lo que eliges y escribes se queda en esta página: al recargar se pierde. No se envía a ningún sitio.';
 function crearPantallasVueltas({ motor, intenciones, anfitrion, libro }) {
 const { C, E } = motor;
+const V = motor.visita;
 const conduce = C.conduce || '42';
 const marcador = document.getElementById('marcador');
-const n = C.preguntas.length;
+const n = C.nudos.length;
 let aLaCaja = () => false;
 let campo = null;
 let acta = null;
 let fichero = null;
 const charla = crearCharla({ R: motor, intenciones: { ...intenciones, recibePreguntas: (f) => { aLaCaja = f; } }, conduce });
 const { burbuja, opcionesDe } = charla;
+const glosario = (l) => { const dl = el('dl', { class: 'aprendes' }); l.forEach((t) => { dl.append(el('dt', null, t.termino), el('dd', null, rico(t.es))); }); return dl; };
+const cuaderno = (l) => (l && l.length ? [el('h3', { class: 'separado' }, 'Al cuaderno'), glosario(l)] : []);
+const visita = crearCharla({ R: V, intenciones: { ...intenciones, recibePreguntas: () => {} }, conduce, trae: (p) => cuaderno(p.aprendes) });
 intenciones.recibePreguntas((t) => {
 if (E.vista !== 'paraque') return aLaCaja(t);
 motor.escribir(t); campo.value = E.paraque;
@@ -546,73 +626,60 @@ return true;
 const seguir = () => intenciones.seguir();
 const pon = (hoja, ...cosas) => hoja.append(...cosas.filter(Boolean));
 const vuelta = (i) => 'Vuelta ' + (i + 1) + (C.rotulos ? ' · ' + C.rotulos[i] : '');
-const nombre = (id) => (id == null ? C.creencia.nose : motor.agente(id).nombre);
-const deDe = (p, pos) => C.preguntas[p].opciones[pos].de;
 const dice = (t) => t && el('section', { class: 'charla', 'aria-label': 'Lo que dice ' + conduce }, burbuja(conduce, t));
 const pregunta = (t) => el('p', { class: 'pregunta separado' }, t);
+const lista = (l) => { const ul = el('ul', { class: 'llevas' }); l.forEach((t) => { ul.append(el('li', null, rico(t))); }); return ul; };
+const titular = (k, pos) => C.nudos[k].posiciones[pos].titular;
 const cita = (id) => {
 const x = motor.pieza(id);
 return el('div', { class: 'cita' }, el('q', null, x.texto), el('cite', null, x.autor + ' · ', el('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer' }, 'fuente')));
 };
 const papel = (...ids) => el('section', { class: 'papel', 'aria-label': 'Cita' }, ...ids.map(cita));
-const dos = (a, b) => { const f = document.createDocumentFragment(); f.append(el('b', null, rico(a))); if (b) f.append(el('br'), el('span', { class: 'tenue' }, rico(b))); return f; };
 const caja = () => anfitrion.voces && anfitrion.voces.length && charla.cajaElenco(anfitrion.voces, C.sugerencias);
 function pintaMarcador() {
 marcador.textContent = '';
+if (E.vista === 'visita') marcador.append('visita · parada ', el('b', null, String(V.E.camino.length)));
 const v = { v1: 1, v2: 2 }[E.vista];
-if (v) marcador.append('vuelta ', el('b', null, String(v)), '  pregunta ', el('b', null, E.p + 1 + '/' + n));
+if (v) marcador.append('vuelta ', el('b', null, String(v)), '  nudo ', el('b', null, E.n + 1 + '/' + n));
 }
 function vistaPortada(h) {
 pon(h, el('h1', null, C.titulo), parrafo(C.lema, 'lema'), ...C.portada.map((t) => parrafo(t)),
 parrafo(C.avisoGuion + ' Guion a fecha de ' + C.corte + '.', 'tenue'), C.autoria && !C.avisoGuion.includes(C.autoria) && parrafo(C.autoria, 'tenue'), parrafo(VUELTAS_EN_MEMORIA, 'tenue'), boton('Empezar  [Enter]', 'accion', seguir));
 }
-function vistaPregunta(h) {
-const q = motor.pregunta();
-pon(h, parrafo(vuelta(E.vista === 'v2' ? 1 : 0) + ' · pregunta ' + (E.p + 1) + ' de ' + n, 'caso'), el('h2', null, q.disputa), papel(q.pieza));
-if (E.vista === 'v1') { pon(h, dice(q.dice), pregunta('¿Cuál se parece más a lo que piensas?'), opcionesDe(q.opciones, (o) => rico(o.texto))); return; }
-const antes = E.v1[E.p]; const k = motor.sugerencia(); const pt = motor.ficha().patron;
-const firmada = (o) => {
-const a = motor.agente(o.de); const pos = q.opciones.indexOf(o);
-const firma = el('b', null, a.nombre); firma.style.color = a.color;
+function vistaNudo(h) {
+const q = motor.nudo(); const dos = E.vista === 'v2'; const antes = E.v1[E.n];
+const posicion = (o) => {
 const f = document.createDocumentFragment();
-f.append(rico(o.texto), el('br'), firma, el('span', { class: 'tenue' }, ' · ' + a.rol + (pos === antes ? ' · tu vuelta 1' : '') + (pos === k ? ' · la máquina' : '')));
+f.append(el('b', null, rico(o.titular)));
+if (dos && q.posiciones.indexOf(o) === antes) f.append(el('span', { class: 'tuya' }, ' · tu vuelta 1'));
+f.append(el('br'), el('span', { class: 'tenue' }, rico(o.razon)));
+if (dos) { const x = motor.pieza(o.pieza); f.append(el('span', { class: 'viene' }, 'viene de ', el('q', null, x.texto), ' · ' + x.autor)); }
 return f;
 };
-const ops = opcionesDe(q.opciones, firmada);
-const b = charla.botones(); b[antes].classList.add('estabas'); b[k].classList.add('sugerida');
-const origen = el('dl', { class: 'firmas' });
-q.opciones.forEach((o, pos) => { origen.append(el('dt', null, '[' + (pos + 1) + '] ' + motor.agente(o.de).nombre + ' sale de'), el('dd', null, cita(o.pieza || motor.agente(o.de).origen[0])), el('dd', { class: 'tenue' }, motor.agente(o.de).hace)); });
-pon(h, pregunta('¿Mantienes o te mueves?'), ops, el('h3', { class: 'separado' }, 'De dónde sale cada frase'), origen,
-el('div', { class: 'bloques' },
-el('section', { class: 'bloque', 'aria-label': 'Dónde estabas' }, el('h3', null, 'Dónde estabas'), parrafo('En la vuelta 1 elegiste la ' + (antes + 1) + ': ' + C.preguntas[E.p].opciones[antes].texto)),
-el('section', { class: 'bloque maquina', 'aria-label': 'La máquina' }, el('h3', null, 'La máquina'), parrafo('Tu patrón: ' + nombre(pt.de) + ', ' + pt.n + ' de ' + n + '. Lo coherente contigo aquí es la ' + (k + 1) + '.'))),
-caja());
+pon(h, parrafo(vuelta(dos ? 1 : 0) + ' · nudo ' + (E.n + 1) + ' de ' + n, 'caso'), el('h2', null, q.titulo), papel(...q.piezas),
+el('h3', { class: 'separado' }, 'En llano'), parrafo(q.llano), el('h3', null, 'Lo que hay que saber'), parrafo(q.saber),
+dos && el('section', { class: 'bloque visto', 'aria-label': 'Lo que viste en la visita' }, el('h3', null, 'Lo que viste en la visita'), lista(q.viste)),
+dice(q.dice), pregunta(dos ? '¿Te quedas o te mueves?' : '¿Con cuál te quedas?'), opcionesDe(q.posiciones, posicion));
+if (dos && antes != null) charla.botones()[antes].classList.add('estabas');
 }
-function vistaCreencia(h) {
-pon(h, el('h2', null, '¿Con quién has estado?'), E.hoja === 0 && dice(C.creencia.dice), opcionesDe(motor.creencias(), (a) => dos(a.nombre, a.sostiene)));
-}
-function vistaTaller(h) {
-pon(h, el('h2', null, vuelta(1)), dice(C.taller.dice), el('h3', { class: 'separado' }, 'Dónde se movió'), parrafo(C.taller.movio.rotulo),
-papel(...C.taller.movio.piezas), boton('Empezar la vuelta 2  [Enter]', 'accion', seguir));
+function vistaVisto(h) {
+const f = V.paso().fin; const cu = V.cuaderno();
+pon(h, parrafo('Después de la visita', 'caso'), el('h2', null, f.titulo), parrafo(f.texto), el('h3', { class: 'separado' }, 'Te llevas'), lista(f.llevas),
+parrafo('Tu camino: ' + E.camino.map((id) => V.recorrido().pasos.find((x) => x.id === id).titulo).join(' → '), 'tenue'),
+cu.length && el('h3', { class: 'separado' }, 'Tu cuaderno'), cu.length && glosario(cu), boton(vuelta(1) + '  [Enter]', 'accion', seguir));
 }
 function expediente(entero) {
-const f = motor.ficha();
-const cuenta = (l) => l.map((x) => nombre(x.de) + ' ' + x.n).join(' · ') || 'nadie';
-const ml = f.malaLectura === null ? 'no lo sabías' : f.malaLectura ? 'sí' : 'no';
-const filas = [
-n + ' posiciones · ' + f.desvios + (f.desvios === 1 ? ' desvío' : ' desvíos') + ' · sincronía ' + f.sincronia + ' de ' + n + ' · mala lectura ' + ml,
-'se apoya en: ' + cuenta(f.apoya),
-'critica: ' + cuenta(f.critica),
-'dónde se movió: ' + (f.movidas.map((m) => 'pregunta ' + (m.p + 1) + ' (' + nombre(deDe(m.p, m.a)) + ' → ' + nombre(deDe(m.p, m.b)) + ')').join(' · ') || 'en ninguna'),
-(E.creencia == null ? 'no sabía con quién estaba' : 'creía estar con ' + nombre(E.creencia)) + '; estuvo con ' + f.cabeza.map(nombre).join(' y '),
-'Universo: a quién cita este debate: ' + C.citados.map((x) => x.nombre).join(' · '),
-];
-if (entero) filas.push('¿vale la pena?: ' + (E.vale == null ? '—' : C.cierre.vale.opciones[E.vale]), '¿para qué?: ' + (E.paraque ? '«' + E.paraque + '»' : '—'));
+const r = motor.resumen(); const vale = C.cierre.vale.opciones[E.vale];
+const filas = ['Te moviste en ' + r.movidas.length + ' de ' + n,
+...r.movidas.map((m) => C.nudos[m.n].titulo + ' · de «' + titular(m.n, m.a) + '» a «' + titular(m.n, m.b) + '»'),
+'Tus posiciones finales salen de frases de: ' + (r.cerca.map((x) => x.autor + ' ' + x.n).join(' · ') || 'nadie')];
+if (entero) filas.push('¿vale la pena?: ' + (vale ? vale.texto : '—'), '¿para qué?: ' + (E.paraque ? '«' + E.paraque + '»' : '—'));
 return el('section', { class: 'expediente', 'aria-label': 'Tu ficha' }, ...filas.map((t) => el('p', null, t)));
 }
 function vistaFicha(h) {
-pon(h, el('h2', null, 'Tu ficha'), dice(C.cierre.dice || 'Esto es lo que una herramienta así diría de ti.'), expediente(false),
-papel(C.cierre.vale.pieza), opcionesDe(C.cierre.vale.opciones, (t) => rico(t)));
+const P = C.cierre.vale;
+pon(h, el('h2', null, 'Dónde te moviste'), dice(C.cierre.dice), expediente(false), papel(P.pieza), pregunta(P.pregunta),
+opcionesDe(P.opciones, (o) => { const f = document.createDocumentFragment(); f.append(el('b', null, rico(o.texto)), el('br'), el('span', { class: 'tenue' }, rico(o.razon))); return f; }));
 }
 function vistaParaque(h) {
 campo = el('input', { type: 'text', name: 'paraque', maxlength: '300', 'aria-label': 'Tu respuesta', autocomplete: 'off' });
@@ -621,7 +688,7 @@ campo.addEventListener('input', () => motor.escribir(campo.value));
 const form = el('form', null, campo, el('button', { type: 'submit', class: 'accion' }, 'Cerrar la ficha'));
 form.addEventListener('submit', (ev) => { ev.preventDefault(); motor.escribir(campo.value); seguir(); });
 const P = C.cierre.paraque;
-pon(h, el('h2', null, 'Al final, ¿para qué?'), papel(P.pieza), el('section', { class: 'caja42', 'aria-label': 'Tu respuesta' }, form, P.nota && parrafo(P.nota, 'tenue')));
+pon(h, el('h2', null, P.pregunta), papel(P.pieza), el('section', { class: 'caja42', 'aria-label': 'Tu respuesta' }, form, P.nota && parrafo(P.nota, 'tenue')));
 }
 function vistaFin(h) {
 acta = el('section', { class: 'acta', 'aria-label': 'El acta' });
@@ -638,14 +705,16 @@ acta.append(el('h3', { class: 'separado' }, 'El acta: ' + libro.registro().asien
 ...libro.fallos.map((f) => parrafo('No ha entrado en el acta: ' + f, 'aviso')), parrafo(VUELTAS_EN_MEMORIA, 'tenue'),
 el('a', { class: 'accion secundaria', href: fichero, download: 'acta-' + C.id + '.json' }, 'Descargar el acta'));
 }
-const VISTAS = { portada: vistaPortada, v1: vistaPregunta, creencia: vistaCreencia, taller: vistaTaller, v2: vistaPregunta, ficha: vistaFicha, paraque: vistaParaque, fin: vistaFin };
+const VISTAS = { portada: vistaPortada, v1: vistaNudo, visto: vistaVisto, v2: vistaNudo, ficha: vistaFicha, paraque: vistaParaque, fin: vistaFin };
 motor.suscribir((s) => {
-if (s.tipo === 'vista') {
+if (s.tipo === 'vista' || s.tipo === 'paso') {
 if (fichero) URL.revokeObjectURL(fichero);
 fichero = null; acta = null; campo = null;
-charla.hojaNueva(VISTAS[s.vista]);
+if (s.tipo === 'paso') visita.hojaNueva((h) => { h.append(parrafo('La visita', 'caso')); visita.vistaPaso(h); });
+else if (s.vista !== 'visita') charla.hojaNueva(VISTAS[s.vista]);
 pintaMarcador();
-} else if (s.tipo === 'marca') charla.alMarcar(s.pos);
+} else if (s.tipo === 'linea') visita.alLinea(s);
+else if (s.tipo === 'marca') (E.vista === 'visita' ? visita : charla).alMarcar(s.pos);
 });
 libro.suscribir(pintaActa);
 }
