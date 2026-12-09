@@ -6,6 +6,12 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+> **Nota del 9 de diciembre de 2026 · la 0.5.0 pasa a `main` y se publica.** «Moscas a cañonazos» y el tipo
+> «vueltas» pasan de la rama local `juego/moscas` a `main` (avance directo, sin commit de fusión) y se suben
+> a `origin/main` con permiso expreso de aleph, dado ese día. Las dos notas de abajo se escribieron antes,
+> cuando estaba sin publicar: valen como registro de ese momento. **Sin comprobar** al publicar: nadie lo ha
+> jugado entero a mano ni lo ha visto en un navegador (Playwright no está instalado).
+
 > **Nota del 9 de diciembre de 2026 · revisión de «Moscas a cañonazos» (rama `juego/moscas`, sin push).** Tres
 > revisores independientes dejaron siete hallazgos; cada uno se comprobó antes de tocar. Arreglados:
 > - **Autoría en la página de la red P2P** (importante). `anfitriones/oasis/destino.mjs` cambia el `avisoGuion`

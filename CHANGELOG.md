@@ -2,8 +2,8 @@
 
 ## 0.5.0 — 2026-12-09
 
-Un quinto tipo de pack, `vueltas`, y «Moscas a cañonazos» como pack. En la rama local `juego/moscas`, sin
-publicar.
+Un quinto tipo de pack, `vueltas`, y «Moscas a cañonazos» como pack. Publicada el 9 de diciembre de 2026
+con permiso expreso de aleph, sin que nadie la haya jugado entera a mano.
 
 - Tipo de pack «vueltas»: un debate que se juega dos veces y acaba en una ficha, sin aciertos ni puntos.
   Motor `nucleo/vueltas.mjs` (cumple el contrato de las intenciones directamente; las cuentas de la ficha
