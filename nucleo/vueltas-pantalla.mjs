@@ -3,7 +3,8 @@
 // Hermana de escenario.mjs y mesa.mjs: no decide nada, y lo que se pulsa sale como intención. Las
 // burbujas, las opciones, las fuentes y la caja de preguntas a 42 son de charla.mjs. Una vista por
 // cada una del motor:
-//   portada    título, lema, portada y el aviso de que es un guion
+//   portada    título, lema, portada, el aviso de que es un guion y quién escribió qué (autoria), si el
+//              destino ha cambiado el aviso
 //   v1         la pregunta (una cita, con su autora), lo que dice 42 y cuatro frases sin firma
 //   creencia   con quién crees que has estado: cada paradigma con su frase, y «Otro» o «No lo sé»
 //   taller     la entrada a la vuelta 2 y «Dónde se movió»: las piezas que dice el pack, tal cual
@@ -62,7 +63,7 @@ export function crearPantallasVueltas({ motor, intenciones, anfitrion, libro }) 
   // ---------- portada
   function vistaPortada(h) {
     pon(h, el('h1', null, C.titulo), parrafo(C.lema, 'lema'), ...C.portada.map((t) => parrafo(t)),
-      parrafo(C.avisoGuion + ' Guion a fecha de ' + C.corte + '.', 'tenue'), parrafo(VUELTAS_EN_MEMORIA, 'tenue'), boton('Empezar  [Enter]', 'accion', seguir));
+      parrafo(C.avisoGuion + ' Guion a fecha de ' + C.corte + '.', 'tenue'), C.autoria && !C.avisoGuion.includes(C.autoria) && parrafo(C.autoria, 'tenue'), parrafo(VUELTAS_EN_MEMORIA, 'tenue'), boton('Empezar  [Enter]', 'accion', seguir));
   }
 
   // ---------- las dos vueltas
@@ -71,7 +72,7 @@ export function crearPantallasVueltas({ motor, intenciones, anfitrion, libro }) 
     pon(h, parrafo(vuelta(E.vista === 'v2' ? 1 : 0) + ' · pregunta ' + (E.p + 1) + ' de ' + n, 'caso'), el('h2', null, q.disputa), papel(q.pieza));
     if (E.vista === 'v1') { pon(h, dice(q.dice), pregunta('¿Cuál se parece más a lo que piensas?'), opcionesDe(q.opciones, (o) => rico(o.texto))); return; }
     const antes = E.v1[E.p]; const k = motor.sugerencia(); const pt = motor.ficha().patron;
-    // 1 · la ficha: cada frase firmada; debajo, la cita de la que sale cada una.
+    // 1 · la ficha: cada frase firmada; debajo, la cita de la que sale cada una y lo que hace su paradigma.
     const firmada = (o) => {
       const a = motor.agente(o.de); const pos = q.opciones.indexOf(o);
       const firma = el('b', null, a.nombre); firma.style.color = a.color;
@@ -82,7 +83,7 @@ export function crearPantallasVueltas({ motor, intenciones, anfitrion, libro }) 
     const ops = opcionesDe(q.opciones, firmada);
     const b = charla.botones(); b[antes].classList.add('estabas'); b[k].classList.add('sugerida');
     const origen = el('dl', { class: 'firmas' });
-    q.opciones.forEach((o, pos) => { origen.append(el('dt', null, '[' + (pos + 1) + '] ' + motor.agente(o.de).nombre + ' sale de'), el('dd', null, cita(o.pieza || motor.agente(o.de).origen[0]))); });
+    q.opciones.forEach((o, pos) => { origen.append(el('dt', null, '[' + (pos + 1) + '] ' + motor.agente(o.de).nombre + ' sale de'), el('dd', null, cita(o.pieza || motor.agente(o.de).origen[0])), el('dd', { class: 'tenue' }, motor.agente(o.de).hace)); });
     pon(h, pregunta('¿Mantienes o te mueves?'), ops, el('h3', { class: 'separado' }, 'De dónde sale cada frase'), origen,
       el('div', { class: 'bloques' },
         el('section', { class: 'bloque', 'aria-label': 'Dónde estabas' }, el('h3', null, 'Dónde estabas'), parrafo('En la vuelta 1 elegiste la ' + (antes + 1) + ': ' + C.preguntas[E.p].opciones[antes].texto)),

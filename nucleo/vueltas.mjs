@@ -145,10 +145,11 @@ export function crearMotorVueltas(C) {
   }
   function sellar() { return E.marcada === null ? null : responder(E.marcada); }
 
-  // La respuesta de texto: solo en su vista, recortada a 300 caracteres.
+  // La respuesta de texto: solo en su vista, recortada a 300 caracteres (por puntos de código: un emoji
+  // no se parte por la mitad).
   function escribir(texto) {
     if (E.vista !== 'paraque') return false;
-    E.paraque = String(texto == null ? '' : texto).trim().slice(0, 300);
+    E.paraque = Array.from(String(texto == null ? '' : texto).trim()).slice(0, 300).join('');
     avisa({ tipo: 'paraque', texto: E.paraque });
     return true;
   }

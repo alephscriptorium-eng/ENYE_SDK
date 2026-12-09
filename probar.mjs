@@ -822,6 +822,30 @@ await prueba('la revisión de vueltas rechaza un pack mal formado y dice dónde'
   cierto(/fuente 1: url no https/.test(roto((c) => { c.fuentes[0].url = 'ftp://x'; })));
   cierto(/faltan las preguntas/.test(roto((c) => { delete c.preguntas; })), 'sin preguntas no revienta');
 });
+await prueba('la revisión de vueltas pide nombre y «sostiene» a cada fuente, no revienta con una entrada nula, y la autoría sale aunque cambie el aviso', async () => {
+  const roto = (f) => { const c = copia(MV); f(c); return revisar(c).join(' | '); };
+  cierto(/fuente 1 nombre: texto vacío/.test(roto((c) => { delete c.fuentes[0].nombre; })));
+  cierto(/fuente 1 sostiene: texto vacío/.test(roto((c) => { c.fuentes[0].sostiene = ' '; })));
+  cierto(/autoria: texto vacío/.test(roto((c) => { c.autoria = ''; })));
+  for (const [que, f] of [['elenco', (c) => c.elenco.push(null)], ['piezas', (c) => c.piezas.push(null)], ['preguntas', (c) => c.preguntas.push(null)],
+    ['opciones', (c) => { c.preguntas[0].opciones[0] = null; }], ['citados', (c) => c.citados.push(null)], ['fuentes', (c) => c.fuentes.push(null)]]) {
+    let r = null; try { r = roto(f); } catch (e) { r = 'REVIENTA ' + e.message; }
+    cierto(r !== '' && !/^REVIENTA/.test(r), 'una entrada nula en ' + que + ': ' + r);
+  }
+  const m = crearMotorVueltas(MV); const i = crearIntenciones(m);
+  i.seguir(); i.elegir(1); i.elegir(2); i.elegir(3); i.elegir(2); i.seguir(); i.elegir(1); i.elegir(2); i.elegir(4); i.elegir(3);
+  igual(m.E.vista, 'paraque'); m.escribir('x'.repeat(299) + String.fromCodePoint(0x1F600) + 'y');
+  igual(Array.from(m.E.paraque).length, 300); igual(m.E.paraque.slice(-2), String.fromCodePoint(0x1F600), 'el emoji entra entero');
+  m.escribir('x'.repeat(299) + String.fromCodePoint(0x1F600)); cierto(m.E.paraque.endsWith(String.fromCodePoint(0x1F600)));
+  m.escribir('x'.repeat(300) + String.fromCodePoint(0x1F600)); igual(m.E.paraque, 'x'.repeat(300), 'sin media letra al final');
+  const otro = abrirPagina(montar({ contenido: { ...MV, avisoGuion: 'Aviso del destino.', autoria: 'Lo escribió Claude.' }, intercambios: GUION_D }, 'suelto').html);
+  cierto(letra(otro.pantalla).includes('Aviso del destino.') && letra(otro.pantalla).includes('Lo escribió Claude.'), 'la autoría sale aunque el destino cambie el aviso');
+  const igualAviso = abrirPagina(montar({ contenido: { ...MV, avisoGuion: 'Maqueta. Lo escribió Claude.', autoria: 'Lo escribió Claude.' }, intercambios: GUION_D }, 'suelto').html);
+  igual(letra(igualAviso.pantalla).split('Lo escribió Claude.').length, 2, 'si el aviso ya la dice, no se repite');
+  const p = abrirPagina(leePagina('moscas', 'suelto'));
+  p.tecla('Enter'); for (const k of '22232') p.tecla(k); p.tecla('1'); p.tecla('Enter'); igual(p.ventana.juego.motor.E.vista, 'v2');
+  cierto(letra(p.pantalla.querySelector('.firmas')).includes('No está en el hilo: Elizabeth Duval le da voz'), 'en la vuelta 2, la formalización dice que Duval le da voz');
+});
 await prueba('las cuentas de la ficha son funciones puras: patrón, sugerencia, desvíos, sincronía, mala lectura, apoyos y críticas', () => {
   const pt = (v) => { const x = patron(MV, v); return x.de + ' ' + x.n; };
   igual(pt([0, 1, 2]), 'a 3'); igual(pt([0, 0, 0]), 'a 1', 'con empate, el primero del elenco'); igual(pt([1, 0, 1]), 'b 2'); igual(pt([null, null, null]), 'null 0');

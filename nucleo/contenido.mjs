@@ -282,7 +282,8 @@ export function revisarTramos(c) {
 //   taller      { dice, movio: { rotulo, piezas: [ids] } }: la entrada a la vuelta 2.
 //   cierre      { dice?, vale: { pieza, opciones: 2 a 4 textos }, paraque: { pieza, nota? } }.
 //   fuentes     [{ nombre, url (https), sostiene }].
-//   Opcionales: rotulos (los nombres de las dos vueltas, dos textos) y sugerencias (para la caja de 42).
+//   Opcionales: rotulos (los nombres de las dos vueltas, dos textos), sugerencias (para la caja de 42) y
+//   autoria (quién escribió qué: la portada lo dice aunque un destino cambie el avisoGuion).
 export function revisarVueltas(c) {
   const fallos = [];
   const pide = (cond, msg) => { if (!cond) fallos.push(msg); };
@@ -296,7 +297,7 @@ export function revisarVueltas(c) {
   lista(c.portada).forEach((t, i) => texto(t, `portada ${i + 1}`));
   const piezas = new Set();
   pide(lista(c.piezas).length > 0, 'faltan las piezas');
-  lista(c.piezas).forEach((x, i) => {
+  lista(c.piezas).map(nodo).forEach((x, i) => {
     const dx = `pieza ${x.id || i + 1}`;
     pide(/^[a-z0-9]+$/.test(x.id || '') && !piezas.has(x.id), `${dx}: id no válido o repetido`);
     piezas.add(x.id);
@@ -306,14 +307,14 @@ export function revisarVueltas(c) {
   const hay = (id, donde) => pide(piezas.has(id), `${donde}: la pieza «${id}» no existe`);
   const conduce = c.conduce || '42';
   const elenco = new Set();
-  lista(c.elenco).forEach((a, i) => {
+  lista(c.elenco).map(nodo).forEach((a, i) => {
     pide(/^[a-z0-9]+$/.test(a.id || '') && a.id !== 'tu' && !elenco.has(a.id), `elenco ${i + 1}: id no válido o repetido`);
     elenco.add(a.id);
     texto(a.nombre, `elenco ${a.id} nombre`); texto(a.rol, `elenco ${a.id} rol`); texto(a.hace, `elenco ${a.id} hace`);
     pide(/^#[0-9a-f]{6}$/i.test(a.color || ''), `elenco ${a.id}: color #rrggbb`);
   });
   pide(elenco.has(conduce), `conduce: «${conduce}» no está en el elenco`);
-  const paradigmas = lista(c.elenco).filter((a) => a.id !== conduce);
+  const paradigmas = lista(c.elenco).map(nodo).filter((a) => a.id !== conduce);
   const ids = new Set(paradigmas.map((a) => a.id));
   pide(paradigmas.length >= 2, 'hacen falta al menos dos paradigmas');
   paradigmas.forEach((a) => {
@@ -324,16 +325,16 @@ export function revisarVueltas(c) {
     pide(contra.length > 0 && contra.every((x) => ids.has(x) && x !== a.id), `paradigma ${a.id}: «contra» debe nombrar a otro paradigma`);
   });
   pide(lista(c.citados).length > 0, 'faltan los citados');
-  lista(c.citados).forEach((x, i) => { texto(x.nombre, `citado ${i + 1} nombre`); pide(lista(x.piezas).length > 0, `citado ${i + 1}: sin piezas`); lista(x.piezas).forEach((id) => hay(id, `citado ${i + 1}`)); });
+  lista(c.citados).map(nodo).forEach((x, i) => { texto(x.nombre, `citado ${i + 1} nombre`); pide(lista(x.piezas).length > 0, `citado ${i + 1}: sin piezas`); lista(x.piezas).forEach((id) => hay(id, `citado ${i + 1}`)); });
   const preguntas = new Set();
   pide(lista(c.preguntas).length > 0, 'faltan las preguntas');
-  lista(c.preguntas).forEach((q, qi) => {
+  lista(c.preguntas).map(nodo).forEach((q, qi) => {
     const dq = `pregunta ${q.id || qi + 1}`;
     pide(/^[a-z0-9]+$/.test(q.id || '') && !preguntas.has(q.id), `${dq}: id no válido o repetido`);
     preguntas.add(q.id);
     hay(q.pieza, dq); texto(q.disputa, `${dq} disputa`);
     if ('dice' in q) texto(q.dice, `${dq} dice`);
-    const ops = lista(q.opciones);
+    const ops = lista(q.opciones).map(nodo);
     pide(ops.length === OPCIONES_POR_RONDA, `${dq}: deben ser ${OPCIONES_POR_RONDA} opciones`);
     pide(new Set(ops.map((o) => o.de)).size === ops.length, `${dq}: cada opción, de un paradigma distinto`);
     ops.forEach((o, oi) => {
@@ -355,6 +356,10 @@ export function revisarVueltas(c) {
   if ('nota' in paraque) texto(paraque.nota, 'cierre paraque nota');
   if ('rotulos' in c) pide(lista(c.rotulos).length === 2 && c.rotulos.every((t) => typeof t === 'string' && t.trim()), 'rotulos: dos textos, uno por vuelta');
   pide(lista(c.fuentes).length > 0, 'sin fuentes');
-  lista(c.fuentes).forEach((f, fi) => pide(/^https:\/\//.test(f.url || '') && typeof f.sostiene === 'string', `fuente ${fi + 1}: url no https o sin «sostiene»`));
+  lista(c.fuentes).map(nodo).forEach((f, fi) => {
+    pide(/^https:\/\//.test(f.url || '') && typeof f.sostiene === 'string', `fuente ${fi + 1}: url no https o sin «sostiene»`);
+    texto(f.nombre, `fuente ${fi + 1} nombre`); texto(f.sostiene, `fuente ${fi + 1} sostiene`);
+  });
+  if ('autoria' in c) texto(c.autoria, 'autoria');
   return fallos;
 }
