@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimizando el pensamiento · vuelta 3, en la consola</title>
+<meta name="description" content="Cómo seguir una partida de «Optimizando el pensamiento», el juego 5 de Ñ_SDK, con el traje asistente-ensayistico de traje-sdk en una consola: descargar el acta, exportar el mundo, ponerse el traje y pedir. Con sus límites.">
+<link rel="stylesheet" href="../puesta-en-marcha/fanzine.css">
+<link rel="stylesheet" href="../puesta-en-marcha/esquemas.css">
+<style>
+/* Las mismas reglas que docs/licenciando/licenciando.css para la barra y los enlaces: esta carpeta no depende de aquella. */
+.barra { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; }
+.barra a { color: #000; background: #fff; border: 1.5px solid #000; padding: 6px 12px; text-decoration: none; font-weight: bold; }
+.barra a:hover, .barra a[aria-current="page"] { background: #000; color: #fff; }
+.txt a, .tbl a, .dudas a, .key-concept a { color: #000; text-underline-offset: 2px; }
+.txt a:hover, .tbl a:hover, .dudas a:hover, .key-concept a:hover { background: #000; color: #fff; }
+pre.codigo { background: #000; color: #fff; padding: 10px 12px; overflow-x: auto; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <span class="stamp"><span aria-hidden="true">● </span>GUÍA</span>
+  <h1>Optimizando el pensamiento</h1>
+  <p class="sub">Ñ_SDK · juego 5 · vuelta 3</p>
+  <p class="sub2">la partida sigue con una herramienta de verdad</p>
+  <span class="issue">9 dic 2026</span>
+</header>
+
+<nav class="barra" aria-label="Optimizando el pensamiento">
+  <a href="../index.html">← Ñ_SDK</a>
+  <a href="../jugar/pensamiento.html">Jugar</a>
+  <a href="../catalogo.html#pensamiento">Catálogo</a>
+  <a href="sesion.html">Sesión</a>
+  <a href="vuelta-3.html" aria-current="page">Vuelta 3</a>
+</nav>
+
+<main>
+<p class="callout">Sin probar con el traje puesto</p>
+<p class="key-concept"><strong>Escrita el 9 de diciembre de 2026, en la 0.6.0, en la rama local <code>juego/pensamiento</code> de Ñ_SDK, sin publicar.</strong> Hasta que se publique, el clon de GitHub no trae este juego ni el exportador. Nadie ha jugado todavía la vuelta 3 con el traje puesto: el exportador está probado con pruebas automáticas; no se ha instalado el paquete desde el registro ni se le ha pedido ningún gesto.</p>
+  <p class="txt">Este documento existe en dos formatos, con el mismo contenido: <code>vuelta-3.md</code> y <code>vuelta-3.html</code> (esta) (esta), con la piel de <code>../puesta-en-marcha/</code>.</p>
+
+<section class="sec" id="que" aria-labelledby="t-que">
+  <h2 id="t-que">Qué es</h2>
+  <p class="txt">En la visita del juego ves por dentro, sin tocarlo, el programa que Evgeny Morozov se hizo para escribir su ensayo. Es una visita guionizada, contada con sus capturas y sus hilos.</p>
+  <p class="txt">traje-sdk ha publicado una skill que hace cosas parecidas en una consola: el traje <strong>asistente-ensayistico</strong>, que un agente de consola (p. ej. Claude Code) sigue sobre una carpeta de textos, «el mundo». Ficha a un autor, busca dónde cambió de postura, cruza a dos, coteja una cita y, antes de que escribas algo, busca en los textos lo que te contradice.</p>
+  <p class="txt">La vuelta 3 es eso: tu acta y las citas del juego, convertidas en un mundo, y el traje encima.</p>
+</section>
+
+<section class="sec" id="pasos" aria-labelledby="t-pasos">
+  <h2 id="t-pasos">Los pasos</h2>
+  <ol class="dudas">
+    <li class="key-concept"><strong>Juega</strong> la partida entera, en <a href="../jugar/pensamiento.html">la página</a>.</li>
+    <li class="key-concept"><strong>Descarga el acta</strong> al final: «Descargar el acta» deja <code>acta-pensamiento.json</code>.</li>
+    <li class="key-concept"><strong>Clona Ñ_SDK</strong> (sin dependencias: basta Node 18 o posterior). Hasta que se publique la 0.6.0, este juego y el exportador están solo en la rama local <code>juego/pensamiento</code>.</li>
+    <li class="key-concept"><strong>Exporta</strong> el mundo, con tu acta. Sin <code>--acta</code> sale igual, con <code>hipotesis.md</code> en blanco para escribir tus posiciones a mano.</li>
+    <li class="key-concept"><strong>Ponte el traje</strong>, en la carpeta del mundo. El paquete está en el registro de la forja de alephscriptorium.</li>
+    <li class="key-concept"><strong>Pide</strong>, en una sesión de Claude Code abierta en esa carpeta, en el orden de la tabla. <code>VUELTA-3.md</code>, dentro del mundo, lo repite.</li>
+  </ol>
+  <p class="txt">Paso 3:</p>
+  <pre class="codigo"><code>git clone https://github.com/alephscriptorium-eng/ENYE_SDK.git
+cd ENYE_SDK</code></pre>
+  <p class="txt">Paso 4:</p>
+  <pre class="codigo"><code>node anfitriones/vestidor/exportar-mundo.mjs pensamiento --acta ~/Descargas/acta-pensamiento.json --salida ../mundo-pensamiento</code></pre>
+  <p class="txt">Paso 5:</p>
+  <pre class="codigo"><code>cd ../mundo-pensamiento
+echo "@aleph:registry=https://git.alephscriptorium.eu/api/packages/aleph/npm/" &gt; .npmrc
+npm install @aleph/traje-sdk
+npx traje-sdk ponerse asistente-ensayistico --runtime claude</code></pre>
+  <p class="txt">Paso 6:</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>N</th><th>Petición</th><th>Gesto</th><th>Qué contesta</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>«fondo de Elizabeth Duval»</td><td>fondo</td><td>Qué hay de ella en la carpeta y qué falta</td></tr>
+      <tr><th scope="row">2</th><td>«ficha de Elizabeth Duval»</td><td>ficha</td><td>Qué define, a quién critica, sobre quién construye, a quién contesta</td></tr>
+      <tr><th scope="row">3</th><td>«giros de Elizabeth Duval»</td><td>giros</td><td>Dónde cambió de postura; con piezas de pocos días, dice en cuántos textos se apoya</td></tr>
+      <tr><th scope="row">4</th><td>«fondo de Evgeny Morozov», «ficha de…» y el «universo» de los dos</td><td>fondo, ficha, universo</td><td>A quién cita cada cual, cuánto y con qué peso</td></tr>
+      <tr><th scope="row">5</th><td>«cruce Elizabeth Duval × Evgeny Morozov»</td><td>cruce</td><td>Qué citan los dos y en qué difiere el uso</td></tr>
+      <tr><th scope="row">6</th><td>«coteja esta cita», con una posición y la pieza de la que el juego dice que sale</td><td>cotejo</td><td>Si lo que el juego le atribuye aguanta contra el texto</td></tr>
+      <tr><th scope="row">7</th><td>«tumba: &lt;tu posición&gt;», una por una, desde <code>hipotesis.md</code></td><td>tumbar</td><td>Lo que en el fondo la contradice: cae, tocada o en pie con lo leído</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="txt">Los nombres de la tabla no están escritos a mano en el exportador: salen de las piezas del pack (la autora con más piezas va primero).</p>
+</section>
+
+<section class="sec" id="mundo" aria-labelledby="t-mundo">
+  <h2 id="t-mundo">Qué hay en el mundo</h2>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Fichero</th><th>Qué lleva</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>CALIBRACION.md</code></th><td>Qué es este mundo: el corpus de un debate, 19 tuits y respuestas en español e inglés, que se citan por autor, fecha y enlace. Pequeño a propósito</td></tr>
+      <tr><th scope="row"><code>fondo/&lt;autor&gt;/</code></th><td>Las citas del juego, literales, una carpeta por autor: Evgeny Morozov, Elizabeth Duval, E.A. Glez. y Clara de Limón</td></tr>
+      <tr><th scope="row"><code>hipotesis.md</code></th><td>Tu posición de la vuelta 2 en cada nudo, con la cita de la que sale; dónde te moviste, tu camino por la visita, tu «¿vale la pena?» y tu «¿para qué?», cada una con su «tumba: …»</td></tr>
+      <tr><th scope="row"><code>VUELTA-3.md</code></th><td>Cómo ponerse el traje, las siete peticiones y los límites</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="txt">Las posiciones entre las que eliges las escribió Claude para el juego: son guion, y no entran en <code>fondo/</code>. En <code>hipotesis.md</code> sí están, porque haber elegido una es tu posición. Lo que se pone a prueba es tuyo, no de ningún autor.</p>
+</section>
+
+<section class="sec" id="limites" aria-labelledby="t-limites">
+  <h2 id="t-limites">Límites</h2>
+  <ul class="dudas">
+    <li class="key-concept"><strong>El traje es una skill</strong>: instrucciones y plantillas. No tiene interfaz ni base de datos.</li>
+    <li class="key-concept"><strong>No se ha usado todavía con textos de verdad.</strong> En traje-sdk solo están probados su contador de nombres y el ciclo de ponérselo y quitárselo.</li>
+    <li class="key-concept"><strong>No es el programa de la visita.</strong> Sale de lo que Morozov contó en público. No usa código suyo, no tiene relación con él ni su aval.</li>
+    <li class="key-concept"><strong>El fondo es pequeño a propósito</strong>: 19 piezas de un debate de pocos días. Lo que concluya el traje vale para ellas, no para la obra de nadie.</li>
+    <li class="key-concept"><strong>Nada viaja por red</strong> salvo la instalación del paquete: el acta y el mundo se quedan en tu equipo.</li>
+  </ul>
+</section>
+
+<section class="sec" id="origen" aria-labelledby="t-origen">
+  <h2 id="t-origen">De dónde sale cada cosa</h2>
+  <ul class="dudas">
+    <li class="key-concept">El traje: <a href="https://git.alephscriptorium.eu/aleph/traje-sdk/src/branch/main/armarios/escribir-e-investigar/asistente-ensayistico">traje-sdk, <code>asistente-ensayistico</code></a>.</li>
+    <li class="key-concept">El exportador: <code>anfitriones/vestidor/</code> de Ñ_SDK, con su <code>LEEME.md</code>.</li>
+    <li class="key-concept">Las citas: el pack <code>packs/pensamiento/</code>. Corte: 9 de diciembre de 2026.</li>
+  </ul>
+</section>
+</main>
+
+<nav class="barra" aria-label="Optimizando el pensamiento, al pie">
+  <a href="../index.html">← Ñ_SDK</a>
+  <a href="../jugar/pensamiento.html">Jugar</a>
+  <a href="../catalogo.html#pensamiento">Catálogo</a>
+  <a href="sesion.html">Sesión</a>
+  <a href="vuelta-3.html" aria-current="page">Vuelta 3</a>
+</nav>
+
+<p class="footer">Ñ_SDK · GPL-3.0-or-later + Animus Iocandi · piel fanzine de la familia</p>
+</body>
+</html>
