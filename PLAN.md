@@ -101,7 +101,7 @@ fija un contrato. Su primer pack es `packs/moscas/` («Moscas a cañonazos»).
 
 | Parte | Contrato |
 |---|---|
-| Pack | `"tipo": "vueltas"`. Lo exige `revisarVueltas` (`nucleo/contenido.mjs`): `elenco` (quien conduce y los paradigmas, cada uno con `sostiene`, `origen` y `contra`), `piezas` (citas tal cual, con autor y url https), `citados`, `preguntas` (cuatro opciones `{ texto, de }`, cada una de un paradigma distinto), `creencia`, `taller`, `cierre` y `fuentes` |
+| Pack | `"tipo": "vueltas"`. Lo exige `revisarVueltas` (`nucleo/contenido.mjs`): `elenco` (quien conduce y los paradigmas, cada uno con `sostiene`, `origen` y `contra`), `piezas` (citas tal cual, con autor y url https), `citados`, `preguntas` (cuatro opciones `{ texto, de }`, cada una de un paradigma distinto), `creencia`, `taller`, `cierre` y `fuentes` (cada una con `nombre`, url https y `sostiene`). Opcional, `autoria`: quién escribió qué; la portada lo dice aunque un destino cambie el `avisoGuion` |
 | Vistas | portada → vuelta 1 (una por pregunta) → creencia → taller → vuelta 2 → ficha (con «¿vale la pena?») → «¿para qué?» → fin → portada |
 | Intenciones | Las de siempre: `elegir`/`responder`, `marcar`, `soltar`, `sellar`, `seguir`; el texto del «¿para qué?» entra por `escribir(texto)` o por la intención `preguntar` en esa vista. Nunca más de cuatro cosas que elegir a la vez. Entradas y voces no distinguen este motor de los otros |
 | Estado | `E.v1` y `E.v2` (la posición elegida en cada pregunta), `E.creencia` (un paradigma, o `null` con «No lo sé»), `E.vale` y `E.paraque` |

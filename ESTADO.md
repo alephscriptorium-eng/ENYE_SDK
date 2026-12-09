@@ -6,6 +6,35 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+> **Nota del 9 de diciembre de 2026 · revisión de «Moscas a cañonazos» (rama `juego/moscas`, sin push).** Tres
+> revisores independientes dejaron siete hallazgos; cada uno se comprobó antes de tocar. Arreglados:
+> - **Autoría en la página de la red P2P** (importante). `anfitriones/oasis/destino.mjs` cambia el `avisoGuion`
+>   del pack por el suyo, y en esa página desaparecía que las frases y lo que dice 42 las escribió Claude y que
+>   las citas son de sus autores. No se ha tocado `anfitriones/` (el encargo solo lo deja si sus pruebas lo
+>   piden): el pack lleva un campo nuevo, `autoria`, y la portada de las vueltas lo pinta cuando el aviso no lo
+>   dice ya. En la página suelta no se repite. Queda para aleph si prefiere encadenar los dos avisos en
+>   `destino.mjs` (línea 25), que arreglaría lo mismo para cualquier tipo.
+> - **La pregunta 7 ya no parte un emoji**: `escribir` recorta 300 puntos de código, no 300 unidades UTF-16.
+> - **`revisarVueltas`** exige `nombre` y `sostiene` con texto en cada fuente (y `autoria` con texto si
+>   está), y una entrada nula en elenco, piezas, preguntas, opciones, citados o fuentes da un fallo que dice
+>   dónde en vez de reventar.
+> - **En la vuelta 2, cada paradigma dice de dónde sale** (`hace`) bajo su cita: la formalización deja dicho
+>   que no está en el hilo y que Elizabeth Duval le da voz. Antes podía leerse que Duval la sostiene.
+> - **Textos**: el catálogo decía que Duval «le hace» las preguntas a Morozov (ahora «hace siete preguntas»,
+>   como la portada del pack); la portada decía «tres maneras de jugar» con enlace a los cinco tipos (ahora
+>   «cinco»; el error venía de antes de la rama) y «141 pruebas» (ahora 142); `ARQUITECTURA.md` contaba
+>   «Tres tipos» en su tabla de piezas y titulaba «El acta vale para las tres» (ahora cinco tipos y «para todos
+>   los tipos», con los asientos de las vueltas; también venía de `main`). `PLAN.md`: fuentes y `autoria`.
+> - **Prueba nueva** (ninguna cambiada): fuentes sin nombre o sin «sostiene», seis entradas nulas, el emoji en
+>   el corte, la autoría con el aviso cambiado y sin repetirse, y el `hace` de la formalización en la página.
+>
+> **Comprobado:** `node probar.mjs` → «142 pruebas bien, 0 mal.» · `node construir.mjs` → `dist/moscas.html`
+> 95 799 bytes, `dist/oasis/src/games/moscas/index.html` 80 672 (ahora con «las escribió Claude»), `dist/tecous/moscas.html`
+> 89 632; las otras cuatro, igual: 84 797, 95 551, 101 917 y 101 167. Lo nuevo de las vueltas pegado pesa 14 441
+> bytes de un presupuesto de 14 500: lo siguiente que se pinte en su pantalla pide aligerar antes.
+> **Sin comprobar:** todo lo de la nota anterior sigue sin comprobar en un navegador (Playwright no está
+> instalado); tampoco cómo se ve la línea nueva del `hace` ni la de la autoría.
+
 > **Nota del 9 de diciembre de 2026 · «Moscas a cañonazos» y el tipo «vueltas», 0.5.0 sin publicar.** Está en
 > la rama local `juego/moscas`, sacada de `main` (`0f29e8f`), **sin push y sin publicar**: no está en `main`
 > ni en el portal. Por encargo de aleph (diseño aprobado el 9 de diciembre de 2026):

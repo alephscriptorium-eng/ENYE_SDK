@@ -12,7 +12,7 @@ cosas para que cambiar una no obligue a tocar las otras.
 
 | Pieza | Pregunta que responde | Hoy hay |
 |---|---|---|
-| **Pack** | ¿A qué se juega? | Tres tipos: test («¿Compila?», `packs/compila/`), recorridos («Fabricando consenso», `packs/consenso/`) y deslinde («Licenciando el consenso», `packs/licencia/`) |
+| **Pack** | ¿A qué se juega? | Cinco tipos: test («¿Compila?», `packs/compila/`), recorridos («Fabricando consenso», `packs/consenso/`), deslinde («Licenciando el consenso», `packs/licencia/`), tramos («¿Compila? #LaLigaGate», `packs/laligagate/`) y vueltas («Moscas a cañonazos», `packs/moscas/`) |
 | **Entradas** | ¿Quién lo maneja? | Teclado y ratón · agitar ante la cámara · dedos · voz |
 | **Voces de 42** | ¿Quién responde? | Guion en la página · modelo local (Ollama) |
 | **Anfitriones** | ¿Dónde corre? | Suelto (doble clic o web) · Red P2P (p. ej. Oasis) · junto a una capa legal (p. ej. TECOUS), simulada |
@@ -209,12 +209,13 @@ preguntas, que comparte con `escenario.mjs`) y `mesa.mjs` (la pantalla), con los
   decisión (consecuencias del elenco y opciones con motivo, sin acierto), el papel en tres capas y los
   asientos que se emiten para el acta.
 
-### El acta vale para las tres
+### El acta vale para todos los tipos
 
 `nucleo/acta.mjs` no sabe a qué se juega. La clase de un asiento es una palabra abierta; solo cuatro
 tienen regla (`apertura`, `cierre`, `reemplazo`, `lapida`). El deslinde usa `hecho`, `eleccion` y
-`acuerdo`. El motor no escribe en el acta: avisa con `{ tipo: 'asiento', asiento }` y quien lo monta
-le pone partida y fecha y lo da de alta.
+`acuerdo`; las vueltas (`vueltas.mjs`), `apertura`, `eleccion` y `cierre`, sin `sobre`. El motor no
+escribe en el acta: avisa con `{ tipo: 'asiento', asiento }` y quien lo monta le pone partida y fecha
+y lo da de alta.
 
 Los dos motores viejos no emiten asientos, y **no hace falta cambiarlos para que dejen acta**: ya
 avisan de todo lo que habría que escribir. Bastaría un oído en el montaje, o tres líneas en cada uno:
@@ -250,8 +251,8 @@ anfitrión van como están.
 | `nucleo/pantallas.mjs` | 12 123 | 10 396 |
 | `nucleo/escenario.mjs` | 6 564 | 5 117 |
 | `nucleo/charla.mjs` | 8 012 | 5 893 |
-| `nucleo/vueltas.mjs` (9 dic) | 9 328 | 5 551 |
-| `nucleo/vueltas-pantalla.mjs` (9 dic) | 10 759 | 8 111 |
+| `nucleo/vueltas.mjs` (9 dic) | 9 413 | 5 572 |
+| `nucleo/vueltas-pantalla.mjs` (9 dic) | 11 005 | 8 245 |
 | `nucleo/vueltas.css` (9 dic) | 624 | 624 |
 
 Una página suelta lleva unos 51 100 bytes que no dependen del juego (plantilla, guion, intenciones,
@@ -264,7 +265,7 @@ página suelta de cada uno, que es la más pesada de los tres destinos:
 | `consenso` (recorridos) | 65 376 | 32 581 | 97 957 | 4 443 |
 | `licencia` (deslinde) | 82 890 | 19 137 | 102 027 | 373 |
 | `laligagate` (tramos) | 84 634 | 17 557 | 102 191 | 209 |
-| `moscas` (vueltas, 9 dic) | 76 969 | 18 523 | 95 492 | 6 908 |
+| `moscas` (vueltas, 9 dic) | 77 124 | 18 675 | 95 799 | 6 601 |
 
 En la red P2P y en la capa legal las páginas pesan menos (la de `laligagate`, 87 029 y 96 024): no
 llevan gestos ni voz local, o llevan menos.
@@ -349,9 +350,10 @@ preguntas de Elizabeth Duval, cuatro frases en cada una, cada frase de un paradi
   pulsar nada la ficha de firmas (cada frase con su paradigma y la cita de origen), dónde estabas, la
   máquina y la caja de 42. La ficha final va monoespaciada (`.expediente`). Como la mesa, no llama a
   `pintaFinal`: en la red P2P no hay formulario de puntos que pintar.
-- **Peso.** Lo nuevo pegado (motor, pantalla y `vueltas.css`) son 14 286 bytes, con un presupuesto
-  de 14 500 que vigila una prueba. La página suelta de `moscas` pesa 95 492 bytes (pack pegado,
-  unos 18 500); en la red P2P, 80 365, y con la capa legal, 89 325. Ningún módulo compartido ha
+- **Peso.** Lo nuevo pegado (motor, pantalla y `vueltas.css`) son 14 441 bytes, con un presupuesto
+  de 14 500 que vigila una prueba (quedan 59: lo próximo que se pinte en la pantalla de las vueltas
+  pide aligerar antes). La página suelta de `moscas` pesa 95 799 bytes (pack pegado, unos 18 700);
+  en la red P2P, 80 672, y con la capa legal, 89 632. Ningún módulo compartido ha
   cambiado: las otras cuatro páginas pesan lo mismo que antes.
 
 ## La frontera: lo nuestro y lo de otros
