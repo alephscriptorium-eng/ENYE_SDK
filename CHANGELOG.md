@@ -1,5 +1,22 @@
 # Changelog — Ñ_SDK
 
+## 0.5.0 — 2026-12-09
+
+Un quinto tipo de pack, `vueltas`, y «Moscas a cañonazos» como pack. En la rama local `juego/moscas`, sin
+publicar.
+
+- Tipo de pack «vueltas»: un debate que se juega dos veces y acaba en una ficha, sin aciertos ni puntos.
+  Motor `nucleo/vueltas.mjs` (cumple el contrato de las intenciones directamente; las cuentas de la ficha
+  son funciones puras exportadas), pantalla `nucleo/vueltas-pantalla.mjs`, estilos `nucleo/vueltas.css`
+  y `revisarVueltas`. Usa `acta.mjs` y `libro.mjs` sin tocarlos: el acta se descarga como JSON.
+- «Moscas a cañonazos» (`packs/moscas/`): cinco preguntas de Elizabeth Duval, cuatro frases en cada una,
+  seis paradigmas, dieciséis citas de Evgeny Morozov, Elizabeth Duval y su hilo, tal cual y con enlace, y
+  doce intercambios. Corte: 9 dic 2026. Maqueta con guion: nadie la ha jugado entera a mano.
+  `dist/moscas.html` pesa 95 492 bytes de 102 400; en la red P2P, 80 365, y con la capa legal, 89 325.
+- Guía de sesión-debate de 60 a 75 minutos: `docs/moscas/sesion.md` y `sesion.html`.
+- Portal, catálogo y README: cinco juegos y cinco tipos de pack. Las otras cuatro páginas pesan lo mismo
+  que en la 0.4.1.
+
 ## 0.4.1 — 2026-12-05
 
 - «Licenciando el consenso»: carta 12, «El kit publicado sin licencia» (de decisión, cuatro voces y cuatro

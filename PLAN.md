@@ -93,6 +93,22 @@ La página no se fía de lo que le digan: comprueba al arrancar qué le deja hac
 mide la sonda) y solo ofrece los botones que pueden funcionar. Si las manos no caben, lo dice:
 «Aquí no se puede: este sitio no deja usar WebAssembly».
 
+### Tipo de pack «vueltas» (añadido el 9 de diciembre de 2026)
+
+Este plan se escribió con un solo tipo de juego. Los tipos que vinieron después (recorridos, deslinde,
+tramos) están contados en [`ARQUITECTURA.md`](ARQUITECTURA.md); el de «vueltas» se apunta aquí porque
+fija un contrato. Su primer pack es `packs/moscas/` («Moscas a cañonazos»).
+
+| Parte | Contrato |
+|---|---|
+| Pack | `"tipo": "vueltas"`. Lo exige `revisarVueltas` (`nucleo/contenido.mjs`): `elenco` (quien conduce y los paradigmas, cada uno con `sostiene`, `origen` y `contra`), `piezas` (citas tal cual, con autor y url https), `citados`, `preguntas` (cuatro opciones `{ texto, de }`, cada una de un paradigma distinto), `creencia`, `taller`, `cierre` y `fuentes` |
+| Vistas | portada → vuelta 1 (una por pregunta) → creencia → taller → vuelta 2 → ficha (con «¿vale la pena?») → «¿para qué?» → fin → portada |
+| Intenciones | Las de siempre: `elegir`/`responder`, `marcar`, `soltar`, `sellar`, `seguir`; el texto del «¿para qué?» entra por `escribir(texto)` o por la intención `preguntar` en esa vista. Nunca más de cuatro cosas que elegir a la vez. Entradas y voces no distinguen este motor de los otros |
+| Estado | `E.v1` y `E.v2` (la posición elegida en cada pregunta), `E.creencia` (un paradigma, o `null` con «No lo sé»), `E.vale` y `E.paraque` |
+| Cuentas | Funciones puras en `nucleo/vueltas.mjs`: `patron`, `sugerencia`, `desvios`, `sincronia`, `malaLectura`, `apoya` y `critica` |
+| Deja | Una ficha en pantalla y un acta (`acta.mjs` y `libro.mjs`) que se descarga como JSON. Sin puntos: en la red P2P no se pinta formulario de puntuación |
+| Peso | Motor, pantalla y estilos pegados caben en 14 500 bytes; la página, bajo 102 400 en los tres destinos. Lo vigilan las pruebas |
+
 ## 3 · Qué funciona dónde
 
 Medido el 2 de diciembre de 2026 con Chromium 158, cámara y micrófono simulados. La columna «Oasis

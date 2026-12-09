@@ -20,13 +20,16 @@ uno sobre validar demostraciones con Lean y otro sobre el euro digital.
 **Portal → [alephscriptorium-eng.github.io/ENYE_SDK](https://alephscriptorium-eng.github.io/ENYE_SDK/)**:
 el juego para probarlo en el navegador y los esquemas de la puesta en marcha.
 
-Hay cuatro juegos (ver el [catálogo](https://alephscriptorium-eng.github.io/ENYE_SDK/catalogo.html)) y
-cuatro tipos de pack: «¿Compila?», de preguntas; **«Fabricando consenso»**, de *recorridos*: eliges un
+Hay cinco juegos (ver el [catálogo](https://alephscriptorium-eng.github.io/ENYE_SDK/catalogo.html)) y
+cinco tipos de pack: «¿Compila?», de preguntas; **«Fabricando consenso»**, de *recorridos*: eliges un
 perfil, conoces a un elenco de agentes con guion y fabricas con ellos un acuerdo que se entiende, se
 firma y se publica; **«Licenciando el consenso»**, de *deslinde*: cada pieza de un repositorio es una
 carta que se coloca entre privativo, terreno común, libre y niebla, y lo decidido queda en un acta; y
 **«¿Compila? #LaLigaGate»**, de *tramos*: seis rondas de preguntas y, detrás, un recorrido con
-elenco y pronóstico que acaba en un gran final. Los dos del consenso son demostraciones de
+elenco y pronóstico que acaba en un gran final; y **«Moscas a cañonazos»**, de *vueltas*: cinco preguntas
+de Elizabeth Duval que se contestan dos veces, primero sin firma y después con la firma de cada frase y
+una máquina que sugiere, y una ficha que dice dónde te moviste (guía de sesión en
+[`docs/moscas/sesion.md`](docs/moscas/sesion.md)). Los dos del consenso son demostraciones de
 Aleph Scriptorium para redes P2P y cuerpo legal. Pueden convivir con una **capa legal** (p. ej. TECOUS):
 lo suyo está aparte, en `anfitriones/tecous/`.
 

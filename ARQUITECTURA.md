@@ -29,8 +29,8 @@ flowchart LR
     entradas["entradas/<br>teclado · movimiento · manos · voz"]
     subgraph nucleo["nucleo/"]
       intenciones["intenciones<br>(el contrato)"]
-      motor["motor<br>estado y puntos"]
-      pantallas["pantallas"]
+      motor["motores, uno por tipo<br>motor · recorrido · deslinde · tramos · vueltas"]
+      pantallas["pantallas, una por tipo<br>pantallas · escenario · mesa · tramos · vueltas"]
     end
     ia["ia/<br>guion · local · cuarentaydos"]
     suelto["anfitriones/suelto.mjs"]
@@ -159,11 +159,12 @@ El `id` es el nombre de la carpeta: minúsculas y cifras. Lo que exige cada camp
 «¿Compila?» es la demostración: dos niveles, uno sobre validar con Lean y otro sobre el euro digital.
 Quien traiga otro pack no necesita nada de él.
 
-## Las tres dinámicas, una línea
+## Las dinámicas, una línea
 
-Para quien mantenga el motor. ñ tiene tres maneras de jugar y son una progresión, no tres motores
+Para quien mantenga el motor. ñ tiene tres maneras de jugar que son una progresión, no tres motores
 sueltos: cada una añade una cosa a la anterior. Un cuarto tipo de pack, «tramos», no es una dinámica
-más: encadena en una partida tramos de las que ya hay.
+más: encadena en una partida tramos de las que ya hay. El quinto, «vueltas» (9 de diciembre de 2026),
+sí lo es: contesta las mismas preguntas dos veces y no se falla.
 
 | Dinámica | Motor | Qué se hace | Qué añade |
 |---|---|---|---|
@@ -173,7 +174,7 @@ más: encadena en una partida tramos de las que ya hay.
 | Tramos | `nucleo/tramos.mjs` | Jugar un test y, detrás, un recorrido, en una sola partida | El paso de un tramo a otro, el pronóstico y el gran final |
 | Vueltas | `nucleo/vueltas.mjs` | Contestar las mismas preguntas dos veces, sin firma y con firma; no se falla | La creencia, la máquina que sugiere y la ficha |
 
-Los cuatro hablan igual con las intenciones (`responder`, `marcar`, `soltar`, `sellar`, `seguir` y
+Los cinco hablan igual con las intenciones (`responder`, `marcar`, `soltar`, `sellar`, `seguir` y
 `E.marcada`) y avisan igual (`suscribir`), así que entradas y voces no distinguen uno de otro.
 
 | Tipo de pack | `"tipo"` | Motor y pantalla | Ejemplo |
@@ -249,6 +250,9 @@ anfitrión van como están.
 | `nucleo/pantallas.mjs` | 12 123 | 10 396 |
 | `nucleo/escenario.mjs` | 6 564 | 5 117 |
 | `nucleo/charla.mjs` | 8 012 | 5 893 |
+| `nucleo/vueltas.mjs` (9 dic) | 9 328 | 5 551 |
+| `nucleo/vueltas-pantalla.mjs` (9 dic) | 10 759 | 8 111 |
+| `nucleo/vueltas.css` (9 dic) | 624 | 624 |
 
 Una página suelta lleva unos 51 100 bytes que no dependen del juego (plantilla, guion, intenciones,
 entradas, voz local, anfitrión y arranque). Lo que queda para el pack (contenido e intercambios) en la
@@ -260,6 +264,7 @@ página suelta de cada uno, que es la más pesada de los tres destinos:
 | `consenso` (recorridos) | 65 376 | 32 581 | 97 957 | 4 443 |
 | `licencia` (deslinde) | 82 890 | 19 137 | 102 027 | 373 |
 | `laligagate` (tramos) | 84 634 | 17 557 | 102 191 | 209 |
+| `moscas` (vueltas, 9 dic) | 76 969 | 18 523 | 95 492 | 6 908 |
 
 En la red P2P y en la capa legal las páginas pesan menos (la de `laligagate`, 87 029 y 96 024): no
 llevan gestos ni voz local, o llevan menos.
@@ -325,8 +330,10 @@ preguntas de Elizabeth Duval, cuatro frases en cada una, cada frase de un paradi
 - **Motor: el contrato directo, no un envoltorio.** El encargo dejaba elegir entre envolver
   `recorrido.mjs`, como hacen el deslinde y los tramos, o cumplir su contrato directamente. Aquí no hay
   líneas de elenco una a una ni caminos que se bifurquen: fabricar un recorrido por pregunta pediría
-  engañarlo (pasos sin líneas, fines que no lo son) y pesaría más. `vueltas.mjs` pegado pesa 5 551
-  bytes, menos que `recorrido.mjs` (3 039) más un envoltorio como el de `tramos.mjs` (2 381). Habla
+  engañarlo (pasos sin líneas, fines que no lo son). Medido el 9 de diciembre de 2026: `vueltas.mjs`
+  pegado pesa 5 551 bytes, con las cuentas de la ficha dentro; `recorrido.mjs` pegado pesa 3 055 y el
+  envoltorio de `tramos.mjs`, 2 397, que suman 5 452. Envolver no habría pesado menos: a esos 5 452
+  habría que sumar las cuentas de la ficha y el código que fabrica un recorrido por pregunta. Habla
   igual con las intenciones (`responder`, `marcar`, `soltar`, `sellar`, `seguir`, `E.marcada`,
   `suscribir`, `reiniciar`, `ir`) y avisa con `vista`, `eleccion`, `marca`, `paraque` y `asiento`.
   El texto del «¿para qué?» entra con `motor.escribir(texto)` o con la intención `preguntar` en su
@@ -441,6 +448,7 @@ es un cambio de diseño y va primero a [`PLAN.md`](PLAN.md).
 ```
 packs/<id>/          el juego, como datos
 nucleo/              motor · intenciones · pantallas · dom · arranque · contenido (revisar) · plantilla.html
+                     y por tipo: recorrido · escenario · charla · deslinde · mesa · acta · libro · tramos · vueltas
 entradas/            teclado · movimiento · manos · voz · camara (lo común de las de cámara)
 ia/                  guion · local · cuarentaydos
 anfitriones/         suelto.mjs  ·  oasis/ (red P2P, ajena: se puede borrar)
@@ -452,7 +460,8 @@ probar.mjs           las pruebas del kit y, detrás, las de cada anfitrión ajen
 pruebas/             arnes.mjs · navegador.py · MANUAL.md · listo.mjs
 medidas/  notas/     qué deja hacer cada sitio · de dónde salió cada idea
 dist/                lo construido: lo que la gente abre
-docs/                el portal, lo que sirve GitHub Pages: portada, jugar/ (copia de la página suelta) y los esquemas
+docs/                el portal, lo que sirve GitHub Pages: portada, catálogo, jugar/ (copia de la página suelta),
+                     los esquemas, licenciando/ (el plan del juego 3) y moscas/ (la guía de sesión del juego 5)
 ```
 
 ## De dónde viene, para no perderse

@@ -6,6 +6,32 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+> **Nota del 9 de diciembre de 2026 · «Moscas a cañonazos» y el tipo «vueltas», 0.5.0 sin publicar.** Está en
+> la rama local `juego/moscas`, sacada de `main` (`0f29e8f`), **sin push y sin publicar**: no está en `main`
+> ni en el portal. Por encargo de aleph (diseño aprobado el 9 de diciembre de 2026):
+> - **Tipo nuevo «vueltas»**: `nucleo/vueltas.mjs` (motor; las cuentas de la ficha son funciones puras),
+>   `nucleo/vueltas-pantalla.mjs`, `nucleo/vueltas.css`, `revisarVueltas` en `nucleo/contenido.mjs` y su
+>   entrada en `construir.mjs`. Usa `acta.mjs` y `libro.mjs` sin tocarlos. Los módulos compartidos que las
+>   otras páginas usan (`recorrido`, `charla`, `escenario`, `motor`, `pantallas`, `acta`, `libro`,
+>   `plantilla.html`) no se han tocado. Contrato en `PLAN.md`; diseño y pesos en `ARQUITECTURA.md`.
+> - **Pack `packs/moscas/`**: cinco preguntas de Elizabeth Duval, cuatro frases en cada una, seis paradigmas,
+>   dieciséis citas y doce intercambios. Maqueta con guion: nadie lo ha jugado entero a mano.
+> - **Web**: ficha en la portada y en el catálogo, fila del tipo «Vueltas», «cinco juegos» y «cinco tipos»,
+>   sello `v0.5.0`; guía de sesión-debate en `docs/moscas/sesion.md` y `sesion.html`. README, CHANGELOG
+>   (0.5.0 — 2026-12-09) y `package.json` (0.5.0) al día.
+>
+> **Comprobado:** `node probar.mjs` → «141 pruebas bien, 0 mal.» (129 antes; las 12 nuevas son del tipo y del
+> pack) · `node construir.mjs` → `dist/moscas.html` 95 492 bytes, `dist/oasis/src/games/moscas/index.html`
+> 80 365, `dist/tecous/moscas.html` 89 325; las otras cuatro páginas sueltas, igual que antes: 84 797,
+> 95 551, 101 917 y 101 167 · tres partidas enteras con el teclado en `dist/moscas.html` sobre el DOM de
+> mentira de las pruebas, con la ficha, la máquina y el acta (14 asientos) comprobadas línea a línea.
+> **Sin comprobar:** en un navegador de verdad, nada: estilos, foco visible, contraste de los colores de los
+> paradigmas, descarga real del acta, móvil. Playwright no está instalado: `pruebas/navegador.py` no se ha
+> pasado. La página de la capa legal de `moscas` solo se ha construido (el DOM de mentira no tiene
+> `.before()`, como con los otros packs). La de la red P2P se jugó entera en una exploración fuera del repo,
+> no en una prueba. Las citas se cotejaron con el material al escribir el pack, que vive fuera del repo; las
+> pruebas no las cotejan. La guía de sesión no se ha llevado a una sala.
+
 > **Nota del 5 de diciembre de 2026 · carta 12, publicada en la 0.4.1.** Por encargo de aleph (parte de
 > Jaime-SDK), `packs/licencia/` lleva la carta 12, «El kit publicado sin licencia» (de decisión: glosa, llana,
 > fiel y nodo; cuatro opciones). Entró por la rama `carta/kit-sin-licencia` y está fusionada en `main`. Recuentos
