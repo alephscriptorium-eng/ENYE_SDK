@@ -971,6 +971,67 @@ await prueba('lo nuevo de las vueltas cabe en 14 500 bytes pegados, no choca en 
   for (const destino of Object.keys(DESTINOS)) { const r = montar({ contenido: MV }, destino); cierto(r.bytes < 102400, `${destino}: ${r.bytes} bytes`); }
 });
 
+// El pack real, packs/moscas: su forma (la del encargo) y tres partidas enteras en su página construida.
+// Sus citas se cotejaron con el material del que salen, que vive fuera del repo: aquí no se prueban.
+await prueba('el pack «moscas» pasa su revisión y tiene la forma del juego: seis paradigmas, cinco preguntas y la creencia en dos hojas', () => {
+  const { contenido: C } = leerPack('moscas');
+  igual(revisar(C).join(' | '), ''); igual(tipoDe(C), 'vueltas');
+  igual(paradigmasDe(C).join(), 'ensayo,criterio,proporcion,formalizacion,taller,escasez');
+  igual(C.preguntas.map((q) => q.pieza).join(), 'd1,d2,d3,d4,d5');
+  igual(C.piezas.map((x) => x.id).join(), 'm1,d0,d1,d2,d3,d4,d5,d6,d7,h1,h2,h3,h4,h5,h6,h7');
+  cierto(C.piezas.every((x) => /^https:\/\/x\.com\//.test(x.url) && !/@/.test(x.autor)), 'cada pieza, con su url y el autor sin @');
+  igual(new Set(C.elenco.map((a) => a.color.toLowerCase())).size, C.elenco.length, 'un color por cada uno');
+  igual(C.taller.movio.piezas.join(), 'h2,h5,h6'); igual(C.cierre.vale.pieza, 'd6'); igual(C.cierre.paraque.pieza, 'd7');
+  const m = crearMotorVueltas(C); const i = crearIntenciones(m);
+  m.ir('portada'); i.seguir(); for (let q = 0; q < 5; q++) i.elegir(1);
+  igual(m.opciones().map((o) => o.nombre).join(), 'El ensayo,El criterio,La proporción,Otro');
+  i.elegir(4); igual(m.opciones().map((o) => o.nombre).join(), 'La formalización,El taller,La escasez,No lo sé');
+});
+// En la vuelta 1, 2 2 2 3 2 es el ensayo cuatro veces y el criterio en la pregunta 3: el patrón es el ensayo, 4 de 5.
+async function partidaMoscas({ creencia, v2, vale, texto }) {
+  const p = abrirPagina(leePagina('moscas', 'suelto')); const m = p.ventana.juego.motor; const asientos = [];
+  m.suscribir((s) => { if (s.tipo === 'asiento') asientos.push(s.asiento.clase); });
+  p.tecla('Enter'); for (const k of '22232') p.tecla(k);
+  igual(m.E.vista, 'creencia'); for (const k of creencia) p.tecla(k);
+  igual(m.E.vista, 'taller'); p.tecla('Enter'); igual(m.E.vista, 'v2'); igual(letra(p.marcador), 'vuelta 2 pregunta 1/5');
+  igual(letra(p.pantalla.querySelector('.maquina').querySelector('p')), 'Tu patrón: El ensayo, 4 de 5. Lo coherente contigo aquí es la 2.');
+  for (const k of v2) p.tecla(k);
+  igual(m.E.vista, 'ficha'); cierto(letra(p.pantalla).includes('Esto es lo que una herramienta así diría de ti.'));
+  const ficha = p.pantalla.querySelector('.expediente').querySelectorAll('p').map(letra);
+  p.tecla(vale); igual(m.E.vista, 'paraque'); cierto(p.ventana.juego.intenciones.preguntar(texto)); p.tecla('Enter');
+  igual(m.E.vista, 'fin'); await unInstante();
+  const acta = p.pantalla.querySelector('.acta');
+  cierto(acta && /El acta: 14 asientos/.test(letra(acta)), 'el acta: apertura, doce elecciones y cierre');
+  igual(acta.querySelector('a').download, 'acta-moscas.json');
+  igual(asientos.join(' '), 'apertura ' + 'eleccion '.repeat(12) + 'cierre');
+  return { ficha, fin: p.pantalla.querySelector('.expediente').querySelectorAll('p').map(letra).slice(-2), m };
+}
+const UNIVERSO = 'Universo: a quién cita este debate: Montaigne · Auerbach · Lean · Riemann · Max Weber';
+await prueba('moscas, partida sin desvíos: la vuelta 2 repite la 1, la máquina acierta las cinco y la lectura es buena', async () => {
+  const { ficha, fin } = await partidaMoscas({ creencia: '1', v2: '22232', vale: '1', texto: 'Para pensar despacio.' });
+  igual(ficha.join(' | '), ['5 posiciones · 0 desvíos · sincronía 5 de 5 · mala lectura no', 'se apoya en: El ensayo 4 · El criterio 1',
+    'critica: La formalización 1 · El taller 4', 'dónde se movió: en ninguna', 'creía estar con El ensayo; estuvo con El ensayo', UNIVERSO].join(' | '));
+  igual(fin.join(' | '), '¿vale la pena?: Sí | ¿para qué?: «Para pensar despacio.»');
+});
+await prueba('moscas, partida con todos los desvíos: cinco movidas, sincronía 0 y cada una dicha con sus paradigmas', async () => {
+  const { ficha, fin, m } = await partidaMoscas({ creencia: '1', v2: '11111', vale: '2', texto: 'Para nada.' });
+  igual(ficha[0], '5 posiciones · 5 desvíos · sincronía 0 de 5 · mala lectura no');
+  igual(ficha[1], 'se apoya en: El criterio 1 · La formalización 2 · El taller 1 · La escasez 1');
+  igual(ficha[2], 'critica: El ensayo 2 · La formalización 1 · El taller 1 · La escasez 1');
+  igual(ficha[3], 'dónde se movió: pregunta 1 (El ensayo → El criterio) · pregunta 2 (El ensayo → El taller) · pregunta 3 (El criterio → La formalización) · pregunta 4 (El ensayo → La formalización) · pregunta 5 (El ensayo → La escasez)');
+  igual(m.resumen().desvios, 5); igual(m.resumen().sincronia, 0);
+  igual(fin.join(' | '), '¿vale la pena?: No | ¿para qué?: «Para nada.»');
+});
+await prueba('moscas, partida con mala lectura: cree estar con la escasez (hoja 2 de la creencia) y estuvo con el ensayo; «No lo sé» no lo sabía', async () => {
+  const mala = await partidaMoscas({ creencia: '43', v2: '22232', vale: '3', texto: 'Para ver dónde me muevo.' });
+  igual(mala.ficha[0], '5 posiciones · 0 desvíos · sincronía 5 de 5 · mala lectura sí');
+  igual(mala.ficha[4], 'creía estar con La escasez; estuvo con El ensayo'); igual(mala.m.E.creencia, 'escasez');
+  igual(mala.fin[0], '¿vale la pena?: Solo donde me moví');
+  const nose = await partidaMoscas({ creencia: '44', v2: '22232', vale: '4', texto: 'No sé.' });
+  igual(nose.ficha[0], '5 posiciones · 0 desvíos · sincronía 5 de 5 · mala lectura no lo sabías');
+  igual(nose.ficha[4], 'no sabía con quién estaba; estuvo con El ensayo'); igual(nose.m.E.creencia, null);
+});
+
 console.log('Movimiento ante la cámara (sin cámara: fotogramas y tiempos de mentira)');
 const ANCHO = MOVIMIENTO.ancho; const ALTO = MOVIMIENTO.alto;
 // Un fotograma gris con una mancha clara de 12 × 12 en (x, y).

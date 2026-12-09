@@ -171,6 +171,7 @@ más: encadena en una partida tramos de las que ya hay.
 | Recorrido | `nucleo/recorrido.mjs` | Avanzar por pasos y elegir camino; no se falla | Los pasos, el elenco y la elección sin acierto |
 | Deslinde | `nucleo/deslinde.mjs` | Llevar cada carta a su zona y decidir lo que no tiene zona | La mesa, la carta de decisión y el acta |
 | Tramos | `nucleo/tramos.mjs` | Jugar un test y, detrás, un recorrido, en una sola partida | El paso de un tramo a otro, el pronóstico y el gran final |
+| Vueltas | `nucleo/vueltas.mjs` | Contestar las mismas preguntas dos veces, sin firma y con firma; no se falla | La creencia, la máquina que sugiere y la ficha |
 
 Los cuatro hablan igual con las intenciones (`responder`, `marcar`, `soltar`, `sellar`, `seguir` y
 `E.marcada`) y avisan igual (`suscribir`), así que entradas y voces no distinguen uno de otro.
@@ -181,6 +182,7 @@ Los cuatro hablan igual con las intenciones (`responder`, `marcar`, `soltar`, `s
 | Recorridos | `recorridos` | `recorrido.mjs` · `escenario.mjs` (con `charla.mjs`) | `packs/consenso/` |
 | Deslinde | `deslinde` | `recorrido.mjs`, `deslinde.mjs`, `acta.mjs`, `libro.mjs` · `mesa.mjs` (con `charla.mjs`) | `packs/licencia/` |
 | Tramos | `tramos` | `motor.mjs`, `recorrido.mjs`, `tramos.mjs` · `pantallas.mjs`, `escenario.mjs`, `tramos-pantalla.mjs` | `packs/laligagate/` |
+| Vueltas | `vueltas` | `vueltas.mjs`, `acta.mjs`, `libro.mjs` · `vueltas-pantalla.mjs` (con `charla.mjs`) | `packs/moscas/` |
 
 **El deslinde tiene contrato, pantalla y montaje.** Su entrada en `POR_TIPO` (`construir.mjs`) pega
 el motor de recorridos, `deslinde.mjs`, `acta.mjs`, `libro.mjs` (quien escribe el acta: oye los
@@ -304,6 +306,46 @@ historial de git: `git show 0d72200:sueltos/laligagate.html`).
   mi puntuación» y lleva al recorrido; el fin del recorrido ofrece «Otro perfil» y lleva al gran
   final; lo que dices en un paso («Tú») lleva el pronóstico pegado.
 - **El deslinde** podría usar esta pieza para su niebla y dejar sus doce líneas propias. No está hecho.
+
+### Un debate que se juega dos veces: el tipo «vueltas»
+
+Un pack `"tipo": "vueltas"` es un debate en dos vueltas que acaba en una ficha, sin aciertos ni
+puntos. El primero es `packs/moscas/` («Moscas a cañonazos», 9 de diciembre de 2026): cinco
+preguntas de Elizabeth Duval, cuatro frases en cada una, cada frase de un paradigma.
+
+- **Datos.** Los dice el comentario de `revisarVueltas` (`nucleo/contenido.mjs`): `elenco` (quien
+  conduce, `conduce`, «42» si no se dice, y los paradigmas, con `sostiene`, `origen` y `contra`),
+  `piezas` (las citas, tal cual, con autor y url https), `citados`, `preguntas` (cuatro opciones
+  `{ texto, de }`, cada una de un paradigma distinto), `creencia`, `taller`, `cierre` y `fuentes`.
+  Opcionales: `rotulos` (el nombre de cada vuelta), `cierre.dice`, `pieza` en una opción y
+  `sugerencias`.
+- **Cadena de vistas.** Portada → `v1` (una por pregunta, `E.p`) → `creencia` (hojas de tres
+  paradigmas más «Otro»; la última acaba en «No lo sé», así nunca hay más de cuatro cosas que elegir) →
+  `taller` → `v2` → `ficha` (con la pregunta de si vale la pena) → `paraque` (texto) → `fin` → portada.
+- **Motor: el contrato directo, no un envoltorio.** El encargo dejaba elegir entre envolver
+  `recorrido.mjs`, como hacen el deslinde y los tramos, o cumplir su contrato directamente. Aquí no hay
+  líneas de elenco una a una ni caminos que se bifurquen: fabricar un recorrido por pregunta pediría
+  engañarlo (pasos sin líneas, fines que no lo son) y pesaría más. `vueltas.mjs` pegado pesa 5 551
+  bytes, menos que `recorrido.mjs` (3 039) más un envoltorio como el de `tramos.mjs` (2 381). Habla
+  igual con las intenciones (`responder`, `marcar`, `soltar`, `sellar`, `seguir`, `E.marcada`,
+  `suscribir`, `reiniciar`, `ir`) y avisa con `vista`, `eleccion`, `marca`, `paraque` y `asiento`.
+  El texto del «¿para qué?» entra con `motor.escribir(texto)` o con la intención `preguntar` en su
+  vista, recortado a 300 caracteres; no sale de la página.
+- **Las cuentas de la ficha son funciones puras**, exportadas y probadas: `patron`, `sugerencia`,
+  `desvios`, `sincronia`, `malaLectura`, `apoya` y `critica` (más `cabeza`, `recuento` y
+  `paradigmasDe`). La máquina de la vuelta 2 sugiere, en cada pregunta, la opción del paradigma que
+  más elegiste en la vuelta 1; con empate gana tu elección de esa pregunta.
+- **Acta.** Caben `acta.mjs` y `libro.mjs`, así que se usan como en el deslinde: una `apertura`,
+  una `eleccion` por respuesta (doce en `moscas`: cinco y cinco, la creencia y la de si vale la pena)
+  y un `cierre` con la ficha. Sin `sobre`, como se dice arriba para un test o un recorrido.
+- **Pantalla.** `vueltas-pantalla.mjs` usa `charla.mjs` como la mesa. En la vuelta 2 se ven sin
+  pulsar nada la ficha de firmas (cada frase con su paradigma y la cita de origen), dónde estabas, la
+  máquina y la caja de 42. La ficha final va monoespaciada (`.expediente`). Como la mesa, no llama a
+  `pintaFinal`: en la red P2P no hay formulario de puntos que pintar.
+- **Peso.** Lo nuevo pegado (motor, pantalla y `vueltas.css`) son 14 286 bytes, con un presupuesto
+  de 14 500 que vigila una prueba. La página suelta de `moscas` pesa 95 492 bytes (pack pegado,
+  unos 18 500); en la red P2P, 80 365, y con la capa legal, 89 325. Ningún módulo compartido ha
+  cambiado: las otras cuatro páginas pesan lo mismo que antes.
 
 ## La frontera: lo nuestro y lo de otros
 

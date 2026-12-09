@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moscas a cañonazos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}body{background:#000;color:#eee;font-family:'Courier New',Courier,monospace;font-size:15px;line-height:1.5;display:flex;flex-direction:column}code{font:inherit;font-weight:bold}a{color:#FFA500}#topbar{flex:none;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;background:#111;border-bottom:1px solid #333;font-size:14px}#topbar a{text-decoration:none}#topbar a:hover{text-decoration:underline}#topbar .marca{color:#FFA500;font-weight:bold}#marcador{margin-left:auto;color:#aaa}#marcador b{color:#FFA500;font-weight:bold}#pantalla{flex:1;overflow-y:auto;padding:24px 16px 48px;outline:none}.hoja{max-width:46rem;margin:0 auto}h1{color:#FFA500;font-size:clamp(2.2rem,9vw,3.6rem);line-height:1;letter-spacing:-1px}h2{color:#fff;font-size:1.45rem;line-height:1.2}h3{color:#FFA500;font-size:1rem}.lema{font-size:1.25rem;color:#fff;margin:10px 0 18px}.hoja>p{margin-top:10px}.tenue{color:#aaa;font-size:14px}.caso{color:#FFA500;margin-top:4px}.niveles{list-style:none;margin:18px 0;border-top:1px solid #333}.niveles li{padding:10px 0;border-bottom:1px solid #333}.niveles b{color:#fff}.marcas{color:#777;font-size:14px;letter-spacing:3px;margin-bottom:6px}.marcas .primera{color:#FFA500}.marcas .conFallos{color:#bbb}.marcas .actual{color:#fff}.marcas .corte{margin-right:10px}.papel{position:relative;background:#fff;color:#000;border:2.5px solid #000;outline:1.5px dashed #fff;outline-offset:4px;padding:16px 18px 20px;margin:22px 6px 30px;transform:rotate(-0.4deg)}.papel::before{content:'';position:absolute;top:-11px;left:22px;width:62px;height:18px;background:#d6d6d6;border:1px solid #000;transform:rotate(-3deg)}.quien{font-size:13px;color:#444;margin-bottom:6px}.dice{font-size:17px;font-weight:bold}.contexto{font-size:14px;border-left:4px solid #000;padding-left:10px;margin-bottom:12px}pre.codigo{background:#000;color:#fff;padding:12px;margin-top:12px;overflow-x:auto;font:inherit;font-size:14px;line-height:1.45}.cita{margin-top:12px;border:1.5px solid #000;padding:10px 12px}.cita q{font-size:16px;quotes:'«' '»'}.cita cite{display:block;font-size:12.5px;font-style:normal;color:#444;margin-top:4px}.dato{margin-top:12px;font-size:14px;background:#efefef;border-left:4px solid #000;padding:8px 10px}.sello{position:absolute;right:14px;bottom:-17px;background:#fff;border:3px solid currentColor;padding:2px 10px;font-weight:bold;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;transform:rotate(-5deg);animation:sellar 0.18s ease-out}.sello.ok{color:#1b6e20}.sello.no{color:#b3261e}.sello.ojo{color:#7a4f00}@keyframes sellar{from{transform:rotate(-5deg) scale(1.9);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}@media (prefers-reduced-motion:reduce){.sello{animation:none}}.pregunta{font-size:17px;font-weight:bold;color:#fff;margin-bottom:12px}.pregunta::before{content:'> ';color:#FFA500}.opciones{list-style:none;display:flex;flex-direction:column;gap:8px}.opcion{width:100%;text-align:left;font:inherit;color:#eee;background:#111;border:1px solid #444;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:baseline;min-height:44px}.opcion .tecla{color:#FFA500;flex:none}.opcion:hover:not(:disabled){border-color:#FFA500;background:#1a1200}.opcion:disabled{cursor:default}.opcion.fallada{color:#999;border-style:dashed}.opcion.fallada .tecla{color:#ff7b6e}.opcion.acertada{border-color:#4CAF50;color:#fff}.opcion.acertada .tecla{color:#4CAF50}.opcion.marcada{border-color:#FFA500;background:#1a1200;box-shadow:inset 4px 0 0 #FFA500}:focus-visible{outline:2px solid #FFA500;outline-offset:2px}h1:focus,h2:focus{outline:none}.veredicto{margin-top:14px;min-height:1.5em}.veredicto p{margin-top:8px}.linea{font-weight:bold}.linea.bien{color:#4CAF50}.linea.mal{color:#ff7b6e}.leccion{margin-top:12px;border:1px solid #FFA500;padding:10px 12px;color:#fff}.accion{margin-top:18px;font:inherit;font-weight:bold;font-size:16px;background:#FFA500;color:#000;border:1px solid #FFA500;padding:11px 22px;cursor:pointer;min-height:44px}.accion:hover{background:#ffb700}.accion.secundaria{background:#000;color:#FFA500}.accion.secundaria:hover{background:#1a1200}.acciones{display:flex;flex-wrap:wrap;gap:0 12px}.equivalencias{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}.equivalencias th,.equivalencias td{border:1px solid #444;padding:8px 10px;text-align:left;vertical-align:top}.equivalencias th{color:#FFA500}.tres{margin:14px 0 0 1.6em}.tres li{margin-top:6px;color:#fff}.bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 22px;margin-top:20px}.bloque{border-top:2px solid #FFA500;padding-top:8px}.bloque p{margin-top:4px}.nota{margin-top:18px;border-left:4px solid #777;padding-left:12px;color:#ccc}details{margin-top:20px;border:1px solid #333}summary{cursor:pointer;padding:8px 12px;color:#FFA500}details ul{list-style:none;padding:4px 12px 12px;font-size:14px}details li{margin-top:8px}details li span{color:#aaa}.caja42{margin-top:24px;border:1px dashed #777;padding:14px}.caja42 p{margin-top:8px}.caja42 form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.caja42 input{flex:1 1 240px;font:inherit;background:#000;color:#eee;border:1px solid #777;padding:9px 10px;min-height:44px}.caja42 .accion{margin-top:0}.sugerencias{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sugerencia{font:inherit;font-size:13px;background:#000;color:#ccc;border:1px solid #444;padding:6px 8px;cursor:pointer;text-align:left}.sugerencia:hover{border-color:#FFA500;color:#fff}.respuesta42{margin-top:12px}.respuesta42 .texto{color:#fff;border-left:3px solid #FFA500;padding-left:10px}.respuesta42 .fuente{color:#aaa;font-size:13px}.puntuacion{font-size:clamp(2.6rem,12vw,4.4rem);font-weight:bold;color:#FFA500;line-height:1;margin-top:14px}.resumen{list-style:none;margin-top:14px}.resumen li{margin-top:4px}.separado{margin-top:22px}.elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px;margin-top:10px;font-size:14px}.ficha{display:flex;gap:10px;align-items:flex-start}.avatar{flex:none;min-width:34px;height:34px;padding:0 4px;border:2px solid #777;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;background:#111}.charla{display:flex;flex-direction:column;gap:10px;margin-top:16px}.burbuja{display:flex;gap:12px;align-items:flex-start;background:#fff;color:#000;border:2px solid #000;border-left:8px solid #777;padding:10px 12px}.burbuja .avatar{color:#000;background:#fff}.burbuja .dice{font-size:16px}.burbuja.tu{background:#111;color:#eee;border-color:#444;border-left-color:#FFA500;margin-left:12%}.burbuja.tu .quien{color:#aaa}.burbuja.tu .avatar{background:#000;color:#FFA500;border-color:#FFA500;font-size:12px}.cola{margin-top:6px}.capas{margin-top:18px;border:2px solid #FFA500;padding:12px 14px}.capa-icono{display:flex;gap:12px;align-items:center;font-weight:bold;color:#fff}.capa-icono .simbolo{font-size:1.5rem;border:2px solid #FFA500;padding:2px 10px;color:#FFA500;white-space:nowrap}.capa-resumen{margin-top:10px;color:#fff}.capas details{margin-top:10px}.capa-original{padding:8px 12px 12px;font-size:13.5px;color:#ccc}.aprendes{margin-top:8px;font-size:14px}.aprendes dt{color:#FFA500;font-weight:bold;margin-top:8px}.aprendes dd{margin-left:1.2em}.llevas{margin:10px 0 0 1.4em}.llevas li{margin-top:6px;color:#fff}.camino{margin:6px 0 0 1.4em;font-size:14px}.respuesta42 .burbuja{margin-top:4px}/* Vueltas: la ficha de autor, lo que elegiste en la vuelta 1, lo que sugiere la máquina y el acta */
+.expediente { margin-top: 16px; border: 1px solid #777; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; }
+.expediente p + p { border-top: 1px dotted #444; padding-top: 3px; margin-top: 3px; }
+.opcion.estabas { border-style: dashed; }
+.opcion.sugerida .tecla::after { content: ' ◆'; }
+.maquina { border-top-color: #fff; }
+.firmas dd { margin: 0 0 6px 1.2em; }
+.firmas .cita { margin-top: 4px; border-color: #777; }
+.firmas .cita cite { color: #aaa; }
+a.accion { display: inline-block; text-decoration: none; } .aviso{margin-top:12px;border-left:4px solid #ff7b6e;padding-left:12px;color:#fff}.interruptor{font:inherit;font-size:13px;background:#000;color:#ccc;border:1px solid #555;padding:3px 10px;cursor:pointer}.interruptor:hover{border-color:#FFA500;color:#fff}.interruptor[aria-pressed="true"]{background:#FFA500;border-color:#FFA500;color:#000;font-weight:bold}.visor{position:fixed;right:12px;bottom:12px;width:184px;background:#000;border:2px solid #555;padding:6px;font-size:12px;line-height:1.35;z-index:5}.entradas{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}.entradas-rotulo{color:#888;font-size:13px}.visor-imagen{position:relative;aspect-ratio:4 / 3;background:#111;overflow:hidden}.visor-capa{position:absolute;inset:0}.visor-puntos{position:absolute;inset:0;width:100%;height:100%}.visor-cifra{position:absolute;right:6px;top:2px;color:#FFA500;font-size:30px;font-weight:bold;line-height:1;text-shadow:0 0 3px #000}.visor-datos{margin-top:5px;color:#9f9;font:inherit;font-size:10.5px;white-space:pre-wrap}.visor-boton,.oido-boton{font:inherit;margin-top:5px;background:#000;color:#FFA500;border:1px solid #FFA500;padding:3px 8px;cursor:pointer}.visor-copia{width:100%;margin-top:5px;font:inherit;font-size:10px;background:#111;color:#ccc;border:1px solid #444}.oido{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;background:#111;border-top:2px solid #555;padding:6px 16px;font-size:13px;line-height:1.4}.oido-estado{color:#fff}.oido-frase{color:#FFA500}.oido-acciones{display:flex;gap:6px}.oido-acciones .oido-boton{margin-top:0}.oido-ordenes{color:#999;flex-basis:100%}body.con-camara .oido{padding-right:212px}.oido.fase-escuchando{border-color:#4CAF50}.oido.fase-fallo{border-color:#ff7b6e}.visor video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}.zona{position:absolute;width:30%;height:36%;border:1px dashed #fff;color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35)}.zona.z1{left:0;top:0}.zona.z2{right:0;top:0}.zona.z3{left:0;bottom:0}.zona.z4{right:0;bottom:0}.zona.activa{background:rgba(255,165,0,0.78);color:#000;border-style:solid;border-color:#FFA500}.visor-progreso{height:5px;background:#222;margin-top:5px}.visor-progreso span{display:block;height:100%;width:0;background:#FFA500}.visor-estado{margin-top:5px;color:#fff;min-height:2.7em}.visor-nota{color:#999}.visor.fase-apuntando,.visor.fase-siguiendo,.visor.fase-viendo{border-color:#fff}.visor.fase-marcada,.visor.fase-sellando{border-color:#FFA500}.visor.fase-pausa{border-color:#4CAF50}.visor.fase-rearmando{border-color:#777}.visor.fase-sin-camara{border-color:#ff7b6e}body.con-camara #pantalla{padding-right:212px}@media (max-width:700px){.visor{width:150px}body.con-camara #pantalla{padding-right:10px;padding-bottom:240px}}@media (max-width:520px){body{font-size:14px}#pantalla{padding:16px 10px 40px}.papel{margin:20px 4px 30px;padding:14px 12px 20px}.dice,.pregunta{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="topbar">
+  
+  <span class="marca">MOSCAS A CAÑONAZOS</span>
+  <span id="marcador"></span>
+</div>
+<main id="pantalla" tabindex="-1"></main>
+
+<script type="application/json" id="contenido">{"id":"moscas","tipo":"vueltas","titulo":"Moscas a cañonazos","lema":"Al final, ¿para qué?","rotulos":["Estambul","El taller"],"corte":"2026-12-09","avisoGuion":"Maqueta con guion. Las citas son de sus autores, tal cual y con enlace. Las frases entre las que eliges y lo que dice 42 las escribió Claude para este juego.","portada":["Evgeny Morozov ha enseñado el programa que se hizo para escribir un ensayo de 400 páginas. Elizabeth Duval ha hecho siete preguntas. Aquí se contestan dos veces.","Primero a pelo, como Auerbach en Estambul. Luego con una herramienta que te dice quién dijo qué. Al final ves dónde te has movido."],"elenco":[{"id":"42","nombre":"42","rol":"la anfitriona","inicial":"42","color":"#ffa500","hace":"Conduce las dos vueltas y, en la segunda, hace de máquina."},{"id":"ensayo","nombre":"El ensayo","rol":"el rodeo","inicial":"En","color":"#c2368f","sostiene":"Pensar es el rodeo. Optimizarlo es quitárselo.","origen":["h1","h2"],"contra":"taller","hace":"Sale del hilo: E.A. Glez. y Elizabeth Duval con el essai de Montaigne."},{"id":"criterio","nombre":"El criterio","rol":"la regla de medir","inicial":"Cr","color":"#1f7bbf","sostiene":"Solo se optimiza donde algo dice si está bien o mal.","origen":["h4","h7"],"contra":"formalizacion","hace":"Sale del hilo: las dos respuestas de Clara de Limón."},{"id":"proporcion","nombre":"La proporción","rol":"la medida de las cosas","inicial":"Pr","color":"#2e8b3e","sostiene":"Ni mejor ni peor: demasiado cañón para esta mosca.","origen":["h5","d0"],"contra":"taller","hace":"Sale de Elizabeth Duval: su tuit y las moscas del hilo."},{"id":"formalizacion","nombre":"La formalización","rol":"la prueba","inicial":"Fo","color":"#6a4fc7","sostiene":"Lo que no se deja comprobar no era filosofía del todo.","origen":["h6"],"contra":"ensayo","hace":"No está en el hilo: Elizabeth Duval le da voz a la gente muy de filosofía analítica que lo defendería."},{"id":"taller","nombre":"El taller","rol":"quien se hace la herramienta","inicial":"Ta","color":"#d2552d","sostiene":"Me hice la herramienta para descartar hipótesis deprisa.","origen":["m1"],"contra":"escasez","hace":"Sale del tuit de Evgeny Morozov."},{"id":"escasez","nombre":"La escasez","rol":"la biblioteca corta","inicial":"Es","color":"#8a6d1f","sostiene":"Pocos libros, y por eso el libro.","origen":["d0"],"contra":"taller","hace":"Sale de Auerbach en Estambul, como lo cuenta Elizabeth Duval."}],"piezas":[{"id":"m1","autor":"Evgeny Morozov","texto":"Many of you have asked about my techniques for producing a 400-page essay with 1800+ footnotes (and in several languages). It surely wouldn't be possible had I not spent the last two years building my own software to quickly reject hypotheses, study citation patterns, etc.","url":"https://x.com/evgenymorozov/status/2129533030402531358"},{"id":"d0","autor":"Elizabeth Duval","texto":"Morozov lleva días detallando el proceso que ha seguido y el software que ha montado con IA para su ensayo de 400 páginas (\"Max Weber in Silicon Valley?\"). Su transparencia es algo a celebrar; confieso que me interesan casi más las preguntas que el proceso abre que el ensayo de economía política en sí, aunque el propio ensayo, en realidad, sea también un ensayo sobre la IA. Vamos a ver más herramientas como esta, que prometan una optimización del estilo o la argumentación en base al análisis a través de IA de los textos; el proceso me parece interesante, no tengo tan claro que los textos (con) IA, o al menos con este grado tan alto de utilización de la IA, tan sincronizados con la máquina, sean mejores que los textos sin ella. Tampoco tengo claro que sean peores (tacharlos de ello inmediatamente sería síntoma de un romanticismo excesivo, a estas alturas cándido). En el extremo opuesto a este ejercicio estaría lo que hizo Auerbach con Mimesis, desde Estambul, al producir una obra con bibliografía y fuentes muy limitadas, y sólo por eso ser capaz de producirla.","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d1","autor":"Elizabeth Duval","texto":"¿Nos parece bien que a la filosofía / humanidades se les aplique la misma optimización del pensamiento que al campo matemático?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d2","autor":"Elizabeth Duval","texto":"¿Un proceso así aumenta el disfrute de hacer filosofía o es una tendencia de psicosis de IA?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d3","autor":"Elizabeth Duval","texto":"¿Nos interesa un equivalente filosófico a las 18 millones de líneas de formalización en Lean de la hipótesis de Riemann?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d4","autor":"Elizabeth Duval","texto":"¿Puede, o debe, existir un equivalente filosófico semejante?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d5","autor":"Elizabeth Duval","texto":"¿Se puede hacer filosofía sin malas lecturas, desvíos o incomprensiones, adaptando la producción filosófica a las sugerencias de la máquina y a su análisis de la distribución de patrones en un texto?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d6","autor":"Elizabeth Duval","texto":"¿Vale la pena?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"d7","autor":"Elizabeth Duval","texto":"Al final, ¿para qué?","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h1","autor":"E.A. Glez.","texto":"Sinceramente me parece una pérdida de tiempo, y una perversión absoluta de lo que deberia ser un ensayo.","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h2","autor":"Elizabeth Duval","texto":"Va desde luego muy en contra del essai montaignesco","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h3","autor":"E.A. Glez.","texto":"Una mezcla entre un esperpento y una boutade.","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h4","autor":"Clara de Limón","texto":"El problema es que las matemáticas son \"optimizables\" porque tenemos criterios objetivos que optimizar: las demostraciones o son ciertas o no lo son, y se valora la brevedad y generalidad. Y aún así, ni siquiera tenemos consenso sobre la utilidad de las pruebas automatizadas!","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h5","autor":"Elizabeth Duval","texto":"por eso aplicarle la misma lógica a la filosofía me parece un poco querer matar moscas a cañonazos…","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h6","autor":"Elizabeth Duval","texto":"pero hay gente muy de filosofía analítica que lo defenderá y te dirá que eso que dices de las matemáticas se aplica a toda filosofía (auténtica)!","url":"https://x.com/_elizabethduval/status/2130586280761192759"},{"id":"h7","autor":"Clara de Limón","texto":"Sin ser yo filósofa, lo poco que he visto de filosofía analítica son debates sobre qué significa realmente cada proposición (su traducción a lenguaje lógico) y qué axiomas podemos asumir, y justamente esas dos son completamente subjetivas, así que volvemos a las mismas lol","url":"https://x.com/_elizabethduval/status/2130586280761192759"}],"citados":[{"nombre":"Montaigne","piezas":["h2"]},{"nombre":"Auerbach","piezas":["d0"]},{"nombre":"Lean","piezas":["d3"]},{"nombre":"Riemann","piezas":["d3"]},{"nombre":"Max Weber","piezas":["d0"]}],"preguntas":[{"id":"p1","pieza":"d1","disputa":"Si la filosofía tiene criterio de acierto","dice":"Cinco preguntas de Elizabeth Duval. En cada una hay cuatro frases sin firma. Quédate con la que más se te parezca.","opciones":[{"texto":"Solo donde haya algo que diga si está bien o mal.","de":"criterio"},{"texto":"No. El ensayo es el rodeo, y optimizarlo es quitárselo.","de":"ensayo"},{"texto":"Sí. Lo que no se deja comprobar no era filosofía del todo.","de":"formalizacion"},{"texto":"Es mucho cañón para esta mosca.","de":"proporcion"}]},{"id":"p2","pieza":"d2","disputa":"Qué le pasa a quien escribe así","dice":"Segunda.","opciones":[{"texto":"Disfrute: hacerse la herramienta también es pensar.","de":"taller"},{"texto":"Se disfruta menos: el gusto estaba en perderse.","de":"ensayo"},{"texto":"Con todo a mano se disfruta menos que con cuatro libros.","de":"escasez"},{"texto":"Depende de la dosis. Ni fiesta ni psicosis.","de":"proporcion"}]},{"id":"p3","pieza":"d3","disputa":"El deseo: si lo querríamos aunque se pudiera","dice":"Tercera.","opciones":[{"texto":"Sí: sabríamos por fin qué argumentos aguantan.","de":"formalizacion"},{"texto":"Interesa en lógica. En lo demás no hay nada que verificar.","de":"criterio"},{"texto":"Interesa como banco de pruebas, no como libro.","de":"taller"},{"texto":"Dieciocho millones de líneas para decir qué, exactamente.","de":"proporcion"}]},{"id":"p4","pieza":"d4","disputa":"Poder y deber, por separado","dice":"Cuarta.","opciones":[{"texto":"Puede y debe: es el paso que falta.","de":"formalizacion"},{"texto":"Puede a trozos. Entera no: los axiomas se eligen.","de":"criterio"},{"texto":"Puede que pueda. No debe: no sería filosofía.","de":"ensayo"},{"texto":"Que exista. Lo que cuenta se seguirá escribiendo sin él.","de":"escasez"}]},{"id":"p5","pieza":"d5","disputa":"Si el error es ruido o es método","dice":"Quinta.","opciones":[{"texto":"No. De la biblioteca corta salen las lecturas propias.","de":"escasez"},{"texto":"No. La mala lectura es el método, no el fallo.","de":"ensayo"},{"texto":"Sí, y mejor: los errores que queden serán los míos.","de":"taller"},{"texto":"Sí. Una mala lectura es un error, y los errores se corrigen.","de":"formalizacion"}]}],"creencia":{"dice":"Has contestado las cinco. Antes de enseñarte nada: ¿con quién crees que has estado?","otro":"Otro","nose":"No lo sé"},"taller":{"dice":"Ahora, con herramienta. Cada frase lleva su firma y la cita de la que sale. Yo miro tu patrón y te digo qué sería lo coherente contigo. Hazme caso o no.","movio":{"rotulo":"En el hilo, Elizabeth Duval ocupa tres sitios:","piezas":["h2","h5","h6"]}},"cierre":{"dice":"Esto es lo que una herramienta así diría de ti.","vale":{"pieza":"d6","opciones":["Sí","No","Solo donde me moví","La pregunta sobra"]},"paraque":{"pieza":"d7","nota":"Se queda en tu navegador y en el acta que descargues."}},"fuentes":[{"nombre":"Evgeny Morozov en X: el programa del ensayo de 400 páginas","url":"https://x.com/evgenymorozov/status/2129533030402531358","sostiene":"el tuit de partida, con el programa que se hizo para escribir el ensayo"},{"nombre":"Elizabeth Duval en X: las siete preguntas","url":"https://x.com/_elizabethduval/status/2130586280761192759","sostiene":"su tuit con las siete preguntas y el hilo de respuestas que cuelga de él"}]}</script>
+<script type="application/json" id="intercambios">{"nota":"Citas literales de sus autores, reunidas por Claude para este juego; 42 no opina, solo cita. Fecha de corte 2026-12-09.","intercambios":[{"question":"¿Qué dijo Morozov?","answer":"Evgeny Morozov: «Many of you have asked about my techniques for producing a 400-page essay with 1800+ footnotes (and in several languages). It surely wouldn't be possible had I not spent the last two years building my own software to quickly reject hypotheses, study citation patterns, etc.»","quien":"42","tags":["taller"],"rating":5,"lang":"es"},{"question":"¿Qué pregunta Elizabeth Duval?","answer":"Elizabeth Duval: «¿Nos parece bien que a la filosofía / humanidades se les aplique la misma optimización del pensamiento que al campo matemático?» · Elizabeth Duval: «¿Un proceso así aumenta el disfrute de hacer filosofía o es una tendencia de psicosis de IA?» · Elizabeth Duval: «¿Nos interesa un equivalente filosófico a las 18 millones de líneas de formalización en Lean de la hipótesis de Riemann?» · Elizabeth Duval: «¿Puede, o debe, existir un equivalente filosófico semejante?» · Elizabeth Duval: «¿Se puede hacer filosofía sin malas lecturas, desvíos o incomprensiones, adaptando la producción filosófica a las sugerencias de la máquina y a su análisis de la distribución de patrones en un texto?» · Elizabeth Duval: «¿Vale la pena?» · Elizabeth Duval: «Al final, ¿para qué?»","quien":"42","tags":["preguntas"],"rating":5,"lang":"es"},{"question":"¿Quién habla de criterios objetivos?","answer":"Clara de Limón: «El problema es que las matemáticas son \"optimizables\" porque tenemos criterios objetivos que optimizar: las demostraciones o son ciertas o no lo son, y se valora la brevedad y generalidad. Y aún así, ni siquiera tenemos consenso sobre la utilidad de las pruebas automatizadas!»","quien":"42","tags":["criterio"],"rating":5,"lang":"es"},{"question":"¿Quién nombra a Montaigne?","answer":"Elizabeth Duval: «Va desde luego muy en contra del essai montaignesco»","quien":"42","tags":["ensayo"],"rating":5,"lang":"es"},{"question":"¿Qué es eso de matar moscas a cañonazos?","answer":"Elizabeth Duval: «por eso aplicarle la misma lógica a la filosofía me parece un poco querer matar moscas a cañonazos…»","quien":"42","tags":["proporcion"],"rating":5,"lang":"es"},{"question":"¿Quién es Auerbach aquí?","answer":"Elizabeth Duval: «Morozov lleva días detallando el proceso que ha seguido y el software que ha montado con IA para su ensayo de 400 páginas (\"Max Weber in Silicon Valley?\"). Su transparencia es algo a celebrar; confieso que me interesan casi más las preguntas que el proceso abre que el ensayo de economía política en sí, aunque el propio ensayo, en realidad, sea también un ensayo sobre la IA. Vamos a ver más herramientas como esta, que prometan una optimización del estilo o la argumentación en base al análisis a través de IA de los textos; el proceso me parece interesante, no tengo tan claro que los textos (con) IA, o al menos con este grado tan alto de utilización de la IA, tan sincronizados con la máquina, sean mejores que los textos sin ella. Tampoco tengo claro que sean peores (tacharlos de ello inmediatamente sería síntoma de un romanticismo excesivo, a estas alturas cándido). En el extremo opuesto a este ejercicio estaría lo que hizo Auerbach con Mimesis, desde Estambul, al producir una obra con bibliografía y fuentes muy limitadas, y sólo por eso ser capaz de producirla.»","quien":"42","tags":["escasez"],"rating":5,"lang":"es"},{"question":"¿Qué piensa E.A. Glez.?","answer":"E.A. Glez.: «Sinceramente me parece una pérdida de tiempo, y una perversión absoluta de lo que deberia ser un ensayo.» · E.A. Glez.: «Una mezcla entre un esperpento y una boutade.»","quien":"42","tags":["ensayo"],"rating":5,"lang":"es"},{"question":"¿Quién habla de filosofía analítica?","answer":"Elizabeth Duval: «pero hay gente muy de filosofía analítica que lo defenderá y te dirá que eso que dices de las matemáticas se aplica a toda filosofía (auténtica)!» · Clara de Limón: «Sin ser yo filósofa, lo poco que he visto de filosofía analítica son debates sobre qué significa realmente cada proposición (su traducción a lenguaje lógico) y qué axiomas podemos asumir, y justamente esas dos son completamente subjetivas, así que volvemos a las mismas lol»","quien":"42","tags":["formalizacion","criterio"],"rating":5,"lang":"es"},{"question":"¿Qué es eso de Lean y la hipótesis de Riemann?","answer":"Elizabeth Duval: «¿Nos interesa un equivalente filosófico a las 18 millones de líneas de formalización en Lean de la hipótesis de Riemann?»","quien":"42","tags":["formalizacion"],"rating":5,"lang":"es"},{"question":"¿Quién habla de axiomas?","answer":"Clara de Limón: «Sin ser yo filósofa, lo poco que he visto de filosofía analítica son debates sobre qué significa realmente cada proposición (su traducción a lenguaje lógico) y qué axiomas podemos asumir, y justamente esas dos son completamente subjetivas, así que volvemos a las mismas lol»","quien":"42","tags":["criterio"],"rating":5,"lang":"es"},{"question":"¿Son mejores los textos con IA?","answer":"Elizabeth Duval: «Morozov lleva días detallando el proceso que ha seguido y el software que ha montado con IA para su ensayo de 400 páginas (\"Max Weber in Silicon Valley?\"). Su transparencia es algo a celebrar; confieso que me interesan casi más las preguntas que el proceso abre que el ensayo de economía política en sí, aunque el propio ensayo, en realidad, sea también un ensayo sobre la IA. Vamos a ver más herramientas como esta, que prometan una optimización del estilo o la argumentación en base al análisis a través de IA de los textos; el proceso me parece interesante, no tengo tan claro que los textos (con) IA, o al menos con este grado tan alto de utilización de la IA, tan sincronizados con la máquina, sean mejores que los textos sin ella. Tampoco tengo claro que sean peores (tacharlos de ello inmediatamente sería síntoma de un romanticismo excesivo, a estas alturas cándido). En el extremo opuesto a este ejercicio estaría lo que hizo Auerbach con Mimesis, desde Estambul, al producir una obra con bibliografía y fuentes muy limitadas, y sólo por eso ser capaz de producirla.»","quien":"42","tags":["proporcion"],"rating":5,"lang":"es"},{"question":"¿Qué ensayo es el de Morozov?","answer":"Elizabeth Duval: «Morozov lleva días detallando el proceso que ha seguido y el software que ha montado con IA para su ensayo de 400 páginas (\"Max Weber in Silicon Valley?\"). Su transparencia es algo a celebrar; confieso que me interesan casi más las preguntas que el proceso abre que el ensayo de economía política en sí, aunque el propio ensayo, en realidad, sea también un ensayo sobre la IA. Vamos a ver más herramientas como esta, que prometan una optimización del estilo o la argumentación en base al análisis a través de IA de los textos; el proceso me parece interesante, no tengo tan claro que los textos (con) IA, o al menos con este grado tan alto de utilización de la IA, tan sincronizados con la máquina, sean mejores que los textos sin ella. Tampoco tengo claro que sean peores (tacharlos de ello inmediatamente sería síntoma de un romanticismo excesivo, a estas alturas cándido). En el extremo opuesto a este ejercicio estaría lo que hizo Auerbach con Mimesis, desde Estambul, al producir una obra con bibliografía y fuentes muy limitadas, y sólo por eso ser capaz de producirla.»","quien":"42","tags":["taller"],"rating":5,"lang":"es"}]}</script>
+<script>
+// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.
+(function () {
+'use strict';
+
+// ── nucleo/dom.mjs
+function el(tag, attrs, ...hijos) {
+const n = document.createElement(tag);
+if (attrs) Object.keys(attrs).forEach((k) => { if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
+hijos.forEach((h) => { if (h != null) n.append(h); });
+return n;
+}
+function rico(texto) {
+const f = document.createDocumentFragment();
+String(texto).split('`').forEach((trozo, i) => {
+if (!trozo) return;
+f.append(i % 2 ? el('code', null, trozo) : document.createTextNode(trozo));
+});
+return f;
+}
+function parrafo(texto, clase) { return el('p', clase ? { class: clase } : null, rico(texto)); }
+function boton(texto, clase, alPulsar) {
+const b = el('button', { type: 'button', class: clase }, texto);
+b.addEventListener('click', alPulsar);
+return b;
+}
+
+// ── ia/guion.mjs
+const RESPUESTA_DIRECTA = 0.92;
+const CONTEXTO_MINIMO = 0.35;
+const MAX_ENTRADA = 5000;
+const PESO_VALORACION = 0.03;
+const VACIAS = new Set(('que cual cuales como cuando donde quien quienes ' +
+'los las del una uno unos unas por para con sin sobre entre esta este esto estos estas ese esa eso ' +
+'hay son ser estan era fue han has hace mas menos muy tambien pero porque puede pueden ' +
+'podre podra podran puedo tendra tendran sera seran tiene tienen dice the and').split(' '));
+const normalizar = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '')
+.replace(/[^\p{L}\p{N}\s]+/gu, ' ').replace(/\s+/g, ' ').trim();
+const terminos = (s) => [...new Set(normalizar(s).split(' ').filter((t) => t.length > 2 && !VACIAS.has(t)))];
+const recorta = (s, n) => String(s || '').slice(0, n);
+function ordenar(pregunta, intercambios, k = 5) {
+const quiero = normalizar(pregunta);
+const ts = terminos(pregunta);
+if (!ts.length) return [];
+const puntuados = [];
+for (const ex of intercambios) {
+const enPregunta = normalizar(ex.question);
+const texto = `${enPregunta} ${normalizar(ex.answer)}`;
+const aciertos = ts.filter((t) => texto.includes(t)).length;
+if (!aciertos) continue;
+const exacta = enPregunta === quiero;
+const parecido = exacta ? 1 : aciertos / ts.length;
+const enTitulo = ts.filter((t) => enPregunta.includes(t)).length;
+const nota = parecido + PESO_VALORACION * (Number(ex.rating) || 0) + (exacta ? 1 : 0) + 0.001 * enTitulo;
+puntuados.push({ ...ex, parecido, exacta, nota });
+}
+puntuados.sort((a, b) => b.nota - a.nota);
+return puntuados.filter((x) => x.parecido >= CONTEXTO_MINIMO).slice(0, k);
+}
+function buscar(entrada, intercambios) {
+const pregunta = recorta(entrada, MAX_ENTRADA).trim();
+if (!pregunta) throw new Error('empty_input');
+const cercanos = ordenar(pregunta, intercambios);
+const mejor = cercanos[0] || null;
+const directa = Boolean(mejor && (mejor.exacta || (mejor.parecido >= RESPUESTA_DIRECTA && terminos(pregunta).length >= 2)));
+return { pregunta, cercanos, mejor, directa };
+}
+const SIN_RESPUESTA = 'No tengo nada aprobado sobre eso. Aquí solo sé lo que está en los intercambios del pack.';
+function responderConGuion(entrada, intercambios) {
+const { mejor, directa } = buscar(entrada, intercambios);
+const quien = mejor && mejor.quien ? { quien: mejor.quien } : {};
+if (directa) return { answer: mejor.answer, source: 'trained', similarity: mejor.parecido, matched: mejor.question, ...quien };
+if (mejor) return { answer: mejor.answer, source: 'closest', similarity: mejor.parecido, matched: mejor.question, ...quien };
+return { answer: SIN_RESPUESTA, source: 'none', similarity: 0, matched: null };
+}
+function crearGuion(intercambios) {
+return {
+id: 'guion',
+rotulo: 'Preguntar a 42',
+nota: 'Guion dentro de la página: no sale nada de aquí.',
+preguntar: (texto) => Promise.resolve().then(() => responderConGuion(texto, intercambios)),
+};
+}
+
+// ── nucleo/vueltas.mjs
+const paradigmasDe = (C) => C.elenco.map((a) => a.id).filter((id) => id !== (C.conduce || '42'));
+const deOpcion = (C, p, pos) => C.preguntas[p].opciones[pos].de;
+const recuento = (C, v) => paradigmasDe(C).map((de) => ({ de, n: v.filter((pos, p) => pos != null && deOpcion(C, p, pos) === de).length }));
+function cabeza(C, v) {
+const r = recuento(C, v); const m = Math.max(0, ...r.map((x) => x.n));
+return m ? r.filter((x) => x.n === m).map((x) => x.de) : [];
+}
+const patron = (C, v1) => recuento(C, v1).reduce((a, x) => (x.n > a.n ? x : a), { de: null, n: 0 });
+function sugerencia(C, v1, p) {
+const r = recuento(C, v1);
+const veces = C.preguntas[p].opciones.map((o) => (r.find((x) => x.de === o.de) || { n: 0 }).n);
+const m = Math.max(...veces);
+return veces[v1[p]] === m ? v1[p] : veces.indexOf(m);
+}
+const desvios = (v1, v2) => v2.filter((b, p) => b != null && v1[p] != null && b !== v1[p]).length;
+const sincronia = (C, v1, v2) => v2.filter((b, p) => b != null && b === sugerencia(C, v1, p)).length;
+const malaLectura = (C, v1, creencia) => (creencia == null ? null : !cabeza(C, v1).includes(creencia));
+const apoya = (C, v2) => recuento(C, v2).filter((x) => x.n);
+function critica(C, v2) {
+const contra = (de) => [].concat(C.elenco.find((a) => a.id === de).contra || []);
+return paradigmasDe(C).map((de) => ({ de, n: v2.filter((pos, p) => pos != null && contra(deOpcion(C, p, pos)).includes(de)).length })).filter((x) => x.n);
+}
+function crearMotorVueltas(C) {
+const conduce = C.conduce || '42';
+const ids = paradigmasDe(C);
+const hojas = Math.ceil(ids.length / 3);
+const nada = () => C.preguntas.map(() => null);
+const NUEVA = () => ({ vista: 'portada', p: 0, hoja: 0, marcada: null, v1: nada(), v2: nada(), creencia: null, creida: false, vale: null, paraque: '' });
+const E = NUEVA();
+const oyentes = [];
+const avisa = (suceso) => { oyentes.forEach((f) => f(suceso)); return suceso; };
+const asienta = (clase, quien, contenido) => avisa({ tipo: 'asiento', asiento: { clase, quien, contenido } });
+const agente = (id) => C.elenco.find((a) => a.id === id) || null;
+const pieza = (id) => C.piezas.find((x) => x.id === id) || null;
+const pregunta = () => C.preguntas[E.p];
+const vuelta = () => (E.vista === 'v1' ? 1 : E.vista === 'v2' ? 2 : 0);
+function creencias() {
+const ultima = E.hoja >= hojas - 1;
+return [...ids.slice(E.hoja * 3, E.hoja * 3 + 3).map(agente), ultima ? { id: null, nombre: C.creencia.nose } : { otro: true, nombre: C.creencia.otro }];
+}
+function opciones() {
+if (vuelta()) return pregunta().opciones;
+if (E.vista === 'creencia') return creencias();
+if (E.vista === 'ficha') return C.cierre.vale.opciones;
+return [];
+}
+const libre = (pos) => Number.isInteger(pos) && pos >= 0 && pos < opciones().length;
+function ir(vista) {
+E.vista = vista; E.marcada = null;
+avisa({ tipo: 'vista', vista });
+}
+function ficha() {
+const { v1, v2 } = E;
+return {
+patron: patron(C, v1), cabeza: cabeza(C, v1), desvios: desvios(v1, v2), sincronia: sincronia(C, v1, v2),
+malaLectura: E.creida ? malaLectura(C, v1, E.creencia) : null, apoya: apoya(C, v2), critica: critica(C, v2),
+movidas: v2.map((b, p) => ({ p, a: v1[p], b })).filter((m) => m.a != null && m.b != null && m.a !== m.b),
+};
+}
+function guarda(pos, opcion, contenido) {
+asienta('eleccion', 'jugador', contenido);
+return avisa({ tipo: 'eleccion', pos, opcion, ...contenido });
+}
+function responder(pos) {
+if (!libre(pos)) return null;
+E.marcada = null;
+const o = opciones()[pos];
+if (E.vista === 'creencia') {
+if (o.otro) { const s = avisa({ tipo: 'eleccion', pos, opcion: o }); E.hoja += 1; ir('creencia'); return s; }
+E.creencia = o.id; E.creida = true;
+const s = guarda(pos, o, { pregunta: 'creencia', de: o.id });
+ir('taller'); return s;
+}
+if (E.vista === 'ficha') {
+E.vale = pos;
+const s = guarda(pos, o, { pregunta: C.cierre.vale.pieza, pos, texto: o });
+ir('paraque'); return s;
+}
+const v = vuelta();
+E['v' + v][E.p] = pos;
+const s = guarda(pos, o, { vuelta: v, pregunta: pregunta().id, pos, texto: o.texto, de: o.de, ...(v === 2 ? { sugerida: sugerencia(C, E.v1, E.p) } : {}) });
+if (E.p + 1 < C.preguntas.length) { E.p += 1; ir(E.vista); } else ir(v === 1 ? 'creencia' : 'ficha');
+return s;
+}
+function marcar(pos) {
+if (!libre(pos)) return false;
+if (E.marcada !== pos) { E.marcada = pos; avisa({ tipo: 'marca', pos }); }
+return true;
+}
+function soltar() {
+if (E.marcada === null) return false;
+E.marcada = null; avisa({ tipo: 'marca', pos: null });
+return true;
+}
+function sellar() { return E.marcada === null ? null : responder(E.marcada); }
+function escribir(texto) {
+if (E.vista !== 'paraque') return false;
+E.paraque = String(texto == null ? '' : texto).trim().slice(0, 300);
+avisa({ tipo: 'paraque', texto: E.paraque });
+return true;
+}
+const resumen = () => ({ v1: [...E.v1], v2: [...E.v2], creencia: E.creencia, ...ficha(), vale: E.vale, paraque: E.paraque });
+function seguir() {
+switch (E.vista) {
+case 'portada':
+Object.assign(E, NUEVA());
+asienta('apertura', conduce, { pack: C.id, preguntas: C.preguntas.map((q) => q.id) });
+ir('v1'); return true;
+case 'taller': E.p = 0; ir('v2'); return true;
+case 'paraque': asienta('cierre', conduce, resumen()); ir('fin'); return true;
+case 'fin': reiniciar(); return true;
+default: return false;
+}
+}
+function reiniciar() { Object.assign(E, NUEVA()); ir('portada'); }
+return {
+C, E, agente, pieza, pregunta, opciones, creencias, ficha, resumen,
+sugerencia: () => sugerencia(C, E.v1, E.p),
+ir, responder, marcar, soltar, sellar, seguir, escribir, reiniciar,
+suscribir(f) { oyentes.push(f); },
+};
+}
+
+// ── nucleo/acta.mjs
+const CLASES_CON_REGLA = ['apertura', 'cierre', 'reemplazo', 'lapida'];
+const SIN_ENMIENDA = ['apertura', 'cierre', 'lapida'];
+const FORMATO_DE_ACTA = 'acta/1';
+const FECHA_ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+const UN_PAPEL = /^[\p{L}\p{N}]{1,24}$/u;
+const canonico = (v) => {
+if (Array.isArray(v)) return `[${v.map(canonico).join(',')}]`;
+if (v && typeof v === 'object') return `{${Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonico(v[k])}`).join(',')}}`;
+return JSON.stringify(v) || 'null';
+};
+async function sha256(texto) {
+const bytes = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+return `sha256:${[...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
+async function huellaDe(asiento) {
+const { huella, ...resto } = asiento;
+return sha256(canonico(resto));
+}
+const huellaDeRegistro = (registro) => sha256(registro.asientos.map((a) => a.huella).join('\n'));
+const enOrden = (asientos) => [...asientos].sort((a, b) => (a.fecha + a.huella < b.fecha + b.huella ? -1 : 1));
+const porHuella = (registro) => new Map(registro.asientos.map((a) => [a.huella, a]));
+const niega = (registro, fallo) => ({ registro, asiento: null, fallo });
+const nuevoRegistro = (obra) => ({ obra, asientos: [] });
+const cuenta = (x, h) => {
+const t = h.get(x.de);
+return Boolean(t) && t.quien === x.quien && !SIN_ENMIENDA.includes(t.clase) && (!t.de || cuenta(t, h));
+};
+function vigentes(registro) {
+const h = porHuella(registro);
+const tocados = new Set(registro.asientos.filter((x) => x.de && cuenta(x, h)).map((x) => x.de));
+return registro.asientos.filter((a) => a.clase !== 'lapida' && !tocados.has(a.huella) && (!a.de || cuenta(a, h)));
+}
+function asuntos(a, h) {
+let r = a;
+while (r.clase === 'reemplazo' && h.has(r.de)) r = h.get(r.de);
+const de = [`el identificador ${a.id}`];
+if (r.clase === 'apertura' || r.clase === 'cierre') de.push(`${r.clase} de la partida ${a.partida}`);
+if (a.sobre !== undefined) de.push(`${r.clase} sobre ${a.sobre}`);
+return de;
+}
+function conflictos(registro) {
+const h = porHuella(registro);
+const grupos = new Map();
+vigentes(registro).forEach((a) => asuntos(a, h).forEach((s) => grupos.set(s, [...(grupos.get(s) || []), a.huella])));
+const vistos = new Set();
+return [...grupos].filter(([, hs]) => hs.length > 1 && !vistos.has(hs.join()) && vistos.add(hs.join())).map(([sobre, huellas]) => ({ sobre, huellas }));
+}
+const pega = (a) => (!FECHA_ISO.test(a.fecha) && 'la fecha se da desde fuera y como la escribe toISOString()')
+|| (!UN_PAPEL.test(a.quien || '') && '«quien» es solo un papel: ni identidad ni clave')
+|| ((typeof a.partida !== 'string' || !a.partida) && 'falta la partida') || null;
+async function anota(registro, campos, fecha) {
+const a = { ...campos, obra: registro.obra, fecha };
+const fallo = pega(a) || (registro.asientos.some((x) => x.clase === 'cierre' && x.partida === a.partida) && `la partida ${a.partida} ya está cerrada`);
+if (fallo) return niega(registro, fallo);
+a.huella = await huellaDe(a);
+return { registro: { obra: registro.obra, asientos: enOrden([...registro.asientos, a]) }, asiento: a, fallo: null };
+}
+async function alta(registro, { partida, clase, quien, id, sobre, contenido = {} }, fecha) {
+if (!/^[a-z]+$/.test(clase || '') || clase === 'reemplazo' || clase === 'lapida') return niega(registro, `la clase «${clase}» no se da de alta`);
+const a = { partida, clase, quien, id: id || [registro.obra, partida, clase, sobre, fecha].filter(Boolean).join('-'), sobre, contenido };
+if (clase === 'cierre') a.contenido = { ...contenido, registro: await huellaDeRegistro(registro) };
+const h = porHuella(registro);
+const mios = asuntos(a, h);
+let choque = registro.asientos.some((x) => x.id === a.id) && mios[0];
+vigentes(registro).forEach((v) => { choque = choque || asuntos(v, h).find((s) => mios.includes(s)); });
+return choque ? niega(registro, `ya hay un asiento sobre ${choque}: eso sería un reemplazo, no un alta`) : anota(registro, a, fecha);
+}
+async function enmienda(registro, clase, de, campos, fecha) {
+const t = porHuella(registro).get(de);
+if (!t) return niega(registro, 'no hay ningún asiento con esa huella');
+if (SIN_ENMIENDA.includes(t.clase)) return niega(registro, `un asiento de ${t.clase} no admite reemplazo ni lápida`);
+if (t.quien !== campos.quien) return niega(registro, `solo «${t.quien}», que escribió el asiento, puede enmendarlo`);
+if (!vigentes(registro).includes(t)) return niega(registro, 'ese asiento ya no está vigente');
+return anota(registro, { ...campos, clase, id: t.id, de, sobre: clase === 'reemplazo' ? t.sobre : undefined }, fecha);
+}
+async function reemplazo(registro, huella, { partida, quien, contenido = {} }, fecha) {
+return enmienda(registro, 'reemplazo', huella, { partida, quien, contenido }, fecha);
+}
+async function lapida(registro, huella, { partida, quien, motivo = '' }, fecha) {
+return enmienda(registro, 'lapida', huella, { partida, quien, contenido: { motivo } }, fecha);
+}
+function fusionar(a, b) {
+if (a.obra !== b.obra) return niega(a, `no se fusionan registros de obras distintas («${a.obra}» y «${b.obra}»)`);
+const h = porHuella(a);
+b.asientos.forEach((x) => { if (!h.has(x.huella)) h.set(x.huella, x); });
+return { registro: { obra: a.obra, asientos: enOrden([...h.values()]) }, fallo: null };
+}
+const exportarRegistro = (registro) => JSON.parse(JSON.stringify({ formato: FORMATO_DE_ACTA, obra: registro.obra, asientos: registro.asientos }));
+async function cargarRegistro(objeto) {
+const o = objeto || {};
+if (o.formato !== FORMATO_DE_ACTA || typeof o.obra !== 'string' || !Array.isArray(o.asientos)) return { registro: null, fallos: [`no es un registro «${FORMATO_DE_ACTA}»: falta el formato, la obra o los asientos`] };
+const fallos = [];
+for (const [i, a] of o.asientos.entries()) {
+if (a.obra !== o.obra) fallos.push(`asiento ${i + 1} (${a.id}): es de otra obra`);
+if (a.huella !== await huellaDe(a)) fallos.push(`asiento ${i + 1} (${a.id}): la huella no cuadra con el contenido`);
+if (pega(a)) fallos.push(`asiento ${i + 1} (${a.id}): ${pega(a)}`);
+}
+return fallos.length ? { registro: null, fallos } : { registro: fusionar(nuevoRegistro(o.obra), o).registro, fallos };
+}
+
+// ── nucleo/libro.mjs
+const sesion = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function crearLibro(motor, { obra = motor.C.obra, ahora = () => Date.now(), nuevaPartida = sesion, alCerrar } = {}) {
+let registro = nuevoRegistro(obra);
+let partida = null; let ultima = 0; let cola = Promise.resolve();
+const fallos = [];
+const oyentes = [];
+const clase = (a) => { let r = a; while (r.de) r = registro.asientos.find((x) => x.huella === r.de) || {}; return r.clase; };
+async function escribe(a, campos, fecha) {
+let r = await alta(registro, { ...a, ...campos }, fecha);
+const previo = r.fallo && a.sobre && vigentes(registro).find((v) => v.sobre === a.sobre && v.quien === a.quien && clase(v) === a.clase);
+if (previo) r = await reemplazo(registro, previo.huella, { ...campos, quien: a.quien, contenido: a.contenido }, fecha);
+if (r.fallo) fallos.push(r.fallo); else registro = r.registro;
+oyentes.forEach((f) => f());
+}
+motor.suscribir((s) => {
+if (s.tipo !== 'asiento') return;
+if (s.asiento.clase === 'apertura') partida = nuevaPartida();
+ultima = Math.max(ahora(), ultima + 1);
+const campos = { partida }; const fecha = new Date(ultima).toISOString();
+const a = { ...s.asiento }; if (a.clase === 'cierre') a.contenido = { ...a.contenido, ...alCerrar?.() };
+cola = cola.then(() => escribe(a, campos, fecha));
+});
+return {
+fallos,
+registro: () => registro,
+vigentes: () => vigentes(registro),
+exportar: () => exportarRegistro(registro),
+alDia: () => cola,
+suscribir(f) { oyentes.push(f); },
+};
+}
+
+// ── nucleo/intenciones.mjs
+const INTENCIONES = ['elegir', 'marcar', 'sellar', 'soltar', 'seguir', 'preguntar'];
+function crearIntenciones(motor) {
+const opcion = (n) => (Number.isInteger(n) && n >= 1 && n <= 4 ? n - 1 : null);
+let destinoDePreguntas = null;
+return {
+elegir(n) { const pos = opcion(n); return pos === null ? null : motor.responder(pos); },
+marcar(n) { const pos = opcion(n); return pos === null ? false : motor.marcar(pos); },
+sellar() { return motor.sellar(); },
+soltar() { return motor.soltar(); },
+seguir() { return motor.seguir(); },
+preguntar(texto) {
+const t = String(texto == null ? '' : texto).trim();
+return t && destinoDePreguntas ? destinoDePreguntas(t) : false;
+},
+marcada() { return motor.E.marcada === null ? null : motor.E.marcada + 1; },
+recibePreguntas(fn) { destinoDePreguntas = fn; },
+};
+}
+
+// ── nucleo/charla.mjs
+const FIABILIDAD = {
+trained: 'Respuesta del guion, igual que tu pregunta.',
+closest: 'Respuesta del guion más parecida a tu pregunta.',
+model: 'Redactada por un modelo con las respuestas del guion. Nadie la ha comprobado.',
+none: 'Sin respuesta en el guion.',
+};
+function crearCharla({ R, intenciones, deOpcion = (o) => rico(o.texto), conduce = '42', trae = () => [] }) {
+let enPaso = null;
+let botones = [];
+let caja = null;
+const seguir = () => intenciones.seguir();
+function hojaNueva(vista) {
+const pantalla = document.getElementById('pantalla');
+pantalla.textContent = '';
+enPaso = null; botones = []; caja = null;
+const hoja = el('div', { class: 'hoja' });
+pantalla.append(hoja);
+vista(hoja);
+pantalla.scrollTop = 0;
+const titulo = hoja.querySelector('h1, h2');
+if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus({ preventScroll: true }); }
+}
+function avatar(a) {
+const n = el('span', { class: 'avatar', 'aria-hidden': 'true' }, a ? (a.inicial || a.nombre[0]) : 'tú');
+if (a) n.style.borderColor = a.color;
+return n;
+}
+function burbuja(quien, dice) {
+const a = quien === 'tu' ? null : R.agente(quien);
+const b = el('div', { class: 'burbuja' + (a ? '' : ' tu') }, avatar(a),
+el('div', null, el('p', { class: 'quien' }, a ? a.nombre + ' · ' + a.rol : 'Tú'), parrafo(dice, 'dice')));
+if (a) b.style.borderLeftColor = a.color;
+return b;
+}
+function opcionesDe(lista, texto) {
+const ol = el('ol', { class: 'opciones' });
+botones = lista.map((x, pos) => {
+const b = el('button', { type: 'button', class: 'opcion', 'data-pos': String(pos) },
+el('span', { class: 'tecla' }, '[' + (pos + 1) + ']'), el('span', null, texto(x)));
+b.addEventListener('click', () => { intenciones.elegir(pos + 1); });
+ol.append(el('li', null, b));
+return b;
+});
+return ol;
+}
+function vistaPaso(hoja) {
+const p = R.paso();
+hoja.append(el('h2', null, p.titulo));
+const charla = el('section', { class: 'charla', 'aria-label': 'Conversación', 'aria-live': 'polite' });
+if (R.E.dicho) charla.append(burbuja('tu', R.E.dicho));
+for (let i = 0; i < R.E.lineas; i++) charla.append(burbuja(p.lineas[i].quien, p.lineas[i].dice));
+const cola = el('div', { class: 'cola' });
+hoja.append(charla, cola);
+enPaso = { charla, cola };
+pintaCola();
+}
+function pintaCola() {
+const p = R.paso();
+const { cola } = enPaso;
+cola.textContent = '';
+botones = [];
+if (!R.entero()) {
+const fila = el('div', { class: 'acciones' }, boton('Sigue  [Enter]', 'accion', seguir), boton('Verlo todo', 'accion secundaria', () => R.todo()));
+cola.append(fila);
+return;
+}
+cola.append(...trae(p));
+if (p.fin) { cola.append(boton('Ver lo que te llevas', 'accion', seguir)); return; }
+cola.append(el('p', { class: 'pregunta separado' }, '¿Y ahora?'), opcionesDe(p.opciones, deOpcion));
+if (botones[0]) botones[0].focus({ preventScroll: true });
+cola.scrollIntoView({ block: 'nearest' });
+}
+function alLinea(s) {
+if (!enPaso) return;
+const p = R.paso();
+const desde = s.todo ? enPaso.charla.querySelectorAll('.burbuja:not(.tu)').length : s.i;
+for (let i = desde; i <= s.i; i++) {
+const b = burbuja(p.lineas[i].quien, p.lineas[i].dice);
+enPaso.charla.append(b);
+b.scrollIntoView({ block: 'nearest' });
+}
+pintaCola();
+}
+function alMarcar(pos) {
+botones.forEach((b, i) => {
+b.classList.toggle('marcada', i === pos);
+if (i === pos) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+});
+if (pos !== null && botones[pos]) botones[pos].scrollIntoView({ block: 'nearest' });
+}
+function fuentesDe(lista, rotulo) {
+const fuentes = el('details', null, el('summary', null, rotulo));
+const ul = el('ul');
+lista.forEach((f) => { ul.append(el('li', null, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.nombre), el('br'), el('span', null, 'Sostiene: ' + f.sostiene + '.'))); });
+fuentes.append(ul);
+return fuentes;
+}
+function cajaElenco(voces, sugerencias) {
+const seccion = el('section', { class: 'caja42', 'aria-label': 'Preguntar al elenco' }, el('h3', null, '¿Te queda algo? Pregunta al elenco'));
+const campo = el('input', { type: 'text', name: 'input', maxlength: '300', 'aria-label': 'Tu pregunta al elenco', autocomplete: 'off' });
+const form = el('form', null, campo, el('button', { type: 'submit', class: 'accion secundaria' }, 'Preguntar'));
+const salida = el('div', { class: 'respuesta42', role: 'status', 'aria-live': 'polite' });
+const pregunta = (texto, i) => preguntar(texto, voces[i || 0], salida);
+voces.slice(1).forEach((voz, i) => { form.append(boton(voz.rotulo, 'accion secundaria', () => { if (campo.value.trim()) pregunta(campo.value.trim(), i + 1); })); });
+const lista = el('div', { class: 'sugerencias' });
+(sugerencias || []).forEach((s) => { lista.append(boton(s, 'sugerencia', () => { campo.value = s; pregunta(s, 0); })); });
+form.addEventListener('submit', (ev) => { ev.preventDefault(); if (campo.value.trim()) pregunta(campo.value.trim(), 0); });
+seccion.append(form, lista, salida);
+caja = { campo, pregunta, seccion };
+return seccion;
+}
+function preguntar(texto, voz, salida) {
+salida.textContent = '';
+salida.append(el('p', { class: 'fuente' }, 'El elenco está pensando…'));
+voz.preguntar(texto).then((d) => {
+salida.textContent = '';
+const a = R.agente(d.quien || conduce);
+salida.append(burbuja(a ? a.id : conduce, d.answer));
+const nota = d.nota != null ? d.nota : (voz.nota || '');
+salida.append(el('p', { class: 'fuente' }, [FIABILIDAD[d.source] || '', nota].filter(Boolean).join(' ')));
+}).catch(() => {
+salida.textContent = '';
+salida.append(parrafo('El elenco no ha podido responder ahora.', 'texto'));
+});
+}
+intenciones.recibePreguntas((texto) => {
+if (!caja) return false;
+caja.campo.value = texto;
+caja.pregunta(texto, 0);
+caja.seccion.scrollIntoView({ block: 'nearest' });
+return true;
+});
+return { hojaNueva, avatar, burbuja, opcionesDe, vistaPaso, alLinea, alMarcar, fuentesDe, cajaElenco, botones: () => botones };
+}
+
+// ── nucleo/vueltas-pantalla.mjs
+const VUELTAS_EN_MEMORIA = 'Lo que eliges y escribes se queda en esta página: al recargar se pierde. No se envía a ningún sitio.';
+function crearPantallasVueltas({ motor, intenciones, anfitrion, libro }) {
+const { C, E } = motor;
+const conduce = C.conduce || '42';
+const marcador = document.getElementById('marcador');
+const n = C.preguntas.length;
+let aLaCaja = () => false;
+let campo = null;
+let acta = null;
+let fichero = null;
+const charla = crearCharla({ R: motor, intenciones: { ...intenciones, recibePreguntas: (f) => { aLaCaja = f; } }, conduce });
+const { burbuja, opcionesDe } = charla;
+intenciones.recibePreguntas((t) => {
+if (E.vista !== 'paraque') return aLaCaja(t);
+motor.escribir(t); campo.value = E.paraque;
+return true;
+});
+const seguir = () => intenciones.seguir();
+const pon = (hoja, ...cosas) => hoja.append(...cosas.filter(Boolean));
+const vuelta = (i) => 'Vuelta ' + (i + 1) + (C.rotulos ? ' · ' + C.rotulos[i] : '');
+const nombre = (id) => (id == null ? C.creencia.nose : motor.agente(id).nombre);
+const deDe = (p, pos) => C.preguntas[p].opciones[pos].de;
+const dice = (t) => t && el('section', { class: 'charla', 'aria-label': 'Lo que dice ' + conduce }, burbuja(conduce, t));
+const pregunta = (t) => el('p', { class: 'pregunta separado' }, t);
+const cita = (id) => {
+const x = motor.pieza(id);
+return el('div', { class: 'cita' }, el('q', null, x.texto), el('cite', null, x.autor + ' · ', el('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer' }, 'fuente')));
+};
+const papel = (...ids) => el('section', { class: 'papel', 'aria-label': 'Cita' }, ...ids.map(cita));
+const dos = (a, b) => { const f = document.createDocumentFragment(); f.append(el('b', null, rico(a))); if (b) f.append(el('br'), el('span', { class: 'tenue' }, rico(b))); return f; };
+const caja = () => anfitrion.voces && anfitrion.voces.length && charla.cajaElenco(anfitrion.voces, C.sugerencias);
+function pintaMarcador() {
+marcador.textContent = '';
+const v = { v1: 1, v2: 2 }[E.vista];
+if (v) marcador.append('vuelta ', el('b', null, String(v)), '  pregunta ', el('b', null, E.p + 1 + '/' + n));
+}
+function vistaPortada(h) {
+pon(h, el('h1', null, C.titulo), parrafo(C.lema, 'lema'), ...C.portada.map((t) => parrafo(t)),
+parrafo(C.avisoGuion + ' Guion a fecha de ' + C.corte + '.', 'tenue'), parrafo(VUELTAS_EN_MEMORIA, 'tenue'), boton('Empezar  [Enter]', 'accion', seguir));
+}
+function vistaPregunta(h) {
+const q = motor.pregunta();
+pon(h, parrafo(vuelta(E.vista === 'v2' ? 1 : 0) + ' · pregunta ' + (E.p + 1) + ' de ' + n, 'caso'), el('h2', null, q.disputa), papel(q.pieza));
+if (E.vista === 'v1') { pon(h, dice(q.dice), pregunta('¿Cuál se parece más a lo que piensas?'), opcionesDe(q.opciones, (o) => rico(o.texto))); return; }
+const antes = E.v1[E.p]; const k = motor.sugerencia(); const pt = motor.ficha().patron;
+const firmada = (o) => {
+const a = motor.agente(o.de); const pos = q.opciones.indexOf(o);
+const firma = el('b', null, a.nombre); firma.style.color = a.color;
+const f = document.createDocumentFragment();
+f.append(rico(o.texto), el('br'), firma, el('span', { class: 'tenue' }, ' · ' + a.rol + (pos === antes ? ' · tu vuelta 1' : '') + (pos === k ? ' · la máquina' : '')));
+return f;
+};
+const ops = opcionesDe(q.opciones, firmada);
+const b = charla.botones(); b[antes].classList.add('estabas'); b[k].classList.add('sugerida');
+const origen = el('dl', { class: 'firmas' });
+q.opciones.forEach((o, pos) => { origen.append(el('dt', null, '[' + (pos + 1) + '] ' + motor.agente(o.de).nombre + ' sale de'), el('dd', null, cita(o.pieza || motor.agente(o.de).origen[0]))); });
+pon(h, pregunta('¿Mantienes o te mueves?'), ops, el('h3', { class: 'separado' }, 'De dónde sale cada frase'), origen,
+el('div', { class: 'bloques' },
+el('section', { class: 'bloque', 'aria-label': 'Dónde estabas' }, el('h3', null, 'Dónde estabas'), parrafo('En la vuelta 1 elegiste la ' + (antes + 1) + ': ' + C.preguntas[E.p].opciones[antes].texto)),
+el('section', { class: 'bloque maquina', 'aria-label': 'La máquina' }, el('h3', null, 'La máquina'), parrafo('Tu patrón: ' + nombre(pt.de) + ', ' + pt.n + ' de ' + n + '. Lo coherente contigo aquí es la ' + (k + 1) + '.'))),
+caja());
+}
+function vistaCreencia(h) {
+pon(h, el('h2', null, '¿Con quién has estado?'), E.hoja === 0 && dice(C.creencia.dice), opcionesDe(motor.creencias(), (a) => dos(a.nombre, a.sostiene)));
+}
+function vistaTaller(h) {
+pon(h, el('h2', null, vuelta(1)), dice(C.taller.dice), el('h3', { class: 'separado' }, 'Dónde se movió'), parrafo(C.taller.movio.rotulo),
+papel(...C.taller.movio.piezas), boton('Empezar la vuelta 2  [Enter]', 'accion', seguir));
+}
+function expediente(entero) {
+const f = motor.ficha();
+const cuenta = (l) => l.map((x) => nombre(x.de) + ' ' + x.n).join(' · ') || 'nadie';
+const ml = f.malaLectura === null ? 'no lo sabías' : f.malaLectura ? 'sí' : 'no';
+const filas = [
+n + ' posiciones · ' + f.desvios + (f.desvios === 1 ? ' desvío' : ' desvíos') + ' · sincronía ' + f.sincronia + ' de ' + n + ' · mala lectura ' + ml,
+'se apoya en: ' + cuenta(f.apoya),
+'critica: ' + cuenta(f.critica),
+'dónde se movió: ' + (f.movidas.map((m) => 'pregunta ' + (m.p + 1) + ' (' + nombre(deDe(m.p, m.a)) + ' → ' + nombre(deDe(m.p, m.b)) + ')').join(' · ') || 'en ninguna'),
+(E.creencia == null ? 'no sabía con quién estaba' : 'creía estar con ' + nombre(E.creencia)) + '; estuvo con ' + f.cabeza.map(nombre).join(' y '),
+'Universo: a quién cita este debate: ' + C.citados.map((x) => x.nombre).join(' · '),
+];
+if (entero) filas.push('¿vale la pena?: ' + (E.vale == null ? '—' : C.cierre.vale.opciones[E.vale]), '¿para qué?: ' + (E.paraque ? '«' + E.paraque + '»' : '—'));
+return el('section', { class: 'expediente', 'aria-label': 'Tu ficha' }, ...filas.map((t) => el('p', null, t)));
+}
+function vistaFicha(h) {
+pon(h, el('h2', null, 'Tu ficha'), dice(C.cierre.dice || 'Esto es lo que una herramienta así diría de ti.'), expediente(false),
+papel(C.cierre.vale.pieza), opcionesDe(C.cierre.vale.opciones, (t) => rico(t)));
+}
+function vistaParaque(h) {
+campo = el('input', { type: 'text', name: 'paraque', maxlength: '300', 'aria-label': 'Tu respuesta', autocomplete: 'off' });
+campo.value = E.paraque;
+campo.addEventListener('input', () => motor.escribir(campo.value));
+const form = el('form', null, campo, el('button', { type: 'submit', class: 'accion' }, 'Cerrar la ficha'));
+form.addEventListener('submit', (ev) => { ev.preventDefault(); motor.escribir(campo.value); seguir(); });
+const P = C.cierre.paraque;
+pon(h, el('h2', null, 'Al final, ¿para qué?'), papel(P.pieza), el('section', { class: 'caja42', 'aria-label': 'Tu respuesta' }, form, P.nota && parrafo(P.nota, 'tenue')));
+}
+function vistaFin(h) {
+acta = el('section', { class: 'acta', 'aria-label': 'El acta' });
+pon(h, el('h2', null, 'Tu ficha, entera'), expediente(true), acta, charla.fuentesDe(C.fuentes, 'Fuentes (a ' + C.corte + ')'), caja(),
+boton('Otra partida', 'accion secundaria', () => { anfitrion.alReiniciar(); motor.reiniciar(); }));
+pintaActa();
+}
+function pintaActa() {
+if (!acta) return;
+if (fichero) URL.revokeObjectURL(fichero);
+fichero = URL.createObjectURL(new Blob([JSON.stringify(libro.exportar(), null, 1)], { type: 'application/json' }));
+acta.textContent = '';
+acta.append(el('h3', { class: 'separado' }, 'El acta: ' + libro.registro().asientos.length + ' asientos'),
+...libro.fallos.map((f) => parrafo('No ha entrado en el acta: ' + f, 'aviso')), parrafo(VUELTAS_EN_MEMORIA, 'tenue'),
+el('a', { class: 'accion secundaria', href: fichero, download: 'acta-' + C.id + '.json' }, 'Descargar el acta'));
+}
+const VISTAS = { portada: vistaPortada, v1: vistaPregunta, creencia: vistaCreencia, taller: vistaTaller, v2: vistaPregunta, ficha: vistaFicha, paraque: vistaParaque, fin: vistaFin };
+motor.suscribir((s) => {
+if (s.tipo === 'vista') {
+if (fichero) URL.revokeObjectURL(fichero);
+fichero = null; acta = null; campo = null;
+charla.hojaNueva(VISTAS[s.vista]);
+pintaMarcador();
+} else if (s.tipo === 'marca') charla.alMarcar(s.pos);
+});
+libro.suscribir(pintaActa);
+}
+
+// ── entradas/teclado.mjs
+function conectarTeclado(intenciones, { documento = document } = {}) {
+documento.addEventListener('keydown', (ev) => {
+if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+const donde = ev.target && ev.target.tagName;
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(donde || '')) return;
+const pos = '1234'.indexOf(ev.key);
+if (pos >= 0) {
+if (intenciones.elegir(pos + 1)) ev.preventDefault();
+return;
+}
+if (ev.key === 'Enter' && !/^(BUTTON|A|SUMMARY)$/.test(donde || '')) {
+if (intenciones.seguir()) ev.preventDefault();
+}
+});
+}
+
+// ── entradas/camara.mjs
+const SIN_CAMARA = {
+'sin-api': 'Este sitio no deja usar la cámara.',
+'sin-camara': 'No hay ninguna cámara conectada.',
+'sin-permiso': 'No hay permiso para usar la cámara. Se cambia en los permisos del navegador para esta página.',
+ocupada: 'La cámara no responde. Puede que la esté usando otro programa.',
+perdida: 'La cámara se ha desconectado.',
+otro: 'No se ha podido abrir la cámara.',
+};
+function motivoDeCamara(error) {
+const nombre = (error && error.name) || '';
+if (/^(NotFoundError|DevicesNotFoundError|OverconstrainedError)$/.test(nombre)) return 'sin-camara';
+if (/^(NotAllowedError|PermissionDeniedError|SecurityError)$/.test(nombre)) return 'sin-permiso';
+if (/^(NotReadableError|TrackStartError|AbortError)$/.test(nombre)) return 'ocupada';
+return 'otro';
+}
+const hayApiDeCamara = () => typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+async function camarasALaVista() {
+try {
+const aparatos = await navigator.mediaDevices.enumerateDevices();
+return aparatos.filter((a) => a.kind === 'videoinput').length;
+} catch (_) { return null; }
+}
+async function abrirCamara() {
+const falla = (motivo) => Object.assign(new Error(SIN_CAMARA[motivo]), { motivo });
+if (!hayApiDeCamara()) throw falla('sin-api');
+if ((await camarasALaVista()) === 0) throw falla('sin-camara');
+try {
+return await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false });
+} catch (e) { throw falla(motivoDeCamara(e)); }
+}
+function crearRegistro(tope = 400) {
+const lineas = [];
+const t0 = Date.now();
+return {
+apunta(que, datos) {
+lineas.push({ t: Date.now() - t0, que, ...datos });
+if (lineas.length > tope) lineas.shift();
+},
+texto: () => lineas.map((l) => JSON.stringify(l)).join('\n'),
+};
+}
+function crearVisor({ ajuste = false, registro = null, nota = 'La imagen no sale de esta página.' } = {}) {
+const video = el('video', { playsinline: '' });
+video.muted = true;
+const capa = el('div', { class: 'visor-capa' });
+const relleno = el('span');
+const estado = el('p', { class: 'visor-estado', role: 'status' });
+const numeros = ajuste ? el('pre', { class: 'visor-datos' }) : null;
+const copia = ajuste && registro ? el('textarea', { class: 'visor-copia', readonly: '', rows: '3', 'aria-label': 'Registro para copiar', hidden: '' }) : null;
+const copiar = copia ? boton('Copiar registro', 'visor-boton', () => {
+copia.value = registro.texto();
+copia.hidden = false;
+copia.select();
+const hecho = () => { copiar.textContent = 'Copiado'; };
+if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copia.value).then(hecho, () => {});
+}) : null;
+const raiz = el('aside', { class: 'visor' + (ajuste ? ' con-ajuste' : ''), 'aria-label': 'Cámara' },
+el('div', { class: 'visor-imagen' }, video, capa), el('div', { class: 'visor-progreso' }, relleno),
+estado, numeros, copiar, copia, nota ? el('p', { class: 'visor-nota' }, nota) : null);
+document.body.append(raiz);
+document.body.classList.add('con-camara');
+const base = raiz.className;
+return {
+raiz, video, capa,
+dice(texto) { estado.textContent = texto; },
+fase(nombre) { raiz.className = base + ' fase-' + nombre; },
+progreso(p) { relleno.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; },
+numeros(texto) { if (numeros) numeros.textContent = texto; },
+cerrar() { raiz.remove(); document.body.classList.remove('con-camara'); },
+};
+}
+async function encenderCamara(visor, alPerderla) {
+visor.fase('pidiendo');
+visor.dice('Pidiendo permiso para la cámara…');
+let flujo;
+try { flujo = await abrirCamara(); } catch (e) {
+visor.fase('sin-camara');
+visor.dice((SIN_CAMARA[e.motivo] || SIN_CAMARA.otro) + ' El juego sigue con el teclado.');
+return null;
+}
+flujo.getVideoTracks().forEach((pista) => { pista.addEventListener('ended', alPerderla); });
+visor.video.srcObject = flujo;
+try { await visor.video.play(); } catch (_) { /* el navegador ya lo reproducirá */ }
+return flujo;
+}
+function apagarCamara(flujo, alPerderla) {
+if (!flujo) return;
+flujo.getTracks().forEach((pista) => { pista.removeEventListener('ended', alPerderla); pista.stop(); });
+}
+
+// ── entradas/movimiento.mjs
+const MOVIMIENTO = {
+ancho: 64, alto: 48,     // la imagen se mira en pequeño: sobra para saber dónde se mueve algo
+umbralPixel: 24,         // cuánto tiene que cambiar un píxel (de 0 a 255) para contar
+activa: 0.08,            // fracción de la zona que tiene que cambiar para darla por activa
+dominio: 2,              // y tiene que cambiar al menos el doble que cualquier otra
+global: 0.5,             // si cambia media imagen es la luz o la cámara, no una mano
+alfa: 0.4,               // suavizado exponencial
+hueco: 250,              // ms que una zona aguanta sin movimiento: al agitar, la mano se para al dar la vuelta
+tMarca: 500,             // ms agitando para marcar
+tSello: 1000,            // ms más para sellar
+tSeguir: 1000,           // ms agitando para seguir, cuando no hay nada que marcar
+tSuelta: 600,            // ms sin movimiento para soltar la marca
+pausa: 1200,             // ms sin hacer caso a nada tras una acción
+rearme: 300,             // ms de quietud que hacen falta antes de la siguiente
+calentamiento: 1000,     // ms al encender, mientras la cámara ajusta la luz
+};
+const ZONAS = [
+{ x: 0, y: 0, w: 0.3, h: 0.36 }, { x: 0.7, y: 0, w: 0.3, h: 0.36 },
+{ x: 0, y: 0.64, w: 0.3, h: 0.36 }, { x: 0.7, y: 0.64, w: 0.3, h: 0.36 },
+];
+function luminancia(rgba) {
+const n = rgba.length >> 2;
+const y = new Uint8Array(n);
+for (let i = 0, j = 0; i < n; i++, j += 4) y[i] = (rgba[j] * 3 + rgba[j + 1] * 6 + rgba[j + 2]) / 10;
+return y;
+}
+function cambioPorZona(antes, ahora, ancho, alto, umbral = MOVIMIENTO.umbralPixel) {
+const cambia = (i) => Math.abs(ahora[i] - antes[i]) > umbral;
+let total = 0;
+for (let i = 0; i < ahora.length; i++) if (cambia(i)) total += 1;
+const zonas = ZONAS.map((z) => {
+const x0 = Math.round(z.x * ancho); const x1 = Math.round((z.x + z.w) * ancho);
+const y0 = Math.round(z.y * alto); const y1 = Math.round((z.y + z.h) * alto);
+let n = 0;
+for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (cambia(y * ancho + x)) n += 1;
+return n / ((x1 - x0) * (y1 - y0));
+});
+return { zonas, global: total / ahora.length };
+}
+function crearLector(intenciones, ajustes = MOVIMIENTO) {
+const suave = [0, 0, 0, 0];
+let inicio = null;
+let zona = null;
+let desde = 0;
+let vista = 0;
+let modo = null;         // null: aún no ha pasado nada · 'sellar': está marcada · 'seguir': no había nada que marcar
+let quietaDesde = null;
+let pausaHasta = 0;
+let armado = true;
+function zonaActiva(fracciones, global) {
+let mejor = 0; let otra = 0;
+for (let i = 0; i < 4; i++) {
+suave[i] = ajustes.alfa * fracciones[i] + (1 - ajustes.alfa) * suave[i];
+if (suave[i] > suave[mejor]) mejor = i;
+}
+for (let i = 0; i < 4; i++) if (i !== mejor && suave[i] > otra) otra = suave[i];
+if (global > ajustes.global) return null;
+return suave[mejor] >= ajustes.activa && suave[mejor] >= ajustes.dominio * otra ? mejor : null;
+}
+const informe = (fase, progreso = 0) => ({ fase, zona, progreso: Math.max(0, Math.min(1, progreso)), niveles: suave.slice() });
+const descansa = (t) => { pausaHasta = t + ajustes.pausa; armado = false; zona = null; modo = null; quietaDesde = null; };
+return {
+alimentar(fracciones, global, t) {
+if (inicio === null) inicio = t;
+const z = zonaActiva(fracciones, global);
+if (t - inicio < ajustes.calentamiento) return informe('calentando');
+if (t < pausaHasta) return informe('pausa');
+if (z === null) {
+if (quietaDesde === null) quietaDesde = t;
+const quieta = t - quietaDesde;
+if (!armado) { if (quieta >= ajustes.rearme) armado = true; return informe(armado ? 'quieta' : 'rearmando'); }
+if (zona !== null && t - vista <= ajustes.hueco) return informe(modo === 'sellar' ? 'marcada' : modo === 'seguir' ? 'siguiendo' : 'apuntando');
+if (modo === 'sellar') {
+if (quieta < ajustes.tSuelta) return informe('marcada');
+intenciones.soltar();
+}
+zona = null; modo = null;
+return informe('quieta');
+}
+quietaDesde = null;
+if (!armado) return informe('rearmando');
+if (z !== zona) {
+if (modo === 'sellar') intenciones.soltar();
+zona = z; desde = t; modo = null;
+}
+vista = t;
+const llevo = t - desde;
+if (modo === null) {
+if (llevo < ajustes.tMarca) return informe('apuntando', llevo / ajustes.tMarca);
+modo = intenciones.marcar(zona + 1) ? 'sellar' : 'seguir';
+}
+if (modo === 'sellar') {
+const resto = llevo - ajustes.tMarca;
+if (resto < ajustes.tSello) return informe('marcada', resto / ajustes.tSello);
+intenciones.sellar();
+descansa(t);
+return informe('pausa', 1);
+}
+if (llevo < ajustes.tSeguir) return informe('siguiendo', llevo / ajustes.tSeguir);
+intenciones.seguir();
+descansa(t);
+return informe('pausa', 1);
+},
+};
+}
+const TEXTO_MOVIMIENTO = {
+calentando: 'Preparando la cámara…',
+quieta: 'Agita la mano en una esquina.',
+apuntando: 'Te veo. Sigue…',
+marcada: 'Marcada. Sigue agitando para sellar; para y se suelta.',
+siguiendo: 'Sigue agitando para continuar…',
+pausa: 'Hecho.',
+rearmando: 'Baja la mano un momento.',
+};
+function conectarMovimiento(intenciones, contexto) {
+if (!hayApiDeCamara()) return null;
+const ajustes = contexto.ajustes(MOVIMIENTO);
+let flujo = null; let reloj = null; let visor = null; let lector = null; let antes = null;
+let fase = 'apagada'; let zonas = []; let registro = null; let ultimaMuestra = 0;
+const lienzo = document.createElement('canvas');
+lienzo.width = ajustes.ancho; lienzo.height = ajustes.alto;
+const ctx = lienzo.getContext('2d', { willReadFrequently: true });
+const salida = {};
+['marcar', 'sellar', 'soltar', 'seguir'].forEach((nombre) => {
+salida[nombre] = (...a) => { const r = intenciones[nombre](...a); if (registro) registro.apunta(nombre, { n: a[0], vale: Boolean(r) }); return r; };
+});
+const interruptor = contexto.interruptor('movimiento', 'Agitar', 'Manejar el juego agitando la mano ante la cámara, sin modelo',
+() => { if (visor) apagar(); else encender(); });
+function pinta(info, cambio) {
+fase = info.fase;
+visor.fase(info.fase);
+visor.dice(TEXTO_MOVIMIENTO[info.fase] || '');
+visor.progreso(info.progreso);
+zonas.forEach((z, i) => { z.classList.toggle('activa', info.zona === i); });
+if (!registro) return;
+visor.numeros('zonas  ' + info.niveles.map((v) => v.toFixed(2)).join(' ') + '\nglobal ' + cambio.global.toFixed(2) + '  ' + info.fase);
+const t = performance.now();
+if (t - ultimaMuestra > 500) {
+ultimaMuestra = t;
+registro.apunta('muestra', { zonas: info.niveles.map((v) => Number(v.toFixed(3))), global: Number(cambio.global.toFixed(3)), fase: info.fase });
+}
+}
+function paso() {
+const video = visor && visor.video;
+if (!video || video.readyState < 2) return;
+ctx.save();
+ctx.setTransform(-1, 0, 0, 1, ajustes.ancho, 0);
+ctx.drawImage(video, 0, 0, ajustes.ancho, ajustes.alto);
+ctx.restore();
+const ahora = luminancia(ctx.getImageData(0, 0, ajustes.ancho, ajustes.alto).data);
+if (antes) {
+const cambio = cambioPorZona(antes, ahora, ajustes.ancho, ajustes.alto, ajustes.umbralPixel);
+pinta(lector.alimentar(cambio.zonas, cambio.global, performance.now()), cambio);
+}
+antes = ahora;
+}
+async function encender() {
+if (visor) return false;
+registro = contexto.ajuste ? crearRegistro() : null;
+if (registro) registro.apunta('ajustes', ajustes);
+const mio = crearVisor({ ajuste: contexto.ajuste, registro });
+visor = mio;
+zonas = ZONAS.map((_, i) => el('span', { class: 'zona z' + (i + 1), 'aria-hidden': 'true' }, String(i + 1)));
+visor.capa.append(...zonas);
+interruptor.setAttribute('aria-pressed', 'true');
+contexto.toma('camara', apagar);
+const abierto = await encenderCamara(mio, pierde);
+if (visor !== mio) { apagarCamara(abierto, pierde); return false; } // se apagó mientras se pedía permiso
+if (!abierto) { fase = 'sin-camara'; return false; }
+flujo = abierto;
+lector = crearLector(salida, ajustes);
+antes = null;
+reloj = setInterval(paso, 66);
+return true;
+}
+function para() {
+if (reloj) clearInterval(reloj);
+reloj = null;
+apagarCamara(flujo, pierde);
+flujo = null; lector = null; antes = null;
+if (visor) visor.video.srcObject = null;
+intenciones.soltar();
+}
+function pierde() {
+para();
+fase = 'sin-camara';
+if (visor) { visor.fase('sin-camara'); visor.dice(SIN_CAMARA.perdida + ' El juego sigue con el teclado.'); }
+}
+function apagar() {
+para();
+fase = 'apagada';
+if (visor) visor.cerrar();
+visor = null;
+interruptor.setAttribute('aria-pressed', 'false');
+contexto.deja('camara', apagar);
+}
+return {
+encender, apagar,
+estado: () => ({ encendida: Boolean(flujo), fase, pistasVivas: flujo ? flujo.getTracks().filter((p) => p.readyState === 'live').length : 0 }),
+};
+}
+
+// ── entradas/manos.mjs
+const MANOS = {
+margen: 1.15,      // un dedo está en alto si su punta queda este tanto más lejos de la muñeca que su nudillo medio
+confianza: 0.5,    // puntuación mínima para creerse un gesto del clasificador
+tMarca: 500,       // ms con la misma cuenta de dedos para marcar
+tGesto: 350,       // ms con el puño o el pulgar para que cuenten
+tSuelta: 600,      // ms sin mano para soltar la marca
+pausa: 1200,       // ms sin hacer caso a nada tras una acción
+rearme: 300,       // ms sin puño ni pulgar que hacen falta antes de la siguiente
+cadaMs: 66,        // cada cuánto se mira un fotograma
+};
+const MOTOR_DE_MANOS = { carpeta: 'terceros/mediapipe/', biblioteca: 'vision_bundle.mjs', cargador: 'wasm/vision_wasm_internal.js', binario: 'wasm/vision_wasm_internal.wasm', modelo: 'gesture_recognizer.task' };
+const DEDOS = [[8, 6], [12, 10], [16, 14], [20, 18]];
+function dedosEnAlto(puntos, margen = MANOS.margen, aspecto = 1) {
+if (!puntos || puntos.length < 21) return null;
+const m = puntos[0];
+const lejos = (p) => Math.hypot((p.x - m.x) * aspecto, p.y - m.y, (p.z || 0) - (m.z || 0));
+return DEDOS.filter(([punta, nudillo]) => lejos(puntos[punta]) > lejos(puntos[nudillo]) * margen).length;
+}
+function leerMano(resultado, margen = MANOS.margen) {
+const mundo = resultado && resultado.worldLandmarks && resultado.worldLandmarks[0];
+const imagen = resultado && resultado.landmarks && resultado.landmarks[0];
+const dedos = mundo ? dedosEnAlto(mundo, margen) : dedosEnAlto(imagen, margen, 4 / 3);
+const mejor = resultado && resultado.gestures && resultado.gestures[0] && resultado.gestures[0][0];
+return { dedos, gesto: mejor ? mejor.categoryName : null, puntuacion: mejor ? mejor.score : 0, puntos: imagen || null };
+}
+function crearLectorDeManos(intenciones, ajustes = MANOS) {
+let cuenta = null; let desdeCuenta = 0;
+let rechazada = null;
+let orden = null; let desdeOrden = 0;     // 'sellar' (puño) o 'seguir' (pulgar) y desde cuándo
+let sinManoDesde = null; let libreDesde = null; let pausaHasta = 0; let armado = true;
+const informe = (fase, progreso = 0) => ({ fase, progreso: Math.max(0, Math.min(1, progreso)), dedos: cuenta });
+const descansa = (t) => { pausaHasta = t + ajustes.pausa; armado = false; libreDesde = null; orden = null; cuenta = null; rechazada = null; };
+return {
+alimentar({ dedos, gesto, puntuacion }, t) {
+const hayMano = dedos !== null && dedos !== undefined;
+const creo = hayMano && puntuacion >= ajustes.confianza ? gesto : null;
+const ahora = creo === 'Thumb_Up' ? 'seguir' : (creo === 'Closed_Fist' && dedos === 0 ? 'sellar' : null);
+if (t < pausaHasta) return informe('pausa');
+if (!armado) {
+if (ahora === null) { if (libreDesde === null) libreDesde = t; if (t - libreDesde >= ajustes.rearme) armado = true; } else libreDesde = null;
+if (!armado) return informe('rearmando');
+}
+if (!hayMano) {
+cuenta = null; orden = null; rechazada = null;
+if (sinManoDesde === null) sinManoDesde = t;
+if (intenciones.marcada() !== null) {
+if (t - sinManoDesde < ajustes.tSuelta) return informe('marcada');
+intenciones.soltar();
+}
+return informe('sin-mano');
+}
+sinManoDesde = null;
+if (ahora !== orden) { orden = ahora; desdeOrden = t; }
+if (orden === 'sellar' && intenciones.marcada() === null) return informe('viendo');
+if (orden) {
+const llevo = t - desdeOrden;
+if (llevo < ajustes.tGesto) return informe(orden === 'sellar' ? 'sellando' : 'siguiendo', llevo / ajustes.tGesto);
+if (orden === 'sellar') intenciones.sellar(); else intenciones.seguir();
+descansa(t);
+return informe('pausa', 1);
+}
+if (dedos !== cuenta) { cuenta = dedos; desdeCuenta = t; rechazada = null; }
+const marcada = intenciones.marcada();
+if (dedos >= 1 && dedos <= 4 && dedos !== marcada && dedos !== rechazada) {
+const llevo = t - desdeCuenta;
+if (llevo < ajustes.tMarca) return informe('apuntando', llevo / ajustes.tMarca);
+if (!intenciones.marcar(dedos)) rechazada = dedos;
+}
+return informe(intenciones.marcada() !== null ? 'marcada' : 'viendo');
+},
+};
+}
+const TEXTO_MANOS = {
+'sin-mano': 'Enseña la mano a la cámara.',
+viendo: 'Te veo. De uno a cuatro dedos para marcar; pulgar arriba para seguir.',
+apuntando: 'Aguanta…',
+marcada: 'Marcada. Cierra el puño para sellar; quita la mano y se suelta.',
+sellando: 'Puño: sellando…',
+siguiendo: 'Pulgar arriba: siguiendo…',
+pausa: 'Hecho.',
+rearmando: 'Abre la mano un momento.',
+};
+function pegaDeManos() {
+if (location.protocol === 'file:') return 'Con doble clic no se pueden usar las manos: el motor hay que servirlo. Arranca «node servir.mjs» y abre la dirección que dice.';
+try { new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); } catch (_) { return 'Este sitio no deja usar WebAssembly, y el motor de manos lo necesita.'; }
+return null;
+}
+function conectarManos(intenciones, contexto) {
+if (!hayApiDeCamara()) return null;
+const ajustes = contexto.ajustes(MANOS);
+const base = new URL(MOTOR_DE_MANOS.carpeta, location.href).href;
+let visor = null; let flujo = null; let reloj = null; let reconocedor = null; let lector = null;
+let fase = 'apagada'; let motivo = null; let lienzo = null; let cifra = null; let registro = null; let ultimaMuestra = 0;
+const salida = { marcada: () => intenciones.marcada() };
+['marcar', 'sellar', 'soltar', 'seguir'].forEach((nombre) => {
+salida[nombre] = (...a) => { const r = intenciones[nombre](...a); if (registro) registro.apunta(nombre, { n: a[0], vale: Boolean(r) }); return r; };
+});
+const interruptor = contexto.interruptor('manos', 'Dedos', 'Manejar el juego con los dedos ante la cámara (MediaPipe)',
+() => { if (visor) apagar(); else encender(); });
+function nopuede(porque) {
+fase = 'no-se-puede'; motivo = porque;
+if (visor) { visor.fase('sin-camara'); visor.dice(porque + ' El juego sigue con el teclado.'); }
+return false;
+}
+async function cargaMotor() {
+const hay = async (fichero) => { try { return (await fetch(base + fichero, { method: 'HEAD' })).ok; } catch (_) { return false; } };
+if (!(await hay(MOTOR_DE_MANOS.biblioteca)) || !(await hay(MOTOR_DE_MANOS.binario))) throw new Error('Falta el motor de manos (terceros/mediapipe/).');
+if (!(await hay(MOTOR_DE_MANOS.modelo))) throw new Error('Falta el modelo de gestos. En la carpeta del repo: «node terceros/traer-modelo.mjs».');
+const mp = await import(base + MOTOR_DE_MANOS.biblioteca);
+const ficheros = { wasmLoaderPath: base + MOTOR_DE_MANOS.cargador, wasmBinaryPath: base + MOTOR_DE_MANOS.binario };
+const crea = (delegado) => mp.GestureRecognizer.createFromOptions(ficheros, {
+baseOptions: { modelAssetPath: base + MOTOR_DE_MANOS.modelo, delegate: delegado }, runningMode: 'VIDEO', numHands: 1,
+});
+try { return await crea('GPU'); } catch (_) { return crea('CPU'); } // sin tarjeta gráfica que valga, a mano
+}
+function dibuja(puntos) {
+const c = lienzo.getContext('2d');
+c.clearRect(0, 0, lienzo.width, lienzo.height);
+if (!puntos) return;
+c.fillStyle = '#FFA500';
+puntos.forEach((p) => { c.beginPath(); c.arc((1 - p.x) * lienzo.width, p.y * lienzo.height, 3, 0, 6.3); c.fill(); });
+}
+function paso() {
+const video = visor && visor.video;
+if (!video || video.readyState < 2 || !reconocedor) return;
+let mano;
+try { mano = leerMano(reconocedor.recognizeForVideo(video, performance.now()), ajustes.margen); } catch (e) {
+para(); nopuede('El motor de manos ha fallado: ' + String((e && e.message) || e).slice(0, 80) + '.'); return;
+}
+const info = lector.alimentar(mano, performance.now());
+fase = info.fase;
+visor.fase(info.fase);
+visor.dice(TEXTO_MANOS[info.fase] || '');
+visor.progreso(info.progreso);
+cifra.textContent = mano.dedos === null ? '' : String(mano.dedos);
+dibuja(mano.puntos);
+if (!registro) return;
+visor.numeros('dedos ' + (mano.dedos === null ? '—' : mano.dedos) + '  ' + (mano.gesto || '—') + ' ' + mano.puntuacion.toFixed(2) + '\n' + info.fase);
+const t = performance.now();
+if (t - ultimaMuestra > 500) { ultimaMuestra = t; registro.apunta('muestra', { dedos: mano.dedos, gesto: mano.gesto, p: Number(mano.puntuacion.toFixed(2)), fase: info.fase }); }
+}
+async function encender() {
+if (visor) return false;
+registro = contexto.ajuste ? crearRegistro() : null;
+if (registro) registro.apunta('ajustes', ajustes);
+const mio = crearVisor({ ajuste: contexto.ajuste, registro });
+visor = mio;
+lienzo = el('canvas', { class: 'visor-puntos', width: '320', height: '240', 'aria-hidden': 'true' });
+cifra = el('span', { class: 'visor-cifra', 'aria-hidden': 'true' });
+visor.capa.append(lienzo, cifra);
+interruptor.setAttribute('aria-pressed', 'true');
+contexto.toma('camara', apagar);
+motivo = null;
+const pega = pegaDeManos();
+if (pega) return nopuede(pega);
+visor.fase('pidiendo');
+visor.dice('Cargando el motor de manos (15 MB)…');
+let motor;
+try { motor = await cargaMotor(); } catch (e) { if (visor !== mio) return false; return nopuede(String((e && e.message) || e)); }
+if (visor !== mio) { motor.close(); return false; }
+reconocedor = motor;
+const abierto = await encenderCamara(mio, pierde);
+if (visor !== mio) { apagarCamara(abierto, pierde); return false; }
+if (!abierto) { fase = 'sin-camara'; motivo = 'sin cámara'; return false; }
+flujo = abierto;
+lector = crearLectorDeManos(salida, ajustes);
+reloj = setInterval(paso, ajustes.cadaMs);
+return true;
+}
+function para() {
+if (reloj) clearInterval(reloj);
+reloj = null;
+apagarCamara(flujo, pierde);
+flujo = null; lector = null;
+if (reconocedor) { try { reconocedor.close(); } catch (_) { /* ya estaba cerrado */ } }
+reconocedor = null;
+if (visor) visor.video.srcObject = null;
+intenciones.soltar();
+}
+function pierde() {
+para();
+fase = 'sin-camara';
+if (visor) { visor.fase('sin-camara'); visor.dice(SIN_CAMARA.perdida + ' El juego sigue con el teclado.'); }
+}
+function apagar() {
+para();
+fase = 'apagada';
+if (visor) visor.cerrar();
+visor = null;
+interruptor.setAttribute('aria-pressed', 'false');
+contexto.deja('camara', apagar);
+}
+return { encender, apagar, estado: () => ({ encendida: Boolean(flujo), fase, motivo }) };
+}
+
+// ── entradas/voz.mjs
+const VOZ = { idioma: 'es-ES', maxPalabras: 4 };
+const NUMEROS = {
+uno: 1, una: 1, primera: 1, primero: 1, 1: 1, dos: 2, segunda: 2, segundo: 2, 2: 2,
+tres: 3, tercera: 3, tercero: 3, 3: 3, cuatro: 4, cuarta: 4, cuarto: 4, 4: 4,
+};
+const ORDENES = {
+sello: 'sellar', sella: 'sellar', sellar: 'sellar', confirmo: 'sellar', confirmar: 'sellar',
+suelta: 'soltar', soltar: 'soltar', cancela: 'soltar', cancelar: 'soltar',
+siguiente: 'seguir', sigue: 'seguir', seguir: 'seguir', continua: 'seguir', continuar: 'seguir', adelante: 'seguir',
+};
+const RELLENO = new Set(['la', 'el', 'opcion', 'numero', 'y', 'por', 'favor', 'respuesta', 'marca', 'marcar']);
+const PALABRAS_DE_ORDEN = ['uno', 'dos', 'tres', 'cuatro', 'sello', 'suelta', 'siguiente', 'pregunta'];
+function interpretar(frase) {
+const dicho = String(frase || '').trim();
+const pregunta = dicho.match(/^preg[uú]nta(?:r|le)?(?:\s+a\s+(?:42|cuarenta\s+y\s+dos))?[\s,:]+(.+)$/i);
+if (pregunta) return [{ tipo: 'preguntar', texto: pregunta[1].trim() }];
+const palabras = normalizar(dicho).split(' ').filter(Boolean);
+if (!palabras.length || palabras.length > VOZ.maxPalabras) return [];
+const pasos = [];
+for (const p of palabras) {
+if (NUMEROS[p]) pasos.push({ tipo: 'marcar', n: NUMEROS[p] });
+else if (ORDENES[p]) pasos.push({ tipo: ORDENES[p] });
+else if (!RELLENO.has(p)) return [];
+}
+return pasos;
+}
+const FALLO_DE_VOZ = {
+'not-allowed': 'No hay permiso para usar el micrófono.',
+'service-not-allowed': 'El navegador no deja usar el reconocimiento de voz aquí.',
+'audio-capture': 'No hay ningún micrófono conectado.',
+network: 'No se llega al servicio de voz.',
+'language-not-supported': 'Este navegador no reconoce el castellano.',
+};
+function conectarVoz(intenciones, contexto) {
+const Reconocedor = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Reconocedor) return null;
+let rec = null; let caja = null; let escuchando = false; let fase = 'apagada'; let local = null;
+const interruptor = contexto.interruptor('voz', 'Voz', 'Manejar el juego hablando', () => { if (caja) apagar(); else encender(); });
+async function sabeEnLocal() {
+if (typeof Reconocedor.available !== 'function') return 'no';
+try {
+const r = await Reconocedor.available({ langs: [VOZ.idioma], processLocally: true });
+return r === 'available' ? 'si' : (r === 'downloadable' || r === 'downloading') ? 'descargable' : 'no';
+} catch (_) { return 'no'; }
+}
+function monta() {
+const estado = el('p', { class: 'oido-estado', role: 'status' }, 'Preparando la voz…');
+const frase = el('p', { class: 'oido-frase' });
+const acciones = el('div', { class: 'oido-acciones' });
+const raiz = el('aside', { class: 'oido', 'aria-label': 'Voz' }, estado, frase, acciones,
+el('p', { class: 'oido-ordenes' }, 'Di «uno» a «cuatro» para marcar, «sello», «suelta», «siguiente» o «pregunta» y tu pregunta.'));
+document.getElementById('pantalla').after(raiz);
+return { raiz, estado, frase, acciones };
+}
+function ejecuta(dicho) {
+const pasos = interpretar(dicho);
+const hecho = pasos.map((p) => {
+if (p.tipo === 'marcar') return intenciones.marcar(p.n) ? 'marcada la ' + p.n : 'la ' + p.n + ' no se puede marcar ahora';
+if (p.tipo === 'preguntar') return intenciones.preguntar(p.texto) ? 'preguntado a 42' : '42 solo escucha al cerrar cada nivel';
+return intenciones[p.tipo]() ? p.tipo : 'nada que ' + p.tipo;
+});
+caja.frase.textContent = 'He oído «' + dicho + '»: ' + (hecho.length ? hecho.join(', ') + '.' : 'no es una orden.');
+}
+function para(porque) {
+escuchando = false;
+if (rec) { rec.onend = null; rec.onerror = null; rec.onresult = null; try { rec.abort(); } catch (_) { /* ya estaba parado */ } }
+rec = null;
+if (porque && caja) { fase = 'no-se-puede'; caja.raiz.className = 'oido fase-fallo'; caja.estado.textContent = porque + ' El juego sigue con el teclado.'; }
+}
+function escucha(enLocal) {
+caja.acciones.textContent = '';
+rec = new Reconocedor();
+rec.lang = VOZ.idioma; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+if (enLocal) rec.processLocally = true;
+try { if (window.SpeechRecognitionPhrase) rec.phrases = PALABRAS_DE_ORDEN.map((p) => new window.SpeechRecognitionPhrase(p, 5)); } catch (_) { /* sin refuerzo */ }
+const donde = enLocal ? 'La voz se reconoce en este equipo.' : 'La voz se reconoce en un servicio externo.';
+rec.onstart = () => { fase = 'escuchando'; caja.raiz.className = 'oido fase-escuchando'; caja.estado.textContent = 'Escuchando. ' + donde; };
+rec.onresult = (ev) => {
+for (let i = ev.resultIndex; i < ev.results.length; i++) {
+const dicho = ev.results[i][0].transcript.trim();
+if (ev.results[i].isFinal) ejecuta(dicho); else caja.frase.textContent = '… ' + dicho;
+}
+};
+rec.onerror = (ev) => { if (FALLO_DE_VOZ[ev.error]) para(FALLO_DE_VOZ[ev.error]); };
+rec.onend = () => { if (escuchando) setTimeout(() => { if (escuchando && rec) { try { rec.start(); } catch (_) { /* ya está en marcha */ } } }, 250); };
+escuchando = true;
+try { rec.start(); } catch (_) { para('No se ha podido arrancar el reconocimiento de voz.'); }
+}
+async function encender() {
+if (caja) return false;
+const mia = monta();
+caja = mia;
+interruptor.setAttribute('aria-pressed', 'true');
+local = await sabeEnLocal();
+if (caja !== mia) return false;
+if (local === 'si') { escucha(true); return true; }
+fase = 'pidiendo';
+caja.estado.textContent = 'En este navegador, para reconocer la voz el audio se manda a un servicio externo.'
++ (local === 'descargable' ? ' Puede hacerlo en el equipo si se descarga el idioma en los ajustes del navegador.' : '');
+caja.acciones.append(boton('Encender así', 'oido-boton', () => escucha(false)), boton('No', 'oido-boton', apagar));
+return true;
+}
+function apagar() {
+para(null);
+fase = 'apagada';
+if (caja) caja.raiz.remove();
+caja = null;
+interruptor.setAttribute('aria-pressed', 'false');
+}
+return { encender, apagar, estado: () => ({ encendida: escuchando, fase, local }) };
+}
+
+// ── ia/local.mjs
+const EQUIPO = ['localhost', '127.0.0.1', '[::1]'];
+const AVISO_MODELO = 'Nadie ha comprobado esta respuesta.';
+function crearVozLocal({ pack, modelo, pedir, base = '' }) {
+return {
+id: 'local',
+rotulo: 'Preguntar al modelo de este equipo',
+preguntar(texto) {
+return pedir(base + '42', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pack, input: texto }) })
+.then((r) => {
+if (!r.ok) return { answer: '42 no ha podido responder ahora (error ' + r.status + ').', nota: '' };
+return r.json().then((d) => ({
+...d,
+nota: d.source === 'model' ? 'Modelo en vivo (' + modelo + '). ' + AVISO_MODELO
+: d.warning ? 'El modelo no ha respondido: esto es el guion.' : '',
+}));
+})
+.catch(() => ({ answer: 'No se ha podido llegar al servidor de este equipo.', nota: '' }));
+},
+};
+}
+function buscarVozLocal(pack, { sitio = location, pedir = (u, o) => fetch(u, o) } = {}) {
+if (!/^https?:$/.test(sitio.protocol) || !EQUIPO.includes(sitio.hostname)) return Promise.resolve(null);
+return pedir('42/estado')
+.then((r) => (r.ok ? r.json() : null))
+.then((e) => (e && e.modelo ? crearVozLocal({ pack, modelo: e.modelo, pedir }) : null))
+.catch(() => null);
+}
+
+// ── anfitriones/suelto.mjs
+function crearAnfitrion({ C, motor, guion }) {
+const CLAVE = 'juego:' + C.id + ':mejor';
+const mejorGuardada = () => {
+try { const v = Number(localStorage.getItem(CLAVE)); return Number.isFinite(v) && v > 0 ? v : 0; } catch (_) { return 0; }
+};
+const guarda = (v) => { try { localStorage.setItem(CLAVE, String(v)); return true; } catch (_) { return false; } };
+const voces = [guion];
+buscarVozLocal(C.id).then((voz) => { if (voz) voces.push(voz); });
+return {
+id: 'suelto',
+voces,
+pintaFinal(hoja) {
+const puntos = motor.E.puntos;
+const antes = mejorGuardada();
+let linea;
+if (puntos > antes) {
+linea = !guarda(puntos) ? 'No se ha podido guardar la marca en este navegador.'
+: antes ? 'Nueva mejor marca en este navegador. La anterior era ' + antes + '.'
+: 'Marca guardada en este navegador.';
+} else {
+linea = 'Tu mejor marca en este navegador sigue siendo ' + antes + '.';
+}
+hoja.append(parrafo(linea, 'tenue marca-local'), parrafo('La puntuación no se envía a ningún sitio.', 'tenue'));
+},
+alReiniciar() {},
+};
+}
+
+// ── nucleo/arranque.mjs
+function arrancar(crearAnfitrion, conectores = {}, tipo = { crearMotor, crearPantallas }) {
+const lee = (id) => JSON.parse(document.getElementById(id).textContent);
+const C = lee('contenido');
+const motor = tipo.crearMotor(C);
+const intenciones = crearIntenciones(motor);
+const anfitrion = crearAnfitrion({ C, motor, guion: crearGuion(lee('intercambios').intercambios) });
+tipo.crearPantallas({ motor, intenciones, anfitrion });
+conectarTeclado(intenciones);
+const enDireccion = new URLSearchParams(location.search);
+const turnos = {};
+let grupo = null;
+const contexto = {
+ajuste: enDireccion.has('ajuste'),
+ajustes(porDefecto) {
+const a = { ...porDefecto };
+Object.keys(a).forEach((k) => { const v = Number(enDireccion.get(k)); if (enDireccion.has(k) && Number.isFinite(v)) a[k] = v; });
+return a;
+},
+interruptor(id, texto, titulo, alPulsar) {
+if (!grupo) {
+grupo = el('span', { class: 'entradas' }, el('span', { class: 'entradas-rotulo' }, 'manejar con'));
+document.getElementById('topbar').insertBefore(grupo, document.getElementById('marcador'));
+}
+const b = boton(texto, 'interruptor', alPulsar);
+b.id = 'entrada-' + id;
+b.title = titulo;
+b.setAttribute('aria-pressed', 'false');
+grupo.append(b);
+return b;
+},
+toma(recurso, soltar) { const otro = turnos[recurso]; if (otro && otro !== soltar) otro(); turnos[recurso] = soltar; },
+deja(recurso, soltar) { if (turnos[recurso] === soltar) turnos[recurso] = null; },
+};
+const entradas = {};
+Object.keys(conectores).forEach((nombre) => { entradas[nombre] = conectores[nombre](intenciones, contexto); });
+motor.ir(tipo.inicio || 'portada');
+return { motor, intenciones, anfitrion, entradas };
+}
+
+window.juego = arrancar(crearAnfitrion, { movimiento: conectarMovimiento, manos: conectarManos, voz: conectarVoz }, { crearMotor: crearMotorVueltas, crearPantallas: (p) => crearPantallasVueltas({ ...p, libro: crearLibro(p.motor, { obra: p.motor.C.id, alCerrar: p.anfitrion.alCerrar }) }) });
+})();
+</script>
+</body>
+</html>
