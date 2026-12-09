@@ -1,25 +1,39 @@
 // mini-vueltas.mjs — un pack de vueltas mínimo para las pruebas, sin tocar packs/. Lo usan probar.mjs
 // y las pruebas de los anfitriones que quieran ver un pack de vueltas en su página.
 //
-// Tres preguntas y cinco paradigmas (a, b, c, d, e), así que la creencia ocupa dos hojas: a, b, c y
-// «Otro»; d, e y «No lo sé». Las opciones, por pregunta:
-//   q1: a b c d    q2: b a e c    q3: c d a b
-// Elegir siempre «a» en la vuelta 1 es [0, 1, 2].
+// Tres nudos, cada uno con cuatro posiciones. Las posiciones salen de piezas de tres autores:
+//   n1: x1 (Otro Autor) x2 (Autora) h1 (Tercera) q2 (Autora)
+//   n2: x2 h1 x1 q3      n3: h1 x1 x2 q1
+// La visita: a → b → z o a → c → z (c también lleva a b). z es el fin. a trae «T1» al cuaderno; b, «T2».
 
 const pieza = (id, autor = 'Autora') => ({ id, autor, texto: 'Texto ' + id + '.', url: 'https://ejemplo.org/' + id });
-const paradigma = (id, color, contra, origen = ['x1']) => ({ id, nombre: 'Par ' + id.toUpperCase(), rol: 'rol ' + id, hace: 'h', color, sostiene: 'Sostiene ' + id + '.', origen, contra });
-const pregunta = (id, des) => ({ id, pieza: id, disputa: 'Disputa ' + id, dice: 'Dice ' + id + '.', opciones: des.map((de) => ({ texto: 'Frase ' + id + de, de })) });
+const nudo = (id, piezas, de) => ({
+  id, titulo: 'Nudo ' + id, piezas, llano: 'Llano ' + id + '.', saber: 'Saber ' + id + '.',
+  posiciones: de.map((p, i) => ({ titular: 'Titular ' + id + '-' + (i + 1), razon: 'Razón ' + id + '-' + (i + 1) + '.', pieza: p })),
+  viste: ['Visto ' + id + ' uno.', 'Visto ' + id + ' dos.'],
+});
+const linea = (quien, dice) => ({ quien, dice });
 
 export const MINI_V = {
   id: 'miniv', tipo: 'vueltas', titulo: 'Mini vueltas', lema: 'l', corte: '2026-12-09', avisoGuion: 'Guion de ejemplo.', portada: ['p1', 'p2'],
   rotulos: ['Uno', 'Dos'],
   elenco: [{ id: '42', nombre: '42', rol: 'anfitriona', hace: 'h', color: '#ffa500' },
-    paradigma('a', '#66ccff', 'b', ['x1', 'x2']), paradigma('b', '#ff7b6e', 'a'), paradigma('c', '#9f9f40', 'a', ['x2']), paradigma('d', '#cc99ff', ['a', 'b']), paradigma('e', '#7bd88f', 'c')],
-  piezas: [pieza('q1'), pieza('q2'), pieza('q3'), pieza('x1', 'Otro Autor'), pieza('x2'), pieza('h1'), pieza('v'), pieza('pq')],
-  citados: [{ nombre: 'Montaigne', piezas: ['x1'] }, { nombre: 'Auerbach', piezas: ['x2', 'q1'] }],
-  preguntas: [pregunta('q1', ['a', 'b', 'c', 'd']), pregunta('q2', ['b', 'a', 'e', 'c']), pregunta('q3', ['c', 'd', 'a', 'b'])],
-  creencia: { dice: 'Con quién.', otro: 'Otro', nose: 'No lo sé' },
-  taller: { dice: 'Ahora con herramienta.', movio: { rotulo: 'Ocupa dos sitios:', piezas: ['h1', 'x2'] } },
-  cierre: { vale: { pieza: 'v', opciones: ['Sí', 'No', 'Solo donde me moví', 'La pregunta sobra'] }, paraque: { pieza: 'pq', nota: 'Se queda aquí.' } },
+    { id: 'glosa', nombre: 'Glosa', rol: 'lectora', hace: 'h', color: '#1f7bbf' }, { id: 'fiel', nombre: 'Fiel', rol: 'fiel', hace: 'h', color: '#6a4fc7' }],
+  piezas: [pieza('q1'), pieza('q2'), pieza('q3'), pieza('x1', 'Otro Autor'), pieza('x2'), pieza('h1', 'Tercera'), pieza('v'), pieza('pq')],
+  nudos: [{ ...nudo('n1', ['q1'], ['x1', 'x2', 'h1', 'q2']), dice: 'Dice n1.' }, nudo('n2', ['q2', 'q3'], ['x2', 'h1', 'x1', 'q3']), nudo('n3', ['q3'], ['h1', 'x1', 'x2', 'q1'])],
+  visita: {
+    inicio: 'a',
+    pasos: [
+      { id: 'a', titulo: 'Paso A', lineas: [linea('42', 'Línea a1.'), linea('glosa', 'Línea a2.')], aprendes: [{ termino: 'T1', es: 'Uno.' }], opciones: [{ texto: 'A b', va: 'b' }, { texto: 'A c', va: 'c' }] },
+      { id: 'b', titulo: 'Paso B', lineas: [linea('fiel', 'Línea b1.')], aprendes: [{ termino: 'T2', es: 'Dos.' }], opciones: [{ texto: 'B z', va: 'z' }] },
+      { id: 'c', titulo: 'Paso C', lineas: [linea('glosa', 'Línea c1.')], opciones: [{ texto: 'C z', va: 'z' }, { texto: 'C b', va: 'b' }] },
+      { id: 'z', titulo: 'Paso Z', lineas: [linea('42', 'Línea z1.')], fin: { titulo: 'Lo visto', texto: 'Texto del fin.', llevas: ['Lleva uno.', 'Lleva dos.'] } },
+    ],
+  },
+  cierre: {
+    dice: 'Esto es lo que mirar te ha movido.',
+    vale: { pregunta: '¿Vale?', pieza: 'v', opciones: [{ texto: 'Sí', razon: 'Porque sí.' }, { texto: 'No', razon: 'Porque no.' }, { texto: 'Según', razon: 'Depende.' }, { texto: 'Sobra', razon: 'Sobra.' }] },
+    paraque: { pregunta: '¿Para qué?', pieza: 'pq', nota: 'Se queda aquí.' },
+  },
   fuentes: [{ nombre: 'f', url: 'https://ejemplo.org/f', sostiene: 's' }],
 };

@@ -19,7 +19,7 @@ import { crearMotor } from './nucleo/motor.mjs';
 import { crearMotorRecorridos } from './nucleo/recorrido.mjs';
 import { crearMotorDeslinde } from './nucleo/deslinde.mjs';
 import { crearMotorTramos } from './nucleo/tramos.mjs';
-import { crearMotorVueltas, patron, sugerencia, desvios, sincronia, malaLectura, apoya, critica, cabeza, paradigmasDe } from './nucleo/vueltas.mjs';
+import { crearMotorVueltas, movidas, autorDe, cerca } from './nucleo/vueltas.mjs';
 import { nuevoRegistro, huellaDe, huellaDeRegistro, alta, reemplazo, lapida, vigentes, conflictos, fusionar, exportarRegistro, cargarRegistro } from './nucleo/acta.mjs';
 import { revisar } from './nucleo/contenido.mjs';
 import { crearIntenciones, INTENCIONES } from './nucleo/intenciones.mjs';
@@ -777,146 +777,139 @@ await prueba('los estilos de la plantilla se pegan sin comentarios ni espacios, 
   }
 });
 
-console.log('Vueltas (packs de «tipo»: «vueltas»: un debate que se juega dos veces y acaba en una ficha)');
-// El pack mínimo está en pruebas/mini-vueltas.mjs: tres preguntas y cinco paradigmas (a…e), con la
-// creencia en dos hojas. Opciones: q1 a b c d · q2 b a e c · q3 c d a b. Siempre «a» es [0, 1, 2].
+console.log('Vueltas (packs de «tipo»: «vueltas»: un debate que se juega dos veces, con una visita en medio)');
+// El pack mínimo está en pruebas/mini-vueltas.mjs: tres nudos, cuatro posiciones en cada uno (de tres
+// autores) y una visita de cuatro pasos: a → b → z o a → c → z.
 const MV = MINI_V;
-// Una partida entera por intenciones: vuelta 1 siempre «a», creencia «Par B», vuelta 2 [0, 1, 3], vale la 3.
+// Una partida entera por intenciones: vuelta 1 [0, 1, 2], la visita por a → b → z, vuelta 2 [0, 2, 2], vale la 3.
 function partidaVueltas(i, m) {
   i.seguir(); i.elegir(1); i.elegir(2); i.elegir(3);
-  i.elegir(2); i.seguir();
-  i.marcar(1); i.sellar(); i.elegir(2); i.elegir(4);
+  i.seguir(); i.elegir(1); i.elegir(1); i.seguir(); i.seguir();
+  i.marcar(1); i.sellar(); i.elegir(3); i.elegir(3);
   i.elegir(3); m.escribir('Para pensar despacio.'); i.seguir();
 }
-await prueba('el pack de vueltas mínimo pasa la revisión, tipoDe lo reconoce y se cuenta en preguntas', () => {
+await prueba('el pack de vueltas mínimo pasa la revisión, tipoDe lo reconoce y se cuenta en nudos', () => {
   igual(revisar(MV).join(' | '), '');
   igual(tipoDe(MV), 'vueltas');
-  const r = montar({ contenido: MV }, 'suelto'); igual(r.tipo, 'vueltas'); igual(r.rondas, 3); igual(r.piezas, 'preguntas por vuelta');
+  const r = montar({ contenido: MV }, 'suelto'); igual(r.tipo, 'vueltas'); igual(r.rondas, 3); igual(r.piezas, 'nudos por vuelta');
 });
-await prueba('la revisión de vueltas rechaza un pack mal formado y dice dónde', () => {
+await prueba('la revisión de vueltas rechaza un pack mal formado y dice dónde: nudos, posiciones, lo visto, la visita y el cierre', () => {
   const roto = (f) => { const c = copia(MV); f(c); return revisar(c).join(' | '); };
-  cierto(/pregunta q1: deben ser 4 opciones/.test(roto((c) => { c.preguntas[0].opciones.pop(); })));
-  cierto(/pregunta q2 opción 1: «zz» no es un paradigma/.test(roto((c) => { c.preguntas[1].opciones[0].de = 'zz'; })));
-  cierto(/pregunta q2 opción 1: «42» no es un paradigma/.test(roto((c) => { c.preguntas[1].opciones[0].de = '42'; })), 'quien conduce no es un paradigma');
-  cierto(/pregunta q3: cada opción, de un paradigma distinto/.test(roto((c) => { c.preguntas[2].opciones[1].de = 'c'; })));
-  cierto(/pregunta q1: la pieza «nada» no existe/.test(roto((c) => { c.preguntas[0].pieza = 'nada'; })));
-  cierto(/pregunta q1 opción 2: la pieza «nada» no existe/.test(roto((c) => { c.preguntas[0].opciones[1].pieza = 'nada'; })));
+  cierto(/nudo n1: deben ser 4 posiciones/.test(roto((c) => { c.nudos[0].posiciones.pop(); })));
+  cierto(/nudo n2 posición 1 titular: texto vacío/.test(roto((c) => { c.nudos[1].posiciones[0].titular = ' '; })));
+  cierto(/nudo n2 posición 2 razón: texto vacío/.test(roto((c) => { delete c.nudos[1].posiciones[1].razon; })));
+  cierto(/nudo n3 posición 4: la pieza «nada» no existe/.test(roto((c) => { c.nudos[2].posiciones[3].pieza = 'nada'; })));
+  cierto(/nudo n1: la pieza «nada» no existe/.test(roto((c) => { c.nudos[0].piezas = ['nada']; })));
+  cierto(/nudo n1: una o dos piezas/.test(roto((c) => { c.nudos[0].piezas = ['q1', 'q2', 'q3']; })));
+  cierto(/nudo n2: una o dos piezas/.test(roto((c) => { c.nudos[1].piezas = []; })));
+  cierto(/nudo n1 llano: texto vacío/.test(roto((c) => { delete c.nudos[0].llano; })));
+  cierto(/nudo n1 saber: texto vacío/.test(roto((c) => { c.nudos[0].saber = ''; })));
+  cierto(/nudo n2 título: texto vacío/.test(roto((c) => { c.nudos[1].titulo = ''; })));
+  cierto(/nudo n1 dice: texto vacío/.test(roto((c) => { c.nudos[0].dice = ''; })));
+  cierto(/nudo n3 viste: de 2 a 3 textos/.test(roto((c) => { c.nudos[2].viste = ['uno']; })));
+  cierto(/nudo n3 viste: de 2 a 3 textos/.test(roto((c) => { c.nudos[2].viste = ['a', 'b', 'c', 'd']; })));
+  cierto(/nudo n3 viste 2: texto vacío/.test(roto((c) => { c.nudos[2].viste[1] = ''; })));
+  cierto(/nudo n1: id no válido o repetido/.test(roto((c) => { c.nudos[1].id = 'n1'; })));
+  cierto(/faltan los nudos/.test(roto((c) => { delete c.nudos; })), 'sin nudos no revienta');
+  cierto(/visita: el inicio «zz» no existe/.test(roto((c) => { c.visita.inicio = 'zz'; })));
+  cierto(/visita: paso b línea 1: «nadie» no está en el elenco/.test(roto((c) => { c.visita.pasos[1].lineas[0].quien = 'nadie'; })));
+  cierto(/visita: paso c opción 1: lleva a «zz», que no existe/.test(roto((c) => { c.visita.pasos[2].opciones[0].va = 'zz'; })));
+  cierto(/visita: desde «b» no se llega a ningún fin/.test(roto((c) => { c.visita.pasos[1].opciones[0].va = 'a'; c.visita.pasos[2].opciones = [{ texto: 'x', va: 'b' }]; })));
+  cierto(/visita: paso a: más de 4 opciones/.test(roto((c) => { c.visita.pasos[0].opciones.push(...[1, 2, 3].map(() => ({ texto: 'x', va: 'b' }))); })));
+  cierto(/falta la visita/.test(roto((c) => { delete c.visita; })));
+  cierto(/visita: no se puede leer/.test(roto((c) => { c.visita.pasos.push(null); })), 'un paso nulo en la visita no revienta');
+  cierto(/cierre vale: entre 2 y 4 opciones/.test(roto((c) => { c.cierre.vale.opciones.push({ texto: 'otra', razon: 'r' }); })));
+  cierto(/cierre vale opción 2 razón: texto vacío/.test(roto((c) => { delete c.cierre.vale.opciones[1].razon; })));
+  cierto(/cierre vale pregunta: texto vacío/.test(roto((c) => { delete c.cierre.vale.pregunta; })));
+  cierto(/cierre vale: la pieza «zz» no existe/.test(roto((c) => { c.cierre.vale.pieza = 'zz'; })));
+  cierto(/cierre paraque pregunta: texto vacío/.test(roto((c) => { delete c.cierre.paraque; })));
+  cierto(/cierre dice: texto vacío/.test(roto((c) => { c.cierre.dice = ''; })));
+  cierto(/conduce: «nadie» no está en el elenco/.test(roto((c) => { c.conduce = 'nadie'; })));
   cierto(/pieza x1: url no https/.test(roto((c) => { c.piezas[3].url = 'http://x'; })));
   cierto(/pieza x2 autor: texto vacío/.test(roto((c) => { c.piezas[4].autor = ' '; })));
-  cierto(/pieza x1: id no válido o repetido/.test(roto((c) => { c.piezas[4].id = 'x1'; })));
-  cierto(/paradigma a: «contra» debe nombrar a otro paradigma/.test(roto((c) => { c.elenco[1].contra = 'a'; })));
-  cierto(/paradigma d: «contra»/.test(roto((c) => { c.elenco[4].contra = ['a', '42']; })));
-  cierto(/paradigma b sostiene: texto vacío/.test(roto((c) => { delete c.elenco[2].sostiene; })));
-  cierto(/paradigma c origen: la pieza «zz» no existe/.test(roto((c) => { c.elenco[3].origen = ['zz']; })));
-  cierto(/conduce: «nadie» no está en el elenco/.test(roto((c) => { c.conduce = 'nadie'; })));
-  cierto(/hacen falta al menos dos paradigmas/.test(roto((c) => { c.elenco = c.elenco.slice(0, 2); })));
-  cierto(/citado 2: la pieza «zz» no existe/.test(roto((c) => { c.citados[1].piezas.push('zz'); })));
-  cierto(/creencia nose: texto vacío/.test(roto((c) => { delete c.creencia.nose; })));
-  cierto(/taller movio: la pieza «zz» no existe/.test(roto((c) => { c.taller.movio.piezas = ['zz']; })));
-  cierto(/cierre vale: entre 2 y 4 opciones/.test(roto((c) => { c.cierre.vale.opciones.push('otra'); })));
-  cierto(/cierre paraque: la pieza «undefined» no existe/.test(roto((c) => { delete c.cierre.paraque; })));
   cierto(/rotulos: dos textos/.test(roto((c) => { c.rotulos = ['uno']; })));
-  cierto(/pregunta q2 dice: texto vacío/.test(roto((c) => { c.preguntas[1].dice = ''; })));
-  igual(roto((c) => { delete c.preguntas[1].dice; delete c.rotulos; delete c.cierre.paraque.nota; }), '', '«dice», «rotulos» y la nota son opcionales');
   cierto(/corte: fecha AAAA-MM-DD/.test(roto((c) => { c.corte = '9 dic'; })));
-  cierto(/fuente 1: url no https/.test(roto((c) => { c.fuentes[0].url = 'ftp://x'; })));
-  cierto(/faltan las preguntas/.test(roto((c) => { delete c.preguntas; })), 'sin preguntas no revienta');
-});
-await prueba('la revisión de vueltas pide nombre y «sostiene» a cada fuente, no revienta con una entrada nula, y la autoría sale aunque cambie el aviso', async () => {
-  const roto = (f) => { const c = copia(MV); f(c); return revisar(c).join(' | '); };
   cierto(/fuente 1 nombre: texto vacío/.test(roto((c) => { delete c.fuentes[0].nombre; })));
-  cierto(/fuente 1 sostiene: texto vacío/.test(roto((c) => { c.fuentes[0].sostiene = ' '; })));
+  cierto(/fuente 1: url no https/.test(roto((c) => { c.fuentes[0].url = 'ftp://x'; })));
   cierto(/autoria: texto vacío/.test(roto((c) => { c.autoria = ''; })));
-  for (const [que, f] of [['elenco', (c) => c.elenco.push(null)], ['piezas', (c) => c.piezas.push(null)], ['preguntas', (c) => c.preguntas.push(null)],
-    ['opciones', (c) => { c.preguntas[0].opciones[0] = null; }], ['citados', (c) => c.citados.push(null)], ['fuentes', (c) => c.fuentes.push(null)]]) {
+  igual(roto((c) => { delete c.nudos[0].dice; delete c.rotulos; delete c.cierre.dice; delete c.cierre.paraque.nota; }), '', '«dice», «rotulos» y la nota son opcionales');
+  for (const [que, f] of [['elenco', (c) => c.elenco.push(null)], ['piezas', (c) => c.piezas.push(null)], ['nudos', (c) => c.nudos.push(null)],
+    ['posiciones', (c) => { c.nudos[0].posiciones[0] = null; }], ['opciones del cierre', (c) => { c.cierre.vale.opciones[0] = null; }], ['fuentes', (c) => c.fuentes.push(null)], ['visita', (c) => { c.visita = null; }]]) {
     let r = null; try { r = roto(f); } catch (e) { r = 'REVIENTA ' + e.message; }
     cierto(r !== '' && !/^REVIENTA/.test(r), 'una entrada nula en ' + que + ': ' + r);
   }
-  const m = crearMotorVueltas(MV); const i = crearIntenciones(m);
-  i.seguir(); i.elegir(1); i.elegir(2); i.elegir(3); i.elegir(2); i.seguir(); i.elegir(1); i.elegir(2); i.elegir(4); i.elegir(3);
-  igual(m.E.vista, 'paraque'); m.escribir('x'.repeat(299) + String.fromCodePoint(0x1F600) + 'y');
-  igual(Array.from(m.E.paraque).length, 300); igual(m.E.paraque.slice(-2), String.fromCodePoint(0x1F600), 'el emoji entra entero');
-  m.escribir('x'.repeat(299) + String.fromCodePoint(0x1F600)); cierto(m.E.paraque.endsWith(String.fromCodePoint(0x1F600)));
-  m.escribir('x'.repeat(300) + String.fromCodePoint(0x1F600)); igual(m.E.paraque, 'x'.repeat(300), 'sin media letra al final');
-  const otro = abrirPagina(montar({ contenido: { ...MV, avisoGuion: 'Aviso del destino.', autoria: 'Lo escribió Claude.' }, intercambios: GUION_D }, 'suelto').html);
-  cierto(letra(otro.pantalla).includes('Aviso del destino.') && letra(otro.pantalla).includes('Lo escribió Claude.'), 'la autoría sale aunque el destino cambie el aviso');
-  const igualAviso = abrirPagina(montar({ contenido: { ...MV, avisoGuion: 'Maqueta. Lo escribió Claude.', autoria: 'Lo escribió Claude.' }, intercambios: GUION_D }, 'suelto').html);
-  igual(letra(igualAviso.pantalla).split('Lo escribió Claude.').length, 2, 'si el aviso ya la dice, no se repite');
-  const p = abrirPagina(leePagina('moscas', 'suelto'));
-  p.tecla('Enter'); for (const k of '22232') p.tecla(k); p.tecla('1'); p.tecla('Enter'); igual(p.ventana.juego.motor.E.vista, 'v2');
-  cierto(letra(p.pantalla.querySelector('.firmas')).includes('No está en el hilo: Elizabeth Duval le da voz'), 'en la vuelta 2, la formalización dice que Duval le da voz');
 });
-await prueba('las cuentas de la ficha son funciones puras: patrón, sugerencia, desvíos, sincronía, mala lectura, apoyos y críticas', () => {
-  const pt = (v) => { const x = patron(MV, v); return x.de + ' ' + x.n; };
-  igual(pt([0, 1, 2]), 'a 3'); igual(pt([0, 0, 0]), 'a 1', 'con empate, el primero del elenco'); igual(pt([1, 0, 1]), 'b 2'); igual(pt([null, null, null]), 'null 0');
-  igual(pt([2, 3, 0]), 'c 3'); igual(pt([3, 2, null]), 'd 1', 'd y e empatan: d va antes en el elenco');
-  const sug = (v) => [0, 1, 2].map((p) => sugerencia(MV, v, p)).join('');
-  igual(sug([0, 1, 2]), '012', 'siempre «a»: la máquina sugiere «a»');
-  igual(sug([1, 0, 1]), '103', 'b dos veces; en q3 tu «d» pierde contra «b»');
-  igual(sug([0, 0, 0]), '000', 'empate a tres: gana tu propia elección');
-  igual(sug([1, 2, 0]), '120', 'b, e y c empatados: en cada pregunta, la tuya');
-  igual(sugerencia(MV, [null, 0, 2], 0), 0, 'sin elección propia, la empatada de posición más baja');
-  igual(desvios([0, 1, 2], [0, 2, 2]), 1); igual(desvios([0, 1, 2], [3, 2, 1]), 3); igual(desvios([0, 1, 2], [0, null, null]), 0);
-  igual(sincronia(MV, [0, 1, 2], [0, 1, 3]), 2); igual(sincronia(MV, [1, 0, 1], [1, 0, 3]), 3); igual(sincronia(MV, [0, 1, 2], [null, null, null]), 0);
-  igual(malaLectura(MV, [0, 1, 2], 'a'), false); igual(malaLectura(MV, [0, 1, 2], 'b'), true); igual(malaLectura(MV, [0, 1, 2], null), null);
-  igual(malaLectura(MV, [0, 0, 0], 'c'), false, 'los empatados en cabeza valen todos'); igual(malaLectura(MV, [0, 0, 0], 'd'), true);
-  igual(cabeza(MV, [0, 0, 0]).join(), 'a,b,c');
-  const lee = (l) => l.map((x) => x.de + x.n).join(' ');
-  igual(lee(apoya(MV, [0, 1, 2])), 'a3'); igual(lee(critica(MV, [0, 1, 2])), 'b3', '«a» va contra «b»');
-  igual(lee(apoya(MV, [3, 0, 1])), 'b1 d2'); igual(lee(critica(MV, [3, 0, 1])), 'a3 b2', '«d» va contra «a» y «b»; «b», contra «a»');
-  igual(lee(apoya(MV, [null, null, null])), ''); igual(paradigmasDe(MV).join(''), 'abcde');
+await prueba('las cuentas de la ficha son funciones puras: movidas, autorDe y cerca', () => {
+  const mv = (a, b) => movidas(a, b).map((x) => x.n + ':' + x.a + '>' + x.b).join();
+  igual(mv([0, 1, 2], [0, 2, 2]), '1:1>2'); igual(mv([0, 1, 2], [3, 2, 1]), '0:0>3,1:1>2,2:2>1'); igual(mv([0, 1, 2], [0, null, null]), ''); igual(mv([null, 1, 2], [3, 1, 2]), '');
+  igual(autorDe(MV, 0, 0), 'Otro Autor'); igual(autorDe(MV, 2, 3), 'Autora'); igual(autorDe(MV, 1, 1), 'Tercera');
+  igual(autorDe(MV, 5, 0), null); igual(autorDe(MV, 0, 9), null);
+  const ce = (v) => cerca(MV, v).map((x) => x.autor + ' ' + x.n).join(' · ');
+  igual(ce([0, 0, 0]), 'Otro Autor 1 · Autora 1 · Tercera 1', 'con empate, por orden de aparición');
+  igual(ce([1, 0, 2]), 'Autora 3'); igual(ce([2, 2, 1]), 'Otro Autor 2 · Tercera 1', 'de más a menos veces');
+  igual(ce([0, 2, 2]), 'Otro Autor 2 · Autora 1'); igual(ce([null, null, null]), ''); igual(ce([null, 3, null]), 'Autora 1');
 });
-await prueba('una partida de vueltas se juega entera por intenciones, y deja una apertura, una elección por respuesta y un cierre', () => {
+await prueba('una partida de vueltas se juega entera por intenciones: la cadena de vistas y nueve asientos', () => {
   const m = crearMotorVueltas(MV); const i = crearIntenciones(m);
   const vistas = []; const asientos = [];
-  m.suscribir((s) => { if (s.tipo === 'vista') vistas.push(s.vista + (/^v/.test(s.vista) ? m.E.p : '')); if (s.tipo === 'asiento') asientos.push(s.asiento); });
+  m.suscribir((s) => { if (s.tipo === 'vista') vistas.push(s.vista + (/^v\d/.test(s.vista) ? m.E.n : '')); if (s.tipo === 'paso') vistas.push('paso:' + s.paso.id); if (s.tipo === 'asiento') asientos.push(s.asiento); });
   m.ir('portada');
   igual(i.elegir(1), null, 'en la portada no se elige'); cierto(i.seguir()); igual(m.E.vista, 'v1');
-  igual(i.seguir(), false, 'en una pregunta hay que elegir'); igual(m.opciones().length, 4);
+  igual(i.seguir(), false, 'en un nudo hay que elegir'); igual(m.opciones().length, 4);
   cierto(i.marcar(2)); igual(i.marcada(), 2); cierto(i.soltar()); igual(i.marcada(), null);
-  i.elegir(1); i.elegir(2); igual(m.E.p, 2); i.elegir(3);
-  igual(m.E.vista, 'creencia'); igual(m.E.v1.join(), '0,1,2');
-  igual(m.opciones().map((o) => o.nombre).join(), 'Par A,Par B,Par C,Otro', 'tres paradigmas y «Otro»');
-  igual(i.seguir(), false); i.elegir(4); igual(m.E.vista, 'creencia'); igual(m.E.hoja, 1);
-  igual(m.opciones().map((o) => o.nombre).join(), 'Par D,Par E,No lo sé'); igual(m.E.creida, false);
-  i.elegir(2); igual(m.E.vista, 'taller'); igual(m.E.creencia, 'e'); cierto(m.E.creida);
-  igual(m.opciones().length, 0); cierto(i.seguir()); igual(m.E.vista, 'v2'); igual(m.E.p, 0);
-  igual(m.sugerencia(), 0); i.marcar(1); igual(i.sellar().tipo, 'eleccion');
-  igual(m.sugerencia(), 1); igual(i.elegir(2).sugerida, 1, 'la elección de la vuelta 2 lleva lo que sugería la máquina');
+  i.elegir(1); i.elegir(2); igual(m.E.n, 2); i.elegir(3);
+  igual(m.E.vista, 'visita'); igual(m.E.v1.join(), '0,1,2');
+  i.seguir(); i.elegir(1); i.elegir(1); i.seguir(); igual(m.E.vista, 'visto'); igual(m.E.camino.join(), 'a,b,z');
+  igual(m.opciones().length, 0); cierto(i.seguir()); igual(m.E.vista, 'v2'); igual(m.E.n, 0);
+  i.marcar(1); igual(i.sellar().tipo, 'eleccion');
   igual(m.escribir('pronto'), false, 'el texto solo entra en su vista');
-  i.elegir(4); igual(m.E.vista, 'ficha'); igual(m.E.v2.join(), '0,1,3');
-  const f = m.ficha(); igual(f.desvios, 1); igual(f.sincronia, 2); igual(f.malaLectura, true); igual(f.movidas.map((x) => x.p + ':' + x.a + '>' + x.b).join(), '2:2>3');
+  const e = i.elegir(3); igual(e.texto, 'Titular n2-3'); igual(e.de, 'Otro Autor'); igual(e.vuelta, 2);
+  i.elegir(3); igual(m.E.vista, 'ficha'); igual(m.E.v2.join(), '0,2,2');
   igual(i.seguir(), false, 'la pregunta del cierre hay que contestarla'); i.elegir(3); igual(m.E.vale, 2); igual(m.E.vista, 'paraque');
   cierto(m.escribir('  Para pensar despacio.  ')); igual(m.E.paraque, 'Para pensar despacio.'); m.escribir('x'.repeat(400)); igual(m.E.paraque.length, 300);
+  m.escribir('x'.repeat(299) + String.fromCodePoint(0x1F600) + 'y'); igual(m.E.paraque.slice(-2), String.fromCodePoint(0x1F600), 'el emoji entra entero');
   m.escribir('Para pensar despacio.');
   cierto(i.seguir()); igual(m.E.vista, 'fin'); igual(i.elegir(1), null); igual(i.marcar(1), false);
-  igual(vistas.join(' '), 'portada v10 v11 v12 creencia creencia taller v20 v21 v22 ficha paraque fin');
-  igual(asientos.map((a) => a.clase).join(' '), 'apertura ' + 'eleccion '.repeat(8) + 'cierre');
+  igual(vistas.join(' '), 'portada v10 v11 v12 visita paso:a paso:b paso:z visto v20 v21 v22 ficha paraque fin');
+  igual(asientos.map((a) => a.clase).join(' '), 'apertura ' + 'eleccion '.repeat(7) + 'cierre');
   cierto(asientos.every((a) => !('sobre' in a)), 'los asientos de las vueltas no llevan «sobre»');
-  igual(asientos.filter((a) => a.clase === 'eleccion').map((a) => a.quien).join(), 'jugador,'.repeat(8).slice(0, -1));
-  igual(asientos[0].quien, '42'); igual(asientos[9].quien, '42');
-  const cierre = asientos[9].contenido;
-  igual(JSON.stringify([cierre.v1, cierre.v2, cierre.creencia, cierre.vale, cierre.paraque, cierre.desvios, cierre.sincronia, cierre.malaLectura]), '[[0,1,2],[0,1,3],"e",2,"Para pensar despacio.",1,2,true]');
-  cierto(i.seguir()); igual(m.E.vista, 'portada'); igual(m.E.v1.join(), ',,'); igual(m.E.paraque, '');
+  igual(asientos[0].quien, '42'); igual(asientos[8].quien, '42'); igual(asientos.slice(1, 8).map((a) => a.quien).join(), 'jugador,'.repeat(7).slice(0, -1));
+  igual(JSON.stringify(asientos[0].contenido), '{"pack":"miniv","nudos":["n1","n2","n3"]}');
+  igual(JSON.stringify(asientos[1].contenido), '{"vuelta":1,"nudo":"n1","pos":0,"texto":"Titular n1-1","de":"Otro Autor"}');
+  igual(JSON.stringify(asientos[7].contenido), '{"pregunta":"vale","pos":2,"texto":"Según"}');
+  const c = asientos[8].contenido;
+  igual(JSON.stringify([c.v1, c.v2, c.camino, c.movidas, c.cerca, c.vale, c.paraque]), '[[0,1,2],[0,2,2],["a","b","z"],[{"n":1,"a":1,"b":2}],[{"autor":"Otro Autor","n":2},{"autor":"Autora","n":1}],2,"Para pensar despacio."]');
+  cierto(!/creencia|sincronia|malaLectura|sugerida|patron/.test(JSON.stringify(asientos)), 'nada de máquina ni de creencia en el acta');
 });
-await prueba('«No lo sé» deja la creencia en null y la mala lectura sin saber; «reiniciar» empieza de cero', () => {
-  const m = crearMotorVueltas(MV); const i = crearIntenciones(m);
-  m.ir('portada'); i.seguir(); i.elegir(1); i.elegir(1); i.elegir(1); i.elegir(4); i.elegir(3);
-  igual(m.E.creencia, null); cierto(m.E.creida); igual(m.ficha().malaLectura, null);
-  i.seguir(); i.elegir(1); i.elegir(1); i.elegir(1); i.elegir(1); i.seguir(); igual(m.E.vista, 'fin');
-  igual(m.resumen().malaLectura, null); igual(m.resumen().paraque, '', 'sin escribir, el texto va vacío');
-  m.reiniciar(); igual(m.E.vista, 'portada'); igual(m.E.creida, false); igual(m.E.vale, null);
-  partidaVueltas(i, m); igual(m.E.vista, 'fin'); igual(m.E.creencia, 'b'); igual(m.E.v2.join(), '0,1,3'); igual(m.E.vale, 2);
+await prueba('la visita: se entra sin portada ni elenco, marcar, sellar y soltar siguen al motor de recorridos, los dos ramales llegan a «visto» y «Otra partida» empieza limpia', () => {
+  const m = crearMotorVueltas(MV); const i = crearIntenciones(m); const V = m.visita;
+  const vistas = []; m.suscribir((s) => { if (s.tipo === 'vista') vistas.push(s.vista); });
+  m.ir('portada'); i.seguir(); i.elegir(1); i.elegir(1); vistas.length = 0; i.elegir(1);
+  igual(vistas.join(), 'visita', 'ni portada ni elenco del otro motor'); igual(V.E.vista, 'paso'); igual(V.paso().id, 'a'); igual(V.E.lineas, 1);
+  igual(m.opciones().length, 0, 'un paso a medias no se elige'); igual(i.marcar(1), false);
+  cierto(i.seguir()); igual(V.E.lineas, 2); igual(m.opciones().map((o) => o.texto).join(), 'A b,A c');
+  cierto(i.marcar(2)); igual(m.E.marcada, 1); igual(V.E.marcada, 1); igual(i.marcada(), 2);
+  cierto(i.soltar()); igual(m.E.marcada, null); igual(V.E.marcada, null); igual(i.sellar(), null);
+  i.marcar(2); igual(i.sellar().tipo, 'eleccion'); igual(V.paso().id, 'c'); igual(m.E.marcada, null);
+  igual(i.elegir(4), null, 'fuera de las opciones del paso'); i.elegir(2); igual(V.paso().id, 'b'); i.elegir(1);
+  cierto(i.seguir()); igual(m.E.vista, 'visto'); igual(m.E.camino.join(), 'a,c,b,z');
+  m.reiniciar(); i.seguir(); i.elegir(4); i.elegir(4); i.elegir(4); i.seguir(); i.elegir(1); i.elegir(1); i.seguir();
+  igual(m.E.vista, 'visto'); igual(m.E.camino.join(), 'a,b,z', 'el otro ramal');
+  m.reiniciar(); i.seguir(); i.elegir(1); i.elegir(1); i.elegir(1); igual(m.E.vista, 'visita');
+  let oidos = 0; m.suscribir(() => { oidos += 1; }); m.reiniciar(); oidos = 0; V.seguir(); V.responder(0);
+  igual(oidos, 0, 'tras reiniciar, la visita ya no se oye'); igual(m.E.vista, 'portada');
+  partidaVueltas(i, m); igual(m.E.vista, 'fin'); cierto(i.seguir()); igual(m.E.vista, 'portada');
+  igual(JSON.stringify([m.E.v1, m.E.v2, m.E.camino, m.E.vale, m.E.paraque, m.E.n]), '[[null,null,null],[null,null,null],[],null,"",0]', 'otra partida, limpia');
 });
 await prueba('mil partidas de intenciones al azar (semilla fija) no dejan las vueltas en un estado imposible', () => {
   let s = 20261209; const azar = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
-  const N = MV.preguntas.length; const VISTAS = ['portada', 'v1', 'creencia', 'taller', 'v2', 'ficha', 'paraque', 'fin'];
+  const N = MV.nudos.length; const VISTAS = ['portada', 'v1', 'visita', 'visto', 'v2', 'ficha', 'paraque', 'fin'];
   const llenas = (v, hasta) => v.every((x, p) => (p < hasta ? Number.isInteger(x) && x >= 0 && x < 4 : x === null));
-  let fines = 0;
+  let fines = 0; let visitas = 0;
   for (let partida = 0; partida < 1000; partida++) {
     const m = crearMotorVueltas(MV); const i = crearIntenciones(m);
     const cuenta = { apertura: 0, cierre: 0, fin: 0 };
-    m.suscribir((x) => { if (x.tipo === 'asiento') cuenta[x.asiento.clase] = (cuenta[x.asiento.clase] || 0) + 1; if (x.tipo === 'vista' && x.vista === 'fin') cuenta.fin += 1; });
+    m.suscribir((x) => { if (x.tipo === 'asiento') cuenta[x.asiento.clase] = (cuenta[x.asiento.clase] || 0) + 1; if (x.tipo === 'vista' && x.vista === 'fin') cuenta.fin += 1; if (x.tipo === 'vista' && x.vista === 'visto') visitas += 1; });
     m.ir('portada');
     for (let paso = 0; paso < 80; paso++) {
       const r = azar(); const n = Math.floor(azar() * 6);
@@ -927,133 +920,143 @@ await prueba('mil partidas de intenciones al azar (semilla fija) no dejan las vu
       cierto(k >= 0, donde + ': vista desconocida');
       cierto(m.opciones().length <= 4, donde + ': más de cuatro cosas que elegir');
       cierto(E.marcada === null || (E.marcada >= 0 && E.marcada < m.opciones().length), donde + ': marca fuera de las opciones');
-      cierto(E.p >= 0 && E.p < N && E.hoja >= 0 && E.hoja < 2, donde + ': pregunta u hoja fuera de rango');
-      cierto(llenas(E.v1, E.vista === 'v1' ? E.p : k > 1 ? N : 0), donde + ': vuelta 1 ' + E.v1);
-      cierto(llenas(E.v2, E.vista === 'v2' ? E.p : k > 4 ? N : 0), donde + ': vuelta 2 ' + E.v2);
-      cierto(E.creida === k > 2 && (E.creencia === null || paradigmasDe(MV).includes(E.creencia)), donde + ': creencia');
+      cierto(E.vista !== 'visita' || (m.visita.E.vista === 'paso' && E.marcada === m.visita.E.marcada), donde + ': la visita no está en un paso');
+      cierto(E.n >= 0 && E.n < N, donde + ': nudo fuera de rango');
+      cierto(llenas(E.v1, E.vista === 'v1' ? E.n : k > 1 ? N : 0), donde + ': vuelta 1 ' + E.v1);
+      cierto(llenas(E.v2, E.vista === 'v2' ? E.n : k > 4 ? N : 0), donde + ': vuelta 2 ' + E.v2);
+      cierto((E.camino.length > 0) === (k >= 3), donde + ': camino');
       cierto((E.vale === null) === k < 6, donde + ': vale');
       cierto(E.paraque.length <= 300 && (k >= 6 || E.paraque === ''), donde + ': texto');
-      const f = m.ficha(); cierto(f.desvios <= N && f.sincronia <= N && f.movidas.length === f.desvios, donde + ': ficha');
+      cierto(m.resumen().movidas.length <= N, donde + ': movidas');
       cierto(cuenta.cierre === cuenta.fin && cuenta.cierre <= cuenta.apertura, donde + ': cada fin, un cierre');
     }
     fines += cuenta.fin;
   }
-  cierto(fines > 50, 'el azar casi nunca llega al fin: ' + fines);
+  cierto(fines > 30 && visitas > 100, 'el azar casi nunca llega al fin: ' + fines + ' fines, ' + visitas + ' visitas');
 });
 const paginaV = montar({ contenido: MV, intercambios: GUION_D }, 'suelto').html;
-await prueba('la página de vueltas se juega entera con el teclado: preguntas sin firma, creencia, taller, cuatro zonas, ficha, texto y acta', async () => {
+await prueba('la página de vueltas se juega entera con el teclado: nudos sin autores, visita línea a línea, cuaderno, lo visto, «viene de», ficha, texto y acta', async () => {
   const p = abrirPagina(paginaV); const m = p.ventana.juego.motor; const i = p.ventana.juego.intenciones;
+  const ops = () => p.pantalla.querySelectorAll('.opcion').map(letra);
   igual(p.pantalla.querySelector('h1').textContent, 'Mini vueltas'); cierto(letra(p.pantalla).includes('Guion a fecha de 2026-12-09'));
-  p.tecla('Enter'); igual(m.E.vista, 'v1'); igual(letra(p.marcador), 'vuelta 1 pregunta 1/3');
-  igual(p.pantalla.querySelector('h2').textContent, 'Disputa q1'); igual(letra(p.pantalla.querySelector('.cita')), 'Texto q1.Autora · fuente');
+  p.tecla('Enter'); igual(m.E.vista, 'v1'); igual(letra(p.marcador), 'vuelta 1 nudo 1/3');
+  igual(p.pantalla.querySelector('h2').textContent, 'Nudo n1'); igual(letra(p.pantalla.querySelector('.cita')), 'Texto q1.Autora · fuente');
   igual(p.pantalla.querySelector('.cita').querySelector('a').href, 'https://ejemplo.org/q1');
-  igual(p.pantalla.querySelectorAll('.opcion').map(letra).join(' | '), '[1]Frase q1a | [2]Frase q1b | [3]Frase q1c | [4]Frase q1d', 'en la vuelta 1, sin firma');
-  cierto(letra(p.pantalla).includes('Dice q1.') && !letra(p.pantalla).includes('Par A'));
-  p.tecla('1'); p.tecla('2'); p.tecla('3'); igual(m.E.vista, 'creencia');
-  igual(p.pantalla.querySelectorAll('.opcion').map(letra).join(' | '), '[1]Par ASostiene a. | [2]Par BSostiene b. | [3]Par CSostiene c. | [4]Otro');
-  p.tecla('2'); igual(m.E.vista, 'taller'); igual(p.pantalla.querySelector('h2').textContent, 'Vuelta 2 · Dos');
-  igual(p.pantalla.querySelectorAll('.cita').length, 2, 'dónde se movió: las piezas del pack'); cierto(letra(p.pantalla).includes('Ocupa dos sitios:'));
-  p.tecla('Enter'); igual(m.E.vista, 'v2'); igual(letra(p.marcador), 'vuelta 2 pregunta 1/3');
-  const zonas = p.pantalla.querySelectorAll('section').map((s) => s.getAttribute('aria-label'));
-  for (const z of ['Dónde estabas', 'La máquina', 'Preguntar al elenco']) cierto(zonas.includes(z), 'falta la zona ' + z);
-  igual(p.pantalla.querySelector('.firmas').querySelectorAll('dt').map(letra).join(' | '), '[1] Par A sale de | [2] Par B sale de | [3] Par C sale de | [4] Par D sale de');
-  igual(letra(p.pantalla.querySelector('.firmas').querySelectorAll('dd')[0]), 'Texto x1.Otro Autor · fuente');
-  igual(letra(p.pantalla.querySelectorAll('.opcion')[0]), '[1]Frase q1aPar A · rol a · tu vuelta 1 · la máquina');
-  cierto(p.pantalla.querySelectorAll('.opcion')[0].classList.contains('estabas') && p.pantalla.querySelectorAll('.opcion')[0].classList.contains('sugerida'));
-  igual(letra(p.pantalla.querySelector('.maquina').querySelector('p')), 'Tu patrón: Par A, 3 de 3. Lo coherente contigo aquí es la 1.');
-  cierto(i.preguntar('hola'), 'en la vuelta 2, la caja de 42'); await unInstante(); cierto(p.pantalla.querySelector('.respuesta42').querySelector('.burbuja'));
-  i.marcar(2); cierto(p.pantalla.querySelectorAll('.opcion')[1].classList.contains('marcada')); i.sellar();
-  igual(m.E.p, 1); p.tecla('2'); p.tecla('4'); igual(m.E.vista, 'ficha');
+  const h3 = p.pantalla.querySelectorAll('h3').map(letra); cierto(h3.includes('En llano') && h3.includes('Lo que hay que saber'), h3.join());
+  cierto(letra(p.pantalla).includes('Llano n1.') && letra(p.pantalla).includes('Saber n1.') && letra(p.pantalla).includes('Dice n1.'));
+  igual(ops().join(' | '), '[1]Titular n1-1Razón n1-1. | [2]Titular n1-2Razón n1-2. | [3]Titular n1-3Razón n1-3. | [4]Titular n1-4Razón n1-4.', 'en la vuelta 1, sin autor ni cita');
+  cierto(!/Otro Autor|Tercera|Texto x1|viene de/.test(ops().join()), 'la vuelta 1 no dice de quién es cada posición');
+  igual(p.pantalla.querySelectorAll('.opcion')[0].querySelector('b').textContent, 'Titular n1-1', 'el titular, en negrita');
+  cierto(!letra(p.pantalla).includes('Lo que viste en la visita'));
+  p.tecla('1'); p.tecla('2'); p.tecla('3'); igual(m.E.vista, 'visita');
+  igual(letra(p.marcador), 'visita · parada 1'); igual(p.pantalla.querySelector('h2').textContent, 'Paso A');
+  const burbujas = () => p.pantalla.querySelectorAll('.burbuja').map(letra);
+  igual(burbujas().join(' | '), '442 · anfitrionaLínea a1.', 'una línea'); igual(ops().length, 0);
+  p.tecla('Enter'); igual(burbujas().length, 2); cierto(burbujas()[1].includes('Glosa · lectora') && burbujas()[1].includes('Línea a2.'));
+  cierto(p.pantalla.querySelectorAll('h3').map(letra).includes('Al cuaderno') && letra(p.pantalla.querySelector('.aprendes')) === 'T1Uno.', 'al acabar el paso, «Al cuaderno»');
+  igual(ops().join(' | '), '[1]A b | [2]A c');
+  i.marcar(2); cierto(p.pantalla.querySelectorAll('.opcion')[1].classList.contains('marcada'), 'la marca se pinta en la visita'); i.soltar();
+  p.tecla('2'); igual(p.pantalla.querySelector('h2').textContent, 'Paso C'); igual(letra(p.marcador), 'visita · parada 2');
+  cierto(burbujas()[0].includes('A c'), 'lo que dices al elegir'); cierto(!p.pantalla.querySelector('.aprendes'), 'el paso C no trae cuaderno');
+  p.tecla('2'); p.tecla('1'); igual(p.pantalla.querySelector('h2').textContent, 'Paso Z');
+  const ver = p.pantalla.querySelectorAll('button').find((b) => b.textContent === 'Ver lo que te llevas'); cierto(ver); p.pulsa(ver);
+  igual(m.E.vista, 'visto'); igual(p.pantalla.querySelector('h2').textContent, 'Lo visto'); igual(letra(p.marcador), '');
+  cierto(letra(p.pantalla).includes('Lleva uno.') && letra(p.pantalla).includes('Tu camino: Paso A → Paso C → Paso B → Paso Z'));
+  igual(p.pantalla.querySelector('.aprendes').querySelectorAll('dt').map(letra).join(), 'T1,T2', 'el cuaderno de la visita');
+  p.tecla('Enter'); igual(m.E.vista, 'v2'); igual(letra(p.marcador), 'vuelta 2 nudo 1/3');
+  cierto(letra(p.pantalla).includes('Vuelta 2 · Dos · nudo 1 de 3'));
+  const visto = p.pantalla.querySelectorAll('section').find((s) => s.getAttribute('aria-label') === 'Lo que viste en la visita');
+  cierto(visto && letra(visto) === 'Lo que viste en la visitaVisto n1 uno.Visto n1 dos.', visto ? letra(visto) : 'falta lo visto');
+  igual(ops()[0], '[1]Titular n1-1 · tu vuelta 1Razón n1-1.viene de Texto x1. · Otro Autor');
+  igual(ops()[3], '[4]Titular n1-4Razón n1-4.viene de Texto q2. · Autora');
+  cierto(p.pantalla.querySelectorAll('.opcion')[0].classList.contains('estabas') && !p.pantalla.querySelectorAll('.opcion')[1].classList.contains('estabas'));
+  p.tecla('1'); p.tecla('3'); p.tecla('3'); igual(m.E.vista, 'ficha');
   const exp = p.pantalla.querySelector('.expediente').querySelectorAll('p').map(letra);
-  igual(exp[0], '3 posiciones · 2 desvíos · sincronía 1 de 3 · mala lectura sí');
-  igual(exp[1], 'se apoya en: Par A 1 · Par B 2'); igual(exp[2], 'critica: Par A 2 · Par B 1');
-  igual(exp[3], 'dónde se movió: pregunta 1 (Par A → Par B) · pregunta 3 (Par A → Par B)');
-  igual(exp[4], 'creía estar con Par B; estuvo con Par A'); igual(exp[5], 'Universo: a quién cita este debate: Montaigne · Auerbach');
-  cierto(letra(p.pantalla).includes('Esto es lo que una herramienta así diría de ti.'));
-  igual(p.pantalla.querySelectorAll('.opcion').map(letra).join(' | '), '[1]Sí | [2]No | [3]Solo donde me moví | [4]La pregunta sobra');
-  p.tecla('Enter'); igual(m.E.vista, 'ficha'); p.tecla('3'); igual(m.E.vista, 'paraque');
+  igual(exp.join(' | '), 'Te moviste en 1 de 3 | Nudo n2 · de «Titular n2-2» a «Titular n2-3» | Tus posiciones finales salen de frases de: Otro Autor 2 · Autora 1');
+  cierto(letra(p.pantalla).includes('Esto es lo que mirar te ha movido.') && letra(p.pantalla).includes('¿Vale?'));
+  cierto(!/máquina|sincron|mala lectura|creía|patrón/i.test(letra(p.pantalla)), 'nada de máquina ni de creencia');
+  igual(ops().join(' | '), '[1]SíPorque sí. | [2]NoPorque no. | [3]SegúnDepende. | [4]SobraSobra.');
+  p.tecla('Enter'); igual(m.E.vista, 'ficha'); p.tecla('4'); igual(m.E.vista, 'paraque');
+  igual(p.pantalla.querySelector('h2').textContent, '¿Para qué?'); cierto(letra(p.pantalla).includes('Se queda aquí.'));
   const campo = p.pantalla.querySelector('input'); cierto(campo && campo.getAttribute('maxlength') === '300');
   cierto(i.preguntar('Lo dicto en voz alta'), 'en el «¿para qué?», lo dictado es la respuesta'); igual(campo.value, 'Lo dicto en voz alta'); igual(m.E.paraque, 'Lo dicto en voz alta');
-  campo.value = 'Para pensar despacio.'; p.pulsa(p.pantalla.querySelectorAll('button').find((b) => b.getAttribute('type') === 'submit'));
-  igual(m.E.vista, 'fin'); igual(m.E.paraque, 'Para pensar despacio.');
-  const fin = p.pantalla.querySelector('.expediente').querySelectorAll('p').map(letra);
-  igual(fin.slice(-2).join(' | '), '¿vale la pena?: Solo donde me moví | ¿para qué?: «Para pensar despacio.»');
+  campo.value = '<b>Para</b> <img src=x onerror=alert(1)> pensar'; p.pulsa(p.pantalla.querySelectorAll('button').find((b) => b.getAttribute('type') === 'submit'));
+  igual(m.E.vista, 'fin'); igual(m.E.paraque, '<b>Para</b> <img src=x onerror=alert(1)> pensar');
+  const fin = p.pantalla.querySelector('.expediente');
+  igual(fin.querySelectorAll('p').map(letra).slice(-2).join(' | '), '¿vale la pena?: Sobra | ¿para qué?: «<b>Para</b> <img src=x onerror=alert(1)> pensar»');
+  igual(fin.querySelectorAll('b').length + fin.querySelectorAll('img').length + p.pantalla.querySelectorAll('img').length, 0, 'el texto libre no se inyecta como HTML');
   await unInstante();
-  const acta = p.pantalla.querySelector('.acta'); cierto(acta && /El acta: 10 asientos/.test(letra(acta)), letra(acta || p.pantalla));
+  const acta = p.pantalla.querySelector('.acta'); cierto(acta && /El acta: 9 asientos/.test(letra(acta)), letra(acta || p.pantalla));
   const a = acta.querySelector('a'); igual(a.download, 'acta-miniv.json'); cierto(a.href.length > 0);
-  cierto(p.pantalla.querySelector('details') && p.pantalla.querySelector('.caja42'), 'el fin trae las fuentes y la caja');
+  cierto(p.pantalla.querySelector('details') && p.pantalla.querySelector('.caja42'), 'el fin trae las fuentes y la caja de 42');
   p.pulsa(p.pantalla.querySelectorAll('.accion').find((b) => b.textContent === 'Otra partida'));
   igual(m.E.vista, 'portada'); igual(p.pantalla.querySelector('h1').textContent, 'Mini vueltas'); igual(letra(p.marcador), '');
 });
-// Lo nuevo que va pegado en una página de vueltas: el motor, su pantalla y sus estilos.
-await prueba('lo nuevo de las vueltas cabe en 14 500 bytes pegados, no choca en nombres en ningún destino y su motor no toca el DOM', () => {
+// Lo nuevo que va pegado en una página de vueltas: el motor, su pantalla y sus estilos. Y la página
+// suelta de vueltas sin el pack: el núcleo que se pega más el contenido y los intercambios del pack.
+await prueba('lo nuevo de las vueltas cabe en 14 500 bytes pegados, no choca en nombres en ningún destino, su motor no toca el DOM y la página sin pack pesa menos de 79 000', () => {
   for (const destino of Object.keys(DESTINOS)) empaquetar(modulosDe(destino, 'vueltas'));
   const nuevo = Buffer.byteLength(empaquetar(['nucleo/vueltas.mjs'])) + Buffer.byteLength(empaquetar(['nucleo/vueltas-pantalla.mjs'])) + statSync(join(RAIZ, 'nucleo', 'vueltas.css')).size;
   cierto(nuevo <= 14500, `vueltas, su pantalla y sus estilos pesan ${nuevo} bytes pegados: el presupuesto son 14500`);
   cierto(!/\bdocument\b|\bwindow\b|Date\.now|new Date|Math\.random|\bfetch\b/.test(empaquetar(['nucleo/vueltas.mjs'])), 'el motor de vueltas usa el DOM, el reloj, el azar o la red');
   cierto(paginaV.includes('.expediente {') && !leePagina('compila', 'suelto').includes('.expediente {'), 'los estilos de las vueltas van solo en sus páginas');
+  cierto(!/escenario\.mjs/.test(modulosDe('suelto', 'vueltas').join()), 'las vueltas no cargan escenario.mjs');
+  const sinPack = Buffer.byteLength(paginaV) - Buffer.byteLength(comoDatos(MV)) - Buffer.byteLength(comoDatos(GUION_D));
+  cierto(sinPack < 79000, `la página suelta de vueltas sin pack pesa ${sinPack} bytes: el tope son 79000`);
   for (const destino of Object.keys(DESTINOS)) { const r = montar({ contenido: MV }, destino); cierto(r.bytes < 102400, `${destino}: ${r.bytes} bytes`); }
 });
 
-// El pack real, packs/moscas: su forma (la del encargo) y tres partidas enteras en su página construida.
+// El pack real, packs/pensamiento: su forma (la del guion aprobado) y dos partidas enteras en su página construida.
 // Sus citas se cotejaron con el material del que salen, que vive fuera del repo: aquí no se prueban.
-await prueba('el pack «moscas» pasa su revisión y tiene la forma del juego: seis paradigmas, cinco preguntas y la creencia en dos hojas', () => {
-  const { contenido: C } = leerPack('moscas');
+await prueba('el pack «pensamiento» pasa su revisión y tiene la forma del guion: tres nudos, cuatro posiciones en cada uno y una visita de cinco pasos', () => {
+  const { contenido: C, intercambios: I } = leerPack('pensamiento');
   igual(revisar(C).join(' | '), ''); igual(tipoDe(C), 'vueltas');
-  igual(paradigmasDe(C).join(), 'ensayo,criterio,proporcion,formalizacion,taller,escasez');
-  igual(C.preguntas.map((q) => q.pieza).join(), 'd1,d2,d3,d4,d5');
-  igual(C.piezas.map((x) => x.id).join(), 'm1,d0,d1,d2,d3,d4,d5,d6,d7,h1,h2,h3,h4,h5,h6,h7');
+  igual(C.nudos.map((q) => q.id + ':' + q.piezas.join('+')).join(), 'n1:d1+d5,n2:d3+d4,n3:d2');
+  igual(C.nudos.map((q) => q.posiciones.map((o) => o.pieza).join('')).join(), 'h4m2dch5,h6h7m1h1,m3m6h2m5');
+  igual(C.piezas.map((x) => x.id).join(), 'm1,m2,m3,m5,m6,dc,d1,d2,d3,d4,d5,d6,d7,h1,h2,h4,h5,h6,h7');
   cierto(C.piezas.every((x) => /^https:\/\/x\.com\//.test(x.url) && !/@/.test(x.autor)), 'cada pieza, con su url y el autor sin @');
+  igual(C.visita.pasos.map((x) => x.id).join(), 'a,b,c,d,e'); igual(C.visita.inicio, 'a');
   igual(new Set(C.elenco.map((a) => a.color.toLowerCase())).size, C.elenco.length, 'un color por cada uno');
-  igual(C.taller.movio.piezas.join(), 'h2,h5,h6'); igual(C.cierre.vale.pieza, 'd6'); igual(C.cierre.paraque.pieza, 'd7');
-  const m = crearMotorVueltas(C); const i = crearIntenciones(m);
-  m.ir('portada'); i.seguir(); for (let q = 0; q < 5; q++) i.elegir(1);
-  igual(m.opciones().map((o) => o.nombre).join(), 'El ensayo,El criterio,La proporción,Otro');
-  i.elegir(4); igual(m.opciones().map((o) => o.nombre).join(), 'La formalización,El taller,La escasez,No lo sé');
+  igual(C.cierre.vale.pieza, 'd6'); igual(C.cierre.paraque.pieza, 'd7'); igual(C.cierre.vale.opciones.length, 4);
+  cierto(I.intercambios.length >= 5 && I.intercambios.length <= 6 && I.intercambios.every((x) => ['llana', '42'].includes(x.quien) && x.answer.length <= 300), 'de 5 a 6 intercambios cortos, de Llana o de 42');
+  cierto(I.intercambios.some((x) => x.answer.includes('«no tengo tan claro que los textos (con) IA […] sean mejores que los textos sin ella. Tampoco tengo claro que sean peores»')), 'la cita de Duval, literal');
 });
-// En la vuelta 1, 2 2 2 3 2 es el ensayo cuatro veces y el criterio en la pregunta 3: el patrón es el ensayo, 4 de 5.
-async function partidaMoscas({ creencia, v2, vale, texto }) {
-  const p = abrirPagina(leePagina('moscas', 'suelto')); const m = p.ventana.juego.motor; const asientos = [];
+async function partidaPensamiento({ v2, ramal, vale, texto }) {
+  const p = abrirPagina(leePagina('pensamiento', 'suelto')); const m = p.ventana.juego.motor; const asientos = [];
   m.suscribir((s) => { if (s.tipo === 'asiento') asientos.push(s.asiento.clase); });
-  p.tecla('Enter'); for (const k of '22232') p.tecla(k);
-  igual(m.E.vista, 'creencia'); for (const k of creencia) p.tecla(k);
-  igual(m.E.vista, 'taller'); p.tecla('Enter'); igual(m.E.vista, 'v2'); igual(letra(p.marcador), 'vuelta 2 pregunta 1/5');
-  igual(letra(p.pantalla.querySelector('.maquina').querySelector('p')), 'Tu patrón: El ensayo, 4 de 5. Lo coherente contigo aquí es la 2.');
+  p.tecla('Enter'); for (const k of '123') p.tecla(k);
+  igual(m.E.vista, 'visita'); igual(p.pantalla.querySelector('h2').textContent, 'El fondo');
+  // Cada paso se dice entero con Enter; después, la tecla del ramal. Al acabar el último, Enter lleva a «visto».
+  for (const k of ramal) { while (!m.visita.entero()) p.tecla('Enter'); p.tecla(k); }
+  while (m.E.vista === 'visita') p.tecla('Enter');
+  igual(m.E.vista, 'visto'); igual(p.pantalla.querySelector('h2').textContent, 'Lo que hace la herramienta');
+  p.tecla('Enter'); igual(m.E.vista, 'v2'); igual(letra(p.marcador), 'vuelta 2 nudo 1/3');
+  cierto(letra(p.pantalla).includes('Lo que viste en la visita') && letra(p.pantalla).includes('viene de'));
   for (const k of v2) p.tecla(k);
-  igual(m.E.vista, 'ficha'); cierto(letra(p.pantalla).includes('Esto es lo que una herramienta así diría de ti.'));
+  igual(m.E.vista, 'ficha');
   const ficha = p.pantalla.querySelector('.expediente').querySelectorAll('p').map(letra);
-  p.tecla(vale); igual(m.E.vista, 'paraque'); cierto(p.ventana.juego.intenciones.preguntar(texto)); p.tecla('Enter');
+  p.tecla(vale); igual(m.E.vista, 'paraque'); igual(p.pantalla.querySelector('h2').textContent, 'Al final, ¿para qué?');
+  cierto(p.ventana.juego.intenciones.preguntar(texto)); p.tecla('Enter');
   igual(m.E.vista, 'fin'); await unInstante();
   const acta = p.pantalla.querySelector('.acta');
-  cierto(acta && /El acta: 14 asientos/.test(letra(acta)), 'el acta: apertura, doce elecciones y cierre');
-  igual(acta.querySelector('a').download, 'acta-moscas.json');
-  igual(asientos.join(' '), 'apertura ' + 'eleccion '.repeat(12) + 'cierre');
+  cierto(acta && /El acta: 9 asientos/.test(letra(acta)), 'el acta: apertura, siete elecciones y cierre');
+  igual(acta.querySelector('a').download, 'acta-pensamiento.json');
+  igual(asientos.join(' '), 'apertura ' + 'eleccion '.repeat(7) + 'cierre');
   return { ficha, fin: p.pantalla.querySelector('.expediente').querySelectorAll('p').map(letra).slice(-2), m };
 }
-const UNIVERSO = 'Universo: a quién cita este debate: Montaigne · Auerbach · Lean · Riemann · Max Weber';
-await prueba('moscas, partida sin desvíos: la vuelta 2 repite la 1, la máquina acierta las cinco y la lectura es buena', async () => {
-  const { ficha, fin } = await partidaMoscas({ creencia: '1', v2: '22232', vale: '1', texto: 'Para pensar despacio.' });
-  igual(ficha.join(' | '), ['5 posiciones · 0 desvíos · sincronía 5 de 5 · mala lectura no', 'se apoya en: El ensayo 4 · El criterio 1',
-    'critica: La formalización 1 · El taller 4', 'dónde se movió: en ninguna', 'creía estar con El ensayo; estuvo con El ensayo', UNIVERSO].join(' | '));
-  igual(fin.join(' | '), '¿vale la pena?: Sí | ¿para qué?: «Para pensar despacio.»');
+await prueba('pensamiento, partida que se mueve en dos nudos: la visita por el universo de citas, y la ficha dice de qué titular a cuál', async () => {
+  const { ficha, fin, m } = await partidaPensamiento({ v2: '222', ramal: '122', vale: '3', texto: 'Para pensar despacio.' });
+  igual(m.E.camino.join(), 'a,b,d,e');
+  igual(ficha.join(' | '), ['Te moviste en 2 de 3', '¿Se puede optimizar el pensamiento? · de «Solo donde hay un criterio» a «Sí, la parte mecánica»',
+    '¿Qué le hace a quien escribe? · de «Se pierde el gusto de perderse» a «Iguala a quien no tiene editor»',
+    'Tus posiciones finales salen de frases de: Evgeny Morozov 2 · Clara de Limón 1'].join(' | '));
+  igual(fin.join(' | '), '¿vale la pena?: Solo si el texto sale mejor | ¿para qué?: «Para pensar despacio.»');
 });
-await prueba('moscas, partida con todos los desvíos: cinco movidas, sincronía 0 y cada una dicha con sus paradigmas', async () => {
-  const { ficha, fin, m } = await partidaMoscas({ creencia: '1', v2: '11111', vale: '2', texto: 'Para nada.' });
-  igual(ficha[0], '5 posiciones · 5 desvíos · sincronía 0 de 5 · mala lectura no');
-  igual(ficha[1], 'se apoya en: El criterio 1 · La formalización 2 · El taller 1 · La escasez 1');
-  igual(ficha[2], 'critica: El ensayo 2 · La formalización 1 · El taller 1 · La escasez 1');
-  igual(ficha[3], 'dónde se movió: pregunta 1 (El ensayo → El criterio) · pregunta 2 (El ensayo → El taller) · pregunta 3 (El criterio → La formalización) · pregunta 4 (El ensayo → La formalización) · pregunta 5 (El ensayo → La escasez)');
-  igual(m.resumen().desvios, 5); igual(m.resumen().sincronia, 0);
-  igual(fin.join(' | '), '¿vale la pena?: No | ¿para qué?: «Para nada.»');
-});
-await prueba('moscas, partida con mala lectura: cree estar con la escasez (hoja 2 de la creencia) y estuvo con el ensayo; «No lo sé» no lo sabía', async () => {
-  const mala = await partidaMoscas({ creencia: '43', v2: '22232', vale: '3', texto: 'Para ver dónde me muevo.' });
-  igual(mala.ficha[0], '5 posiciones · 0 desvíos · sincronía 5 de 5 · mala lectura sí');
-  igual(mala.ficha[4], 'creía estar con La escasez; estuvo con El ensayo'); igual(mala.m.E.creencia, 'escasez');
-  igual(mala.fin[0], '¿vale la pena?: Solo donde me moví');
-  const nose = await partidaMoscas({ creencia: '44', v2: '22232', vale: '4', texto: 'No sé.' });
-  igual(nose.ficha[0], '5 posiciones · 0 desvíos · sincronía 5 de 5 · mala lectura no lo sabías');
-  igual(nose.ficha[4], 'no sabía con quién estaba; estuvo con El ensayo'); igual(nose.m.E.creencia, null);
+await prueba('pensamiento, partida sin moverse: la visita por los giros, «Te moviste en 0 de 3»', async () => {
+  const { ficha, fin, m } = await partidaPensamiento({ v2: '123', ramal: '112', vale: '1', texto: 'Para nada.' });
+  igual(m.E.camino.join(), 'a,b,c,e');
+  igual(ficha.join(' | '), 'Te moviste en 0 de 3 | Tus posiciones finales salen de frases de: Clara de Limón 2 · Elizabeth Duval 1');
+  igual(fin[0], '¿vale la pena?: Es legítimo, y con eso basta');
 });
 
 console.log('Movimiento ante la cámara (sin cámara: fotogramas y tiempos de mentira)');
