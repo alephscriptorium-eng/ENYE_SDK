@@ -657,9 +657,9 @@ if (dos) { const x = motor.pieza(o.pieza); f.append(el('span', { class: 'viene' 
 return f;
 };
 pon(h, parrafo(vuelta(dos ? 1 : 0) + ' · nudo ' + (E.n + 1) + ' de ' + n, 'caso'), el('h2', null, q.titulo), papel(...q.piezas),
-el('h3', { class: 'separado' }, 'En llano'), parrafo(q.llano), el('h3', null, 'Lo que hay que saber'), parrafo(q.saber),
+el('h3', { class: 'separado' }, 'En llano'), parrafo(q.llano), el('h3', { class: 'separado' }, 'Lo que hay que saber'), parrafo(q.saber),
 dos && el('section', { class: 'bloque visto', 'aria-label': 'Lo que viste en la visita' }, el('h3', null, 'Lo que viste en la visita'), lista(q.viste)),
-dice(q.dice), pregunta(dos ? '¿Te quedas o te mueves?' : '¿Con cuál te quedas?'), opcionesDe(q.posiciones, posicion));
+!dos && dice(q.dice), pregunta(dos ? '¿Te quedas o te mueves?' : '¿Con cuál te quedas?'), opcionesDe(q.posiciones, posicion));
 if (dos && antes != null) charla.botones()[antes].classList.add('estabas');
 }
 function vistaVisto(h) {
