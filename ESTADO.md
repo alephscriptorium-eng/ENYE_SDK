@@ -6,6 +6,13 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+> **Nota del 9 de diciembre de 2026 · la 0.6.0 pasa a `main` y se publica.** «Optimizando el pensamiento»
+> sustituye en lo publicado a «Moscas a cañonazos»: la rama local `juego/pensamiento` pasa a `main` por avance
+> directo y se sube a `origin/main` con permiso expreso de aleph, dado ese día. La nota de abajo se escribió
+> antes, sin publicar. **Visto** antes de publicar: siete pantallas de una partida entera en Firefox sin
+> ventana, con las teclas pulsadas por código. **Sin comprobar**: nadie lo ha jugado a mano; ni ratón, ni
+> gestos, ni voz, ni móvil, ni la descarga del acta; ni la vuelta 3 con el traje puesto.
+
 > **Nota del 9 de diciembre de 2026 · 0.6.0, «Optimizando el pensamiento» (rama local `juego/pensamiento`, sin
 > publicar).** Sacada de `main` (`e0dd0ec`), **sin push**: no está en `main`, en `origin` ni en el portal.
 > - **Decisión del dueño (aleph, 9 de diciembre de 2026).** Descartó el contenido de «Moscas a cañonazos» y

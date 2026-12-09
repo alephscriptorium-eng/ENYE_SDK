@@ -1,6 +1,6 @@
 # Changelog — Ñ_SDK
 
-## 0.6.0 — 2026-12-09 (en la rama local `juego/pensamiento`, sin publicar)
+## 0.6.0 — 2026-12-09
 
 Cambia el contrato del tipo `vueltas`, por decisión del dueño (aleph), y «Optimizando el pensamiento»
 sustituye a «Moscas a cañonazos».
