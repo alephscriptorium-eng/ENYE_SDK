@@ -71,6 +71,18 @@
         "anfitriones/tecous/"
       ],
       "obligatorio": false
+    },
+    {
+      "id": "traje-sdk",
+      "papel": "El vestidor de skills de hoy: traje-sdk, de la forja de alephscriptorium. Su traje «asistente-ensayistico» es la herramienta de verdad de la vuelta 3 de un pack de vueltas. ñ lo trata como un externo del tipo «vestidor de skills de consola».",
+      "remoto": "https://git.alephscriptorium.eu/aleph/traje-sdk (npm: @aleph/traje-sdk, en el registro de la forja)",
+      "licencia": "UNLICENSED en su package.json (0.2.0): sin licencia publicada",
+      "leido_en": "v0.2.0, commit 636a52b (2026-12-09), en una copia local: SKILL.md y reference/ del traje asistente-ensayistico",
+      "como_se_usa": "Leído, no incluido: ni copia ni dependencia. anfitriones/vestidor/exportar-mundo.mjs escribe una carpeta con la forma que pide su reference/mundo.md, y quien juega se pone el traje en su consola.",
+      "donde": [
+        "anfitriones/vestidor/"
+      ],
+      "obligatorio": false
     }
   ]
 }
