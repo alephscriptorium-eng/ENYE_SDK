@@ -54,8 +54,15 @@ const POR_TIPO = {
     estilo: 'nucleo/tramos.css',
     piezas: 'rondas y pasos', cuenta: (c) => c.tramos.reduce((n, t) => n + (t.niveles ? POR_TIPO.juego.cuenta(t) : POR_TIPO.recorridos.cuenta(t)), 0),
   },
+  // Las vueltas llevan su motor, el acta y el libro que la escribe (como el deslinde), y su pantalla con la charla.
+  vueltas: {
+    modulos: en({ 'nucleo/motor.mjs': ['nucleo/vueltas.mjs', 'nucleo/acta.mjs', 'nucleo/libro.mjs'], 'nucleo/pantallas.mjs': ['nucleo/charla.mjs', 'nucleo/vueltas-pantalla.mjs'] }),
+    llamada: ', { crearMotor: crearMotorVueltas, crearPantallas: (p) => crearPantallasVueltas({ ...p, libro: crearLibro(p.motor, { obra: p.motor.C.id, alCerrar: p.anfitrion.alCerrar }) }) }',
+    estilo: 'nucleo/vueltas.css',
+    piezas: 'preguntas por vuelta', cuenta: (c) => c.preguntas.length,
+  },
 };
-export const tipoDe = (contenido) => (contenido && ['recorridos', 'deslinde', 'tramos'].includes(contenido.tipo) ? contenido.tipo : 'juego');
+export const tipoDe = (contenido) => (contenido && ['recorridos', 'deslinde', 'tramos', 'vueltas'].includes(contenido.tipo) ? contenido.tipo : 'juego');
 const CON_CAMARA = new Set(['movimiento', 'manos']);
 
 // Cada destino lleva su anfitrión y las entradas que caben en él, además del teclado. Si su

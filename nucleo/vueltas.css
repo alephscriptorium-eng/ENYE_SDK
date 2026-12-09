@@ -1,0 +1,10 @@
+/* Vueltas: la ficha de autor, lo que elegiste en la vuelta 1, lo que sugiere la máquina y el acta */
+.expediente { margin-top: 16px; border: 1px solid #777; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; }
+.expediente p + p { border-top: 1px dotted #444; padding-top: 3px; margin-top: 3px; }
+.opcion.estabas { border-style: dashed; }
+.opcion.sugerida .tecla::after { content: ' ◆'; }
+.maquina { border-top-color: #fff; }
+.firmas dd { margin: 0 0 6px 1.2em; }
+.firmas .cita { margin-top: 4px; border-color: #777; }
+.firmas .cita cite { color: #aaa; }
+a.accion { display: inline-block; text-decoration: none; }

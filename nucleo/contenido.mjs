@@ -10,6 +10,7 @@ export function revisar(c) {
   if (c && c.tipo === 'recorridos') return revisarRecorridos(c);
   if (c && c.tipo === 'deslinde') return revisarDeslinde(c);
   if (c && c.tipo === 'tramos') return revisarTramos(c);
+  if (c && c.tipo === 'vueltas') return revisarVueltas(c);
   const fallos = [];
   const pide = (cond, msg) => { if (!cond) fallos.push(msg); };
   const texto = (t, donde) => {
@@ -264,4 +265,96 @@ export function revisarTramos(c) {
   lista(F.calendario).forEach((x, xi) => { texto(x.cuando, `final calendario ${xi + 1} cuándo`); texto(x.que, `final calendario ${xi + 1} qué`); });
   if (F.sello) pide(TONOS.has(F.sello.tono) && typeof F.sello.texto === 'string', 'final: sello sin tono válido o sin texto');
   return [...fallos];
+}
+
+// ---------- packs de vueltas (nucleo/vueltas.mjs): un debate que se juega dos veces.
+//
+//   id, titulo, lema, corte (AAAA-MM-DD), avisoGuion, portada   como en los demás packs.
+//   elenco      { id, nombre, rol, hace, color }. Quien conduce (conduce, «42» si no se dice) y los
+//               paradigmas, que son los demás y traen además: sostiene (su frase), origen (las piezas
+//               de las que sale: ids) y contra (el id de otro paradigma, o una lista).
+//   piezas      las citas, tal cual: { id, autor, texto, url (https) }.
+//   citados     [{ nombre, piezas: [ids] }]: a quién cita el debate.
+//   preguntas   [{ id, pieza, disputa, dice?, opciones: 4 × { texto, de (un paradigma), pieza? } }],
+//               cada opción de un paradigma distinto. «pieza» es la cita de origen de esa frase; si
+//               no está, la primera del origen de su paradigma.
+//   creencia    { dice, otro, nose }: la pregunta de con quién crees que has estado.
+//   taller      { dice, movio: { rotulo, piezas: [ids] } }: la entrada a la vuelta 2.
+//   cierre      { dice?, vale: { pieza, opciones: 2 a 4 textos }, paraque: { pieza, nota? } }.
+//   fuentes     [{ nombre, url (https), sostiene }].
+//   Opcionales: rotulos (los nombres de las dos vueltas, dos textos) y sugerencias (para la caja de 42).
+export function revisarVueltas(c) {
+  const fallos = [];
+  const pide = (cond, msg) => { if (!cond) fallos.push(msg); };
+  const texto = (t, donde) => pide(typeof t === 'string' && t.trim().length > 0, `${donde}: texto vacío`);
+  const lista = (l) => (Array.isArray(l) ? l : []);
+  const nodo = (o) => (o && typeof o === 'object' ? o : {});
+  pide(/^[a-z0-9]+$/.test(c.id || ''), 'id: solo minúsculas y cifras');
+  texto(c.titulo, 'título'); texto(c.lema, 'lema'); texto(c.avisoGuion, 'avisoGuion');
+  pide(/^\d{4}-\d{2}-\d{2}$/.test(c.corte || ''), 'corte: fecha AAAA-MM-DD');
+  pide(lista(c.portada).length > 0, 'falta la portada');
+  lista(c.portada).forEach((t, i) => texto(t, `portada ${i + 1}`));
+  const piezas = new Set();
+  pide(lista(c.piezas).length > 0, 'faltan las piezas');
+  lista(c.piezas).forEach((x, i) => {
+    const dx = `pieza ${x.id || i + 1}`;
+    pide(/^[a-z0-9]+$/.test(x.id || '') && !piezas.has(x.id), `${dx}: id no válido o repetido`);
+    piezas.add(x.id);
+    texto(x.autor, `${dx} autor`); texto(x.texto, `${dx} texto`);
+    pide(/^https:\/\//.test(x.url || ''), `${dx}: url no https`);
+  });
+  const hay = (id, donde) => pide(piezas.has(id), `${donde}: la pieza «${id}» no existe`);
+  const conduce = c.conduce || '42';
+  const elenco = new Set();
+  lista(c.elenco).forEach((a, i) => {
+    pide(/^[a-z0-9]+$/.test(a.id || '') && a.id !== 'tu' && !elenco.has(a.id), `elenco ${i + 1}: id no válido o repetido`);
+    elenco.add(a.id);
+    texto(a.nombre, `elenco ${a.id} nombre`); texto(a.rol, `elenco ${a.id} rol`); texto(a.hace, `elenco ${a.id} hace`);
+    pide(/^#[0-9a-f]{6}$/i.test(a.color || ''), `elenco ${a.id}: color #rrggbb`);
+  });
+  pide(elenco.has(conduce), `conduce: «${conduce}» no está en el elenco`);
+  const paradigmas = lista(c.elenco).filter((a) => a.id !== conduce);
+  const ids = new Set(paradigmas.map((a) => a.id));
+  pide(paradigmas.length >= 2, 'hacen falta al menos dos paradigmas');
+  paradigmas.forEach((a) => {
+    texto(a.sostiene, `paradigma ${a.id} sostiene`);
+    pide(lista(a.origen).length > 0, `paradigma ${a.id}: sin origen`);
+    lista(a.origen).forEach((id) => hay(id, `paradigma ${a.id} origen`));
+    const contra = [].concat(a.contra || []);
+    pide(contra.length > 0 && contra.every((x) => ids.has(x) && x !== a.id), `paradigma ${a.id}: «contra» debe nombrar a otro paradigma`);
+  });
+  pide(lista(c.citados).length > 0, 'faltan los citados');
+  lista(c.citados).forEach((x, i) => { texto(x.nombre, `citado ${i + 1} nombre`); pide(lista(x.piezas).length > 0, `citado ${i + 1}: sin piezas`); lista(x.piezas).forEach((id) => hay(id, `citado ${i + 1}`)); });
+  const preguntas = new Set();
+  pide(lista(c.preguntas).length > 0, 'faltan las preguntas');
+  lista(c.preguntas).forEach((q, qi) => {
+    const dq = `pregunta ${q.id || qi + 1}`;
+    pide(/^[a-z0-9]+$/.test(q.id || '') && !preguntas.has(q.id), `${dq}: id no válido o repetido`);
+    preguntas.add(q.id);
+    hay(q.pieza, dq); texto(q.disputa, `${dq} disputa`);
+    if ('dice' in q) texto(q.dice, `${dq} dice`);
+    const ops = lista(q.opciones);
+    pide(ops.length === OPCIONES_POR_RONDA, `${dq}: deben ser ${OPCIONES_POR_RONDA} opciones`);
+    pide(new Set(ops.map((o) => o.de)).size === ops.length, `${dq}: cada opción, de un paradigma distinto`);
+    ops.forEach((o, oi) => {
+      texto(o.texto, `${dq} opción ${oi + 1}`);
+      pide(ids.has(o.de), `${dq} opción ${oi + 1}: «${o.de}» no es un paradigma`);
+      if ('pieza' in o) hay(o.pieza, `${dq} opción ${oi + 1}`);
+    });
+  });
+  const cr = nodo(c.creencia); const ta = nodo(c.taller); const ci = nodo(c.cierre);
+  texto(cr.dice, 'creencia dice'); texto(cr.otro, 'creencia otro'); texto(cr.nose, 'creencia nose');
+  texto(ta.dice, 'taller dice'); texto(nodo(ta.movio).rotulo, 'taller movio rotulo');
+  pide(lista(nodo(ta.movio).piezas).length > 0, 'taller movio: sin piezas');
+  lista(nodo(ta.movio).piezas).forEach((id) => hay(id, 'taller movio'));
+  if ('dice' in ci) texto(ci.dice, 'cierre dice');
+  const vale = nodo(ci.vale); const paraque = nodo(ci.paraque);
+  hay(vale.pieza, 'cierre vale'); hay(paraque.pieza, 'cierre paraque');
+  pide(lista(vale.opciones).length >= 2 && lista(vale.opciones).length <= MAX_ELEGIBLES, `cierre vale: entre 2 y ${MAX_ELEGIBLES} opciones`);
+  lista(vale.opciones).forEach((t, i) => texto(t, `cierre vale opción ${i + 1}`));
+  if ('nota' in paraque) texto(paraque.nota, 'cierre paraque nota');
+  if ('rotulos' in c) pide(lista(c.rotulos).length === 2 && c.rotulos.every((t) => typeof t === 'string' && t.trim()), 'rotulos: dos textos, uno por vuelta');
+  pide(lista(c.fuentes).length > 0, 'sin fuentes');
+  lista(c.fuentes).forEach((f, fi) => pide(/^https:\/\//.test(f.url || '') && typeof f.sostiene === 'string', `fuente ${fi + 1}: url no https o sin «sostiene»`));
+  return fallos;
 }
