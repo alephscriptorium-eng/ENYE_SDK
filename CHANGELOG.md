@@ -1,6 +1,6 @@
 # Changelog — Ñ_SDK
 
-## 0.6.2 — 2026-12-12 (sin publicar)
+## 0.6.2 — 2026-12-12
 
 Solo portal: ningún juego, tipo de pack ni módulo cambia.
 
@@ -11,7 +11,7 @@ Solo portal: ningún juego, tipo de pack ni módulo cambia.
 - **Catálogo:** el pack se puede montar con bloques en Scriptorium Compositorium y exportarse idéntico (comprobado con
   la 0.6.1); fila «Descarga firmada» con el paquete en la forja de Aleph Scriptorium, `SHA256SUMS`, su firma y la
   huella de la clave de servicios@alephscriptorium.eu.
-- Textos candidatos de Claude (Opus 5.5 y Fable 5.2), igualados con la web de aleph, hasta que los lea aleph.
+- Textos de Claude (Opus 5.5 y Fable 5.2), igualados con la web de aleph; aleph dio el sí a publicar el 2026-12-12.
 
 ## 0.6.1 — 2026-12-12
 

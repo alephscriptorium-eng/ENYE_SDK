@@ -6,7 +6,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
-> **Nota del 12 de diciembre de 2026 · 0.6.2, solo portal (rama `web/procesador-de-guiones`, sin publicar).** Tres
+> **Nota del 12 de diciembre de 2026 · 0.6.2, solo portal, pasa a `main` y se publica.** Tres
 > tarjetas en la portada (guion de ejemplo, procesador de guiones, lanzador), un pósit de descarga segura y la descarga
 > firmada en el catálogo, enlazada al registro de paquetes de la forja de Aleph Scriptorium. **Comprobado:** `node
 > probar.mjs` → «149 pruebas bien, 0 mal.»; las tres direcciones de la forja responden 200; la firma se comprobó en un
