@@ -1,5 +1,18 @@
 # Changelog — Ñ_SDK
 
+## 0.6.2 — 2026-12-12 (sin publicar)
+
+Solo portal: ningún juego, tipo de pack ni módulo cambia.
+
+- **Portada:** sección nueva con tres tarjetas, «Un guion de ejemplo» («Optimizando el pensamiento»: jugarlo, bajarlo
+  firmado, ver sus fuentes), «El procesador de guiones» (con el avance, aún no público, de «El motor del procesador de
+  guiones»: Scriptorium Compositorium y Scriptorium Oraculum) y «El lanzador «Ñ · juegos»» (de casa, hoy). Un pósit
+  explica en llano cómo comprobar la descarga: suma, clave por WKD, firma y abrir. Icono nuevo `docs/procesador.svg`.
+- **Catálogo:** el pack se puede montar con bloques en Scriptorium Compositorium y exportarse idéntico (comprobado con
+  la 0.6.1); fila «Descarga firmada» con el paquete en la forja de Aleph Scriptorium, `SHA256SUMS`, su firma y la
+  huella de la clave de servicios@alephscriptorium.eu.
+- Textos candidatos de Claude (Opus 5.5 y Fable 5.2), igualados con la web de aleph, hasta que los lea aleph.
+
 ## 0.6.1 — 2026-12-12
 
 Solo contenido: el tipo `vueltas` y los módulos compartidos no cambian.

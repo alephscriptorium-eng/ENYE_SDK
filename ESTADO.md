@@ -6,6 +6,12 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+> **Nota del 12 de diciembre de 2026 · 0.6.2, solo portal (rama `web/procesador-de-guiones`, sin publicar).** Tres
+> tarjetas en la portada (guion de ejemplo, procesador de guiones, lanzador), un pósit de descarga segura y la descarga
+> firmada en el catálogo, enlazada al registro de paquetes de la forja de Aleph Scriptorium. **Comprobado:** `node
+> probar.mjs` → «149 pruebas bien, 0 mal.»; las tres direcciones de la forja responden 200; la firma se comprobó en un
+> llavero vacío con la clave traída por WKD. **Sin comprobar:** el portal visto en un navegador.
+
 > **Nota del 12 de diciembre de 2026 · la 0.6.1 pasa a `main` y se publica.** Solo contenido de «Optimizando el
 > pensamiento»: dos paradas nuevas en la visita (siete en total), líneas nuevas con páginas del ensayo de Morozov
 > (traducidas) y el PDF en `fuentes`; el aviso de guion lo dice. aleph leyó los textos y dio permiso expreso para
