@@ -14,7 +14,9 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.» · `node construir.mjs` → `dist/pensamiento.html`
 > 102 142 bytes (quedan 258 hasta 102 400; lo siguiente que entre en este pack pide hacer sitio). La página exportada
 > desde la app de Compositorium salió idéntica, byte a byte (según la consola de control). Visto en el showcase: una
-> partida por consola entrando en «Con quién discute». **Sin comprobar:** nadie la ha jugado entera a mano en un
+> partida por consola entrando en «Con quién discute». **Publicada:** `origin/main` en `b4fd8a1`, subida desde la
+> consola de control; esa consola vio en la web pública la portada con v0.6.1 y «visita de 7 pasos», y
+> `jugar/pensamiento.html` con 102 142 bytes y la parada «Con quién discute». **Sin comprobar:** nadie la ha jugado entera a mano en un
 > navegador (Playwright sigue sin instalar). La copia de trabajo de este repo sigue en la rama `pensamiento/vuelta-3`,
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
