@@ -69,7 +69,7 @@
     <h3>Quiero bajarlo y comprobarlo</h3>
     <p class="txt">El fichero lleva una firma: un sello que solo puede poner quien guarda la clave de servicios@alephscriptorium.eu. Tu equipo comprueba ese sello con la clave pública de ese buzón; si alguien cambió algo por el camino, la comprobación falla.</p>
     <ol>
-      <li><b>¿Es el fichero que dice la lista?</b> Compara lo que has bajado con la lista de sumas. <code>sha256sum -c SHA256SUMS</code><span class="ve">Va bien si junto al nombre dice «OK».</span></li>
+      <li><b>¿Es el fichero que dice la lista?</b> Compara lo que has bajado con la lista de sumas. <code>sha256sum -c SHA256SUMS</code><span class="ve">Va bien si junto al nombre dice «OK» («La suma coincide» si tu equipo habla castellano).</span></li>
       <li><b>Trae la clave de la casa.</b> Tu equipo le pide la clave pública al buzón servicios@alephscriptorium.eu. <code>gpg --auto-key-locate clear,nodefault,wkd --locate-keys servicios@alephscriptorium.eu</code><span class="ve">Va bien si la huella es <b>F1EB C8DE B95D 3C2C 1739 31C1 AA6F D6AE D4E2 8274</b>.</span></li>
       <li><b>¿Lo firmó la casa?</b> Comprueba la firma de la lista con esa clave. <code>gpg --verify SHA256SUMS.asc SHA256SUMS</code><span class="ve">Va bien si dice «Good signature» («Firma correcta» si tu gpg habla castellano). La primera vez puede salir un aviso de que la clave no está certificada. Es normal: lo que cuenta es que la huella sea la de arriba.</span></li>
       <li><b>Ábrelo.</b> Descomprime el fichero y abre la página con doble clic. <code>unzip pensamiento-0.6.1.enye -d pensamiento</code><span class="ve">Va bien si al abrir <code>pensamiento/pensamiento.html</code> ves la portada del juego.</span></li>
