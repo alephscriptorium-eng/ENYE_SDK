@@ -34,7 +34,7 @@ Este documento existe en dos formatos, con el mismo contenido: `sesion.md` (este
 Cada persona juega entera la partida:
 
 1. **Vuelta 1, «Con el titular».** Tres nudos. Cada uno trae una o dos preguntas de Elizabeth Duval, lo que hay que saber dicho en llano y cuatro posiciones: un titular y su razón, sin decir de quién sale cada una. Se elige con lo que cabe en un tuit.
-2. **La visita.** Un recorrido de hasta cinco paradas con el elenco por dentro del programa que Evgeny Morozov se hizo para escribir su ensayo, contado a partir de sus capturas y sus hilos. Se elige por dónde seguir, y lo que se aprende va al cuaderno.
+2. **La visita.** Un recorrido de siete paradas con el elenco: cinco por dentro del programa que Evgeny Morozov se hizo para escribir su ensayo, contado a partir de sus capturas y sus hilos, y dos por lo que sostiene el libro y con quién discute, con la página del ensayo de cada dato. Se elige por dónde seguir, y lo que se aprende va al cuaderno.
 3. **Vuelta 2, «Con la herramienta vista».** Los mismos tres nudos, con lo que se vio en la visita, la elección de la vuelta 1 marcada y, bajo cada posición, la cita de la que viene y su autor. Se queda o se mueve.
 4. **La ficha.** «Te moviste en N de 3», de qué titular a cuál en cada nudo y de qué autores salen las posiciones finales. Debajo, «¿Vale la pena?» con cuatro opciones y «Al final, ¿para qué?» con una línea para escribir.
 
@@ -69,6 +69,7 @@ La última pantalla del juego pide una línea para la última pregunta de Duval,
 - [Evgeny Morozov en X: el programa y sus cuatro capturas](https://x.com/evgenymorozov/status/2129533030402531358): el hilo del 6 de diciembre de 2026; de sus capturas salen los números de la visita.
 - [Evgeny Morozov en X: la revisión del manuscrito](https://x.com/evgenymorozov/status/2130050491044528309): el hilo del 7 de diciembre de 2026: las personas citadas y los nombres nuevos por capítulo.
 - [Evgeny Morozov en X: dónde ayuda la IA al revisar](https://x.com/evgenymorozov/status/2130112650885599531): el hilo del 8 de diciembre de 2026: las notas al margen y lo que la IA no da.
+- [Evgeny Morozov, «Max Weber in Silicon Valley?», The Ideas Letter](https://www.theideasletter.org/wp-content/uploads/2026/12/Max_Weber_in_Silicon_Valley_Dec_3.pdf): el ensayo en PDF, 3 de diciembre de 2026; de sus páginas salen las dos paradas nuevas de la visita.
 - [Elizabeth Duval en X: las siete preguntas](https://x.com/_elizabethduval/status/2130586280761192759): el tuit con las siete preguntas y, debajo, las respuestas que se citan.
 - [Para seguir en la consola: el traje «asistente ensayístico» de traje-sdk](https://git.alephscriptorium.eu/aleph/traje-sdk/src/branch/main/armarios/escribir-e-investigar/asistente-ensayistico): una skill que ficha a un autor, busca sus giros y coteja citas sobre una carpeta de textos. Sin interfaz, sin probar con textos de verdad y sin relación con el programa de Morozov.
 

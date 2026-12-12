@@ -3,12 +3,12 @@
   "tipo": "vueltas",
   "titulo": "Optimizando el pensamiento",
   "lema": "¿Se piensa mejor con máquina?",
-  "corte": "2026-12-09",
+  "corte": "2026-12-12",
   "rotulos": [
     "Con el titular",
     "Con la herramienta vista"
   ],
-  "avisoGuion": "Maqueta con guion. Las citas son de sus autores, tal cual y con enlace. Las posiciones, las explicaciones y lo que dice el elenco los escribió Claude para este juego.",
+  "avisoGuion": "Maqueta con guion. Las citas son de sus autores, tal cual y con enlace; las del ensayo, traducidas y con su página. Las posiciones, las explicaciones y lo que dice el elenco los escribió Claude para este juego.",
   "portada": [
     "Evgeny Morozov ha escrito un ensayo de 400 páginas con un programa que se hizo a medida durante dos años. Elizabeth Duval ha hecho siete preguntas sobre lo que significa pensar así.",
     "Aquí las contestas dos veces. Primero con lo que cabe en un tuit, que es como se suele opinar. Después entras a ver la herramienta por dentro y vuelves a contestar. Al final ves si mirar te ha movido."
@@ -310,6 +310,10 @@
           {
             "quien": "llana",
             "dice": "Dicho llano: nadie lleva eso en la cabeza. La herramienta empieza por tenerlo todo junto y poder buscar dentro."
+          },
+          {
+            "quien": "glosa",
+            "dice": "De esa herramienta salió un libro. Su conclusión se titula «El capitalismo político es el capitalismo propiamente dicho» (p. 320)."
           }
         ],
         "aprendes": [
@@ -374,6 +378,14 @@
           {
             "quien": "llana",
             "dice": "Dicho llano: la máquina señala dónde mirar. Decidir si ahí hubo un cambio de ideas sigue siendo cosa de quien lee."
+          },
+          {
+            "quien": "glosa",
+            "dice": "El libro sigue una pregunta que Brenner va dejando: en 2020, para «la segunda parte»; en 2025, con Riley, para «otra ocasión»; en 2026, «es muy difícil» (p. 295)."
+          },
+          {
+            "quien": "fiel",
+            "dice": "Una lectura corregida: una cita de Adam Smith que se cortó antes de tiempo. La frase siguiente hablaba de la «comunicación mutua del saber» (p. 342)."
           }
         ],
         "aprendes": [
@@ -390,6 +402,14 @@
           {
             "texto": "Seguir hasta el manuscrito",
             "va": "e"
+          },
+          {
+            "texto": "Lo que sostiene el libro",
+            "va": "f"
+          },
+          {
+            "texto": "Con quién discute",
+            "va": "g"
           }
         ]
       },
@@ -428,6 +448,14 @@
           {
             "texto": "Seguir hasta el manuscrito",
             "va": "e"
+          },
+          {
+            "texto": "Lo que sostiene el libro",
+            "va": "f"
+          },
+          {
+            "texto": "Con quién discute",
+            "va": "g"
           }
         ]
       },
@@ -450,6 +478,22 @@
           {
             "quien": "42",
             "dice": "Y él mismo pone el límite: hace falta un buen borrador y cabeza para lo abstracto. Eso, dice, la IA no lo da y puede quitar parte."
+          },
+          {
+            "quien": "glosa",
+            "dice": "Morozov, en sus hilos: «Entiendo que escribir es pensar. Pero PENSAR también es PENSAR» (hilo 4)."
+          },
+          {
+            "quien": "glosa",
+            "dice": "Dice que la herramienta le llevó a poner a un filósofo brasileño, Vieira Pinto, de interlocutor en casi todos los capítulos (hilo 4). El libro termina en él (p. 344)."
+          },
+          {
+            "quien": "eco",
+            "dice": "En Brasil, un movimiento de campesinos sin tierra montó su asistente para el campo. Empezó con un modelo de Anthropic y hoy usa otro (p. 286)."
+          },
+          {
+            "quien": "eco",
+            "dice": "Lo que cambiaron vino antes que la máquina: de quién es la tierra y qué saber cuenta. La pregunta es de Vieira Pinto: «¿quién decide?» (p. 343)."
           }
         ],
         "fin": {
@@ -463,6 +507,86 @@
             "Dos años de trabajo para hacerla."
           ]
         }
+      },
+      {
+        "id": "f",
+        "titulo": "Lo que sostiene el libro",
+        "lineas": [
+          {
+            "quien": "llana",
+            "dice": "Dicho llano: una empresa depende de vender y, además, de que una autoridad le deje comprar, equiparse o vender. El libro lo llama las dos dependencias (p. 345)."
+          },
+          {
+            "quien": "glosa",
+            "dice": "Un caso: una fábrica coreana de chips, en China, necesita permiso de Washington para sus máquinas (p. 15)."
+          },
+          {
+            "quien": "glosa",
+            "dice": "Otro: Anthropic pidió al Departamento de Comercio mantener y endurecer las restricciones a la exportación de chips. En junio de 2026 ese departamento puso controles a sus modelos más avanzados; en noviembre salió a bolsa (pp. 320-321)."
+          },
+          {
+            "quien": "42",
+            "dice": "El libro lo dice así: depender es que te mantengan «en el pasado de otro» (p. 327)."
+          },
+          {
+            "quien": "eco",
+            "dice": "Soy Eco: miro quién se queda fuera. Donde la teoría dice «la mejor técnica disponible», el libro pregunta: «¿Disponible para quién? ¿En qué condiciones?» (p. 12)."
+          }
+        ],
+        "aprendes": [
+          {
+            "termino": "Segunda dependencia",
+            "es": "Depender, además del mercado, de un permiso."
+          }
+        ],
+        "opciones": [
+          {
+            "texto": "Con quién discute",
+            "va": "g"
+          },
+          {
+            "texto": "Seguir hasta el manuscrito",
+            "va": "e"
+          }
+        ]
+      },
+      {
+        "id": "g",
+        "titulo": "Con quién discute",
+        "lineas": [
+          {
+            "quien": "fiel",
+            "dice": "Soy Fiel: pongo la regla al lado. Dos escuelas miden el presente por quién se queda el excedente. El libro mira quién decide qué empresas pueden producir (p. 327)."
+          },
+          {
+            "quien": "fiel",
+            "dice": "A su autor le reprochan no ver nada distintivo en el presente (p. 9). Él lo concede: «Fui demasiado rápido al descartarlo» (p. 326)."
+          },
+          {
+            "quien": "censo",
+            "dice": "El apéndice trae catorce críticas a la escuela rival, cada una con su respuesta. Al pie: «Rivalidad entre Estados: 8 de las 14». Una respuesta se repite: «en otra ocasión» (pp. 351-352)."
+          },
+          {
+            "quien": "eco",
+            "dice": "Hubo quien lo pensó antes, en español y en portugués: Marini, Furtado, Varsavsky, Dussel. El libro dice que en el Norte se les leyó poco (p. 337)."
+          }
+        ],
+        "aprendes": [
+          {
+            "termino": "Excedente",
+            "es": "Lo que queda de lo producido después de pagar lo que costó producirlo."
+          }
+        ],
+        "opciones": [
+          {
+            "texto": "Lo que sostiene el libro",
+            "va": "f"
+          },
+          {
+            "texto": "Seguir hasta el manuscrito",
+            "va": "e"
+          }
+        ]
       }
     ]
   },
@@ -516,6 +640,11 @@
       "nombre": "Elizabeth Duval en X: las siete preguntas",
       "url": "https://x.com/_elizabethduval/status/2130586280761192759",
       "sostiene": "el tuit con las siete preguntas y, debajo, las respuestas que se citan."
+    },
+    {
+      "nombre": "Evgeny Morozov, «Max Weber in Silicon Valley?», The Ideas Letter, 3 de diciembre de 2026",
+      "url": "https://www.theideasletter.org/wp-content/uploads/2026/12/Max_Weber_in_Silicon_Valley_Dec_3.pdf",
+      "sostiene": "el ensayo en PDF: las páginas que citan las paradas nuevas de la visita."
     },
     {
       "nombre": "Para seguir en la consola: el traje «asistente ensayístico» de traje-sdk",

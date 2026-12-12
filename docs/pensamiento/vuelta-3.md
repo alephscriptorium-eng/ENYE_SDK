@@ -4,8 +4,8 @@
 
 [← Ñ_SDK](../index.html) · [Jugar](../jugar/pensamiento.html) · [Catálogo](../catalogo.html#pensamiento) · [Sesión](sesion.html) · **Vuelta 3**
 
-> **Escrita el 9 de diciembre de 2026, en la 0.6.0, en la rama local `juego/pensamiento` de Ñ_SDK, sin publicar.**
-> Hasta que se publique, el clon de GitHub no trae este juego ni el exportador. Nadie ha jugado todavía la
+> **Escrita el 9 de diciembre de 2026, en la 0.6.0, publicada ese día.** El clon de GitHub trae este juego y el
+> exportador desde la 0.6.0. Nadie ha jugado todavía la
 > vuelta 3 con el traje puesto: el exportador está probado con pruebas automáticas; no se ha instalado el
 > paquete desde el registro ni se le ha pedido ningún gesto.
 
@@ -23,7 +23,7 @@ La vuelta 3 es eso: tu acta y las citas del juego, convertidas en un mundo, y el
 
 1. **Juega** la partida entera, en [la página](../jugar/pensamiento.html).
 2. **Descarga el acta** al final: «Descargar el acta» deja `acta-pensamiento.json`.
-3. **Clona Ñ_SDK** (sin dependencias: basta Node 18 o posterior). Hasta que se publique la 0.6.0, este juego y el exportador están solo en la rama local `juego/pensamiento`.
+3. **Clona Ñ_SDK** (sin dependencias: basta Node 18 o posterior). Este juego y el exportador están en `main` desde la 0.6.0.
 4. **Exporta** el mundo, con tu acta. Sin `--acta` sale igual, con `hipotesis.md` en blanco para escribir tus posiciones a mano.
 5. **Ponte el traje**, en la carpeta del mundo. El paquete está en el registro de la forja de alephscriptorium.
 6. **Pide**, en una sesión de Claude Code abierta en esa carpeta, en el orden de la tabla. `VUELTA-3.md`, dentro del mundo, lo repite.

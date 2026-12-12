@@ -1008,14 +1008,14 @@ await prueba('lo nuevo de las vueltas cabe en 14 500 bytes pegados, no choca en 
 
 // El pack real, packs/pensamiento: su forma (la del guion aprobado) y dos partidas enteras en su página construida.
 // Sus citas se cotejaron con el material del que salen, que vive fuera del repo: aquí no se prueban.
-await prueba('el pack «pensamiento» pasa su revisión y tiene la forma del guion: tres nudos, cuatro posiciones en cada uno y una visita de cinco pasos', () => {
+await prueba('el pack «pensamiento» pasa su revisión y tiene la forma del guion: tres nudos, cuatro posiciones en cada uno y una visita de siete pasos', () => {
   const { contenido: C, intercambios: I } = leerPack('pensamiento');
   igual(revisar(C).join(' | '), ''); igual(tipoDe(C), 'vueltas');
   igual(C.nudos.map((q) => q.id + ':' + q.piezas.join('+')).join(), 'n1:d1+d5,n2:d3+d4,n3:d2');
   igual(C.nudos.map((q) => q.posiciones.map((o) => o.pieza).join('')).join(), 'h4m2dch5,h6h7m1h1,m3m6h2m5');
   igual(C.piezas.map((x) => x.id).join(), 'm1,m2,m3,m5,m6,dc,d1,d2,d3,d4,d5,d6,d7,h1,h2,h4,h5,h6,h7');
   cierto(C.piezas.every((x) => /^https:\/\/x\.com\//.test(x.url) && !/@/.test(x.autor)), 'cada pieza, con su url y el autor sin @');
-  igual(C.visita.pasos.map((x) => x.id).join(), 'a,b,c,d,e'); igual(C.visita.inicio, 'a');
+  igual(C.visita.pasos.map((x) => x.id).join(), 'a,b,c,d,e,f,g'); igual(C.visita.inicio, 'a');
   igual(new Set(C.elenco.map((a) => a.color.toLowerCase())).size, C.elenco.length, 'un color por cada uno');
   igual(C.cierre.vale.pieza, 'd6'); igual(C.cierre.paraque.pieza, 'd7'); igual(C.cierre.vale.opciones.length, 4);
   cierto(I.intercambios.length >= 5 && I.intercambios.length <= 6 && I.intercambios.every((x) => ['llana', '42'].includes(x.quien) && x.answer.length <= 300), 'de 5 a 6 intercambios cortos, de Llana o de 42');
