@@ -32,20 +32,20 @@
   <div class="ficha cutout tilt-l">
     <span class="tape tape-tl"></span><span class="tape tape-br"></span>
     <img src="jugar/pensamiento.svg" alt="" width="320" height="180">
-    <span class="etq">Guion de ejemplo</span>
-    <span class="card-title">Optimizando el pensamiento</span>
-    <p class="txt">Escrito con el procesador de guiones: se juega, se baja firmado y se ve de qué fuentes sale.</p>
-    <p class="txt"><a href="jugar/pensamiento.html">Jugarlo →</a> · <a href="#descarga">Bajarlo firmado (pendiente) ↓</a> · <a href="pensamiento/sesion.html#fuentes">Sus fuentes →</a></p>
-    <span class="datos">versión 0.6.1 · <a href="#procesador" style="color:inherit">cómo está hecho ↓</a></span>
+    <span class="etq">Lo que sale</span>
+    <span class="card-title">Un guion de ejemplo</span>
+    <p class="txt">«Optimizando el pensamiento»: se juega, se descarga firmado y enseña cómo está hecho.</p>
+    <p class="txt"><a href="jugar/pensamiento.html">Jugarlo →</a> · Bajarlo firmado <i>(pendiente)</i> · <a href="pensamiento/sesion.html#fuentes">Ver sus fuentes →</a></p>
+    <span class="datos">versión 0.6.1 · <a href="#procesador" style="color:inherit">con qué se escribe ↓</a></span>
   </div>
   <div class="ficha cutout tilt-r" id="procesador">
     <span class="tape tape-tr"></span><span class="tape tape-bl"></span>
     <img src="procesador.svg" alt="" width="320" height="180">
-    <span class="etq">Cómo está hecho</span>
+    <span class="etq">Con qué se escribe</span>
     <span class="card-title">El procesador de guiones</span>
-    <p class="txt">El procesador de guiones multimedia y con simuladores de inteligencia de Aleph Scriptorium. Con su editor, Scriptorium Compositorium, el guion se monta con piezas, una máquina comprueba que se juega de principio a fin y sale una página idéntica, byte a byte, a la de esta cadena. Los juegos se siguen publicando desde aquí.</p>
+    <p class="txt">Un guion se monta con piezas, se comprueba que se juega y se exporta. El procesador de guiones multimedia y con simuladores de inteligencia de Aleph Scriptorium saca una página idéntica, byte a byte, a la de esta cadena, que es desde donde se siguen publicando los juegos.</p>
     <p class="txt"><span class="etq">Avance · aún no público</span><br>Lo que lleva dentro: <b>Scriptorium Compositorium</b>, el taller donde el guion se monta con piezas y se exporta, y <b>Scriptorium Oraculum</b>, el tablero que sigue la producción y la comprueba solo. Sin descarga ni fecha todavía.</p>
-    <span class="datos">comprobado con la 0.6.1 · <a href="#guion" style="color:inherit">el guion de ejemplo ↑</a></span>
+    <span class="datos">comprobado con la 0.6.1 · <a href="#guion" style="color:inherit">lo que sale ↑</a></span>
   </div>
   <div class="ficha cutout tilt-l" id="lanzador">
     <span class="tape tape-tl"></span>
@@ -57,20 +57,22 @@
  5 Optimizando…         web · local · consola
  + pensamiento 0.6.1    local · huellas ✓</pre>
     <span class="etq">De casa, hoy</span>
-    <span class="card-title">El lanzador</span>
-    <p class="txt">Un panel de consola que enseña la biblioteca: los cinco juegos publicados y los paquetes que se le apuntan, con su versión, su peso y si las huellas cuadran. Instalar es apuntar una carpeta. Hoy vive en el equipo de Aleph Scriptorium y no se descarga: para jugar basta con abrir la página.</p>
+    <span class="card-title">El lanzador «Ñ · juegos»</span>
+    <p class="txt">Un panel de consola con la biblioteca: los juegos publicados y los paquetes que se le apuntan. Instalar es apuntar una carpeta. Hoy vive en el equipo de Aleph Scriptorium y no se descarga: para jugar basta con abrir la página.</p>
     <span class="datos">escribir → el guion → jugarlo</span>
   </div>
   </div>
   <div class="postit" id="descarga">
     <span class="tape tape-tl"></span>
-    <h3>Para bajar el guion con calma</h3>
-    <p class="txt"><b>¿Solo quieres jugar?</b> Te basta con <a href="jugar/pensamiento.html">abrir la página</a>. Lo de abajo sirve para comprobar, sin fiarte de nadie, que el fichero que bajas es el que se publicó.</p>
+    <h3>Solo quiero jugar</h3>
+    <p class="txt">Te basta con abrir la página. <a href="jugar/pensamiento.html">Jugar →</a></p>
+    <h3>Quiero bajarlo y comprobarlo</h3>
+    <p class="txt">El fichero lleva una firma: un sello que solo puede poner quien guarda la clave de servicios@alephscriptorium.eu. Tu equipo comprueba ese sello con la clave pública de ese buzón; si alguien cambió algo por el camino, la comprobación falla.</p>
     <ol>
-      <li><b>Que llegó entero.</b> <code>sha256sum -c SHA256SUMS</code><span class="ve">Si va bien: «pensamiento-0.6.1.enye: OK».</span></li>
-      <li><b>La clave de quien firma, por su correo.</b> <code>gpg --auto-key-locate clear,nodefault,wkd --locate-keys servicios@alephscriptorium.eu</code><span class="ve">Si va bien: «imported».</span></li>
-      <li><b>Que la firma es suya.</b> <code>gpg --verify SHA256SUMS.asc SHA256SUMS</code><span class="ve">Si va bien: «Good signature» y la huella <b>F1EB C8DE B95D 3C2C 1739 31C1 AA6F D6AE D4E2 8274</b>. El aviso de clave «not certified» es normal: lo que cuenta es que la huella coincida.</span></li>
-      <li><b>Abrirlo.</b> El <code>.enye</code> es un zip: descomprímelo y abre <code>pensamiento.html</code> con doble clic. Dentro van también el guion como datos, sus fuentes y su licencia.</li>
+      <li><b>¿Es el fichero que dice la lista?</b> Compara lo que has bajado con la lista de sumas. <code>sha256sum -c SHA256SUMS</code><span class="ve">Va bien si junto al nombre dice «OK».</span></li>
+      <li><b>Trae la clave de la casa.</b> Tu equipo le pide la clave pública al buzón servicios@alephscriptorium.eu. <code>gpg --auto-key-locate clear,nodefault,wkd --locate-keys servicios@alephscriptorium.eu</code><span class="ve">Va bien si la huella es <b>F1EB C8DE B95D 3C2C 1739 31C1 AA6F D6AE D4E2 8274</b>.</span></li>
+      <li><b>¿Lo firmó la casa?</b> Comprueba la firma de la lista con esa clave. <code>gpg --verify SHA256SUMS.asc SHA256SUMS</code><span class="ve">Va bien si dice «Good signature» («Firma correcta» si tu gpg habla castellano). La primera vez puede salir un aviso de que la clave no está certificada. Es normal: lo que cuenta es que la huella sea la de arriba.</span></li>
+      <li><b>Ábrelo.</b> Descomprime el fichero y abre la página con doble clic. <code>unzip pensamiento-0.6.1.enye -d pensamiento</code><span class="ve">Va bien si al abrir <code>pensamiento/pensamiento.html</code> ves la portada del juego.</span></li>
     </ol>
     <p class="txt"><i>La descarga está pendiente de publicar.</i></p>
   </div>
