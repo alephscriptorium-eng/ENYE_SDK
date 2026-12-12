@@ -1,6 +1,6 @@
 # Changelog — Ñ_SDK
 
-## 0.6.1 — 2026-12-12 (sin publicar)
+## 0.6.1 — 2026-12-12
 
 Solo contenido: el tipo `vueltas` y los módulos compartidos no cambian.
 
@@ -8,11 +8,12 @@ Solo contenido: el tipo `vueltas` y los módulos compartidos no cambian.
   (f) y «Con quién discute» (g), a las que se llega desde «Dónde se movió» y «El universo de citas» y que llevan
   al manuscrito. Líneas nuevas en «El fondo», «Dónde se movió» y «El manuscrito». Lo nuevo sale del ensayo de
   Morozov en PDF, traducido y con su página, y de sus hilos; el PDF entra en `fuentes`. El aviso de guion lo
-  dice. Corte: 12 de diciembre de 2026. Propuesta de Claude (Fable 5.2 y Opus 5.5), sin aprobar.
-- **Cambio de forma del guion, pendiente del visto bueno de aleph al leerla:** la visita pasa de cinco a siete
+  dice. Corte: 12 de diciembre de 2026. Escrito por Claude (Fable 5.2 y Opus 5.5); aleph leyó los textos y los
+  aprobó el 2026-12-12.
+- **Cambio de forma del guion, aprobado por aleph el 2026-12-12:** la visita pasa de cinco a siete
   pasos. La prueba de la forma del pack (`probar.mjs`) espera ahora `a,b,c,d,e,f,g`; nada más de las pruebas cambia.
-  Lo resolvió control (Claude Fable 5.2) con el valor por defecto que aleph le encargó.
-- **Frase tocada del aviso de guion**, para que la vea aleph: «las del ensayo, traducidas y con su página».
+  Lo propuso control (Claude Fable 5.2) con el valor por defecto que aleph le encargó.
+- **Frase tocada del aviso de guion**, aprobada por aleph el 2026-12-12: «las del ensayo, traducidas y con su página».
 - Fuera por peso: la línea de Brasil y el superordenador (p. 16) y la de las seis maneras de leer el libro.
 - `docs/pensamiento/vuelta-3.*` ya no dice que la 0.6.0 está sin publicar. Catálogo, portada y guía de
   sesión, al día.

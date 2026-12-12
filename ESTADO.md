@@ -6,6 +6,19 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+> **Nota del 12 de diciembre de 2026 · la 0.6.1 pasa a `main` y se publica.** Solo contenido de «Optimizando el
+> pensamiento»: dos paradas nuevas en la visita (siete en total), líneas nuevas con páginas del ensayo de Morozov
+> (traducidas) y el PDF en `fuentes`; el aviso de guion lo dice. aleph leyó los textos y dio permiso expreso para
+> publicar ese día («vale todo, que ñ-sdk publique», dicho a la consola de control de la mesa). Se hizo en un worktree
+> aparte (rama `contenido/pensamiento-0.6.1`), que pasa a `main` por avance directo y se sube a `origin/main`.
+> **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.» · `node construir.mjs` → `dist/pensamiento.html`
+> 102 142 bytes (quedan 258 hasta 102 400; lo siguiente que entre en este pack pide hacer sitio). La página exportada
+> desde la app de Compositorium salió idéntica, byte a byte (según la consola de control). Visto en el showcase: una
+> partida por consola entrando en «Con quién discute». **Sin comprobar:** nadie la ha jugado entera a mano en un
+> navegador (Playwright sigue sin instalar). La copia de trabajo de este repo sigue en la rama `pensamiento/vuelta-3`,
+> a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
+> `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
+
 > **Nota del 9 de diciembre de 2026 · la 0.6.0 pasa a `main` y se publica.** «Optimizando el pensamiento»
 > sustituye en lo publicado a «Moscas a cañonazos»: la rama local `juego/pensamiento` pasa a `main` por avance
 > directo y se sube a `origin/main` con permiso expreso de aleph, dado ese día. La nota de abajo se escribió
