@@ -26,6 +26,41 @@
 <p class="txt"><a href="#juegos">Juegos</a> · <a href="#estado">Estado</a> · <a href="#puesto">Monta tu puesto</a> · <a href="#packs">Packs</a> · <a href="#dentro">Por dentro</a></p>
 <div class="washi"></div>
 
+<section class="sec" id="guion">
+  <h2>Un guion de ejemplo y su procesador</h2>
+  <div class="fichas">
+  <div class="ficha cutout tilt-l">
+    <span class="tape tape-tl"></span><span class="tape tape-br"></span>
+    <img src="jugar/pensamiento.svg" alt="" width="320" height="180">
+    <span class="etq">Guion de ejemplo</span>
+    <span class="card-title">Optimizando el pensamiento</span>
+    <p class="txt">Escrito con el procesador de guiones: se juega, se baja firmado y se ve de qué fuentes sale.</p>
+    <p class="txt"><a href="jugar/pensamiento.html">Jugarlo →</a> · <a href="#descarga">Bajarlo firmado (pendiente) ↓</a> · <a href="pensamiento/sesion.html#fuentes">Sus fuentes →</a></p>
+    <span class="datos">versión 0.6.1 · <a href="#procesador" style="color:inherit">cómo está hecho ↓</a></span>
+  </div>
+  <div class="ficha cutout tilt-r" id="procesador">
+    <span class="tape tape-tr"></span><span class="tape tape-bl"></span>
+    <img src="procesador.svg" alt="" width="320" height="180">
+    <span class="etq">Cómo está hecho</span>
+    <span class="card-title">El procesador de guiones</span>
+    <p class="txt">El procesador de guiones multimedia y con simuladores de inteligencia de Aleph Scriptorium. Con su editor, Scriptorium Compositorium, el guion se monta con piezas, una máquina comprueba que se juega de principio a fin y sale una página idéntica, byte a byte, a la de esta cadena. Los juegos se siguen publicando desde aquí.</p>
+    <span class="datos">comprobado con la 0.6.1 · <a href="#guion" style="color:inherit">el guion de ejemplo ↑</a></span>
+  </div>
+  </div>
+  <div class="postit" id="descarga">
+    <span class="tape tape-tl"></span>
+    <h3>Para bajar el guion con calma</h3>
+    <p class="txt"><b>¿Solo quieres jugar?</b> Te basta con <a href="jugar/pensamiento.html">abrir la página</a>. Lo de abajo sirve para comprobar, sin fiarte de nadie, que el fichero que bajas es el que se publicó.</p>
+    <ol>
+      <li><b>Que llegó entero.</b> <code>sha256sum -c SHA256SUMS</code><span class="ve">Si va bien: «pensamiento-0.6.1.enye: OK».</span></li>
+      <li><b>La clave de quien firma, por su correo.</b> <code>gpg --auto-key-locate clear,nodefault,wkd --locate-keys servicios@alephscriptorium.eu</code><span class="ve">Si va bien: «imported».</span></li>
+      <li><b>Que la firma es suya.</b> <code>gpg --verify SHA256SUMS.asc SHA256SUMS</code><span class="ve">Si va bien: «Good signature» y la huella <b>F1EB C8DE B95D 3C2C 1739 31C1 AA6F D6AE D4E2 8274</b>. El aviso de clave «not certified» es normal: lo que cuenta es que la huella coincida.</span></li>
+      <li><b>Abrirlo.</b> El <code>.enye</code> es un zip: descomprímelo y abre <code>pensamiento.html</code> con doble clic. Dentro van también el guion como datos, sus fuentes y su licencia.</li>
+    </ol>
+    <p class="txt"><i>La descarga está pendiente de publicar.</i></p>
+  </div>
+</section>
+
 <section class="sec" id="juegos">
   <h2>Juegos</h2>
   <div class="fichas">
@@ -140,7 +175,6 @@
 
 <section class="sec" id="dentro">
   <h2>Por dentro</h2>
-  <p class="txt">Los juegos se publican desde esta cadena: cada pack se construye en una sola página que se abre sin red. El mismo juego también se puede montar con piezas en el editor Scriptorium Compositorium, parte del procesador de guiones multimedia y con simuladores de inteligencia de Aleph Scriptorium, y exportarse idéntico, byte a byte. Está comprobado con la 0.6.1 de «Optimizando el pensamiento».</p>
   <p class="txt">Sin dependencias: Node 18 y nada más. Cómo arrancarlo y hacer tu propio juego está en el README del <a href="https://github.com/alephscriptorium-eng/ENYE_SDK">código</a>. El diseño está contado en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ARQUITECTURA.md">ARQUITECTURA.md</a>; lo hecho, lo que falta y lo que queda por comprobar, en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/ESTADO.md">ESTADO.md</a>. Lo que ñ usa de otros está declarado, pieza a pieza, en <a href="https://github.com/alephscriptorium-eng/ENYE_SDK/blob/main/externos.json">externos.json</a>.</p>
   <p class="txt">El manejo con manos y voz se inspira en los tutoriales «Fun With Computer Vision», de <a href="https://github.com/collidingScopes">collidingScopes</a>. Aquí la técnica; el código es propio.</p>
 </section>

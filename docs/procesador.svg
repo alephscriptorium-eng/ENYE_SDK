@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="El procesador de guiones: piezas que encajan y salen como una página">
+  <rect width="320" height="180" fill="#000"/>
+  <g fill="none" stroke-width="2">
+    <path d="M40 50 h44 v10 h8 v-10 h28 v34 h-80 z" stroke="#ffa500"/>
+    <path d="M40 92 h80 v34 h-28 v-10 h-8 v10 h-44 z" stroke="#777" stroke-dasharray="4 3"/>
+    <path d="M140 88 h36 m-8 -7 l8 7 l-8 7" stroke="#fff"/>
+    <rect x="196" y="42" width="84" height="96" stroke="#ffa500"/>
+    <path d="M208 62 h60 M208 78 h46 M208 94 h60 M208 110 h34" stroke="#777"/>
+  </g>
+  <text x="160" y="162" fill="#fff" font-family="monospace" font-size="12" text-anchor="middle">piezas → página</text>
+</svg>
