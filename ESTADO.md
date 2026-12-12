@@ -10,7 +10,10 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > tarjetas en la portada (guion de ejemplo, procesador de guiones, lanzador), un pósit de descarga segura y la descarga
 > firmada en el catálogo, enlazada al registro de paquetes de la forja de Aleph Scriptorium. **Comprobado:** `node
 > probar.mjs` → «149 pruebas bien, 0 mal.»; las tres direcciones de la forja responden 200; la firma se comprobó en un
-> llavero vacío con la clave traída por WKD. **Sin comprobar:** el portal visto en un navegador.
+> llavero vacío con la clave traída por WKD. **Publicada:** `origin/main` en `75c58b2`, subida desde la consola de
+> control; vista en la web pública: sello v0.6.2, las tres tarjetas, el pósit, «El motor del procesador de guiones», la
+> fecha 12 dic 2026, la fila «Descarga firmada» del catálogo; los tres ficheros de la forja, el icono y la ficha de
+> alephscriptorium.eu responden 200. **Sin comprobar:** el portal visto en un navegador.
 
 > **Nota del 12 de diciembre de 2026 · la 0.6.1 pasa a `main` y se publica.** Solo contenido de «Optimizando el
 > pensamiento»: dos paradas nuevas en la visita (siete en total), líneas nuevas con páginas del ensayo de Morozov
