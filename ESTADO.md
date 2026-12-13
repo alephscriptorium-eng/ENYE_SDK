@@ -9,7 +9,9 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Nota del 13 de diciembre de 2026 · 0.6.3, solo portal.** La nota «El guion de este juego se está escribiendo a la
 > vista. ¡Participa!» en la portada y el catálogo, con la página con comentarios de alephscriptorium.eu y el repositorio
 > público `aleph/pensamiento-guion` de la forja. **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.»; las dos
-> direcciones responden 200. **Sin comprobar:** el portal visto en un navegador.
+> direcciones responden 200. **Publicada:** `origin/main` en `d07a600`, subida desde la consola de control; vista en la
+> web pública: sello v0.6.3, la nota «¡Participa!» en la portada y en el catálogo, y sus dos enlaces responden 200.
+> **Sin comprobar:** el portal visto en un navegador.
 
 > **Nota del 12 de diciembre de 2026 · 0.6.2, solo portal, pasa a `main` y se publica.** Tres
 > tarjetas en la portada (guion de ejemplo, procesador de guiones, lanzador), un pósit de descarga segura y la descarga
