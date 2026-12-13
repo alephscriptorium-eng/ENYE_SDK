@@ -1,10 +1,14 @@
 # Changelog — Ñ_SDK
 
-## Sin publicar — rama local `contenido/titulo-pregunta`
+## 0.7.0 — sin publicar, rama local `contenido/titulo-pregunta`
 
 - **El juego 5 pasa a llamarse «¿Optimizar el pensamiento?»**, por decisión del dueño (aleph): el título pregunta, no
   afirma. Cambian el pack, su miniatura, las páginas construidas, el portal y las guías. El id sigue siendo
-  `pensamiento` y las direcciones no cambian. Las entradas de abajo conservan el nombre que tenía entonces.
+  `pensamiento` y las direcciones no cambian. El lema pasa a ser «¿Virtud epistémica y/o perversión del ensayo?».
+- **El pack sale de las piezas:** `contenido.json` e `intercambios.json` los exporta Scriptorium Compositorium, con los
+  textos escritos en WordPress. Respecto a la 0.6.3 solo cambian el título y el lema.
+- La descarga firmada de la forja sigue siendo la 0.6.1, con el título anterior, y el portal lo dice.
+- Las entradas de abajo conservan el nombre que tenía entonces.
 
 ## 0.6.3 — 2026-12-13
 
