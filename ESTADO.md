@@ -6,6 +6,11 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
+> **Nota del 13 de diciembre de 2026 · 0.6.3, solo portal.** La nota «El guion de este juego se está escribiendo a la
+> vista. ¡Participa!» en la portada y el catálogo, con la página con comentarios de alephscriptorium.eu y el repositorio
+> público `aleph/pensamiento-guion` de la forja. **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.»; las dos
+> direcciones responden 200. **Sin comprobar:** el portal visto en un navegador.
+
 > **Nota del 12 de diciembre de 2026 · 0.6.2, solo portal, pasa a `main` y se publica.** Tres
 > tarjetas en la portada (guion de ejemplo, procesador de guiones, lanzador), un pósit de descarga segura y la descarga
 > firmada en el catálogo, enlazada al registro de paquetes de la forja de Aleph Scriptorium. **Comprobado:** `node

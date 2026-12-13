@@ -1,5 +1,16 @@
 # Changelog — Ñ_SDK
 
+## 0.6.3 — 2026-12-13
+
+Solo portal: ningún juego, tipo de pack ni módulo cambia.
+
+- **Nota del guion abierto** junto a «Un guion de ejemplo» en la portada y como fila «Guion abierto» en la ficha del
+  juego: «El guion de este juego se está escribiendo a la vista. ¡Participa!» · «Léelo · cópialo · cámbialo ·
+  devuélvelo cambiado.», con la página con comentarios en alephscriptorium.eu y el repositorio público
+  `aleph/pensamiento-guion` en la forja de Aleph Scriptorium; sin cuenta, el cambio se manda por correo a
+  secretaria@alephscriptorium.eu. El juego publicado sigue siendo la 0.6.1. Palabras igualadas con la web de aleph;
+  aleph dio el go a la nota.
+
 ## 0.6.2 — 2026-12-12
 
 Solo portal: ningún juego, tipo de pack ni módulo cambia.
