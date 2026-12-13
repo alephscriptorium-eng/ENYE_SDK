@@ -10,7 +10,7 @@ No es un sitio donde corra la página: aquí no hay `destino.mjs`. Hay un export
 
 ## La vuelta 3
 
-«Optimizando el pensamiento» enseña, en su visita, una herramienta para leer, contar y fichar textos, sin
+«¿Optimizar el pensamiento?» enseña, en su visita, una herramienta para leer, contar y fichar textos, sin
 tocarla. traje-sdk ha publicado una skill que hace cosas parecidas en una consola. La vuelta 3 es seguir la
 partida con ella:
 

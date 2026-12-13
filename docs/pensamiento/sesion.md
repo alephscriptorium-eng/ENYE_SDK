@@ -1,4 +1,4 @@
-# Optimizando el pensamiento · guía de sesión
+# ¿Optimizar el pensamiento? · guía de sesión
 
 *Ñ_SDK · juego 5 · una sesión-debate de 60 a 75 minutos · 9 dic 2026*
 

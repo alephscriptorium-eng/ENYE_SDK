@@ -98,7 +98,7 @@ mide la sonda) y solo ofrece los botones que pueden funcionar. Si las manos no c
 Este plan se escribió con un solo tipo de juego. Los tipos que vinieron después (recorridos, deslinde,
 tramos) están contados en [`ARQUITECTURA.md`](ARQUITECTURA.md); el de «vueltas» se apunta aquí porque
 fija un contrato. El dueño retiró el primer contrato (creencia, máquina, sincronía, mala lectura) y su pack,
-«Moscas a cañonazos»; el de hoy es `packs/pensamiento/` («Optimizando el pensamiento»).
+«Moscas a cañonazos»; el de hoy es `packs/pensamiento/` («¿Optimizar el pensamiento?»).
 
 | Parte | Contrato |
 |---|---|

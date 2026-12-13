@@ -12,7 +12,7 @@ cosas para que cambiar una no obligue a tocar las otras.
 
 | Pieza | Pregunta que responde | Hoy hay |
 |---|---|---|
-| **Pack** | ¿A qué se juega? | Cinco tipos: test («¿Compila?», `packs/compila/`), recorridos («Fabricando consenso», `packs/consenso/`), deslinde («Licenciando el consenso», `packs/licencia/`), tramos («¿Compila? #LaLigaGate», `packs/laligagate/`) y vueltas («Optimizando el pensamiento», `packs/pensamiento/`) |
+| **Pack** | ¿A qué se juega? | Cinco tipos: test («¿Compila?», `packs/compila/`), recorridos («Fabricando consenso», `packs/consenso/`), deslinde («Licenciando el consenso», `packs/licencia/`), tramos («¿Compila? #LaLigaGate», `packs/laligagate/`) y vueltas («¿Optimizar el pensamiento?», `packs/pensamiento/`) |
 | **Entradas** | ¿Quién lo maneja? | Teclado y ratón · agitar ante la cámara · dedos · voz |
 | **Voces de 42** | ¿Quién responde? | Guion en la página · modelo local (Ollama) |
 | **Anfitriones** | ¿Dónde corre? | Suelto (doble clic o web) · Red P2P (p. ej. Oasis) · junto a una capa legal (p. ej. TECOUS), simulada |
@@ -316,7 +316,7 @@ historial de git: `git show 0d72200:sueltos/laligagate.html`).
 ### Un debate que se juega dos veces: el tipo «vueltas»
 
 Un pack `"tipo": "vueltas"` es un debate en dos vueltas, con una visita guionizada en medio, que acaba
-en una ficha, sin aciertos ni puntos. El de hoy es `packs/pensamiento/` («Optimizando el pensamiento»,
+en una ficha, sin aciertos ni puntos. El de hoy es `packs/pensamiento/` («¿Optimizar el pensamiento?»,
 9 de diciembre de 2026): tres nudos con las preguntas de Elizabeth Duval, cuatro posiciones en cada uno y
 una visita de cinco pasos por dentro del programa que Evgeny Morozov se hizo para escribir su ensayo.
 

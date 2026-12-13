@@ -1,4 +1,4 @@
-# Optimizando el pensamiento · vuelta 3, en la consola
+# ¿Optimizar el pensamiento? · vuelta 3, en la consola
 
 *Ñ_SDK · juego 5 · la partida sigue con una herramienta de verdad · 9 dic 2026*
 

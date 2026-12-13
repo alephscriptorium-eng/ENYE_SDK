@@ -26,7 +26,7 @@ perfil, conoces a un elenco de agentes con guion y fabricas con ellos un acuerdo
 firma y se publica; **«Licenciando el consenso»**, de *deslinde*: cada pieza de un repositorio es una
 carta que se coloca entre privativo, terreno común, libre y niebla, y lo decidido queda en un acta; y
 **«¿Compila? #LaLigaGate»**, de *tramos*: seis rondas de preguntas y, detrás, un recorrido con
-elenco y pronóstico que acaba en un gran final; y **«Optimizando el pensamiento»**, de *vueltas*: tres nudos
+elenco y pronóstico que acaba en un gran final; y **«¿Optimizar el pensamiento?»**, de *vueltas*: tres nudos
 con las preguntas de Elizabeth Duval que se contestan dos veces, primero con el titular y después de una
 visita con el elenco por dentro de la herramienta de la que se habla, y una ficha que dice dónde te moviste
 (guía de sesión en [`docs/pensamiento/sesion.md`](docs/pensamiento/sesion.md); para seguir en una consola,
