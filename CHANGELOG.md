@@ -1,6 +1,6 @@
 # Changelog — Ñ_SDK
 
-## 0.7.0 — sin publicar, rama local `contenido/titulo-pregunta`
+## 0.7.0 — 2026-12-13
 
 - **El juego 5 pasa a llamarse «¿Optimizar el pensamiento?»**, por decisión del dueño (aleph): el título pregunta, no
   afirma. Cambian el pack, su miniatura, las páginas construidas, el portal y las guías. El id sigue siendo

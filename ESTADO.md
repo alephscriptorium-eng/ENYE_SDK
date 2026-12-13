@@ -6,12 +6,12 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
-> **Nota del 13 de diciembre de 2026 · 0.7.0, el juego 5 cambia de título y de lema (rama local
-> `contenido/titulo-pregunta`, sin publicar).** «Optimizando el pensamiento» pasa a «¿Optimizar el pensamiento?», con el
+> **Nota del 13 de diciembre de 2026 · 0.7.0, el juego 5 cambia de título y de lema (publicada
+> con permiso de aleph).** «Optimizando el pensamiento» pasa a «¿Optimizar el pensamiento?», con el
 > lema «¿Virtud epistémica y/o perversión del ensayo?», por decisión de aleph. El pack lo exporta Scriptorium
 > Compositorium. **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.»; `dist/pensamiento.html`, 102 162 bytes,
 > idéntica a la que exporta Compositorium; portada, catálogo y juego vistos en Firefox, servidos en local.
-> **Pendiente:** publicar (permiso de aleph); la descarga firmada, que sigue en la 0.6.1; el nombre en las fichas de
+> **Pendiente:** la descarga firmada, que sigue en la 0.6.1; el nombre en las fichas de
 > alephscriptorium.eu.
 
 > **Nota del 13 de diciembre de 2026 · 0.6.3, solo portal.** La nota «El guion de este juego se está escribiendo a la
