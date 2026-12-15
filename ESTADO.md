@@ -3,6 +3,17 @@
 Puesto al día el **4 de diciembre de 2026**, con la 0.4.0 publicada. Los apartados de más abajo llevan
 su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídelo.
 
+> **Cómo se trabaja aquí cuando hay sala (desde el 15 de diciembre de 2026).** Si este repo lo lleva un agente dentro de
+> una sala de varias consolas, conducida por MC Sala (el orquestador de la casa):
+> - Todo pasa por MC Sala: preguntas, avisos y partes, en pocas líneas y con la acción nombrada.
+> - Si hace falta una acción de la persona dueña (aprobar algo, encender algo, decidir), el agente se para, se lo dice a
+>   MC Sala y deja en su consola una sola línea de aviso en naranja con esa acción. No usa el rojo ni pregunta en su
+>   consola, que es solo un registro corto.
+> - Las claves se nombran por su base y su título, nunca por su valor.
+> - En este repo, construir, probar y hacer commit local no necesitan permiso. Subir, publicar o borrar lo que no se
+>   recupera, y tocar lo de otro operador, solo con el go que pasa MC Sala.
+> - Las normas completas están en las «Normas de la casa» del anillo de sesiones (ox/docs/anillo.md, repo privado).
+
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
