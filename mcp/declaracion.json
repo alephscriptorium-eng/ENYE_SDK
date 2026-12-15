@@ -11,9 +11,9 @@
     "servidores": []
   },
   "puertas": [
-    { "id": "go-aleph", "titulo": "El go de aleph", "quien": "aleph", "descripcion": "Subir, publicar o tocar datos reales de aleph pide su go, que llega por MC Sala." },
+    { "id": "go-aleph", "titulo": "El go de quien dirige", "quien": "aleph", "descripcion": "Subir, publicar o tocar datos reales pide el go de quien dirige, que llega por quien orquesta." },
     { "id": "si-en-terminal", "titulo": "El sí de quien usa el equipo", "quien": "aleph", "descripcion": "El lanzador enseña lo que va a hacer (las órdenes de la ficha, el plan por piezas) y pide un sí en una terminal antes de cambiar o borrar nada." },
-    { "id": "repaso-claves", "titulo": "El repaso de Claves", "quien": "claves", "descripcion": "Antes de subir: Claves repasa el rango exacto de commits, sin valores ni rutas de la casa. Su visto cubre ese hash y nada más." }
+    { "id": "repaso-claves", "titulo": "El repaso de quien custodia las claves", "quien": "claves", "descripcion": "Antes de subir: quien custodia las claves repasa el rango exacto de commits, sin valores ni rutas de la casa. Su visto cubre ese hash y nada más." }
   ],
   "prompts": [
     {
