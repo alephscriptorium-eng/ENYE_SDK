@@ -357,6 +357,31 @@ Hecho cuando:
 
 Si cuaja, el método se vuelve skill: de un pack a una app.
 
+### Paso 6 · El tipo «mesa» (en el backlog, sin empezar)
+
+Una vista de cartas para una mesa de mezclas externa: la caja de mandos de Instrumentum, que corre en el
+equipo de quien juega y escucha en 127.0.0.1. Cada canal de la caja es una carta; el tapete pinta el eje
+de su variable de dos polos en tres zonas (y una niebla para los canales sin abrir). Soltar una carta en
+una zona mueve el fader de ese canal; arrastrarla por el eje, de forma continua. El juego no guarda
+estado propio: lee el de la caja y le manda órdenes.
+
+Lo que trae de ñ: las intenciones de siempre, así que entran teclado, ratón, gestos y voz sin tocar
+`entradas/`. Gesto y voz marcan y solo soltar cierra; bajar el polo «seguro» con gesto o voz pide soltar
+aparte. Y la voz de 42: al soltar, cada carta contesta con una línea de su papel en esa zona, desde un
+guion fijo del pack.
+
+Hecho cuando:
+
+- `nucleo/mesa.mjs` y `nucleo/mesa-pantalla.mjs`, con un pack de ejemplo y su página suelta por debajo
+  de 100 KB.
+- `node probar.mjs` lo prueba contra una caja de mentira (estado y salida como fichero de ejemplo):
+  soltar en cada zona manda la orden esperada; soltar en la misma zona no manda nada; una carta en la
+  niebla no se mueve; un gesto solo, sin soltar, no cierra.
+- Probado una vez contra la caja de verdad, en local.
+
+Depende de lo que fije Instrumentum: la forma del estado y de su salida, y las órdenes para mover,
+abrir, enlazar y silenciar un canal. Sin eso no se empieza.
+
 ## 7 · Agentes
 
 - **Paso 1: una sola cabeza.** Ahí se fija el contrato. Repartirlo daría tres contratos. Así se hizo,
