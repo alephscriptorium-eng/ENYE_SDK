@@ -22,3 +22,18 @@ Lo que cambia y hay que cuidar:
 
 Orden: 1) construir con la opción y las pruebas del tipo deslinde · 2) la carta 14 entra en el pack · 3) el resto de
 tipos · 4) publicar, con go de aleph. Todo en local hasta el 4.
+
+## Lo que ha corregido el suelo (misma noche, al mirar el arranque)
+
+`nucleo/arranque.mjs` es síncrono: `arrancar()` lee el contenido con JSON.parse, monta el motor y deja `window.juego` listo
+en el acto, y muchas pruebas lo usan así, justo tras abrir la página. `DecompressionStream` es asíncrono: usarlo obliga
+a hacer asíncrono el arranque y a tocar todas esas pruebas. No es medio día.
+
+Dos caminos, que pueden convivir:
+- **Descompresor síncrono dentro de la página**: un inflate pequeño (unos 2 KB) que descomprime al arrancar, sin tocar el
+  contrato de `arrancar()`. Ahorro neto de unos 10 KB en «licencia». Código nuevo, o de terceros fijado en `terceros/`
+  con su licencia (p. ej. un tiny-inflate MIT): lo segundo pide declararlo en externos.json.
+- **Arranque asíncrono con DecompressionStream**: sin código añadido, pero cambia el contrato y las pruebas.
+
+Propuesta: el primero, solo para el pack que no cabe («licencia»), detrás de una opción de construir; los demás packs,
+en claro, como hoy. Estimación: un día, con pruebas.
