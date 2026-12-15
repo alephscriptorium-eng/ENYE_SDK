@@ -1,6 +1,6 @@
 # Changelog — Ñ_SDK
 
-## Sin publicar
+## 0.7.1 — 2026-12-15
 
 - «Licenciando el consenso»: carta 13, «Tres piezas, licencia en blanco» (de decisión, dos voces y tres opciones),
   por encargo de aleph: Instrumentum-sdk sale en público sin licencia. La primera opción es la «maná»: en blanco, y

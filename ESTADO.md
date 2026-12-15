@@ -45,6 +45,10 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
+> **Nota del 15 de diciembre de 2026 · la 0.7.1 pasa a `main` y se publica.** La carta 13 de «Licenciando el
+> consenso» pasa de la rama `carta/instrumentum` a `main` por avance directo y se sube a `origin/main` con permiso de
+> aleph («18: publica», pasado por MC Sala). Sello v0.7.1 en la portada. La nota de abajo se escribió antes, sin publicar.
+
 > **Nota del 15 de diciembre de 2026 · carta 13 (rama local `carta/instrumentum`, sin publicar).** Por encargo de
 > aleph, `packs/licencia/` lleva la carta 13, «Tres piezas, licencia en blanco»: Instrumentum-sdk, repo público con tres
 > piezas y sin LICENSE; una declaraba MIT y se le quita. De decisión, sin opción buena; la primera es la «maná» (en
