@@ -122,7 +122,7 @@
                 },
                 {
                   "texto": "No compila. Lo que dice si es el mismo es la huella.",
-                  "porque": "El nombre no cuenta; cuenta la huella.",
+                  "porque": "Lo que dice si es el mismo fichero es la huella.",
                   "correcta": true
                 }
               ],
@@ -130,7 +130,7 @@
                 "tono": "no",
                 "texto": "No compila"
               },
-              "replica": "El nombre no cuenta. Cuenta la huella.",
+              "replica": "Lo que dice si es el mismo fichero es la huella.",
               "leccion": "`sha256sum -c SHA256SUMS` responde `pensamiento-0.6.1.enye: OK`. La huella de tu fichero empieza por `fc7cdb46`, como la de la lista."
             },
             {
@@ -161,7 +161,7 @@
                 "tono": "no",
                 "texto": "No compila"
               },
-              "replica": "La huella dice que no cambió. Quién lo hizo lo dice la firma.",
+              "replica": "La huella dice que no cambió. La firma dice quién escribió la lista.",
               "leccion": "`gpg --verify SHA256SUMS.asc SHA256SUMS` responde «Good signature» y da la huella de la clave: F1EB C8DE B95D 3C2C 1739 31C1 AA6F D6AE D4E2 8274."
             },
             {
@@ -172,7 +172,7 @@
               "opciones": [
                 {
                   "texto": "Compila. El dominio es de la casa.",
-                  "porque": "Un solo sitio es un solo sitio que puede fallar."
+                  "porque": "Si ese sitio falla, no hay con qué comparar."
                 },
                 {
                   "texto": "Compila. La huella sale en la propia firma.",
@@ -192,7 +192,7 @@
                 "tono": "no",
                 "texto": "No compila"
               },
-              "replica": "Un sitio no basta. Dos que no dependen uno del otro, sí.",
+              "replica": "Hacen falta dos sitios que no dependan uno del otro.",
               "leccion": "Contacto publica la huella entera: F1EB C8DE B95D 3C2C 1739 31C1 AA6F D6AE D4E2 8274. Coincide con la que da la firma."
             },
             {
@@ -361,7 +361,7 @@
                 },
                 {
                   "quien": "censo",
-                  "dice": "La huella de tu fichero empieza por `fc7cdb46`, como la de la lista. El nombre no cuenta; cuenta la huella."
+                  "dice": "La huella de tu fichero empieza por `fc7cdb46`, como la de la lista. Lo que dice si es el mismo fichero es la huella."
                 }
               ],
               "opciones": [
@@ -459,7 +459,7 @@
                 },
                 {
                   "quien": "fiel",
-                  "dice": "En la respuesta sale la línea `gpg: Good signature from \"Servicios AlephScriptorium <servicios@alephscriptorium.eu>\"`, y al final `Primary key fingerprint: F1EB C8DE B95D 3C2C 1739 31C1 AA6F D6AE D4E2 8274`."
+                  "dice": "En la respuesta sale la línea `gpg: Good signature from \"Servicios AlephScriptorium <servicios@alephscriptorium.eu>\"`, y al final `Primary key fingerprint: F1EB C8DE B95D 3C2C 1739  31C1 AA6F D6AE D4E2 8274`."
                 },
                 {
                   "quien": "nodo",
@@ -587,7 +587,7 @@
     "titulo": "La huella, la firma y la clave",
     "lema": "Cada vez que bajas algo.",
     "apuesta": "Lo que conviene hacer a mano cada vez que bajas algo: la huella, la firma y la huella de la clave en dos sitios.",
-    "dato": "El lanzador de juegos lo hace al instalar, y las huellas cada vez que abres el menú.",
+    "dato": "El lanzador comprueba la firma y las huellas al instalar, y las huellas cada vez que abres el menú.",
     "barras": "Tus comprobaciones",
     "calendarioTitulo": "Las tres órdenes",
     "calendario": [

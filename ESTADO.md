@@ -61,7 +61,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > tú» con las órdenes reales sobre «¿Optimizar el pensamiento?» 0.6.1, publicado en la forja: la huella, la firma, la
 > clave por WKD y en Contacto, y un byte cambiado. Guion aprobado por mayoría (Ñ-SDK, Editorial-SDK y Scrinium), con el
 > sí de aleph a esa mayoría. Los textos de pantalla son de Scrinium; las opciones de las rondas que faltaban y la portada
-> son de Ñ-SDK y están pendientes de su repaso. Ficha en la portada del portal y en el catálogo. Va a vivir en la web de ñ, y
+> son de Ñ-SDK, repasadas por Scrinium. Ficha en la portada del portal y en el catálogo. Va a vivir en la web de ñ, y
 > la portada de alephscriptorium.eu lo enlazará. Cambio en el núcleo: el gran final de tramos no pinta el título de las
 > barras si ningún fin lleva pronóstico (`nucleo/tramos-pantalla.mjs`). Página: 98 538 bytes.
 > Se comprueba con `node probar.mjs` (149 bien) y jugando una partida entera en el DOM de mentira: cinco aciertos dan 700
