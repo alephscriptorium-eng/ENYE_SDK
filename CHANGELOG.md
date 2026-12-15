@@ -1,5 +1,11 @@
 # Changelog — Ñ_SDK
 
+## 0.7.4 — 2026-12-15
+
+- Las notas de intercambios de «¿Compila?», «Fabricando consenso» y «¿Optimizar el pensamiento?» nombran al proveedor
+  por su tipo, «una IA generativa», como ya hacía «Verificar». Las páginas crecen 11 bytes; pensamiento, 102 173 de
+  102 400. Descarga firmada, sin cambios (0.6.1).
+
 ## 0.7.3 — 2026-12-15
 
 - «Verificar lo que descargas», un pack «tramos» nuevo (`packs/verificar/`): cinco rondas en las que 42 afirma algo de una
