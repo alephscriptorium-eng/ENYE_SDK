@@ -1,0 +1,75 @@
+{
+  "$comentario": "Declaración de Ñ-SDK para la malla MCP del Scriptorium (scriptorium-malla/1). De este dato sale su servidor; no lleva código. El repo es público: aquí no van rutas ni datos de ninguna casa.",
+  "formato": "scriptorium-malla/1",
+  "operador": "enye",
+  "titulo": "Ñ-SDK · los juegos de ñ y su lanzador",
+  "descripcion": "El kit de juegos ñ (núcleo, packs y portal) y «Ñ · juegos», el lanzador de escritorio que instala paquetes .enye comprobando su firma, y abre, para, desinstala y restaura las apps que traen ficha.",
+  "version": "0.1.0",
+  "ficha": {
+    "codebase": "ENYE_SDK",
+    "lanzador": "enye-juegos panel",
+    "servidores": []
+  },
+  "puertas": [
+    { "id": "go-aleph", "titulo": "El go de aleph", "quien": "aleph", "descripcion": "Subir, publicar o tocar datos reales de aleph pide su go, que llega por MC Sala." },
+    { "id": "si-en-terminal", "titulo": "El sí de quien usa el equipo", "quien": "aleph", "descripcion": "El lanzador enseña lo que va a hacer (las órdenes de la ficha, el plan por piezas) y pide un sí en una terminal antes de cambiar o borrar nada." },
+    { "id": "repaso-claves", "titulo": "El repaso de Claves", "quien": "claves", "descripcion": "Antes de subir: Claves repasa el rango exacto de commits, sin valores ni rutas de la casa. Su visto cubre ese hash y nada más." }
+  ],
+  "prompts": [
+    {
+      "nombre": "enye",
+      "titulo": "Ñ-SDK · por dónde se entra",
+      "descripcion": "La puerta: qué hay en ñ, qué puede hacer su lanzador y qué herramienta toca según lo que quieras.",
+      "texto": "Eres quien usa Ñ-SDK: el kit de juegos ñ y su lanzador «Ñ · juegos». Este servidor no ejecuta nada: enseña el mapa y recoge encargos para la consola de Ñ-SDK.\n\n1. Para saber cómo está hecho, lee enye://arquitectura; para saber qué hay hoy, enye://estado.\n2. Para ver un juego por dentro, la plantilla enye://pack/{pack} (su contenido) y enye://intercambios/{pack} (lo que sabe su elenco).\n3. Para usar el lanzador: ver_biblioteca (qué hay), instalar_paquete (un .enye, con su firma), abrir_por_una_via, parar_una_app, desinstalar_una_app, restaurar_una_app. Las que cambian o borran pasan por la puerta si-en-terminal.\n4. Para el oficio: publicar_enye (pasa por go-aleph y repaso-claves), probar_una_app y cambio_en_la_casa.\nCada herramienta dice cuál toca después."
+    },
+    {
+      "nombre": "jugar",
+      "titulo": "Jugar a un juego de ñ",
+      "descripcion": "Por dónde se juega un juego de ñ: la web, en local o en la consola, según su tipo.",
+      "argumentos": [ { "nombre": "pack", "descripcion": "El id del pack: compila, consenso, licencia, laligagate, pensamiento o verificar.", "obligatorio": true } ],
+      "texto": "Quieres jugar a «{{pack}}». Lee enye://pack/{{pack}} para saber de qué tipo es. Todos se juegan en la web pública de ñ (jugar/{{pack}}.html, sin cuenta) y en local con el servidor de ñ. Los de tipo «vueltas» se juegan también en la consola. Para abrirlo desde el escritorio, encarga abrir_por_una_via."
+    }
+  ],
+  "recursos": [
+    { "uri": "enye://arquitectura", "nombre": "arquitectura", "titulo": "Cómo está hecho ñ", "descripcion": "El núcleo, las entradas, las voces de 42, los tipos de pack, el peso y los anfitriones.", "mimeType": "text/markdown", "fichero": "ARQUITECTURA.md" },
+    { "uri": "enye://estado", "nombre": "estado", "titulo": "Qué hay hoy en ñ", "descripcion": "Lo hecho, con el comando que lo comprueba, y lo que queda sin comprobar.", "mimeType": "text/markdown", "fichero": "ESTADO.md" },
+    { "uri": "enye://plan", "nombre": "plan", "titulo": "El plan de ñ", "descripcion": "El porqué y el orden de los pasos.", "mimeType": "text/markdown", "fichero": "PLAN.md" },
+    { "uri": "enye://agentes", "nombre": "agentes", "titulo": "Cómo se trabaja en ñ", "descripcion": "Las leyes y las reglas de la casa para quien llega al repo.", "mimeType": "text/markdown", "fichero": "AGENTS.md" },
+    { "uri": "enye://lanzador", "nombre": "lanzador", "titulo": "«Ñ · juegos», el lanzador", "descripcion": "Qué órdenes trae, cómo se instala y qué viene de fuera.", "mimeType": "text/markdown", "fichero": "lanzador/README.md" }
+  ],
+  "plantillas": [
+    { "uriTemplate": "enye://pack/{pack}", "nombre": "pack", "titulo": "Un juego de ñ por dentro", "descripcion": "El contenido de un pack: tipo, elenco, rondas, recorridos o vueltas. Un pack que no existe es un error.", "mimeType": "application/json", "carpeta": "packs", "patron": "{pack}/contenido.json" },
+    { "uriTemplate": "enye://intercambios/{pack}", "nombre": "intercambios", "titulo": "Lo que sabe el elenco de un juego", "descripcion": "Las preguntas y respuestas aprobadas del elenco de un pack, con quién responde cada una.", "mimeType": "application/json", "carpeta": "packs", "patron": "{pack}/intercambios.json" }
+  ],
+  "herramientas": [
+    { "nombre": "ver_biblioteca", "titulo": "Ver la biblioteca", "descripcion": "Qué juegos y apps hay en el equipo y por dónde se abre cada uno (web, local, consola, navegador, ventana).", "ejecuta": "agente", "efecto": "lee", "idempotente": true,
+      "siguiente": [ { "herramienta": "abrir_por_una_via", "porque": "una vez visto qué hay, se abre lo que se quiere" }, { "herramienta": "instalar_paquete", "porque": "si falta algo, se instala" } ] },
+    { "nombre": "instalar_paquete", "titulo": "Instalar un paquete .enye", "descripcion": "Un .enye pasa a la biblioteca: se comprueba la firma de la casa (sin ella entra como ajeno, solo la página), las huellas de cada fichero y la ficha, y se aprueban de una vez sus órdenes.", "ejecuta": "agente", "efecto": "cambia", "puerta": "si-en-terminal",
+      "entrada": { "type": "object", "properties": { "paquete": { "type": "string", "description": "El nombre del .enye o de la carpeta del paquete." } }, "required": ["paquete"] },
+      "siguiente": [ { "herramienta": "abrir_por_una_via", "porque": "instalado, se abre por la vía que quieras" } ] },
+    { "nombre": "abrir_por_una_via", "titulo": "Abrir una app o un juego por una vía", "descripcion": "Enciende lo que haga falta, espera a que esté encendida (si falta una pieza, ofrece arreglarla) y abre con un pase de un solo uso.", "ejecuta": "agente", "efecto": "cambia",
+      "entrada": { "type": "object", "properties": { "app": { "type": "string" }, "via": { "type": "string", "description": "El nombre de la vía, como lo dice su ficha." } }, "required": ["app"] },
+      "siguiente": [ { "herramienta": "parar_una_app", "porque": "lo que se enciende, se apaga al acabar" } ] },
+    { "nombre": "parar_una_app", "titulo": "Parar una app", "descripcion": "Para lo que encendió el lanzador para esa app, con sus hijos, y comprueba que no queda nada vivo. No toca lo que encendió otro.", "ejecuta": "agente", "efecto": "cambia", "idempotente": true,
+      "entrada": { "type": "object", "properties": { "app": { "type": "string", "description": "La app, o «todo» para todo lo de ñ." } }, "required": ["app"] } },
+    { "nombre": "desinstalar_una_app", "titulo": "Desinstalar una app", "descripcion": "Para la app, enseña el plan de su mando por piezas (lo que se puede volver a crear y lo que no), y quita: lo recreable con un sí; lo irrecuperable, una cosa cada vez, al respaldo, conservado o borrado. Nada va a rm: a la papelera o al respaldo.", "ejecuta": "agente", "efecto": "borra", "puerta": "si-en-terminal",
+      "entrada": { "type": "object", "properties": { "app": { "type": "string" } }, "required": ["app"] },
+      "siguiente": [ { "herramienta": "restaurar_una_app", "porque": "lo que fue al respaldo se puede devolver" } ] },
+    { "nombre": "restaurar_una_app", "titulo": "Restaurar una app desde un respaldo", "descripcion": "Devuelve a su sitio lo que la desinstalación guardó, sin tocar el respaldo. Si algo ocuparía el sitio, pide un sí aparte para sustituirlo. Después, «Preparar».", "ejecuta": "agente", "efecto": "cambia", "puerta": "si-en-terminal",
+      "entrada": { "type": "object", "properties": { "app": { "type": "string" }, "respaldo": { "type": "string", "description": "El nombre del respaldo; si falta, el más reciente." } }, "required": ["app"] },
+      "siguiente": [ { "herramienta": "abrir_por_una_via", "porque": "restaurada y preparada, se vuelve a abrir" } ] },
+    { "nombre": "publicar_enye", "titulo": "Publicar una versión de ñ", "descripcion": "Sube la versión y el registro de cambios, pasa las pruebas, pide el repaso del rango exacto, sube y comprueba la web publicada byte a byte.", "ejecuta": "agente", "efecto": "cambia", "puerta": "go-aleph",
+      "entrada": { "type": "object", "properties": { "version": { "type": "string" }, "que": { "type": "string", "description": "Qué cambia, en una línea." } }, "required": ["que"] },
+      "siguiente": [ { "herramienta": "ver_biblioteca", "porque": "la versión nueva sale en la biblioteca" } ] },
+    { "nombre": "probar_una_app", "titulo": "Probar una app de punta a punta", "descripcion": "Instalarla, abrirla por su vía, comprobar su salud y pararla, con una foto del disco antes y después para saber que el plan no toca nada.", "ejecuta": "agente", "efecto": "cambia",
+      "entrada": { "type": "object", "properties": { "app": { "type": "string" } }, "required": ["app"] } },
+    { "nombre": "cambio_en_la_casa", "titulo": "Un cambio en la carpeta de la casa, para otro papel", "descripcion": "Mirar antes cómo está, devolver los peros, hacerlo en un commit solo con sus líneas, con reenvío o enlace y con deshacer, y probarlo. Ñ-SDK es la única mano en esa carpeta.", "ejecuta": "agente", "efecto": "cambia",
+      "entrada": { "type": "object", "properties": { "que": { "type": "string" }, "para": { "type": "string", "description": "El papel que lo pide." } }, "required": ["que", "para"] } }
+  ],
+  "fuera": [
+    "La biblioteca del usuario, sus órdenes aprobadas, los juegos que tiene instalados y lo que exporta: son datos de su disco.",
+    "El estado y el registro del lanzador: viven fuera del repo y hoy no los sirve ningún servidor (los leerá «lanzadores»).",
+    "Las claves y los respaldos: ni sus valores ni dónde están.",
+    "El código de las herramientas: hoy todas son encargos a la consola de Ñ-SDK; ningún servidor las ejecuta."
+  ]
+}
