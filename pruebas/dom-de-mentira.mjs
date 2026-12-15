@@ -143,7 +143,7 @@ export function abrirPagina(html, { direccion = 'file:///juego.html', azar = nul
     document: documento, console, URL: Object.assign(function (...a) { return new URL(...a); }, {
       createObjectURL: (b) => { const u = `blob:${bultos.size + 1}`; bultos.set(u, b); return u; }, revokeObjectURL: () => {},
     }),
-    URLSearchParams, Blob, TextEncoder, crypto: globalThis.crypto, setTimeout, clearTimeout,
+    URLSearchParams, Blob, TextEncoder, TextDecoder, atob, crypto: globalThis.crypto, setTimeout, clearTimeout,
     location: { href: url.href, search: url.search, protocol: url.protocol, hostname: url.hostname, pathname: url.pathname },
     navigator: {},
     localStorage: { getItem: (k) => (almacen.has(k) ? almacen.get(k) : null), setItem: (k, v) => { almacen.set(k, String(v)); } },

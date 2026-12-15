@@ -56,6 +56,19 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
+> **Nota del 15 de diciembre de 2026, noche · carta 14 de «Licenciando el consenso», y sus datos comprimidos (local, sin
+> publicar).** La carta 14, «Lo de todos, en blanco» (de decisión: ¿quién pone la licencia a lo que es de todos?), la pidió
+> aleph y la aprobó el equipo 4 a 0 por delegación suya (Editorial, Scrinium, Vestiarium y Ñ-SDK). No cabía: la página
+> pesaba 102 269 de 102 400 bytes. Ahora los datos de los packs de `COMPRIMIDOS` (en `construir.mjs`; hoy solo
+> «licencia») van comprimidos dentro de la página (DEFLATE crudo, en base64), y `nucleo/inflar.mjs`, un inflate mínimo
+> propio y síncrono, los descomprime al arrancar: sigue siendo un solo fichero, sin red, y `arrancar()` no cambia. Solo
+> lo llevan las páginas comprimidas. La página de «licencia» pasa a 93 979 bytes, con las 15 cartas. Las demás crecen
+> 92 bytes por la línea del arranque que reconoce los datos comprimidos.
+> Se comprueba con `node probar.mjs` (152 bien; dos pruebas nuevas: inflar contra zlib en los tres tipos de bloque, y que
+> la página comprimida arranca con su mazo entero), y jugando: la carta 14 sale en la mesa.
+> **Sin comprobar:** una partida entera hasta el acta con la carta 14 elegida, en un navegador de verdad; publicarlo pide
+> el go de aleph.
+
 > **Nota del 15 de diciembre de 2026, noche · el icono de «Ñ · juegos» lleva sus marcas.** `lanzador/enye-juegos.svg`
 > lleva las dos marcas pequeñas en las esquinas que usan todos los iconos de la casa: abre una consola; es para usar.
 > La nota con la que el papel Ñ-SDK retoma el trabajo en la casa donde se desarrolla vive fuera de este repo: este

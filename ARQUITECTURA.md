@@ -497,3 +497,13 @@ contado en [`anfitriones/oasis/LEEME.md`](anfitriones/oasis/LEEME.md).
 - **Las pantallas** del test son un solo módulo de 255 líneas pensado para este tipo de ronda. Un tipo
   de ronda nuevo (arrastrar, clasificar) pide abrirlas; la idea está en `PLAN.md`, «Aparcado»
   («Pinza y arrastrar a dos cajas»).
+
+### Datos comprimidos en la página (packs grandes)
+
+Un pack que ya no cabe en los 100 KB en claro se pone en `COMPRIMIDOS` (`construir.mjs`). Sus dos bloques de datos
+(`#contenido` e `#intercambios`) llevan `{"z": "<base64 de DEFLATE crudo>"}` en vez del JSON, y su página lleva además
+`nucleo/inflar.mjs`, un inflate mínimo (RFC 1951) y síncrono. `arrancar()` reconoce la forma `{z}` y llama a
+`inflarDatos` solo si está en la página (con `typeof`, que no falla si no lo está). Ventaja: sigue siendo un fichero,
+sin red y sin cambiar el contrato síncrono de `arrancar()`. Coste: el inflate (unos 1,5 KB) en esas páginas, y que el
+JSON no se lee a ojo en el HTML. Hoy: «licencia», de 102 269 a 93 979 bytes con una carta más.
+

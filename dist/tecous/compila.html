@@ -973,7 +973,7 @@ return { ...anfitrion, alCerrar: () => (puente.estado.documento ? { capaLegal: p
 
 // ── nucleo/arranque.mjs
 function arrancar(crearAnfitrion, conectores = {}, tipo = { crearMotor, crearPantallas }) {
-const lee = (id) => JSON.parse(document.getElementById(id).textContent);
+const lee = (id) => { const j = JSON.parse(document.getElementById(id).textContent); return j && j.z && typeof inflarDatos === 'function' ? inflarDatos(j.z) : j; };
 const C = lee('contenido');
 const motor = tipo.crearMotor(C);
 const intenciones = crearIntenciones(motor);

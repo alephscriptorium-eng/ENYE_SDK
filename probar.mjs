@@ -29,7 +29,9 @@ import { MOVIMIENTO, ZONAS, luminancia, cambioPorZona, crearLector } from './ent
 import { MANOS, dedosEnAlto, leerMano, crearLectorDeManos } from './entradas/manos.mjs';
 import { interpretar } from './entradas/voz.mjs';
 import { motivoDeCamara, SIN_CAMARA } from './entradas/camara.mjs';
-import { empaquetar, apretarCss, construir, montar, comoDatos, modulosDe, DESTINOS, contenidoDe, listaPacks, leerPack, tipoDe } from './construir.mjs';
+import { empaquetar, apretarCss, construir, montar, comoDatos, COMPRIMIDOS, modulosDe, DESTINOS, contenidoDe, listaPacks, leerPack, tipoDe } from './construir.mjs';
+import { inflar, inflarDatos } from './nucleo/inflar.mjs';
+import { deflateRawSync, constants as zlibC } from 'node:zlib';
 import { crearLibro } from './nucleo/libro.mjs';
 import { abrirPagina } from './pruebas/dom-de-mentira.mjs';
 import { MINI_T } from './pruebas/mini-tramos.mjs';
@@ -1299,13 +1301,38 @@ await prueba('la salida suelta es autónoma: no carga nada de fuera ni habla con
   cierto(!/XMLHttpRequest|WebSocket|sendBeacon|EventSource/.test(sueltaHtml), 'tiene código que habla con la red');
   cierto(!/https?:\/\/(?!www\.w3\.org)[a-z0-9.-]+\.[a-z]{2,}[^"'\s]*\.(m?js|wasm|task)\b/i.test(sueltaHtml), 'nombra código o modelos de fuera');
 });
+await prueba('inflar descomprime lo que comprime zlib: bloques guardados, fijos y dinámicos, también con ñ y vacío', () => {
+  const textos = ['', 'ñ'.repeat(3000) + 'ábc', JSON.stringify(leerPack('licencia').contenido)];
+  for (const t of textos) for (const [level, strategy] of [[0, zlibC.Z_DEFAULT_STRATEGY], [9, zlibC.Z_FIXED], [9, zlibC.Z_DEFAULT_STRATEGY], [9, zlibC.Z_HUFFMAN_ONLY]]) {
+    const z = deflateRawSync(Buffer.from(t), { level, strategy });
+    igual(Buffer.from(inflar(new Uint8Array(z))).toString('utf8'), t, `nivel ${level}, estrategia ${strategy}`);
+  }
+  let roto = false; try { inflar(new Uint8Array([0xff, 0xff])); } catch { roto = true; }
+  cierto(roto, 'unos datos rotos dan un error, no un resultado a medias');
+});
+await prueba('la página comprimida de «licencia» arranca y trae su mazo entero; las demás van en claro y sin inflar', () => {
+  const html = leePagina('licencia', 'suelto');
+  cierto(html.includes('{"z":'), 'licencia va comprimida');
+  const p = abrirPagina(html);
+  igual(p.ventana.juego.motor.C.cartas.length, leerPack('licencia').contenido.cartas.length, 'el mazo, entero');
+  igual(p.pantalla.querySelector('h1').textContent, leerPack('licencia').contenido.titulo);
+  for (const id of listaPacks().filter((x) => !COMPRIMIDOS.has(x))) cierto(!/function inflar\(/.test(leePagina(id, 'suelto')), `${id} no lleva el descompresor`);
+});
 await prueba('cada salida está al día con su pack: contenido e intercambios', () => {
   for (const id of listaPacks()) {
     const { contenido, intercambios: delPack } = leerPack(id);
     for (const destino of Object.keys(DESTINOS)) {
       const html = leePagina(id, destino);
-      cierto(html.includes(comoDatos(contenidoDe(destino, contenido))), `${id} en ${destino}: contenido viejo, ejecuta node construir.mjs`);
-      cierto(html.includes(comoDatos(delPack)), `${id} en ${destino}: intercambios viejos, ejecuta node construir.mjs`);
+      // Los datos se leen de la página como los lee ella: en claro, o comprimidos ({"z": …}) en los packs de COMPRIMIDOS.
+      const datosDe = (marca) => {
+        const m = html.match(new RegExp(`<script type="application/json" id="${marca}">([\\s\\S]*?)</script>`));
+        cierto(m, `${id} en ${destino}: falta el bloque «${marca}»`);
+        const j = JSON.parse(m[1]);
+        return j && j.z ? inflarDatos(j.z) : j;
+      };
+      igual(JSON.stringify(datosDe('contenido')), JSON.stringify(contenidoDe(destino, contenido)), `${id} en ${destino}: contenido viejo, ejecuta node construir.mjs`);
+      igual(JSON.stringify(datosDe('intercambios')), JSON.stringify(delPack), `${id} en ${destino}: intercambios viejos, ejecuta node construir.mjs`);
+      igual(html.includes('{"z":'), COMPRIMIDOS.has(id), `${id} en ${destino}: comprimido o en claro, según COMPRIMIDOS`);
     }
   }
 });

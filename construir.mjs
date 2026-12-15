@@ -17,6 +17,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
+import { deflateRawSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { revisar } from './nucleo/contenido.mjs';
 
@@ -88,11 +89,11 @@ export const DESTINOS = {
 // El contenido tal como lo enseña un destino: el del pack, salvo que el anfitrión retoque algo.
 export const contenidoDe = (destino, contenido) => (DESTINOS[destino].contenido ? DESTINOS[destino].contenido(contenido) : contenido);
 
-export function modulosDe(destino, tipo = 'juego') {
+export function modulosDe(destino, tipo = 'juego', comprimido = false) {
   const d = DESTINOS[destino];
   const camara = d.entradas.some((e) => CON_CAMARA.has(e)) ? ['entradas/camara.mjs'] : [];
   const voces = (d.voces || []).map((v) => `ia/${v}.mjs`);
-  return [...POR_TIPO[tipo].modulos, ...camara, ...d.entradas.map((e) => `entradas/${e}.mjs`), ...voces, d.anfitrion, ...(d.modulos || []), 'nucleo/arranque.mjs'];
+  return [...POR_TIPO[tipo].modulos, ...camara, ...d.entradas.map((e) => `entradas/${e}.mjs`), ...voces, d.anfitrion, ...(d.modulos || []), ...(comprimido ? ['nucleo/inflar.mjs'] : []), 'nucleo/arranque.mjs'];
 }
 const conectorDe = (entrada) => `conectar${entrada[0].toUpperCase()}${entrada.slice(1)}`;
 
@@ -139,6 +140,10 @@ export const apretarCss = (css) => css.replace(/\/\*(?!__)[\s\S]*?\*\//g, '').sp
 const escapaHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // «<» va escapado para que ningún texto pueda cerrar la etiqueta <script> que lo contiene.
 export const comoDatos = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
+// Los packs que ya no caben en claro: sus datos van comprimidos (DEFLATE crudo, en base64) y su página lleva
+// nucleo/inflar.mjs para descomprimirlos al arrancar. Los demás, en claro, como siempre.
+export const COMPRIMIDOS = new Set(['licencia']);
+export const comprimidos = (obj) => JSON.stringify({ z: deflateRawSync(Buffer.from(JSON.stringify(obj)), { level: 9 }).toString('base64') });
 
 export function listaPacks() {
   const dir = join(RAIZ, 'packs');
@@ -166,6 +171,8 @@ export function montar({ contenido: delPack, intercambios = { intercambios: [] }
   const id = delPack.id;
   const contenido = contenidoDe(destino, delPack);
   const tipo = POR_TIPO[tipoDe(contenido)];
+  const comprimido = COMPRIMIDOS.has(id);
+  const datos = comprimido ? comprimidos : comoDatos;
 
   // Lo que el anfitrión añade a la página: sus estilos, lo que pone en la barra y lo que deja al pie.
   let estilo = ''; let barra = ''; let pie = '';
@@ -176,7 +183,7 @@ export function montar({ contenido: delPack, intercambios = { intercambios: [] }
   }
 
   const conectores = d.entradas.map((e) => `${e}: ${conectorDe(e)}`).join(', ');
-  const codigo = `// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.\n(function () {\n'use strict';\n\n${empaquetar(modulosDe(destino, tipoDe(contenido)))}\n${d.envuelve ? `crearAnfitrion = ${d.envuelve}(crearAnfitrion);\n` : ''}window.juego = arrancar(crearAnfitrion, { ${conectores} }${tipo.llamada});\n})();`;
+  const codigo = `// El código con sus explicaciones está en el repo, en los ficheros que nombra cada tramo.\n(function () {\n'use strict';\n\n${empaquetar(modulosDe(destino, tipoDe(contenido), comprimido))}\n${d.envuelve ? `crearAnfitrion = ${d.envuelve}(crearAnfitrion);\n` : ''}window.juego = arrancar(crearAnfitrion, { ${conectores} }${tipo.llamada});\n})();`;
   if (/<\/script|<!--/i.test(codigo)) throw new Error('el código no puede contener </script ni <!--');
 
   // Lo más grande va al final: así ningún texto ya puesto puede confundirse con una marca.
@@ -186,8 +193,8 @@ export function montar({ contenido: delPack, intercambios = { intercambios: [] }
     ['/*__ESTILO__*/', [tipo.estilo ? leeTexto(tipo.estilo).trim() : '', estilo].filter(Boolean).join('\n')],
     ['<!--__BARRA__-->', barra],
     ['<!--__PIE__-->', pie],
-    ['/*__CONTENIDO__*/', comoDatos(contenido)],
-    ['/*__INTERCAMBIOS__*/', comoDatos(intercambios)],
+    ['/*__CONTENIDO__*/', datos(contenido)],
+    ['/*__INTERCAMBIOS__*/', datos(intercambios)],
     ['/*__CODIGO__*/', codigo],
   ];
   let html = leeTexto('nucleo/plantilla.html').replace(/<style>\n([\s\S]*?)<\/style>/, (_, css) => `<style>\n${apretarCss(css)}\n</style>`);

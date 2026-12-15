@@ -16,7 +16,9 @@ import { conectarTeclado } from '../entradas/teclado.mjs';
 // en un pack de recorridos, { crearMotor: crearMotorRecorridos, crearPantallas: crearEscenario }.
 // «inicio» es la vista por la que empieza ese motor, si no es la portada.
 export function arrancar(crearAnfitrion, conectores = {}, tipo = { crearMotor, crearPantallas }) {
-  const lee = (id) => JSON.parse(document.getElementById(id).textContent);
+  // Los datos van en claro o, en los packs grandes, comprimidos: {"z": …}. inflarDatos (nucleo/inflar.mjs) solo está en
+  // las páginas que lo necesitan; typeof no falla si no está.
+  const lee = (id) => { const j = JSON.parse(document.getElementById(id).textContent); return j && j.z && typeof inflarDatos === 'function' ? inflarDatos(j.z) : j; };
   const C = lee('contenido');
   const motor = tipo.crearMotor(C);
   const intenciones = crearIntenciones(motor);
