@@ -4,8 +4,8 @@
 
 - «Licenciando el consenso»: carta 13, «Tres piezas, licencia en blanco» (de decisión, dos voces y tres opciones),
   por encargo de aleph: Instrumentum-sdk sale en público sin licencia. La primera opción es la «maná»: en blanco, y
-  mientras tanto vale la de la casa o su mejora. El pack pasa a catorce cartas; `dist/licencia.html` pesa 102 265
-  bytes de 102 400.
+  mientras vale AIPLv1, sin decir cuál: Nodo recuerda que dos textos se llaman así (la broma de la carta 9 y la de la
+  casa). El pack pasa a catorce cartas; `dist/licencia.html` pesa 102 269 bytes de 102 400.
 
 ## 0.7.0 — 2026-12-13
 

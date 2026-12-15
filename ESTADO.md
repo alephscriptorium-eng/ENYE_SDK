@@ -48,9 +48,10 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Nota del 15 de diciembre de 2026 · carta 13 (rama local `carta/instrumentum`, sin publicar).** Por encargo de
 > aleph, `packs/licencia/` lleva la carta 13, «Tres piezas, licencia en blanco»: Instrumentum-sdk, repo público con tres
 > piezas y sin LICENSE; una declaraba MIT y se le quita. De decisión, sin opción buena; la primera es la «maná» (en
-> blanco, y mientras vale la de la casa o su mejora). Portada y catálogo dicen catorce cartas.
-> **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.» · `node construir.mjs` → `dist/licencia.html` 102 265
-> bytes de 102 400 (quedan 135: otra carta pide aligerar antes), red P2P 87 209, capa legal 96 098.
+> blanco, y mientras vale AIPLv1, sin decir cuál). Nodo recuerda que dos textos se llaman AIPLv1: la broma de la
+> carta 9, que es la del cliente de salas, y la de la casa. Aleph lo deja en blanco a propósito (15 de diciembre). Portada y catálogo dicen catorce cartas.
+> **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.» · `node construir.mjs` → `dist/licencia.html` 102 269
+> bytes de 102 400 (quedan 131: otra carta pide aligerar antes), red P2P 87 213, capa legal 96 102.
 > **Sin comprobar:** la carta jugada, ni con el motor ni en un navegador; nada de lo jurídico lo ha revisado una
 > jurista. El MIT de temperaculum ya no está: ningún package.json de
 > instrumentum_sdk lleva `license` (mirado en `1b87163`). Dato aparte: el cliente de salas (`@alephscript/mcp-core-sdk` 1.5.0) declara «AIPLv1», pero su

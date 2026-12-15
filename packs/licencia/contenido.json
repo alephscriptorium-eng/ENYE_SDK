@@ -674,18 +674,22 @@
       "consecuencias": [
         {
           "quien": "glosa",
-          "dice": "Sin la palabra MIT, esa pieza queda como las otras: con los derechos reservados. Para que valga la de la casa, hay que escribirlo."
+          "dice": "Sin la palabra MIT, esa pieza queda como las otras: con los derechos reservados. Para que valga una, hay que escribirla."
         },
         {
           "quien": "fiel",
           "dice": "Son tres piezas que se usan juntas. Pueden llevar la misma licencia o una cada una."
+        },
+        {
+          "quien": "nodo",
+          "dice": "Dos textos se llaman AIPLv1: la broma de la carta 9 y la GPL con capa de la casa."
         }
       ],
       "opciones": [
         {
-          "texto": "Maná: en blanco, y mientras vale la de la casa",
-          "motivo": "Lo que no se especifica va, por ahora, con la de la casa o con su mejora.",
-          "clausula": "Instrumentum sale sin licencia propia; mientras se decide, vale la de la casa (GPL-3.0-or-later con la capa Animus Iocandi) o su mejora."
+          "texto": "Maná: en blanco, y mientras vale AIPLv1",
+          "motivo": "Lo que no se especifica va con esa o con su mejora.",
+          "clausula": "Sale sin licencia propia; mientras, AIPLv1, sin decir cuál de las dos."
         },
         {
           "texto": "Una para las tres",
