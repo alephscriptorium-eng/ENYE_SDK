@@ -3,16 +3,9 @@
 Puesto al día el **4 de diciembre de 2026**, con la 0.4.0 publicada. Los apartados de más abajo llevan
 su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídelo.
 
-> **Cómo se trabaja aquí cuando hay sala (desde el 15 de diciembre de 2026).** Si este repo lo lleva un agente dentro de
-> una sala de varias consolas, conducida por MC Sala (el orquestador de la casa):
-> - Todo pasa por MC Sala: preguntas, avisos y partes, en pocas líneas y con la acción nombrada.
-> - Si hace falta una acción de la persona dueña (aprobar algo, encender algo, decidir), el agente se lo dice a MC Sala
->   y deja como última línea de su consola un aviso con la acción y la frase que basta: en rojo si está parado
->   esperándola; en naranja o amarillo si solo advierte. No pregunta en su consola, que es solo un registro corto.
-> - Las claves se nombran por su base y su título, nunca por su valor.
-> - En este repo, construir, probar y hacer commit local no necesitan permiso. Subir, publicar o borrar lo que no se
->   recupera, y tocar lo de otro operador, solo con el go que pasa MC Sala.
-> - Las normas completas están en las «Normas de la casa» del anillo de sesiones (ox/docs/anillo.md, repo privado).
+> **Lo que no va aquí.** Este fichero es el estado del producto y sale a GitHub: qué hay, cómo se prueba y qué
+> queda sin comprobar. Las normas de trabajo de quien lo lleva, sus rutas y sus pendientes van en su propia nota,
+> fuera del repo. Desde el 15 de diciembre de 2026, una prueba de `probar.mjs` falla si aquí aparecen.
 
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
@@ -57,24 +50,25 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
 > **Nota del 15 de diciembre de 2026, noche · carta 14 de «Licenciando el consenso», y sus datos comprimidos (local, sin
-> publicar).** La carta 14, «Lo de todos, en blanco» (de decisión: ¿quién pone la licencia a lo que es de todos?), la pidió
-> aleph y la aprobó el equipo 4 a 0 por delegación suya (Editorial, Scrinium, Vestiarium y Ñ-SDK). No cabía: la página
+> publicar).** La carta 14, «Lo de todos, en blanco» (de decisión: ¿quién pone la licencia a lo que es de todos?), se decidió
+> y se aprobó antes de entrar en el pack. No cabía: la página
 > pesaba 102 269 de 102 400 bytes. Ahora los datos de los packs de `COMPRIMIDOS` (en `construir.mjs`; hoy solo
 > «licencia») van comprimidos dentro de la página (DEFLATE crudo, en base64), y `nucleo/inflar.mjs`, un inflate mínimo
 > propio y síncrono, los descomprime al arrancar: sigue siendo un solo fichero, sin red, y `arrancar()` no cambia. Solo
 > lo llevan las páginas comprimidas. La página de «licencia» pasa a 93 979 bytes, con las 15 cartas. Las demás crecen
 > 92 bytes por la línea del arranque que reconoce los datos comprimidos.
 > Se comprueba con `node probar.mjs` (152 bien; dos pruebas nuevas: inflar contra zlib en los tres tipos de bloque, y que
-> la página comprimida arranca con su mazo entero), y jugando: la carta 14 sale en la mesa.
-> **Sin comprobar:** una partida entera hasta el acta con la carta 14 elegida, en un navegador de verdad; publicarlo pide
-> el go de aleph.
+> la página comprimida arranca con su mazo entero), jugando una partida entera hasta el acta en el DOM de mentira (la
+> carta 14 elegida, su cláusula y su título en el acta) y abriendo la página en Firefox 155 sin ventana: las 15 cartas en
+> el inventario.
+> **Sin comprobar:** `pruebas/navegador.py`, porque esta máquina no tiene Playwright.
 
 > **Nota del 15 de diciembre de 2026, noche · el icono de «Ñ · juegos» lleva sus marcas.** `lanzador/enye-juegos.svg`
 > lleva las dos marcas pequeñas en las esquinas que usan todos los iconos de la casa: abre una consola; es para usar.
 > La nota con la que el papel Ñ-SDK retoma el trabajo en la casa donde se desarrolla vive fuera de este repo: este
 > ESTADO.md habla solo del paquete.
 
-> **Nota del 15 de diciembre de 2026 · «Ñ · juegos» vive en ñ-sdk (publicado en GitHub con go de aleph vía MC Sala).** Decisión de aleph: «cada orden
+> **Nota del 15 de diciembre de 2026 · «Ñ · juegos» vive en ñ-sdk (publicado en GitHub).** Decisión de aleph: «cada orden
 > a su repo». `lanzador/` trae `enye-juegos` (la biblioteca y su panel, el instalador de `.enye`, abrir, parar,
 > desinstalar y restaurar apps), `enye` (el servidor local, `:3010`), `enye-instalar-ventana` (el doble clic en un
 > `.enye`), `tui-plana.sh` (el panel sin plantilla) e `instalar.sh` (órdenes en `~/.local/bin`, unidad `enye.service`,
@@ -84,7 +78,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > prueba: enlaces, `.desktop`, panel con plantilla y sin ella, «Firma ✓ de la casa» con la clave de `docs/`, y `deshacer`.
 > **Sin comprobar:** una instalación desde cero en otra máquina.
 
-> **Nota del 15 de diciembre de 2026 · 0.7.3 · «Verificar lo que descargas», publicado con go de aleph vía MC Sala.**
+> **Nota del 15 de diciembre de 2026 · 0.7.3 · «Verificar lo que descargas», publicado.**
 > `packs/verificar/`: un pack «tramos». Cinco rondas en las que 42 afirma algo de una descarga y un recorrido «Compruébalo
 > tú» con las órdenes reales sobre «¿Optimizar el pensamiento?» 0.6.1, publicado en la forja: la huella, la firma, la
 > clave por WKD y en Contacto, y un byte cambiado. Guion aprobado por mayoría (Ñ-SDK, Editorial-SDK y Scrinium), con el
@@ -92,7 +86,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > son de Ñ-SDK, repasadas por Scrinium. Ficha en la portada del portal y en el catálogo. Va a vivir en la web de ñ, y
 > la portada de alephscriptorium.eu lo enlazará. Cambio en el núcleo: el gran final de tramos no pinta el título de las
 > barras si ningún fin lleva pronóstico (`nucleo/tramos-pantalla.mjs`). Página: 98 538 bytes.
-> Se comprueba con `node probar.mjs` (149 bien), jugando una partida entera en el DOM de mentira, y MC Sala lo jugó entero en
+> Se comprueba con `node probar.mjs` (149 bien), jugando una partida entera en el DOM de mentira, y jugado entero en
 > Firefox real: cinco aciertos dan 700
 > puntos; después recuento, recorrido con los tres desvíos, fin y gran final con las tres órdenes.
 > **Sin comprobar:** `pruebas/navegador.py`, porque esta máquina no tiene Playwright.
@@ -103,14 +97,13 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > comprobar a mano los .enye. **Mantenimiento:** cuando la subclave se renueve o se revoque, hay que regenerar esta copia y
 > la del instalador de «Ñ · juegos» (avisa Claves).
 
-> **Nota del 15 de diciembre de 2026 · 0.7.2, solo portal (publicada con go de aleph, vía MC Sala).** Instrumentum en el
+> **Nota del 15 de diciembre de 2026 · 0.7.2, solo portal (publicada).** Instrumentum en el
 > catálogo, la ficha del lanzador al día (abre apps; enlaza lanzador-sdk) y el repo de traje-sdk en la vuelta 3. Sale de
 > la revisión de enlaces de la sala: antes, 51 enlaces y ninguno roto, pero sin nombrar Instrumentum, lanzador-sdk ni
 > traje-sdk. La descarga firmada sigue en la 0.6.1: la 0.7.x no tiene go todavía.
 
 > **Nota del 15 de diciembre de 2026 · la 0.7.1 pasa a `main` y se publica.** La carta 13 de «Licenciando el
-> consenso» pasa de la rama `carta/instrumentum` a `main` por avance directo y se sube a `origin/main` con permiso de
-> aleph («18: publica», pasado por MC Sala). Sello v0.7.1 en la portada. La nota de abajo se escribió antes, sin publicar.
+> consenso» pasa de la rama `carta/instrumentum` a `main` por avance directo y se sube a `origin/main` con permiso expreso de quien publica. Sello v0.7.1 en la portada. La nota de abajo se escribió antes, sin publicar.
 
 > **Nota del 15 de diciembre de 2026 · carta 13 (rama local `carta/instrumentum`, sin publicar).** Por encargo de
 > aleph, `packs/licencia/` lleva la carta 13, «Tres piezas, licencia en blanco»: Instrumentum-sdk, repo público con tres

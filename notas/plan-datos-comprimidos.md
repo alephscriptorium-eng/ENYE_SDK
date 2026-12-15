@@ -21,7 +21,7 @@ Lo que cambia y hay que cuidar:
 - Primero en un solo tipo (deslinde, el de «licencia») detrás de una opción de construir; después, en todos.
 
 Orden: 1) construir con la opción y las pruebas del tipo deslinde · 2) la carta 14 entra en el pack · 3) el resto de
-tipos · 4) publicar, con go de aleph. Todo en local hasta el 4.
+tipos · 4) publicar, con permiso expreso. Todo en local hasta el 4.
 
 ## Lo que ha corregido el suelo (misma noche, al mirar el arranque)
 

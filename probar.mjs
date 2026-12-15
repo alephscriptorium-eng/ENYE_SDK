@@ -1318,6 +1318,13 @@ await prueba('la página comprimida de «licencia» arranca y trae su mazo enter
   igual(p.pantalla.querySelector('h1').textContent, leerPack('licencia').contenido.titulo);
   for (const id of listaPacks().filter((x) => !COMPRIMIDOS.has(x))) cierto(!/function inflar\(/.test(leePagina(id, 'suelto')), `${id} no lleva el descompresor`);
 });
+await prueba('ESTADO.md es el estado del producto: no lleva la sala de quien lo lleva ni rutas de una casa', () => {
+  const texto = readFileSync(join(RAIZ, 'ESTADO.md'), 'utf8');
+  for (const [que, re] of [['la sala', /MC Sala/], ['el repo de la casa', /\box\/docs\b|repos\/ox\b/], ['una carpeta de casa', /~\/repos\/|\/home\/[a-z]/], ['un disco de la casa', /\/mnt\/datos\b|release-v0/]]) {
+    const m = texto.match(re);
+    cierto(!m, `ESTADO.md nombra ${que}: «${m && m[0]}». Eso va en la nota del operador, fuera del repo`);
+  }
+});
 await prueba('cada salida está al día con su pack: contenido e intercambios', () => {
   for (const id of listaPacks()) {
     const { contenido, intercambios: delPack } = leerPack(id);
