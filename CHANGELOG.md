@@ -1,5 +1,11 @@
 # Changelog — Ñ_SDK
 
+## 0.7.2 — 2026-12-15
+
+- Solo portal. Instrumentum, en el catálogo: una app con servidores que se abre desde el lanzador «Ñ · juegos», con su
+  repo en la forja y su licencia en blanco (la carta 13). La ficha del lanzador, en la portada, cuenta que abre apps y
+  enlaza a lanzador-sdk. La guía de la vuelta 3 enlaza el repo de traje-sdk.
+
 ## 0.7.1 — 2026-12-15
 
 - «Licenciando el consenso»: carta 13, «Tres piezas, licencia en blanco» (de decisión, dos voces y tres opciones),

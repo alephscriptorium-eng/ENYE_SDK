@@ -56,6 +56,11 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
+> **Nota del 15 de diciembre de 2026 · 0.7.2, solo portal (publicada con go de aleph, vía MC Sala).** Instrumentum en el
+> catálogo, la ficha del lanzador al día (abre apps; enlaza lanzador-sdk) y el repo de traje-sdk en la vuelta 3. Sale de
+> la revisión de enlaces de la sala: antes, 51 enlaces y ninguno roto, pero sin nombrar Instrumentum, lanzador-sdk ni
+> traje-sdk. La descarga firmada sigue en la 0.6.1: la 0.7.x no tiene go todavía.
+
 > **Nota del 15 de diciembre de 2026 · la 0.7.1 pasa a `main` y se publica.** La carta 13 de «Licenciando el
 > consenso» pasa de la rama `carta/instrumentum` a `main` por avance directo y se sube a `origin/main` con permiso de
 > aleph («18: publica», pasado por MC Sala). Sello v0.7.1 en la portada. La nota de abajo se escribió antes, sin publicar.

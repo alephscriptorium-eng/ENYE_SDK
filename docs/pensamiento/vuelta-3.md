@@ -15,7 +15,7 @@ Este documento existe en dos formatos, con el mismo contenido: `vuelta-3.md` (es
 
 En la visita del juego ves por dentro, sin tocarlo, el programa que Evgeny Morozov se hizo para escribir su ensayo. Es una visita guionizada, contada con sus capturas y sus hilos.
 
-traje-sdk ha publicado una skill que hace cosas parecidas en una consola: el traje **asistente-ensayistico**, que un agente de consola (p. ej. Claude Code) sigue sobre una carpeta de textos, «el mundo». Ficha a un autor, busca dónde cambió de postura, cruza a dos, coteja una cita y, antes de que escribas algo, busca en los textos lo que te contradice.
+[traje-sdk](https://git.alephscriptorium.eu/aleph/traje-sdk) ha publicado una skill que hace cosas parecidas en una consola: el traje **asistente-ensayistico**, que un agente de consola (p. ej. Claude Code) sigue sobre una carpeta de textos, «el mundo». Ficha a un autor, busca dónde cambió de postura, cruza a dos, coteja una cita y, antes de que escribas algo, busca en los textos lo que te contradice.
 
 La vuelta 3 es eso: tu acta y las citas del juego, convertidas en un mundo, y el traje encima.
 
