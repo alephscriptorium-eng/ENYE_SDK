@@ -45,6 +45,17 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
+> **Nota del 15 de diciembre de 2026 · carta 13 (rama local `carta/instrumentum`, sin publicar).** Por encargo de
+> aleph, `packs/licencia/` lleva la carta 13, «Tres piezas, licencia en blanco»: Instrumentum-sdk, repo público con tres
+> piezas y sin LICENSE; una declaraba MIT y se le quita. De decisión, sin opción buena; la primera es la «maná» (en
+> blanco, y mientras vale la de la casa o su mejora). Portada y catálogo dicen catorce cartas.
+> **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.» · `node construir.mjs` → `dist/licencia.html` 102 265
+> bytes de 102 400 (quedan 135: otra carta pide aligerar antes), red P2P 87 209, capa legal 96 098.
+> **Sin comprobar:** la carta jugada, ni con el motor ni en un navegador; nada de lo jurídico lo ha revisado una
+> jurista. **Antes de publicar:** `paquetes/temperaculum/package.json` de instrumentum_sdk aún dice MIT, y la carta
+> cuenta que se quitó. Dato aparte: el cliente de salas (`@alephscript/mcp-core-sdk` 1.5.0) declara «AIPLv1», pero su
+> LICENSE.md es la licencia en broma de la carta 9, no la de la casa.
+
 > **Nota del 9 de diciembre de 2026 · la 0.6.0 pasa a `main` y se publica.** «Optimizando el pensamiento»
 > sustituye en lo publicado a «Moscas a cañonazos»: la rama local `juego/pensamiento` pasa a `main` por avance
 > directo y se sube a `origin/main` con permiso expreso de aleph, dado ese día. La nota de abajo se escribió

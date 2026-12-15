@@ -663,6 +663,41 @@
           "clausula": "Los textos del kit van bajo una licencia de textos y el código, bajo una de código."
         }
       ]
+    },
+    {
+      "id": "instrumento",
+      "n": 13,
+      "titulo": "Tres piezas, licencia en blanco",
+      "origen": "Instrumentum-sdk, repo hermano y público: tres piezas y ningún LICENSE. Una decía MIT y se le quitó.",
+      "clase": "decision",
+      "pregunta": "¿Qué se escribe en el hueco?",
+      "consecuencias": [
+        {
+          "quien": "glosa",
+          "dice": "Sin la palabra MIT, esa pieza queda como las otras: con los derechos reservados. Para que valga la de la casa, hay que escribirlo."
+        },
+        {
+          "quien": "fiel",
+          "dice": "Son tres piezas que se usan juntas. Pueden llevar la misma licencia o una cada una."
+        }
+      ],
+      "opciones": [
+        {
+          "texto": "Maná: en blanco, y mientras vale la de la casa",
+          "motivo": "Lo que no se especifica va, por ahora, con la de la casa o con su mejora.",
+          "clausula": "Instrumentum sale sin licencia propia; mientras se decide, vale la de la casa (GPL-3.0-or-later con la capa Animus Iocandi) o su mejora."
+        },
+        {
+          "texto": "Una para las tres",
+          "motivo": "Se instalan juntas.",
+          "clausula": "Las tres piezas llevan la misma licencia, por elegir."
+        },
+        {
+          "texto": "Cada pieza, la suya",
+          "motivo": "Cada una puede usarse sola.",
+          "clausula": "Cada pieza lleva su licencia, por elegir."
+        }
+      ]
     }
   ],
   "papel": {
