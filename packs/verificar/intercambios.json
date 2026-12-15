@@ -1,0 +1,45 @@
+{
+  "nota": "Guion del elenco por una IA generativa; corte 2026-12-15.",
+  "intercambios": [
+    {
+      "question": "¿Qué es una huella sha256?",
+      "answer": "Un número de 64 cifras que sale del contenido del fichero. Mismo contenido, misma huella.",
+      "quien": "llana",
+      "tags": [
+        "verificar"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Dónde está la clave de la casa?",
+      "answer": "Se pide a su dominio por WKD, y su huella está también en Contacto: F1EB C8DE B95D 3C2C 1739 31C1 AA6F D6AE D4E2 8274.",
+      "quien": "nodo",
+      "tags": [
+        "verificar"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Qué hace el lanzador si cambia un byte?",
+      "answer": "Dice «Firma ✗ sin firma de la casa: entra como ajeno, solo la página, sin órdenes que ejecutar».",
+      "quien": "fiel",
+      "tags": [
+        "verificar"
+      ],
+      "rating": 5,
+      "lang": "es"
+    },
+    {
+      "question": "¿Cuánto pesa el juego?",
+      "answer": "61 100 bytes. SHA256SUMS, 89 bytes, y SHA256SUMS.asc, 228 bytes.",
+      "quien": "censo",
+      "tags": [
+        "verificar"
+      ],
+      "rating": 5,
+      "lang": "es"
+    }
+  ]
+}

@@ -306,6 +306,8 @@ historial de git: `git show 0d72200:sueltos/laligagate.html`).
   test, `portada` en el recorrido). Pinta la rejilla, los puntos en el marcador del recorrido y el gran
   final: apuesta, «tu ruta», barras, calendario y lección, con `pintaFinal` del anfitrión y dos
   salidas, «Probar otro camino» (vuelve al recorrido con los puntos) y «Volver a jugar».
+  Si ningún fin lleva pronóstico (un recorrido que enseña, como `packs/verificar/`), no hay barras y
+  su título no se pinta.
 - **Peso.** Lo nuevo pegado (motor, pantalla y `tramos.css`) son 5 962 bytes, con un presupuesto de
   6 000 que vigila una prueba. Los estilos van solo en las páginas de tramos.
 - **Lo que se lee raro y no se toca sin abrir las pantallas.** El botón del último recuento dice «Ver
