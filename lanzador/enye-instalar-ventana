@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# enye-instalar-ventana <fichero.enye>
+# Lo que abre el doble clic en un .enye: «enye-juegos instalar <fichero>» en una ventana de Terminator, que es la que pide el
+# sí. La ruta va entrecomillada con printf %q: con -x, un Terminator ya abierto recibe los argumentos unidos y sin comillas,
+# y una ruta con espacios o con «;» se partiría. Por eso va por --command. Lo pone scripts/104-enye-tipo.sh, a mano y como
+# lo pondría lanzador-sdk (pack scriptorium, tipo-enye).
+set -euo pipefail
+[ -n "${1:-}" ] || { echo "uso: enye-instalar-ventana <fichero.enye>" >&2; exit 2; }
+f="$(realpath -- "$1")"
+# Espera siempre a Intro: si sale bien, también hay que poder leer el resumen.
+cmd="$HOME/.local/bin/enye-juegos instalar $(printf '%q' "$f"); echo; read -r -p '⏎ para cerrar ' _"
+exec terminator --title="Instalar · Ñ · juegos" --maximise --command="exec bash -lc $(printf '%q' "$cmd")"

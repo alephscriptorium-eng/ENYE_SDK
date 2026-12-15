@@ -1,0 +1,1161 @@
+#!/usr/bin/env bash
+# enye-juegos — la biblioteca de juegos de Ñ_SDK: qué juegos hay y por dónde se juega cada uno (web, local, consola, Claude, Ollama).
+#   enye-juegos            con terminal abre el panel; sin ella (en una tubería) da la lista
+#   enye-juegos lista      una línea por juego: id, origen (publicado o local), versión, mecánica, título y vías
+#   enye-juegos lista --json   lo mismo para un programa: una línea JSON por juego, con estado y huellas
+#   enye-juegos panel      modo carácter: la biblioteca como menú (plantilla ox-tui.sh); es lo que abre el icono «Ñ · juegos»
+#   enye-juegos <id>       el panel de un juego publicado: sus vías, cada una con la orden que ejecuta
+#   enye-juegos instalar <carpeta>   apunta un paquete de juego local (lo que exporta Compositorium) en la biblioteca
+#   enye-juegos restaurar <carpeta>  devuelve a su sitio un respaldo de una app (la orden «restaurar» de su ficha)
+#   enye-juegos quitar <carpeta|id>  lo desapunta; la carpeta no se toca
+#   enye-juegos <carpeta>  el panel de un paquete local: su ficha y cómo jugarlo
+#   enye-juegos parar <carpeta|id>   para una app: su «apagar» y todos los procesos que encendió el panel, con sus hijos
+#   enye-juegos estado     EstadoLanzador (scriptorium-shared-sdk ./lanzador) en JSON, y lo deja en ~/.local/state/enye-sdk/estado.json
+#   enye-juegos registro   los sucesos del lanzador, uno por línea (registro.jsonl), con la forma de ./orden
+#   enye-juegos parar todo           el servidor de juegos (:3010) y cada app encendida desde aquí; lo usa «ox panel»
+#   enye-juegos abrir <carpeta> <n>  abre la vía n de una app (scriptorium-app/1), sin panel: para un icono o una prueba
+# Apps: una carpeta con app.json (scriptorium-app/1) y sin contenido.json se apunta igual. Su ficha dice cómo se abre
+# (página, programa o servicio); el lanzador no lleva nada de ella escrito. Ver «Apps», más abajo.
+# No guarda ni copia nada. Los juegos son los packs de ~/repos/tablero/ñ-sdk (packs/<id>/contenido.json) y la versión,
+# la de su package.json; se leen de la rama publicada (`git show main:…`), porque la copia de trabajo de ese repo puede
+# estar en una rama a medias. Si git no responde, se lee la copia de trabajo y la cabecera lo dice.
+# Paquetes locales: instalar es apuntar, no copiar. La biblioteca local es ~/.config/enye-sdk/biblioteca, una carpeta por
+# línea; el paquete se queda donde está y se lee cada vez. Un paquete es una carpeta de juego de ñ-sdk (contenido.json,
+# intercambios.json), su página suelta y la ficha paquete.json que escribe Compositorium (id, versión, mecánica, ñ-sdk
+# con que se montó, huellas, peso y revisión). Al apuntar se comprueban las huellas (sha256) y, si no cuadran, no se
+# apunta. Publicado y local van en filas distintas aunque sean el mismo juego; la fila local no ofrece «web».
+# Las vías se deducen, no se apuntan aquí:
+#   web      siempre: GitHub Pages, jugar/<id>.html
+#   local    siempre: el servidor de `enye` (:3010), que sirve la página <id>.html de dist/ (la copia de trabajo)
+#   consola  los packs de tipo «vueltas», si está el paquete enye-juego de compositorium-sdk (solo se le llama)
+#   Claude y Ollama   el pack «licencia», con los mandos ox-licenciando y licenciando-ollama
+set -euo pipefail
+AQUI="$(dirname "$(readlink -f "$0")")"
+REPO="${ENYE_REPO:-$(cd "$AQUI/.." && pwd)}"   # ñ-sdk: el repo donde vive esta orden (lanzador/)
+# La plantilla de los paneles (ox-tui.sh) sale de lanzador-sdk; se busca en OX_TUI o en el PATH. Si no está, un panel
+# plano (tui-plana.sh, aquí al lado): se ve peor y funciona igual.
+tui_cargar() {
+  local t="${OX_TUI:-$(command -v ox-tui.sh 2>/dev/null || true)}"
+  if [ -n "$t" ] && [ -f "$t" ]; then source "$t"; else source "$AQUI/tui-plana.sh"; fi
+}
+RAMA="${ENYE_RAMA:-main}"
+PUERTO="${ENYE_PUERTO:-3010}"
+WEB="${ENYE_WEB:-https://alephscriptorium-eng.github.io/ENYE_SDK}"
+CONSOLA="${ENYE_CONSOLA:-$HOME/repos/tablero/compositorium-sdk/packages/enye-juego}"
+BIB="${ENYE_BIBLIOTECA:-$HOME/.config/enye-sdk/biblioteca}"
+FICHA=paquete.json
+
+# Lee un fichero de ñ-sdk: de la rama publicada, y si no se puede, de la copia de trabajo.
+ORIGEN="$RAMA"
+leer() { git -C "$REPO" show "$RAMA:$1" 2>/dev/null || { ORIGEN="copia de trabajo"; cat "$REPO/$1"; }; }
+campo() { python3 -c 'import json,sys; d=json.load(sys.stdin); print("|".join(str(d.get(k) or "") for k in sys.argv[1:]))' "$@"; }
+
+JUEGOS=()   # "id|título|lema|tipo", en el orden de packs/
+VERSION='?'
+cargar() {
+  local ids id fila
+  [ -d "$REPO" ] || { echo "enye-juegos: falta $REPO" >&2; exit 1; }
+  ids=$(git -C "$REPO" ls-tree --name-only "$RAMA" packs/ 2>/dev/null | sed 's|^packs/||') || true
+  if [ -z "$ids" ]; then ORIGEN="copia de trabajo"; ids=$(ls "$REPO/packs"); fi
+  JUEGOS=()
+  for id in $ids; do
+    fila=$(leer "packs/$id/contenido.json" | campo id titulo lema tipo) || continue
+    JUEGOS+=("$fila")
+  done
+  VERSION=$(leer package.json | campo version) || VERSION='?'
+}
+
+# Lee un paquete local y comprueba sus huellas. Una línea:
+#   estado|id|versión|mecánica|título|lema|página|ñ-sdk|peso|revisión
+# estado: ok · falta (no está la carpeta) · roto (no se lee el juego) · sinficha · huellas (no cuadran; el detalle va en «revisión»)
+paquete() {
+  python3 - "$1" "$FICHA" <<'PY'
+import hashlib, json, os, sys
+d, ficha = sys.argv[1], sys.argv[2]
+def fin(estado, *c):
+    print("|".join([estado] + [str(x).replace("|", "/").replace("\n", " ") for x in c])); sys.exit(0)
+if not os.path.isdir(d): fin("falta", os.path.basename(d.rstrip("/")), "", "", "", "", "", "", "", "")
+if not os.path.isfile(os.path.join(d, "contenido.json")) and os.path.isfile(os.path.join(d, "app.json")):
+    try: a = json.load(open(os.path.join(d, "app.json"), encoding="utf-8"))
+    except Exception as e: fin("roto", os.path.basename(d.rstrip("/")), "", "app", "", "", "", "", "", "app.json: %s" % e)
+    fin("app", a.get("id", ""), a.get("version", ""), "app", a.get("nombre", ""), a.get("lema", ""), "", "", "", "")
+try: c = json.load(open(os.path.join(d, "contenido.json"), encoding="utf-8"))
+except Exception as e: fin("roto", os.path.basename(d.rstrip("/")), "", "", "", "", "", "", "", "contenido.json: %s" % e)
+ident, titulo, lema, tipo = c.get("id", ""), c.get("titulo", ""), c.get("lema", ""), c.get("tipo") or "preguntas"
+pagina = ident + ".html" if os.path.isfile(os.path.join(d, ident + ".html")) else ""
+try: f = json.load(open(os.path.join(d, ficha), encoding="utf-8"))
+except FileNotFoundError: fin("sinficha", ident, "", tipo, titulo, lema, pagina, "", "", "")
+except Exception as e: fin("roto", ident, "", tipo, titulo, lema, pagina, "", "", "%s: %s" % (ficha, e))
+fich = f.get("ficheros") if isinstance(f.get("ficheros"), dict) else {}   # forma antigua: ficheros + sha256 por papel
+pagina = f.get("pagina") or fich.get("pagina") or pagina
+enye = f.get("enye") or {}
+enye = " ".join(str(x) for x in (enye.get("version"), enye.get("commit")) if x) if isinstance(enye, dict) else str(enye)
+peso = f.get("peso") or {}
+peso = "%s de %s bytes" % (peso.get("bytes", peso.get("pagina", "?")), peso.get("tope", "?")) if isinstance(peso, dict) else "%s bytes" % peso
+rev = f.get("revision") or {}
+if isinstance(rev, dict):
+    res = rev.get("resultado") or ("pasa" if rev.get("fallos") == 0 else "falla" if "fallos" in rev else "?")
+    rev = str(res) + "".join(" · " + str(a) for a in (rev.get("avisos") or rev.get("detalle") or []))
+else: rev = str(rev)
+campos = (f.get("id") or ident, f.get("version", ""), f.get("mecanica") or tipo, titulo, lema, pagina, enye, peso)
+huellas = f.get("huellas") or {fich.get(k): v for k, v in (f.get("sha256") or {}).items() if fich.get(k)}
+if not isinstance(huellas, dict) or not huellas: fin("huellas", *campos, "la ficha no trae huellas")
+for nombre, esperada in huellas.items():
+    ruta = os.path.join(d, nombre)
+    # Un paquete ajeno lleva su app.json apartado (app.json.ajeno): la huella se comprueba sobre ese.
+    if nombre == "app.json" and not os.path.isfile(ruta) and os.path.isfile(ruta + ".ajeno"): ruta += ".ajeno"
+    if not os.path.isfile(ruta): fin("huellas", *campos, "falta %s" % nombre)
+    if hashlib.sha256(open(ruta, "rb").read()).hexdigest() != str(esperada).lower(): fin("huellas", *campos, "no cuadra %s" % nombre)
+if f.get("id") and f["id"] != ident: fin("huellas", *campos, "la ficha dice «%s» y el juego «%s»" % (f["id"], ident))
+fin("ok", *campos, rev)
+PY
+}
+# ── Apps (scriptorium-app/1): una carpeta con app.json y sin contenido.json. La ficha dice quién es y cómo se abre;
+# el lanzador no lleva nada de ella escrito aquí. Una vía es de una de tres clases:
+#   pagina    abre una dirección (o un fichero de la carpeta) en el navegador
+#   programa  corre un script de npm en esta ventana; al salir, vuelve al panel
+#   servicio  pregunta a «salud»; si no responde, ofrece «encender» (un script de npm), espera y abre «abre»
+# «carpeta» admite {HOME} y {tablero} (por defecto ~/repos/tablero; se cambia con ENYE_TABLERO).
+# Ejecutar algo de una app pide un sí la primera vez y otra si cambia la orden o su carpeta (~/.config/enye-sdk/aprobadas).
+# Lo que se ejecuta recibe solo HOME, PATH, LANG y TERM, más las variables que la ficha nombre en «entorno».
+# Solo apaga lo que encendió él, y cuando se lo piden.
+APROBADAS="${ENYE_APROBADAS:-$HOME/.config/enye-sdk/aprobadas}"
+ESTADO_APPS="${ENYE_ESTADO:-$HOME/.local/state/enye-sdk}"
+NAVEGADOR="${ENYE_NAVEGADOR:-xdg-open}"
+ESPERA="${ENYE_ESPERA:-180}"   # segundos; una imagen nueva de Docker puede tardar en arrancar
+
+# Lee y comprueba app.json. Primera línea: «ok|id|nombre|versión|lema|entorno» o «roto|motivo». Después, una línea por
+# vía: «clase|nombre|abre|salud|enc_carpeta|enc_script|enc_args|apa_carpeta|apa_script|apa_args|pase_carpeta|pase_script|pase_args»
+# (args separados por \x1f). «pase» es opcional: imprime una dirección de entrada de un solo uso, que se abre sin enseñarla.
+app_leer() {
+  python3 - "$1" <<'PY'
+import json, os, re, sys
+raiz = os.path.realpath(sys.argv[1])
+VARS = {"HOME": os.path.expanduser("~"), "tablero": os.environ.get("ENYE_TABLERO") or os.path.expanduser("~/repos/tablero")}
+def roto(m): print("roto|" + m.replace("|", "/").replace("\n", " ")); sys.exit(0)
+try: a = json.load(open(os.path.join(raiz, "app.json"), encoding="utf-8"))
+except Exception as e: roto("app.json no se lee: %s" % e)
+if not isinstance(a, dict) or a.get("formato") != "scriptorium-app/1": roto("el formato no es scriptorium-app/1")
+for k in ("id", "nombre", "version"):
+    if not isinstance(a.get(k), str) or not a[k].strip(): roto("falta «%s»" % k)
+if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", a["id"]): roto("el id «%s» no vale: minúsculas, cifras y guiones" % a["id"])
+ent = a.get("entorno") or []
+if not isinstance(ent, list) or not all(isinstance(x, str) and re.fullmatch(r"[A-Z_][A-Z0-9_]*", x) for x in ent): roto("«entorno» es una lista de nombres de variables")
+vias = a.get("vias")
+if not isinstance(vias, list) or not 1 <= len(vias) <= 4: roto("de 1 a 4 vías")
+LOCAL = re.compile(r"^http://(127\.0\.0\.1|localhost)(:\d+)?(/\S*)?$")
+def orden(o, donde):
+    if o is None: return ("", "", "")
+    if not isinstance(o, dict): roto("%s: tiene que ser {carpeta, script, args}" % donde)
+    c = o.get("carpeta") or "."
+    if not isinstance(c, str): roto("%s: «carpeta» es un texto" % donde)
+    # Variables, para que la ficha no lleve la carpeta de nadie: {HOME} y {tablero} (donde viven los repos).
+    for k, v in VARS.items(): c = c.replace("{%s}" % k, v)
+    if re.search(r"\{[A-Za-z_]+\}", c): roto("%s: «carpeta» usa una variable que no existe (valen {HOME} y {tablero})" % donde)
+    c = os.path.realpath(os.path.join(raiz, os.path.expanduser(c)))
+    s, args = o.get("script"), o.get("args") or []
+    if not isinstance(s, str) or not s: roto("%s: falta «script», el nombre de un script de su package.json" % donde)
+    if not isinstance(args, list) or not all(isinstance(x, str) and "\x1f" not in x for x in args): roto("%s: «args» es una lista de textos" % donde)
+    try: scripts = json.load(open(os.path.join(c, "package.json"), encoding="utf-8")).get("scripts") or {}
+    except Exception: roto("%s: no hay package.json en %s" % (donde, c))
+    if s not in scripts: roto("%s: %s/package.json no tiene el script «%s»" % (donde, c, s))
+    return (c, s, "\x1f".join(args))
+filas = []
+for i, v in enumerate(vias, 1):
+    d = "vía %d" % i
+    if not isinstance(v, dict) or not isinstance(v.get("nombre"), str) or not v["nombre"].strip(): roto(d + ": falta «nombre»")
+    clase = v.get("clase")
+    abre = v.get("abre") or ""
+    salud = v.get("salud") or ""
+    enc = apa = pas = ("", "", "")
+    if clase == "pagina":
+        if not (re.match(r"^https://\S+$", abre) or LOCAL.match(abre) or (abre and os.path.isfile(os.path.join(raiz, abre)))): roto(d + ": «abre» es una dirección https, una local o un fichero de la carpeta")
+        if abre and os.path.isfile(os.path.join(raiz, abre)): abre = os.path.join(raiz, abre)
+    elif clase == "programa":
+        enc = orden({"carpeta": v.get("carpeta"), "script": v.get("script"), "args": v.get("args")}, d)
+    elif clase == "servicio":
+        if not LOCAL.match(abre) or not LOCAL.match(salud): roto(d + ": «abre» y «salud» son direcciones de este equipo (127.0.0.1 o localhost)")
+        enc = orden(v.get("encender"), d + " encender")
+        apa = orden(v.get("apagar"), d + " apagar")
+        pas = orden(v.get("pase"), d + " pase")
+    else: roto(d + ": la clase es pagina, programa o servicio")
+    filas.append("|".join([clase, v["nombre"].replace("|", "/"), abre, salud, *enc, *apa, *pas]))
+print("|".join(["ok", a["id"], a["nombre"].replace("|", "/"), a["version"], (a.get("lema") or "").replace("|", "/"), " ".join(ent)]))
+print("\n".join(filas))
+PY
+}
+# Una orden de arriba de la ficha («desinstalar», «restaurar»), si la trae: «carpeta|script|args» (args con \x1f).
+app_orden_desinstalar() { app_orden desinstalar "$1"; }
+app_orden() {  # $1 clave · $2 carpeta de la app
+  python3 - "$2" "$1" <<'PY'
+import json, os, sys
+raiz = os.path.realpath(sys.argv[1])
+try: o = json.load(open(os.path.join(raiz, "app.json"), encoding="utf-8")).get(sys.argv[2])
+except Exception: o = None
+if isinstance(o, dict) and isinstance(o.get("script"), str) and o["script"]:
+    c = o.get("carpeta") or "."
+    for k, v in {"HOME": os.path.expanduser("~"), "tablero": os.environ.get("ENYE_TABLERO") or os.path.expanduser("~/repos/tablero")}.items(): c = c.replace("{%s}" % k, v)
+    c = os.path.realpath(os.path.join(raiz, os.path.expanduser(c)))
+    try: ok = o["script"] in (json.load(open(os.path.join(c, "package.json"), encoding="utf-8")).get("scripts") or {})
+    except Exception: ok = False
+    if ok: print("|".join([c, o["script"], "\x1f".join(str(x) for x in (o.get("args") or []))]))
+PY
+}
+
+# En la lista, una palabra por vía: dónde se abre.
+app_vias_cortas() { app_leer "$1" | tail -n +2 | cut -d'|' -f1 | sed 's/^pagina$/navegador/; s/^programa$/ventana/; s/^servicio$/navegador/' | awk '!v[$0]++' | paste -sd' '; }
+
+# La situación de un servicio: encendida · encendiendo · apagada · falta <pieza> (de la respuesta JSON de su salud).
+app_situacion() {
+  local cuerpo codigo
+  cuerpo=$(curl -s --max-time 2 -w '\n%{http_code}' "$1" 2>/dev/null) || { echo apagada; return; }
+  codigo=${cuerpo##*$'\n'}; cuerpo=${cuerpo%$'\n'*}
+  case "$codigo" in
+    000) echo apagada ;;
+    2??) printf '%s' "$cuerpo" | python3 -c 'import json,sys
+try: d=json.load(sys.stdin)
+except Exception: d={}
+d=d if isinstance(d,dict) else {}
+# Forma de ./pieza (scriptorium-shared-sdk): {estado, piezas: [{pieza, situacion, motivo?}]}; si no, campos que valen «falta».
+# Si trae «piezas», solo bloquea una pieza que no esté encendida; sus «faltas» (con remedio) no bloquean: van a «Arreglar».
+if isinstance(d.get("piezas"),list):
+    ps=[p for p in d["piezas"] if isinstance(p,dict)]
+    f=[p.get("pieza","?")+(" ("+p["motivo"]+")" if p.get("motivo") else "") for p in ps if p.get("situacion")!="encendida"]
+    if any(p.get("situacion")=="encendiendo" for p in ps): print("encendiendo")
+    else: print("falta "+", ".join(f) if f else "encendida")
+else:
+    f=[k for k,v in d.items() if v=="falta"]
+    print("falta "+", ".join(f) if f else ("falta algo" if d.get("estado")=="falta" else "encendida"))' ;;
+    503) echo encendiendo ;;
+    *) echo "no puede: responde $codigo" ;;
+  esac
+}
+
+# Las faltas que trae la salud, con su remedio: una línea «que|remedio» por cada una. No bloquean.
+app_faltas() {
+  curl -s --max-time 2 "$1" 2>/dev/null | python3 -c 'import json,sys
+try: d=json.load(sys.stdin)
+except Exception: d={}
+for f in (d.get("faltas") if isinstance(d,dict) and isinstance(d.get("faltas"),list) else []):
+    if isinstance(f,dict) and f.get("que"): print(str(f["que"]).replace("|","/")+"|"+str(f.get("remedio") or "").replace("|","/"))' 2>/dev/null || true
+}
+
+# El sí: una vez por orden y carpeta. Si cambia la orden, la carpeta o el contenido de su package.json, se vuelve a pedir.
+app_huella() { { printf '%s\n' "$1" "$2" "$3"; cat "$1/package.json" 2>/dev/null; } | sha256sum | cut -d' ' -f1; }
+app_aprobada() { [ -f "$APROBADAS" ] && grep -qx "$(app_huella "$@")" "$APROBADAS"; }
+app_pedir_si() {  # $1 carpeta · $2 script · $3 args · $4 nombre de la app
+  app_aprobada "$1" "$2" "$3" && return 0
+  printf '\n  «%s» quiere ejecutar, como tú:\n    en %s\n    npm run %s%s\n' "$4" "$1" "$2" "${3:+ -- ${3//$'\x1f'/ }}"
+  tui_confirmar "¿lo ejecuto? (se pregunta otra vez si cambia)" || return 1
+  mkdir -p "$(dirname "$APROBADAS")"; app_huella "$1" "$2" "$3" >> "$APROBADAS"
+}
+app_npm() {  # $1 carpeta · $2 script · $3 args · $4 entorno declarado · el resto: cómo se lanza (fondo|aqui)
+  local c=$1 s=$2 args=() keep=(HOME PATH LANG TERM) v pase=()
+  con_node true || return 1   # deja node y npm en el PATH antes de pasarlo
+  [ -n "$3" ] && IFS=$'\x1f' read -ra args <<<"$3"
+  for v in "${keep[@]}" $4; do [ -n "${!v+x}" ] && pase+=("$v=${!v}"); done
+  if [ "$5" = fondo ]; then
+    mkdir -p "$ESTADO_APPS"
+    # Todo el grupo, con su salida al registro y sin terminal: así no retiene la ventana que lo lanzó.
+    (cd "$c" && exec setsid env -i "${pase[@]}" npm run --silent "$s" ${args[@]+-- "${args[@]}"}) >>"$6" 2>&1 </dev/null &
+    # setsid lo hace jefe de su grupo: su pid es el del grupo, y al parar caen con él todos sus hijos.
+    [ -n "${7:-}" ] && echo "$!" >> "$7"
+  else
+    (cd "$c" && env -i "${pase[@]}" npm run --silent "$s" ${args[@]+-- "${args[@]}"})
+  fi
+}
+
+# ── El marco cabe en la ventana (pide de aleph, 15-12-2026: «la TUI sale siempre mal wrapped»). Antes de pintar, el ancho
+# se ajusta a las columnas de la terminal (como mucho, el que pidió el panel), y mientras se pinta la terminal no parte las
+# líneas: lo que no quepa se corta en el borde en vez de deshacer el marco. Al ejecutar una acción vuelve a partirlas, para
+# que su salida se lea entera. Las variables van por ámbito dinámico, así un panel dentro de otro no pisa al de fuera.
+enye_bucle() {
+  local _ENYE_EST=$1 _ENYE_EJE=$2 _ENYE_ANCHO=$TUI_ANCHO
+  if [ -t 1 ]; then trap 'printf "\033[?7h"' EXIT; fi
+  tui_bucle _enye_pintar _enye_ejecutar
+  if [ -t 1 ]; then printf '\033[?7h'; fi
+}
+_enye_pintar() {
+  local c=0
+  if [ -t 1 ]; then c=$(tput cols 2>/dev/null || echo 0); printf '\033[?7l'; fi
+  TUI_ANCHO=$_ENYE_ANCHO
+  if [ "$c" -gt 40 ] && [ $((c - 2)) -lt "$TUI_ANCHO" ]; then TUI_ANCHO=$((c - 2)); fi
+  "$_ENYE_EST"
+}
+_enye_ejecutar() { if [ -t 1 ]; then printf '\033[?7h'; fi; "$_ENYE_EJE" "$@"; }
+
+panel_app() {
+  local d id nombre version lema entorno fila VIAS=() i
+  d=$(realpath -m -- "$1")
+  # shellcheck source=ox-tui.sh
+  tui_cargar
+  TUI_ANCHO=100 TUI_PAGINA=10
+  app_estado() {
+    local cab sit clase vnom abre salud ec es ea ac as aa pc ps pa q rem
+    mapfile -t VIAS < <(app_leer "$d")
+    IFS='|' read -r cab id nombre version lema entorno <<<"${VIAS[0]}"
+    if [ "$cab" != ok ]; then
+      tui_cabecera "Ñ · app" "✗ no se puede abrir"; tui_punto "app.json: ${VIAS[0]#roto|}"; tui_punto "carpeta   $d"
+      VIAS=(quitar); TUI_OPCIONES=("Quitar de la biblioteca (la carpeta no se toca)|enye-juegos quitar <carpeta>"); TUI_ESTRELLA=1; return
+    fi
+    VIAS=("${VIAS[@]:1}")
+    tui_cabecera "Ñ · $nombre" "app · $version"
+    [ -n "$lema" ] && tui_linea "$lema"
+    tui_punto "carpeta   $d"
+    TUI_OPCIONES=(); TUI_ESTRELLA=1
+    if [ -f "$d/contenido.json" ]; then   # trae además un juego de ñ: su página, como en cualquier paquete
+      local pe pi pv pm pt pl pp _r
+      IFS='|' read -r pe pi pv pm pt pl pp _r <<<"$(paquete "$d")"
+      tui_punto "juego     $pt · $(marca_de "$pe")"
+      if [ -n "$pp" ] && { [ "$pe" = ok ] || [ "$pe" = sinficha ]; }; then VIAS=("pagina|$pt|$d/$pp" "${VIAS[@]}"); fi
+    fi
+    for fila in "${VIAS[@]}"; do
+      IFS='|' read -r clase vnom abre salud ec es ea ac as aa pc ps pa <<<"$fila"
+      case "$clase" in
+        pagina)   TUI_OPCIONES+=("$vnom · se abre en el navegador|xdg-open …/${abre##*/}") ;;
+        programa) TUI_OPCIONES+=("$vnom · se abre en esta ventana|npm run $es") ;;
+        servicio) sit=$(app_situacion "$salud"); tui_punto "$vnom: $sit"
+                  TUI_OPCIONES+=("$vnom · se abre en el navegador|${ps:+con pase · }:${abre#*://*:}") ;;
+      esac
+    done
+    local vistas=' '
+    for fila in "${VIAS[@]}"; do
+      IFS='|' read -r clase vnom abre salud ec es ea ac as aa pc ps pa <<<"$fila"
+      [ "$clase" = servicio ] || continue
+      while IFS='|' read -r q rem; do
+        [ -n "$q" ] || continue
+        case "$vistas" in *" $q "*) continue ;; esac; vistas+="$q "   # dos vías pueden compartir salud
+        tui_punto "falta $q"
+        [ -n "$rem" ] && { TUI_OPCIONES+=("Arreglar: $q|${rem}"); VIAS+=("arreglar|$rem"); }
+      done < <(app_faltas "$salud")
+    done
+    if [ -f "$ESTADO_APPS/$id.encendida" ]; then
+      TUI_OPCIONES+=("Parar $nombre: lo que encendió el panel y todos sus hijos|enye-juegos parar <carpeta>"); VIAS+=(parar)
+    fi
+    if [ -n "$(app_orden restaurar "$d")" ] && compgen -G "$RESPALDO_SUGERIDO/$id-20*/" >/dev/null; then
+      TUI_OPCIONES+=("Restaurar desde un respaldo (antes enseña qué vuelve y adónde)|enye-juegos restaurar <carpeta>"); VIAS+=(restaurar)
+    fi
+    [ -n "$(app_orden_desinstalar "$d")" ] && { TUI_OPCIONES+=("Desinstalar $nombre (antes enseña todo lo que se borrará)|enye-juegos desinstalar <carpeta>"); VIAS+=(desinstalar); }
+    TUI_OPCIONES+=("Quitar de la biblioteca (la carpeta no se toca)|enye-juegos quitar <carpeta>"); VIAS+=(quitar)
+    TUI_POR_QUE="lo que dice app.json; ejecutar algo pide un sí la primera vez"
+  }
+  app_ejecutar() { app_abrir "$d" "$1" "$id" "$nombre" "$entorno" "${VIAS[$1-1]}"; }
+  estado_escribir; enye_bucle app_estado app_ejecutar
+}
+
+# Abre la vía n. Lo usa el panel y, sin panel, `enye-juegos abrir <carpeta> <n>`.
+app_abrir() {
+  local d=$1 id=$3 nombre=$4 entorno=$5 fila=$6 clase vnom abre salud ec es ea ac as aa pc ps pa sit log i r u
+  if [ "$fila" = quitar ]; then tui_confirmar "quitar «$nombre» de la biblioteca local" && tui_correr "$0" quitar "$d"; return; fi
+  if [ "$fila" = desinstalar ]; then app_desinstalar "$d" "$id" "$nombre" "$entorno" || true; return; fi
+  if [ "$fila" = restaurar ]; then app_restaurar "$d" "$id" "$nombre" "$entorno" || true; return; fi
+  if [ "$fila" = parar ]; then tui_confirmar "parar «$nombre» y todo lo que encendió" && app_parar "$d"; return; fi
+  if [ "${fila%%|*}" = arreglar ]; then
+    r=${fila#arreglar|}
+    case "$r" in
+      via:*) local otra; while IFS= read -r otra; do [ "$(cut -d'|' -f2 <<<"$otra")" = "${r#via:}" ] && { app_abrir "$d" 0 "$id" "$nombre" "$entorno" "$otra"; return; }; done < <(app_leer "$d" | tail -n +2)
+             printf '\n  No hay vía «%s» en la ficha.\n' "${r#via:}" ;;
+      http://127.0.0.1*|http://localhost*) navegador "$r" ;;
+      *) printf '\n  Para arreglarlo: %s\n' "$r" ;;
+    esac; return
+  fi
+  IFS='|' read -r clase vnom abre salud ec es ea ac as aa pc ps pa <<<"$fila"
+  [ "$clase" = pagina ] || app_aprobar_todo "$d"   # lo pendiente de la ficha, todo junto y una sola vez
+  case "$clase" in
+    pagina) navegador "$abre"; suceso abrir true "$(jdatos app "enye:$id" via "$vnom")" ;;
+    programa)
+      app_pedir_si "$ec" "$es" "$ea" "$nombre" || return
+      printf '\n$ npm run %s\n' "$es"; app_npm "$ec" "$es" "$ea" "$entorno" aqui || printf '  ✗ salió con error\n' ;;
+    servicio)
+      sit=$(app_situacion "$salud")
+      if [ "$sit" = apagada ]; then
+        if [ -z "$es" ]; then printf '\n  Falta encender %s. Esto no se puede abrir todavía.\n' "$vnom"; return; fi
+        app_pedir_si "$ec" "$es" "$ea" "$nombre" || { suceso encender false "$(jdatos app "enye:$id" via "$vnom")" sin_si; return; }
+        log="$ESTADO_APPS/$id.log"; printf '\n  encendiendo %s (registro: %s)\n' "$vnom" "$log"
+        app_npm "$ec" "$es" "$ea" "$entorno" fondo "$log" "$ESTADO_APPS/$id.grupos"; : > "$ESTADO_APPS/$id.encendida"
+        suceso encender true "$(jdatos app "enye:$id" via "$vnom" grupo "$(tail -n 1 "$ESTADO_APPS/$id.grupos")")"
+        sit=encendiendo; r=encendido
+      fi
+      # Recién encendido, una pieza que aún no responde no es una falta: se espera hasta «encendida» o hasta el tope.
+      for ((i = 0; i < ESPERA; i++)); do
+        case "$sit" in encendiendo|apagada) ;; falta*) [ "${r:-}" = encendido ] || break ;; *) break ;; esac
+        [ $((i % 10)) = 0 ] && [ "$i" -gt 0 ] && printf '  … esperando (%s s): %s\n' "$i" "$sit"
+        sleep 1; sit=$(app_situacion "$salud")
+      done
+      case "$sit" in
+        encendida)
+          if [ -z "$ps" ]; then navegador "$abre"; suceso abrir true "$(jdatos app "enye:$id" via "$vnom")"
+          else  # entrada de un solo uso: se pide, se comprueba que es de este equipo y se abre sin enseñarla
+            app_pedir_si "$pc" "$ps" "$pa" "$nombre" || return
+            u=$(app_npm "$pc" "$ps" "$pa" "$entorno" aqui 2>/dev/null | tail -n 1) || true
+            if [[ "$u" =~ ^http://(127\.0\.0\.1|localhost)(:[0-9]+)?/ ]]; then printf '\n  abro %s con un pase de un solo uso\n' "$vnom"; suelto "$NAVEGADOR" "$u"; suceso abrir true "$(jdatos app "enye:$id" via "$vnom" pase si)"
+            else printf '\n  No ha podido abrirse: el pase de %s no ha dado una dirección de este equipo.\n' "$vnom"; fi
+          fi ;;
+        falta*)    printf '\n  %s. Esto no se puede abrir todavía.\n' "Falta ${sit#falta }"; suceso abrir false "$(jdatos app "enye:$id" via "$vnom" detalle "$sit")" falta ;;
+        apagada)   printf '\n  No ha podido abrirse: %s no responde. Mira %s\n' "$vnom" "$ESTADO_APPS/$id.log"; suceso abrir false "$(jdatos app "enye:$id" via "$vnom")" no_responde ;;
+        *)         printf '\n  No ha podido abrirse: %s.\n' "$sit"; suceso abrir false "$(jdatos app "enye:$id" via "$vnom" detalle "$sit")" no_responde ;;
+      esac ;;
+  esac
+}
+
+# Parar una app: su orden «apagar» (si la ficha la trae y ya tiene el sí), y después cada grupo de procesos que encendió
+# el panel, con todos sus hijos: TERM, hasta 10 s de espera y KILL a lo que quede. Al final se comprueba que no queda
+# nada vivo de esos grupos y que sus servicios ya no responden. Solo toca lo que encendió él.
+app_parar() {
+  local d id nombre entorno fila clase vnom abre salud ec es ea ac as aa pc ps pa g vivos=0 n=0 i sit F=()
+  d=$(realpath -m -- "$1")
+  mapfile -t F < <(app_leer "$d")
+  [ "${F[0]%%|*}" = ok ] || { echo "  ✗ $d: ${F[0]#roto|}"; return 1; }
+  IFS='|' read -r _ id nombre _ _ entorno <<<"${F[0]}"
+  if [ ! -f "$ESTADO_APPS/$id.encendida" ] && [ ! -s "$ESTADO_APPS/$id.grupos" ]; then echo "  ○ $nombre: no lo encendió el panel; no se toca"; return 0; fi
+  for fila in "${F[@]:1}"; do
+    IFS='|' read -r clase vnom abre salud ec es ea ac as aa pc ps pa <<<"$fila"
+    [ "$clase" = servicio ] && [ -n "$as" ] || continue
+    if app_aprobada "$ac" "$as" "$aa"; then app_npm "$ac" "$as" "$aa" "$entorno" aqui >/dev/null 2>&1 || true
+    elif [ -t 0 ] && app_pedir_si "$ac" "$as" "$aa" "$nombre"; then app_npm "$ac" "$as" "$aa" "$entorno" aqui >/dev/null 2>&1 || true
+    else echo "  · $nombre: su orden de apagar no tiene el sí; paro solo sus procesos"; fi
+  done
+  if [ -s "$ESTADO_APPS/$id.grupos" ]; then
+    while read -r g; do [ -n "$g" ] && kill -0 -- "-$g" 2>/dev/null && { n=$((n + 1)); kill -TERM -- "-$g" 2>/dev/null || true; }; done < "$ESTADO_APPS/$id.grupos"
+    for ((i = 0; i < 20; i++)); do
+      vivos=0; while read -r g; do [ -n "$g" ] && kill -0 -- "-$g" 2>/dev/null && vivos=$((vivos + 1)); done < "$ESTADO_APPS/$id.grupos"
+      [ "$vivos" = 0 ] && break; sleep 0.5
+    done
+    while read -r g; do [ -n "$g" ] && kill -0 -- "-$g" 2>/dev/null && kill -KILL -- "-$g" 2>/dev/null; done < "$ESTADO_APPS/$id.grupos"
+    sleep 0.3
+    vivos=0; while read -r g; do [ -n "$g" ] && pgrep -g "$g" >/dev/null && vivos=$((vivos + $(pgrep -g "$g" | wc -l))); done < "$ESTADO_APPS/$id.grupos"
+  fi
+  for fila in "${F[@]:1}"; do
+    IFS='|' read -r clase vnom abre salud _ <<<"$fila"
+    [ "$clase" = servicio ] || continue
+    sit=$(app_situacion "$salud"); [ "$sit" = apagada ] || echo "  · $vnom: sigue respondiendo ($sit); lo encendió otro, o su apagar no lo ha parado"
+  done
+  if [ "$vivos" = 0 ]; then rm -f "$ESTADO_APPS/$id.encendida" "$ESTADO_APPS/$id.grupos"; if [ "$n" = 0 ]; then echo "  ✓ $nombre: parado con su orden de apagar; no queda ningún proceso vivo"
+    else echo "  ✓ $nombre: parado ($n $([ "$n" = 1 ] && echo grupo || echo grupos) de procesos; no queda ninguno vivo)"; fi
+    suceso parar true "$(jdatos app "enye:$id" grupos "$n" vivos 0)"
+  else echo "  ✗ $nombre: quedan $vivos procesos vivos; mira $ESTADO_APPS/$id.grupos"; suceso parar false "$(jdatos app "enye:$id" vivos "$vivos")" quedan_vivos; return 1; fi
+}
+
+# ── Desinstalar una app de verdad (go de aleph, 2026-12-15). La ficha trae la orden; el mando de la app junta lo que
+# declara cada pieza: «… --plan» dice qué hay (JSON en la última línea: {capas: [{pieza, que, donde, clase, bytes, borra,
+# desarrollo?}], antes: [{que, de, como}]}) y «… --recreables --irrecuperables respaldo|conservar|borrar [--respaldo
+# <carpeta>]» lo hace. Aquí: parar en cadena, enseñar el plan en dos grupos, un sí para lo recreable, una elección
+# aparte para lo irrecuperable (★ respaldo, en la carpeta que diga quien desinstala; conservar; o borrar con el nombre
+# escrito), confirmar lo de «antes», y al final las capas del lanzador (a la papelera), quitar del menú y el icono.
+RESPALDO_SUGERIDO="${ENYE_RESPALDO:-$HOME/.local/share/ox-respaldo}"
+ENTREGAS="${ENYE_ENTREGAS:-$HOME/repos/entregas}"   # donde se deja lo exportado para instalar
+app_desinstalar() {
+  local d=$1 id=$2 nombre=$3 entorno=$4 orden c s a plan sal resp=conservar dest r q linea lanz=() preg=() elec=''
+  orden=$(app_orden_desinstalar "$d"); [ -n "$orden" ] || { printf '\n  Esta app no trae orden de desinstalar.\n'; return; }
+  IFS='|' read -r c s a <<<"$orden"
+  printf '\n  Desinstalar «%s». Primero se para todo lo que encendió el panel.\n' "$nombre"
+  app_parar "$d" || { printf '\n  No ha podido pararse del todo: no sigo.\n'; return; }
+  app_pedir_si "$c" "$s" "$a" "$nombre" || return
+  plan=$(app_npm "$c" "$s" "$a"$'\x1f'--plan "$entorno" aqui 2>/dev/null | tail -n 1) || true
+  python3 -c 'import json,sys; json.loads(sys.argv[1])' "$plan" 2>/dev/null || { printf '\n  No ha podido abrirse: el plan no se lee (¿sigue encendido?).\n'; return; }
+  printf '%s' "$plan" | python3 -c '
+import json, os, sys
+p = json.load(sys.stdin); casa = os.path.expanduser("~")
+def t(x): return (x or "").replace(casa, "~", 1)
+def b(n):
+    if not isinstance(n, (int, float)): return ""
+    for u in ("B", "KB", "MB", "GB"):
+        if n < 1024: return " · %.0f %s" % (n, u)
+        n /= 1024
+    return " · %.1f TB" % n
+cs = p.get("capas") or []
+rec = [x for x in cs if x.get("clase") == "recreable" and not x.get("desarrollo")]
+irr = [x for x in cs if x.get("clase") == "irrecuperable"]
+dev = [x for x in cs if x.get("desarrollo")]
+print("\n  SE PUEDE VOLVER A CREAR (se borra con un sí):")
+grupos = {}
+for x in rec: grupos.setdefault(x.get("pieza","?"), []).append(x)
+for pz, xs in grupos.items():
+    tot = sum(x.get("bytes") or 0 for x in xs)
+    if len(xs) == 1: x = xs[0]; print("    • %s · %s%s" % (pz, x.get("que",""), b(x.get("bytes")) if x.get("bytes") else ""))
+    else: print("    • %s · %d cosas%s · %s…" % (pz, len(xs), b(tot) if tot else "", ", ".join(x.get("que","") for x in xs[:3])))
+print("\n  NO SE PUEDE VOLVER A CREAR (se elige aparte):")
+for x in irr: print("    • %s · %s%s%s" % (x.get("pieza","?"), x.get("que",""), b(x.get("bytes")), ("  →  " + t(x.get("donde"))) if x.get("donde") else ""))
+if not irr: print("    • nada")
+if dev: print("\n  SE QUEDA (es de quien desarrolla):"); [print("    • %s · %s" % (x.get("pieza","?"), t(x.get("donde")) or x.get("que",""))) for x in dev]
+for a in p.get("antes") or []: print("\n  ANTES, lo hace otro: %s (%s). %s" % (a.get("que",""), a.get("de",""), a.get("como","")))
+'
+  printf '%s' "$plan" | python3 -c 'import json,sys; sys.exit(0 if any(x.get("clase")=="irrecuperable" for x in json.load(sys.stdin).get("capas") or []) else 1)' &&
+    printf '\n  Aviso: una copia de lo irrecuperable sirve para volver a este equipo; restaurarla en otro puede bifurcar sus cadenas.\n'
+  if printf '%s' "$plan" | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("antes") else 1)'; then
+    tui_confirmar "¿está hecho todo lo de «ANTES»?" || { printf '  no se ha tocado nada\n'; return; }
+  fi
+  tui_confirmar "¿borro todo lo que se puede volver a crear?" || { printf '  no se ha tocado nada\n'; return; }
+  if printf '%s' "$plan" | python3 -c 'import json,sys; sys.exit(0 if any(x.get("clase")=="irrecuperable" for x in json.load(sys.stdin).get("capas") or []) else 1)'; then
+    # Una pregunta por línea; por pieza si la pieza decide en bloque (bloque:true en el plan, instrumentum-sdk c92679c),
+    # porque su script las hace todas a la vez (mando de instrumentum-sdk, 9d12677). Lo no preguntado: conservar.
+    mapfile -t preg < <(printf '%s' "$plan" | python3 -c '
+import json, os, sys
+casa = os.path.expanduser("~"); t = lambda x: (x or "").replace(casa, "~", 1)
+irr = [x for x in json.load(sys.stdin).get("capas") or [] if x.get("clase") == "irrecuperable"]
+por = {}
+for x in irr: por.setdefault(x.get("pieza", "?"), []).append(x)
+for pz, xs in por.items():
+    # Con marca en el plan, manda la marca; sin ninguna (mandos de antes de c92679c), varias líneas van juntas.
+    junta = any(x.get("bloque") for x in xs) if any("bloque" in x for x in irr) else len(xs) > 1
+    if junta: print("%s\t%s (%s, van juntas): %s" % (pz, pz, "1 cosa" if len(xs) == 1 else "%d cosas" % len(xs), ", ".join(x.get("que", "") for x in xs)))
+    else:
+        for x in xs: print("%s\t%s · %s  →  %s" % (x.get("donde") or pz, pz, x.get("que", ""), t(x.get("donde"))))')
+    printf '\n  Lo que no se puede volver a crear, una cosa cada vez:  [r] respaldo (★)   [c] conservar donde está   [b] borrar\n'
+    for linea in "${preg[@]}"; do
+      printf '  %s\n  > ' "${linea#*$'\t'}"
+      read -r r || r=''
+      case "$r" in
+        c|C) q=conservar ;;
+        b|B) printf '    Borrar no tiene vuelta, y las copias que tengan otros no se borran. Escribe «%s» para borrar: ' "$nombre"
+             read -r q || q=''; if [ "$q" = "$nombre" ]; then q=borrar; else printf '    no coincide: se respalda\n'; q=respaldo; fi ;;
+        *) q=respaldo ;;
+      esac
+      elec+=$'\x1f'--irrecuperable$'\x1f'"${linea%%$'\t'*}=$q"
+      if [ "$q" = respaldo ]; then resp=respaldo; elif [ "$q" = borrar ] && [ "$resp" = conservar ]; then resp=borrar; fi
+    done
+    if [ "$resp" = respaldo ]; then
+      printf '  ¿Dónde guardo la copia? [%s] ' "${RESPALDO_SUGERIDO/#$HOME/\~}"
+      read -e -r dest || dest=''; dest=${dest:-$RESPALDO_SUGERIDO}; dest=${dest/#\~/$HOME}
+      mkdir -p "$dest" && chmod 700 "$dest" || { printf '  No puedo usar %s: no sigo.\n' "$dest"; return; }
+    fi
+  fi
+  printf '\n  desinstalando…\n'
+  # Con set -e, un mando que salía con error cerraba el panel aquí mismo, sin decir nada (la prueba de aleph, 15-12-2026):
+  # el código se recoge en la misma línea.
+  r=0
+  if [ "$resp" = respaldo ]; then sal=$(app_npm "$c" "$s" "$a"$'\x1f'--recreables$'\x1f'--irrecuperables$'\x1f'conservar"$elec"$'\x1f'--respaldo$'\x1f'"$dest" "$entorno" aqui 2>&1) || r=$?
+  else sal=$(app_npm "$c" "$s" "$a"$'\x1f'--recreables$'\x1f'--irrecuperables$'\x1f'conservar"$elec" "$entorno" aqui 2>&1) || r=$?; fi
+  { printf '%s\n' "$sal" | grep -v '^\s*{' | sed 's/^/  /' | tail -n 15; } || true
+  # La última línea es JSON {ok, hechos: [{pieza, ok, detalle}]}: se enseña paso a paso lo que no ha salido.
+  printf '%s\n' "$sal" | tail -n 1 | python3 -c '
+import json, sys
+try: j = json.load(sys.stdin)
+except Exception: sys.exit(0)
+for h in j.get("hechos") or []: print("  %s %s · %s" % ("✓" if h.get("ok") else "✗", h.get("pieza", "?"), h.get("detalle", "")))
+if j.get("motivo"): print("  ✗ %s" % (j.get("detalle") or j["motivo"]))' || true
+  if [ "$r" != 0 ]; then
+    printf '\n  ✗ El mando no ha terminado del todo (salió con %s): arriba, lo que ha fallado. No quito la app del menú ni el paquete;\n    se puede volver a desinstalar cuando esté arreglado, y solo hará lo que falte.\n' "$r"
+    suceso desinstalar false "$(jdatos app "enye:$id" salida "$r" irrecuperables "$resp")" fallo; return
+  fi
+  # Las capas del lanzador, cuando el mando ya ha salido: a la papelera, nunca rm. La de desarrollo se queda.
+  mapfile -t lanz < <(printf '%s' "$plan" | python3 -c 'import json,sys
+for x in json.load(sys.stdin).get("capas") or []:
+    if x.get("borra") == "lanzador" and not x.get("desarrollo") and x.get("donde"): print(x["donde"])')
+  for linea in "${lanz[@]}"; do linea=${linea/#\~/$HOME}; [ -e "$linea" ] && { gio trash -- "$linea" 2>/dev/null && printf '  ✓ a la papelera: %s\n' "${linea/#$HOME/\~}" || printf '  ✗ no se ha podido mover %s\n' "$linea"; }; done
+  "$0" quitar "$d" >/dev/null 2>&1 && printf '  ✓ fuera del menú\n'
+  # Siempre se pregunta: el paquete no depende de lo que se haya elegido para lo irrecuperable (antes solo salía si algo
+  # no se conservaba, y en una segunda pasada sin nada irrecuperable no salía; la prueba de aleph, 15-12-2026).
+  if [ -d "$d" ] && tui_confirmar "¿muevo también a la papelera el paquete de ${d/#$HOME/\~}?"; then gio trash -- "$d" && printf '  ✓ paquete a la papelera\n'; fi
+  local icono="${ENYE_ICONOS:-$HOME/repos/ox/scripts/103-lanzador-iconos.sh}"   # los iconos, del repo ox
+  if [ -f "$icono" ] && tui_confirmar "¿quito también el icono «$nombre» del escritorio y del dash?"; then { bash "$icono" deshacer "$id" | tail -n 1 | sed 's/^/  /'; } || printf '  ✗ el icono no se ha podido quitar (mira arriba)\n'; fi
+  [ "$resp" = respaldo ] && printf '  Lo irrecuperable está en %s\n' "${dest/#$HOME/\~}"
+  suceso desinstalar true "$(jdatos app "enye:$id" irrecuperables "$resp")"
+  printf '\n  ✓ «%s» desinstalado.\n' "$nombre"
+}
+
+# ── Restaurar un respaldo (go de aleph, 15-12-2026): lo inverso de desinstalar. La ficha trae la orden «restaurar»; el
+# mando de la app, con «… <respaldo> --plan», dice qué devolvería y dónde (JSON en la última línea: {respaldo, piezas:
+# [{pieza, que, desde, hacia, conflicto}]}) y con «… <respaldo> [--sobrescribir]» lo hace, sin tocar nunca el respaldo.
+# Aquí: elegir el respaldo (los de esta app en RESPALDO_SUGERIDO, del más reciente al más antiguo), parar, enseñar el plan,
+# un sí, y otro aparte si algo ocuparía el sitio (--sobrescribir). Después toca «Preparar».
+app_restaurar() {
+  local d=$1 id=$2 nombre=$3 entorno=$4 orden c s a plan sal r=0 k=0 f resp sobre='' res=()
+  orden=$(app_orden restaurar "$d"); [ -n "$orden" ] || { printf '\n  Esta app no trae orden de restaurar.\n'; return; }
+  IFS='|' read -r c s a <<<"$orden"
+  mapfile -t res < <(ls -d "$RESPALDO_SUGERIDO/$id"-20*/ 2>/dev/null | sed 's#/$##' | sort -r)   # el nombre lleva la fecha ISO
+  [ "${#res[@]}" -gt 0 ] || { printf '\n  No hay respaldos de «%s» en %s.\n' "$nombre" "${RESPALDO_SUGERIDO/#$HOME/\~}"; return; }
+  printf '\n  Respaldos de «%s», del más reciente al más antiguo:\n' "$nombre"
+  for f in "${res[@]}"; do k=$((k + 1)); printf '    %d · %s  (%s)\n' "$k" "$(basename "$f")" "$(ls "$f" | paste -sd' ' | sed 's/-20[0-9][0-9]-[0-9T:.Z-]*//g')"; done
+  printf '\n  ¿Cuál? Número, o la ruta de otro respaldo (vacío, nada): '; read -e -r resp || resp=''
+  if [[ "$resp" =~ ^[0-9]+$ ]] && [ "$resp" -ge 1 ] && [ "$resp" -le "${#res[@]}" ]; then resp=${res[resp-1]}; fi
+  resp=${resp/#\~/$HOME}
+  [ -n "$resp" ] || { printf '  no se ha tocado nada\n'; return; }
+  [ -d "$resp" ] || { printf '  No existe %s.\n' "$resp"; return; }
+  printf '\n  Restaurar «%s» desde %s. Primero se para todo lo que encendió el panel.\n' "$nombre" "${resp/#$HOME/\~}"
+  app_parar "$d" || { printf '\n  No ha podido pararse del todo: no sigo.\n'; return; }
+  app_pedir_si "$c" "$s" "$a" "$nombre" || return
+  plan=$(app_npm "$c" "$s" "$a"$'\x1f'"$resp"$'\x1f'--plan "$entorno" aqui 2>/dev/null | tail -n 1) || true
+  python3 -c 'import json,sys; json.loads(sys.argv[1])' "$plan" 2>/dev/null || { printf '\n  No ha podido abrirse: el plan no se lee (¿sigue encendido?).\n'; return; }
+  printf '%s' "$plan" | python3 -c '
+import json, os, sys
+p = json.load(sys.stdin); casa = os.path.expanduser("~"); t = lambda x: (x or "").replace(casa, "~", 1)
+ps = p.get("piezas") or []
+print("\n  VOLVERÍA A SU SITIO:")
+for x in ps: print("    %s %s · %s%s%s" % ("!" if x.get("conflicto") else "•", x.get("pieza", "?"), x.get("que", ""), ("  →  " + t(x.get("hacia"))) if x.get("hacia") else "", ("   (" + x["conflicto"] + ")") if isinstance(x.get("conflicto"), str) else ("   (" + x["motivo"] + ")") if x.get("motivo") else ("   (ahí ya hay algo)" if x.get("conflicto") else "")))
+if not ps: print("    • nada")
+for x in p.get("faltan") or []: print("    ✗ %s · %s: este respaldo no lo trae" % (x.get("pieza", "?"), x.get("que", "")))
+for x in p.get("errores") or []: print("    ✗ %s · %s" % (x.get("pieza", "?"), x.get("detalle", "")))
+for a in p.get("despues") or []: print("\n  DESPUÉS, lo hace otro: %s (%s). %s" % (a.get("que", ""), a.get("de", ""), a.get("como", "")))'
+  if printf '%s' "$plan" | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("errores") else 1)'; then
+    printf '\n  El plan tiene errores (arriba): no sigo. Nada se ha tocado.\n'; return
+  fi
+  if printf '%s' "$plan" | python3 -c 'import json,sys; sys.exit(0 if any(x.get("conflicto") for x in json.load(sys.stdin).get("piezas") or []) else 1)'; then
+    printf '\n  Donde pone «!» ya hay algo (por ejemplo, una identidad nueva). Sustituirlo lo aparta y pone lo del respaldo.\n'
+    tui_confirmar "¿sustituyo lo que ya hay por lo del respaldo?" || { printf '  no se ha tocado nada\n'; return; }
+    sobre=$'\x1f'--sobrescribir
+  fi
+  tui_confirmar "¿restauro «$nombre» desde este respaldo? (el respaldo no se toca)" || { printf '  no se ha tocado nada\n'; return; }
+  printf '\n  restaurando…\n'
+  sal=$(app_npm "$c" "$s" "$a"$'\x1f'"$resp""$sobre" "$entorno" aqui 2>&1) || r=$?
+  { printf '%s\n' "$sal" | grep -v '^\s*{' | sed 's/^/  /' | tail -n 15; } || true
+  printf '%s\n' "$sal" | tail -n 1 | python3 -c '
+import json, sys
+try: j = json.load(sys.stdin)
+except Exception: sys.exit(0)
+for h in j.get("hechos") or []: print("  %s %s · %s" % ("✓" if h.get("ok") else "✗", h.get("pieza", "?"), h.get("detalle", "")))
+if j.get("motivo"): print("  ✗ %s" % (j.get("detalle") or j["motivo"]))' || true
+  if [ "$r" != 0 ]; then
+    printf '\n  ✗ No ha terminado del todo (salió con %s): arriba, lo que ha fallado. El respaldo sigue intacto; se puede repetir.\n' "$r"
+    suceso restaurar false "$(jdatos app "enye:$id" respaldo "$(basename "$resp")" salida "$r")" fallo; return
+  fi
+  suceso restaurar true "$(jdatos app "enye:$id" respaldo "$(basename "$resp")")"
+  printf '%s' "$plan" | python3 -c '
+import json, sys
+for a in json.load(sys.stdin).get("despues") or []: print("  ○ falta, lo hace otro: %s (%s). %s" % (a.get("que", ""), a.get("de", ""), a.get("como", "")))' || true
+  printf '\n  ✓ «%s» restaurado. Ahora, «Preparar» recrea lo que se puede volver a crear; después, a tocar.\n' "$nombre"
+}
+
+# Parar todos los juegos: el servidor local de :3010 y cada app de la biblioteca que haya encendido el panel. No toca
+# las consolas de agente (Claude, Ollama): son ventanas de una persona, no hijos de un juego.
+parar_todo() {
+  local d fallos=0
+  echo "Parar todos los juegos de Ñ"
+  if systemctl --user is-active -q enye.service 2>/dev/null; then "$AQUI/enye" off >/dev/null && echo "  ✓ servidor local :$PUERTO: parado" || { echo "  ✗ servidor local :$PUERTO: no para"; fallos=1; }
+  else echo "  ○ servidor local :$PUERTO: ya estaba parado"; fi
+  while IFS= read -r d; do [ -f "$d/app.json" ] || continue; app_parar "$d" || fallos=1; done < <(biblioteca)
+  if [ "$fallos" = 0 ]; then echo "✓ todo parado"; suceso parar_todo true '{}'; else echo "✗ algo no ha parado"; suceso parar_todo false '{}' quedan_vivos; return 1; fi
+}
+
+# ── Hechos (punto 12): lo que hace el lanzador, como entidades que se pueden leer sin preguntarle.
+# registro.jsonl: un suceso por acción, solo añadido, con la forma de OrdenRegistrada (scriptorium-shared-sdk ./orden):
+#   {id, name: la acción, lastModified, puerta: "enye", datos, aceptado, motivo?}. Nunca lleva un pase ni un valor de clave.
+# estado.json: EstadoLanzador (./lanzador): {formato, lanzador, escrito, apps, encendidos}, reescrito entero y de golpe tras
+# cada acción y al pintar un panel. Lo lee el MCP de los lanzadores, que vive en un contenedor y no ve los procesos del equipo.
+suceso() {  # $1 acción · $2 true|false · $3 datos (JSON) · $4 motivo (opcional)
+  mkdir -p "$ESTADO_APPS"
+  python3 - "$1" "$2" "${3:-{\}}" "${4:-}" >> "$ESTADO_APPS/registro.jsonl" <<'PY' || true
+import json, sys, uuid, datetime
+a, ok, datos, motivo = sys.argv[1:5]
+try: datos = json.loads(datos)
+except Exception: datos = {"detalle": datos}
+s = {"id": str(uuid.uuid4()), "name": a, "lastModified": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+     "puerta": "enye", "datos": datos, "aceptado": ok == "true"}
+if motivo: s["motivo"] = {"tipo": motivo}
+print(json.dumps(s, ensure_ascii=False))
+PY
+  estado_escribir
+}
+jdatos() { python3 -c 'import json,sys; a=sys.argv[1:]; print(json.dumps({a[i]: (int(a[i+1]) if a[i+1].isdigit() else a[i+1]) for i in range(0, len(a)-1, 2)}, ensure_ascii=False))' "$@"; }
+
+estado_json() {
+  local pub=()
+  cargar 2>/dev/null || true
+  pub=("${JUEGOS[@]}")
+  python3 - "$BIB" "$ESTADO_APPS" "$VERSION" "$(git -C "$REPO" log -1 --format=%cI "$RAMA" 2>/dev/null)" "${pub[@]}" <<'PY'
+import json, os, sys, datetime, urllib.request
+bib, est, version, fecha_pub = sys.argv[1:5]; publicados = sys.argv[5:]
+casa = os.path.expanduser("~"); ahora = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+def tilde(x): return x.replace(casa, "~", 1) if isinstance(x, str) and x.startswith(casa) else x
+def fecha(f):
+    try: return datetime.datetime.fromtimestamp(os.path.getmtime(f), datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    except Exception: return ahora
+def salud(url):
+    try:
+        with urllib.request.urlopen(url, timeout=2) as r: cuerpo, cod = r.read(), r.status
+    except urllib.error.HTTPError as e: cuerpo, cod = b"", e.code
+    except Exception: return "apagada", None, []
+    if cod == 503: return "encendiendo", None, []
+    if not 200 <= cod < 300: return "no_puede", "responde_%d" % cod, []
+    try: d = json.loads(cuerpo)
+    except Exception: d = {}
+    d = d if isinstance(d, dict) else {}
+    faltas = [{k: tilde(f.get(k)) for k in ("que", "detalle", "remedio") if f.get(k)} for f in d.get("faltas") or [] if isinstance(f, dict) and f.get("que")]
+    ps = [p for p in d.get("piezas") or [] if isinstance(p, dict)]
+    if any(p.get("situacion") == "encendiendo" for p in ps): return "encendiendo", None, faltas
+    no = [p.get("pieza", "?") for p in ps if p.get("situacion") != "encendida"] if ps else [k for k, v in d.items() if v == "falta"]
+    if no: return "no_puede", "falta_" + "_".join(no), faltas
+    return "encendida", None, faltas
+apps = []
+for fila in publicados:
+    i, titulo, lema, tipo = (fila.split("|") + ["", "", "", ""])[:4]
+    apps.append({"id": "enye:" + i, "name": titulo, "lastModified": fecha_pub or ahora, "status": "listo", "lanzador": "enye", "version": version,
+                 "faltas": [], "vias": [{"nombre": "web", "clase": "pagina"}, {"nombre": "local", "clase": "servicio"}], "origen": "publicado", "carpeta": None})
+encendidos = []
+lineas = [l.strip() for l in open(bib, encoding="utf-8")] if os.path.isfile(bib) else []
+for d in [l for l in lineas if l]:
+    ficha_app, ficha_paq, cont = (os.path.join(d, x) for x in ("app.json", "paquete.json", "contenido.json"))
+    faltas, vias, i, nombre, ver = [], [], os.path.basename(d.rstrip("/")), None, ""
+    if not os.path.isdir(d): faltas.append({"que": "carpeta", "detalle": tilde(d)})
+    try: c = json.load(open(cont, encoding="utf-8")); i, nombre = c.get("id", i), c.get("titulo"); vias.append({"nombre": nombre or i, "clase": "pagina"})
+    except Exception: c = None
+    try: p = json.load(open(ficha_paq, encoding="utf-8")); ver = p.get("version", ver)
+    except Exception: p = None
+    try: a = json.load(open(ficha_app, encoding="utf-8"))
+    except Exception: a = None
+    if a:
+        i, nombre, ver = a.get("id", i), a.get("nombre", nombre), a.get("version", ver)
+        for v in a.get("vias") or []:
+            if not isinstance(v, dict): continue
+            via = {"nombre": v.get("nombre", "?"), "clase": v.get("clase", "?")}
+            if v.get("clase") == "servicio" and v.get("salud"):
+                via["salud"] = v["salud"]   # para que quien lee pueda preguntar en vivo
+                if isinstance(v.get("red"), dict): via["red"] = v["red"]
+                sit, mot, fs = salud(v["salud"]); via["situacion"] = sit; via["comprobado"] = ahora
+                if mot: via["motivo"] = mot
+                for f in fs:
+                    if f not in faltas: faltas.append(f)
+            vias.append(via)
+    if not c and not a: faltas.append({"que": "ficha", "detalle": "ni contenido.json ni app.json"})
+    eid = "enye:" + i + (":local" if any(x["id"] == "enye:" + i for x in apps) else "")   # no choca con el publicado del mismo id
+    apps.append({"id": eid, "name": nombre or i, "lastModified": fecha(ficha_app if a else ficha_paq if p else cont), "status": "falta" if faltas else "listo",
+                 "lanzador": "enye", "version": ver, "faltas": faltas, "vias": vias, "origen": "local", "carpeta": tilde(d)})
+    marca, grupos = os.path.join(est, i + ".encendida"), os.path.join(est, i + ".grupos")
+    if os.path.exists(marca):
+        gs = [int(x) for x in open(grupos).read().split() if x.isdigit()] if os.path.exists(grupos) else []
+        vivos = 0
+        for g in gs:
+            vivos += sum(1 for pid in os.listdir("/proc") if pid.isdigit() and os.path.exists("/proc/%s/stat" % pid) and (lambda t: t[t.rindex(")") + 2:].split()[2] == str(g))(open("/proc/%s/stat" % pid).read()))
+        sit = next((v.get("situacion") for v in vias if v.get("clase") == "servicio" and v.get("situacion")), "encendida" if vivos else "apagada")
+        encendidos.append({"id": eid, "name": nombre or i, "lastModified": fecha(marca), "app": eid, "grupos": gs, "vivos": vivos, "situacion": sit})
+print(json.dumps({"formato": "scriptorium-estado-lanzador/1", "lanzador": "enye", "escrito": ahora, "apps": apps, "encendidos": encendidos}, ensure_ascii=False, indent=1))
+PY
+}
+# De golpe: se escribe al lado y se cambia el nombre, para que quien lee nunca vea un fichero a medias.
+estado_escribir() { mkdir -p "$ESTADO_APPS"; estado_json > "$ESTADO_APPS/.estado.json.$$" 2>/dev/null && mv -f "$ESTADO_APPS/.estado.json.$$" "$ESTADO_APPS/estado.json" || rm -f "$ESTADO_APPS/.estado.json.$$"; }
+
+biblioteca() { [ -f "$BIB" ] && grep -v '^[[:space:]]*$' "$BIB" || true; }
+marca_de() { case "$1" in ok) echo "local" ;; app) echo "app" ;; falta) echo "local · falta" ;; sinficha) echo "local · sin ficha" ;; huellas) echo "local · ✗ huellas" ;; *) echo "local · roto" ;; esac; }
+# Las vías de un paquete local. $1 estado · $2 mecánica · $3 página. Nunca «web».
+vias_local() {
+  local v=''
+  case "$1" in falta|roto) echo ""; return ;; app) app_vias_cortas "$4"; return ;; esac
+  [ -n "$3" ] && v="página"
+  if [ "$2" = vueltas ] && consola_de_carpeta; then v+="${v:+ }consola"; fi
+  if [ -n "${4:-}" ] && [ -f "$4/app.json" ]; then local w; for w in $(app_vias_cortas "$4"); do case " $v " in *" $w "*) ;; *) v+="${v:+ }$w" ;; esac; done; fi
+  echo "$v"
+}
+# ¿Sabe la consola de Compositorium jugar desde una carpeta? Lo dice ella en su cabecera (--paquete).
+consola_de_carpeta() { [ -f "$CONSOLA/src/cli.ts" ] && grep -q -- '--paquete' "$CONSOLA/src/cli.ts"; }
+
+# El sí de una vez, al instalar: todas las órdenes de la ficha juntas. Lo que ya tiene el sí no se vuelve a preguntar;
+# si cambia una orden, su carpeta o su package.json, se pregunta al usarla. Sin terminal, se deja para el primer uso.
+app_aprobar_todo() {
+  local d=$1 F=() fila clase vnom abre salud ec es ea ac as aa pc ps pa nombre falta=() todas=() o
+  mapfile -t F < <(app_leer "$d"); [ "${F[0]%%|*}" = ok ] || return 0
+  nombre=$(cut -d'|' -f3 <<<"${F[0]}")
+  for fila in "${F[@]:1}"; do
+    IFS='|' read -r clase vnom abre salud ec es ea ac as aa pc ps pa <<<"$fila"
+    for o in "$ec|$es|$ea" "$ac|$as|$aa" "$pc|$ps|$pa"; do
+      IFS='|' read -r c s a <<<"$o"; [ -n "$s" ] || continue
+      case " ${todas[*]-} " in *" $c|$s|$a "*) continue ;; esac; todas+=("$c|$s|$a")
+      app_aprobada "$c" "$s" "$a" || falta+=("$c|$s|$a")
+    done
+  done
+  for o in "$(app_orden desinstalar "$d")" "$(app_orden restaurar "$d")"; do
+    IFS='|' read -r c s a <<<"$o"; [ -n "$s" ] || continue
+    case " ${todas[*]-} " in *" $c|$s|$a "*) continue ;; esac; todas+=("$c|$s|$a")
+    app_aprobada "$c" "$s" "$a" || falta+=("$c|$s|$a")
+  done
+  [ "${#falta[@]}" -gt 0 ] || return 0
+  [ -t 0 ] || { echo "aviso: sin terminal; «$nombre» pedirá el sí la primera vez que se use"; return 0; }
+  printf '\n  «%s» ejecutará, como tú, estas órdenes (todas las de su ficha):\n' "$nombre"
+  for o in "${todas[@]}"; do
+    IFS='|' read -r c s a <<<"$o"
+    printf '    en %s: npm run %s%s%s\n' "${c/#$HOME/\~}" "$s" "${a:+ -- ${a//$'\x1f'/ }}" "$(app_aprobada "$c" "$s" "$a" && echo '   (ya aprobada)')"
+  done
+  tui_cargar
+  tui_confirmar "¿las apruebas todas? (se pregunta otra vez si cambia alguna)" || { echo "  sin aprobar: se pedirá al usarlas"; return 0; }
+  mkdir -p "$(dirname "$APROBADAS")"
+  for o in "${falta[@]}"; do IFS='|' read -r c s a <<<"$o"; app_huella "$c" "$s" "$a" >> "$APROBADAS"; done
+  echo "  aprobadas: ${#falta[@]} órdenes"
+}
+
+# ── Instalar desde un fichero .enye (doble clic; go de aleph, 2026-12-15). Un .enye es un zip con un paquete: lo que
+# exporta Compositorium. Se mira sin extraer nada ejecutable y sin dejar que nada salga de su carpeta; se comprueba la
+# firma con la clave pública de la casa (docs/servicios-alephscriptorium.asc, en este repo, nunca la que traiga el paquete), que
+# puede ir dentro (SHA256SUMS y SHA256SUMS.asc de sus ficheros) o al lado del .enye (como se publica en la forja).
+# Con firma de la casa, entra entero; sin ella, entra como ajeno: solo la página, sin app.json (Claves).
+# Después, el único sí de siempre, y se copia a la carpeta de juegos y se apunta.
+CLAVE_CASA="${ENYE_CLAVE_CASA:-}"
+# gpgv quiere el llavero en binario: se saca del .asc publicado en docs/ y se guarda al lado del estado; se rehace si cambia.
+clave_casa() {
+  local asc="$REPO/docs/servicios-alephscriptorium.asc" k="$ESTADO_APPS/clave-casa.gpg"
+  [ -f "$asc" ] || return 0
+  mkdir -p "$ESTADO_APPS"
+  if [ ! -s "$k" ] || [ "$asc" -nt "$k" ]; then gpg --dearmor < "$asc" > "$k.nuevo" 2>/dev/null && mv "$k.nuevo" "$k"; fi
+  [ -s "$k" ] && echo "$k"
+}
+CARPETA_JUEGOS="${ENYE_JUEGOS:-$HOME/juegos-enye}"
+instalar_fichero() {
+  local f tmp id ver tit firma destino
+  f=$(realpath -- "$1"); tmp=$(mktemp -d)
+  # 1) Mirar y extraer: solo ficheros normales, sin rutas absolutas, sin «..», sin enlaces, con tope de tamaño.
+  python3 - "$f" "$tmp/x" <<'PY' || { rm -rf "$tmp"; return 1; }
+import os, stat, sys, zipfile
+f, dst = sys.argv[1:3]; TOPE = 200 * 1024 * 1024
+try: z = zipfile.ZipFile(f)
+except Exception as e: sys.exit("enye-juegos: %s no es un .enye (no es un zip): %s" % (f, e))
+tot = 0
+for i in z.infolist():
+    n = i.filename; modo = i.external_attr >> 16
+    if n.startswith("/") or ".." in n.split("/") or "\\" in n: sys.exit("enye-juegos: no se instala: «%s» saldría de su carpeta" % n)
+    if modo and stat.S_ISLNK(modo): sys.exit("enye-juegos: no se instala: «%s» es un enlace" % n)
+    tot += i.file_size
+    if tot > TOPE or (i.compress_size and i.file_size > 200 * max(i.compress_size, 1024)): sys.exit("enye-juegos: no se instala: tamaños desproporcionados")
+os.makedirs(dst)
+for i in z.infolist():
+    destino = os.path.realpath(os.path.join(dst, i.filename))
+    if not destino.startswith(os.path.realpath(dst) + os.sep): sys.exit("enye-juegos: no se instala: «%s» saldría de su carpeta" % i.filename)
+    if i.is_dir(): os.makedirs(destino, exist_ok=True); continue
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    with z.open(i) as a, open(destino, "wb") as b: b.write(a.read())
+    os.chmod(destino, 0o644)   # nada sale ejecutable
+PY
+  # Si el zip trae una sola carpeta, el paquete es esa carpeta.
+  local raiz="$tmp/x"; [ "$(ls -A "$raiz" | wc -l)" = 1 ] && [ -d "$raiz/$(ls -A "$raiz")" ] && raiz="$raiz/$(ls -A "$raiz")"
+  [ -f "$raiz/contenido.json" ] || [ -f "$raiz/app.json" ] || { echo "enye-juegos: $f no trae un paquete (ni contenido.json ni app.json)" >&2; rm -rf "$tmp"; return 1; }
+  # 2) La firma, solo con la clave de la casa.
+  firma=ajeno
+  [ -n "$CLAVE_CASA" ] || CLAVE_CASA=$(clave_casa)
+  if [ -f "$CLAVE_CASA" ]; then
+    if [ -f "$raiz/SHA256SUMS" ] && [ -f "$raiz/SHA256SUMS.asc" ]; then
+      gpgv --keyring "$CLAVE_CASA" "$raiz/SHA256SUMS.asc" "$raiz/SHA256SUMS" >/dev/null 2>&1 && (cd "$raiz" && sha256sum --quiet -c SHA256SUMS >/dev/null 2>&1) && firma=casa
+    elif [ -f "$f.sha256" ] && [ -f "$f.sha256.asc" ]; then   # como lo deja «Exportar paquete»: <id>-<versión>.enye.sha256
+      gpgv --keyring "$CLAVE_CASA" "$f.sha256.asc" "$f.sha256" >/dev/null 2>&1 &&
+        (cd "$(dirname "$f")" && sha256sum --quiet -c "$(basename "$f").sha256" >/dev/null 2>&1) && firma=casa
+    elif [ -f "$(dirname "$f")/SHA256SUMS" ] && [ -f "$(dirname "$f")/SHA256SUMS.asc" ]; then
+      gpgv --keyring "$CLAVE_CASA" "$(dirname "$f")/SHA256SUMS.asc" "$(dirname "$f")/SHA256SUMS" >/dev/null 2>&1 &&
+        grep -q "^$(sha256sum "$f" | cut -d' ' -f1)  $(basename "$f")$" "$(dirname "$f")/SHA256SUMS" && firma=casa
+    fi
+  fi
+  read -r id ver tit < <(python3 - "$raiz" <<'PY'
+import json, os, sys
+r = sys.argv[1]; d = {}
+for n in ("paquete.json", "app.json", "contenido.json"):
+    try: d = {**json.load(open(os.path.join(r, n), encoding="utf-8")), **d}
+    except Exception: pass
+print(d.get("id") or "sin-id", d.get("version") or "-", (d.get("nombre") or d.get("titulo") or d.get("id") or "?").replace(" ", "_"))
+PY
+)
+  tit=${tit//_/ }
+  printf '\n  Fichero   %s\n  Paquete   «%s» %s (%s)\n' "${f/#$HOME/\~}" "$tit" "$ver" "$id"
+  if [ "$firma" = casa ]; then printf '  Firma     ✓ de la casa\n'
+  else
+    printf '  Firma     ✗ sin firma de la casa: entra como ajeno, solo la página, sin órdenes que ejecutar\n'
+    [ -f "$raiz/app.json" ] && mv "$raiz/app.json" "$raiz/app.json.ajeno"
+  fi
+  [[ "$id" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "enye-juegos: el id «$id» no vale" >&2; rm -rf "$tmp"; return 1; }
+  destino="$CARPETA_JUEGOS/$id"
+  [ -e "$destino" ] && printf '  Ya hay   %s: se moverá a la papelera y la sustituye\n' "${destino/#$HOME/\~}"
+  tui_cargar
+  if [ -t 0 ]; then tui_confirmar "¿instalo «$tit» en ${destino/#$HOME/\~}?" || { rm -rf "$tmp"; return 0; }
+  else echo "  sin terminal: no se instala nada"; rm -rf "$tmp"; return 0; fi
+  mkdir -p "$CARPETA_JUEGOS"
+  if [ -e "$destino" ]; then ( quitar "$destino" ) >/dev/null 2>&1 || true; gio trash -- "$destino" || { rm -rf "$tmp"; return 1; }; fi
+  mv "$raiz" "$destino"; rm -rf "$tmp"
+  [ "$firma" = casa ] || suceso instalar true "$(jdatos app "enye:$id" firma ajeno)"
+  instalar "$destino"
+}
+
+instalar() {
+  if [ -f "${1:-}" ]; then instalar_fichero "$1"; return; fi   # un .enye: se mira, se comprueba y se copia antes de apuntarlo
+  local d fila estado id version mec titulo lema pagina enye peso rev
+  [ -n "${1:-}" ] || { echo "uso: enye-juegos instalar <carpeta del paquete>" >&2; exit 2; }
+  d=$(realpath -m -- "$1")
+  IFS='|' read -r estado id version mec titulo lema pagina enye peso rev <<<"$(paquete "$d")"
+  case "$estado" in
+    falta)   echo "enye-juegos: no existe la carpeta $d" >&2; exit 1 ;;
+    roto)    echo "enye-juegos: $d no es un paquete de juego ($rev)" >&2; exit 1 ;;
+    huellas) echo "enye-juegos: no se apunta «$id»: las huellas no cuadran ($rev)" >&2; exit 1 ;;
+    sinficha) echo "aviso: $d no trae $FICHA: se apunta marcado «sin ficha», sin versión y sin huellas comprobadas" ;;&
+    ok)      echo "huellas comprobadas: cuadran" ;;&
+    ok|sinficha) if [ -f "$d/app.json" ]; then local mal2; mal2=$(app_leer "$d" | sed -n '1{/^roto|/s/^roto|//p}')
+                   [ -z "$mal2" ] || { echo "enye-juegos: $d no se apunta: su app.json no vale ($mal2)" >&2; exit 1; }; echo "app.json leído: vale"; fi ;;
+    app)     local mal; mal=$(app_leer "$d" | sed -n '1{/^roto|/s/^roto|//p}')
+             [ -z "$mal" ] || { echo "enye-juegos: $d no se apunta: su app.json no vale ($mal)" >&2; exit 1; }
+             echo "app.json leído: vale"; mec="app" ;;
+  esac
+  if biblioteca | grep -qxF -- "$d"; then echo "«$titulo» ya estaba apuntado: $d"; return; fi
+  mkdir -p "$(dirname "$BIB")"
+  printf '%s\n' "$d" >> "$BIB"
+  echo "apuntado: «$titulo» ${version:+$version }($mec) · $d"
+  [ -f "$d/app.json" ] && app_aprobar_todo "$d"
+  suceso instalar true "$(jdatos app "enye:$id" carpeta "${d/#$HOME/\~}")"
+  echo "biblioteca local: $BIB · se quita con: enye-juegos quitar $d"
+}
+
+quitar() {
+  local q d n=0 lineas=() estado id resto tmp
+  [ -n "${1:-}" ] || { echo "uso: enye-juegos quitar <carpeta|id>" >&2; exit 2; }
+  q=$(realpath -m -- "$1")
+  while IFS= read -r d; do
+    if [ "$d" = "$q" ]; then lineas+=("$d"); continue; fi
+    IFS='|' read -r estado id resto <<<"$(paquete "$d")"
+    if [ "$id" = "$1" ]; then lineas+=("$d"); fi
+  done < <(biblioteca)
+  n=${#lineas[@]}
+  if [ "$n" = 0 ]; then echo "enye-juegos: «$1» no está apuntado" >&2; exit 1; fi
+  if [ "$n" -gt 1 ]; then echo "enye-juegos: hay $n paquetes «$1»; di la carpeta:" >&2; printf '  %s\n' "${lineas[@]}" >&2; exit 2; fi
+  tmp=$(mktemp "$BIB.XXXXXX")
+  grep -vxF -- "${lineas[0]}" "$BIB" > "$tmp" || true
+  mv "$tmp" "$BIB"
+  echo "desapuntado: ${lineas[0]} (la carpeta no se ha tocado)"
+  suceso quitar true "$(jdatos carpeta "${lineas[0]/#$HOME/\~}")"
+}
+
+servidor_vivo() { curl -sf -o /dev/null --max-time 2 "http://localhost:$PUERTO/"; }
+
+# Las vías de un juego, separadas por espacios. $1 id · $2 tipo
+vias() {
+  local v="web local"
+  if [ "$2" = vueltas ] && [ -f "$CONSOLA/package.json" ]; then v+=" consola"; fi
+  if [ "$1" = licencia ]; then
+    command -v ox-licenciando >/dev/null && v+=" claude"
+    command -v licenciando-ollama >/dev/null && v+=" ollama"
+  fi
+  echo "$v"
+}
+
+# Node para la consola: el del PATH o, desde un icono (que no carga ~/.bashrc), el más nuevo de fnm.
+con_node() {
+  local d
+  # Hacen falta los dos: puede haber un `node` suelto en el PATH (un enlace) sin su `npm` al lado.
+  if ! command -v node >/dev/null || ! command -v npm >/dev/null; then
+    d=$(ls -d "$HOME"/.local/share/fnm/node-versions/*/installation/bin 2>/dev/null | sort -V | tail -1)
+    [ -n "$d" ] || { echo "faltan node y npm (fnm)" >&2; return 1; }
+    PATH="$d:$PATH"
+  fi
+  "$@"
+}
+suelto() { setsid "$@" >/dev/null 2>&1 & }   # lo que abre otra ventana no se queda con el panel
+# Abre en el navegador enseñando la orden; suelto y callado, para que los avisos de GTK no se cuelen en el panel.
+navegador() { printf '\n%s$ xdg-open %s%s\n' "${TUI_T:-}" "$1" "${TUI_N:-}"; suelto "$NAVEGADOR" "$1"; }
+
+lista() {
+  local j id titulo lema tipo d estado version mec pagina enye peso rev
+  cargar
+  echo "Ñ_SDK $VERSION · ${#JUEGOS[@]} publicados · $(biblioteca | wc -l) locales · leído de ñ-sdk ($ORIGEN) · servidor local $(servidor_vivo && echo vivo || echo parado)"
+  printf '%-12s %-9s %-8s %-11s %-28s %s\n' id origen versión mecánica título vías
+  for j in "${JUEGOS[@]}"; do
+    IFS='|' read -r id titulo lema tipo <<<"$j"
+    printf '%-12s %-9s %-8s %-11s %-28s %s\n' "$id" publicado "$VERSION" "${tipo:-preguntas}" "$titulo" "$(vias "$id" "$tipo")"
+  done
+  while IFS= read -r d; do
+    IFS='|' read -r estado id version mec titulo lema pagina enye peso rev <<<"$(paquete "$d")"
+    printf '%-12s %-9s %-8s %-11s %-28s %s\n' "$id" local "${version:--}" "${mec:--}" "${titulo:--}" "$(vias_local "$estado" "$mec" "$pagina" "$d")"
+    printf '%-12s estado: %s%s · %s\n' '' "$estado" "${rev:+ ($rev)}" "$d"
+  done < <(biblioteca)
+  echo "web:   $WEB/jugar/<id>.html · catálogo: $WEB/catalogo.html"
+  echo "local: http://localhost:$PUERTO/<id>.html (enye on) · un juego: enye-juegos <id> · un paquete: enye-juegos <carpeta>"
+}
+
+# Lo mismo para un programa (Oraculum): una línea JSON por juego, con id, origen (publicado|local), estado
+# (ok|falta|roto|sinficha|huellas), versión, mecánica, carpeta y huellas. En lo local las huellas son las de la ficha;
+# en lo publicado, el sha256 de contenido.json e intercambios.json tal como están en la rama publicada.
+lista_json() {
+  local j id titulo lema tipo d estado version mec pagina enye peso rev hc hi
+  cargar
+  for j in "${JUEGOS[@]}"; do
+    IFS='|' read -r id titulo lema tipo <<<"$j"
+    hc=$(leer "packs/$id/contenido.json" | sha256sum | cut -d' ' -f1)
+    hi=$(leer "packs/$id/intercambios.json" | sha256sum | cut -d' ' -f1)
+    python3 -c 'import json,sys; a=sys.argv; print(json.dumps({"id":a[1],"origen":"publicado","estado":"ok","version":a[2],"mecanica":a[3],"titulo":a[4],"carpeta":None,"huellas":{"contenido.json":a[5],"intercambios.json":a[6]}}, ensure_ascii=False))' \
+      "$id" "$VERSION" "${tipo:-preguntas}" "$titulo" "$hc" "$hi"
+  done
+  while IFS= read -r d; do
+    IFS='|' read -r estado id version mec titulo lema pagina enye peso rev <<<"$(paquete "$d")"
+    python3 -c 'import json,os,sys
+a=sys.argv
+try: h=json.load(open(os.path.join(a[6],a[7]),encoding="utf-8")).get("huellas") or {}
+except Exception: h={}
+print(json.dumps({"id":a[1],"origen":"local","estado":a[2],"version":a[3] or None,"mecanica":a[4] or None,"titulo":a[5] or None,"carpeta":a[6],"huellas":h,"detalle":a[8] or None}, ensure_ascii=False))' \
+      "$id" "$estado" "$version" "$mec" "$titulo" "$d" "$FICHA" "$rev"
+  done < <(biblioteca)
+}
+
+# El panel de un paquete local. $1 carpeta
+panel_paquete() {
+  if [ -f "$1/app.json" ] && { [ ! -f "$1/contenido.json" ] || [ "$(app_leer "$1" | head -1 | cut -d'|' -f1)" = ok ]; }; then panel_app "$1"; return; fi   # con app.json manda su ficha; si trae juego, su página va primero
+  local d estado id version mec titulo lema pagina enye peso rev VIAS=()
+  d=$(realpath -m -- "$1")
+  # shellcheck source=ox-tui.sh
+  tui_cargar
+  TUI_ANCHO=100 TUI_PAGINA=10
+  paquete_estado() {
+    local v
+    IFS='|' read -r estado id version mec titulo lema pagina enye peso rev <<<"$(paquete "$d")"
+    tui_cabecera "Ñ · ${titulo:-$id}" "$(marca_de "$estado")${version:+ · $version}"
+    [ -n "$lema" ] && tui_linea "$lema"
+    tui_punto "carpeta   $d"
+    case "$estado" in
+      falta)    tui_punto "la carpeta ya no está: se movió o se borró" ;;
+      roto)     tui_punto "no se puede leer: $rev" ;;
+      sinficha) tui_punto "sin $FICHA: no hay versión ni huellas que comprobar" ;;
+      *)        tui_punto "mecánica  $mec · montado con ñ-sdk ${enye:-?}"
+                tui_punto "peso      ${peso:-?}"
+                if [ "$estado" = ok ]; then tui_punto "huellas   ✓ cuadran · revisión: ${rev:-?}"
+                else tui_punto "huellas   ✗ $rev (cambió desde que se escribió la ficha)"; fi ;;
+    esac
+    read -ra VIAS <<<"$(vias_local "$estado" "$mec" "$pagina" "$d")"
+    TUI_OPCIONES=()
+    for v in "${VIAS[@]}"; do
+      case "$v" in
+        página)  TUI_OPCIONES+=("Abrir la página suelta|xdg-open $pagina") ;;
+        consola) TUI_OPCIONES+=("Por consola, aquí mismo|npm start -- --paquete <carpeta>") ;;
+      esac
+    done
+    VIAS+=(quitar)
+    TUI_OPCIONES+=("Quitar de la biblioteca (la carpeta no se toca)|enye-juegos quitar <carpeta>")
+    TUI_ESTRELLA=1
+    if [ "${VIAS[0]}" = quitar ]; then TUI_POR_QUE="no se puede jugar: lo único que cabe es desapuntarlo"
+    else TUI_POR_QUE="la página suelta se abre tal cual, sin servidor y sin red; es un juego local, no lo publicado"; fi
+  }
+  paquete_ejecutar() {
+    case "${VIAS[$1-1]}" in
+      página)  navegador "$d/$pagina" ;;
+      consola) (cd "$CONSOLA" && tui_correr con_node npm start -- --paquete "$d") ;;
+      quitar)  if tui_confirmar "quitar «${titulo:-$id}» de la biblioteca local"; then tui_correr "$0" quitar "$d"; fi ;;
+    esac
+  }
+  enye_bucle paquete_estado paquete_ejecutar
+}
+
+# El panel de un juego. $1 id
+panel_juego() {
+  local j id='' titulo='' lema='' tipo='' VIAS=()
+  cargar
+  for j in "${JUEGOS[@]}"; do if [ "${j%%|*}" = "$1" ]; then IFS='|' read -r id titulo lema tipo <<<"$j"; fi; done
+  [ -n "$id" ] || { echo "enye-juegos: no hay juego «$1». Los que hay:" >&2; lista >&2; exit 2; }
+  # shellcheck source=ox-tui.sh
+  tui_cargar
+  TUI_PAGINA=10
+  juego_estado() {
+    local v vivo=0
+    servidor_vivo && vivo=1
+    read -ra VIAS <<<"$(vias "$id" "$tipo")"
+    tui_cabecera "Ñ · $titulo" "${tipo:-preguntas}"
+    tui_linea "$lema"
+    tui_punto "servidor local :$PUERTO $([ "$vivo" = 1 ] && echo '✓ vivo' || echo '○ parado (la vía local lo enciende)')"
+    TUI_OPCIONES=()
+    for v in "${VIAS[@]}"; do
+      case "$v" in
+        web)     TUI_OPCIONES+=("En la web (lo publicado)|xdg-open …/jugar/$id.html") ;;
+        local)   TUI_OPCIONES+=("En local, en el navegador|ENYE_PAGINA=$id.html enye abrir") ;;
+        consola) TUI_OPCIONES+=("Por consola, aquí mismo|npm start -- --pack $id") ;;
+        claude)  TUI_OPCIONES+=("Con Claude de titiritero (otra ventana)|ox-licenciando") ;;
+        ollama)  TUI_OPCIONES+=("Con 42 sobre Ollama (otra ventana)|ox-licenciando ollama") ;;
+      esac
+    done
+    if [ "$vivo" = 1 ]; then TUI_ESTRELLA=2; TUI_POR_QUE="el servidor local ya está encendido: abre la página sin salir a la red"
+    else TUI_ESTRELLA=1; TUI_POR_QUE="la web no enciende nada en esta máquina; la vía local arranca el servidor de :$PUERTO"; fi
+  }
+  juego_ejecutar() {
+    case "${VIAS[$1-1]}" in
+      web)     navegador "$WEB/jugar/$id.html" ;;
+      local)   tui_correr env ENYE_PAGINA="$id.html" ENYE_NOMBRE="$titulo" "$AQUI/enye" abrir ;;
+      consola) (cd "$CONSOLA" && tui_correr con_node npm start -- --pack "$id") ;;
+      claude)  printf '\n$ ox-licenciando\n'; suelto ox-licenciando ;;
+      ollama)  printf '\n$ ox-licenciando ollama\n'; suelto ox-licenciando ollama ;;
+    esac
+  }
+  enye_bucle juego_estado juego_ejecutar
+}
+
+panel() {
+  # shellcheck source=ox-tui.sh
+  TUI_ANCHO="${TUI_ANCHO:-100}"   # más ancho que los otros paneles: título, vías y orden en una línea
+  tui_cargar
+  TUI_PAGINA=20          # la biblioteca se enseña entera
+  VIVO=0
+  LOCALES=()
+  panel_estado() {
+    local j id titulo lema tipo v d estado version mec pagina enye peso rev
+    cargar
+    VIVO=0; servidor_vivo && VIVO=1
+    mapfile -t LOCALES < <(biblioteca)
+    tui_cabecera "Ñ · juegos" "Ñ_SDK $VERSION · ${#JUEGOS[@]} publicados · ${#LOCALES[@]} locales"
+    tui_linea "leído de ñ-sdk ($ORIGEN) · servidor local :$PUERTO $([ "$VIVO" = 1 ] && echo '✓ vivo' || echo '○ parado')"
+    tui_punto "web: $WEB"
+    TUI_OPCIONES=()
+    for j in "${JUEGOS[@]}"; do
+      IFS='|' read -r id titulo lema tipo <<<"$j"
+      v=$(vias "$id" "$tipo")
+      TUI_OPCIONES+=("$titulo$(tui_rep $((28 - $(tui_largo "$titulo"))) ' ')$VERSION · ${v// / · }|enye-juegos $id")
+    done
+    for d in "${LOCALES[@]}"; do
+      IFS='|' read -r estado id version mec titulo lema pagina enye peso rev <<<"$(paquete "$d")"
+      titulo=${titulo:-$id}
+      v=$(vias_local "$estado" "$mec" "$pagina" "$d")
+      TUI_OPCIONES+=("$titulo$(tui_rep $((28 - $(tui_largo "$titulo"))) ' ')${version:+$version · }$(marca_de "$estado")${v:+ · ${v// / · }}|…/$(basename "$(dirname "$d")")/$(basename "$d")")
+    done
+    TUI_OPCIONES+=("Catálogo en la web|xdg-open …/catalogo.html")
+    TUI_OPCIONES+=("Instalar un paquete o una app (los .enye de ~/repos/entregas, o su ruta)|enye-juegos instalar <.enye|carpeta>")
+    if [ "$VIVO" = 1 ]; then TUI_OPCIONES+=("✓ servidor local — apagar|enye off"); else TUI_OPCIONES+=("○ servidor local — encender|enye on"); fi
+    TUI_OPCIONES+=("Operador Ñ-SDK (otra ventana)|ox-enye" "Panel de ox|ox panel")
+    TUI_ESTRELLA=1; TUI_POR_QUE="elegir un juego solo abre su panel, con las vías para jugarlo; no enciende nada"
+  }
+  panel_ejecutar() {
+    local n=$1 p=${#JUEGOS[@]} t=$((${#JUEGOS[@]} + ${#LOCALES[@]}))
+    if [ "$n" -le "$p" ]; then "$0" "${JUEGOS[n-1]%%|*}"
+    elif [ "$n" -le "$t" ]; then "$0" "${LOCALES[n-p-1]}"
+    elif [ "$n" = $((t + 1)) ]; then navegador "$WEB/catalogo.html"
+    elif [ "$n" = $((t + 2)) ]; then
+      # Instalar es apuntar: se comprueban las huellas y la ficha, y se pide el sí de sus órdenes. Corre aparte, para que
+      # un fallo no cierre el panel.
+      # Lo exportado para instalar se deja en ENTREGAS (~/repos/entregas, acordado en la sala el 15-12-2026): se ofrece primero.
+      local ruta f k=0 ofrecidos=()
+      if [ -d "$ENTREGAS" ]; then
+        mapfile -t ofrecidos < <(ls -t "$ENTREGAS"/*.enye 2>/dev/null | head -n 9)
+        if [ "${#ofrecidos[@]}" -gt 0 ]; then
+          printf '\n  En %s:\n' "${ENTREGAS/#$HOME/\~}"
+          for f in "${ofrecidos[@]}"; do k=$((k + 1)); printf '    %d · %s\n' "$k" "$(basename "$f")"; done
+        fi
+      fi
+      printf '\n  Número de la lista, o la ruta de un .enye o de una carpeta (Tab completa; vacío, nada): '; read -e -r ruta || ruta=''
+      if [[ "$ruta" =~ ^[1-9]$ ]] && [ "$ruta" -le "${#ofrecidos[@]}" ]; then ruta=${ofrecidos[ruta-1]}; fi
+      ruta=${ruta/#\~/$HOME}
+      if [ -n "$ruta" ]; then tui_correr "$0" instalar "$ruta"; else echo '  no se ha tocado nada'; fi
+    elif [ "$n" = $((t + 3)) ]; then
+      if [ "$VIVO" = 1 ]; then
+        if tui_confirmar "apagar el servidor local de los juegos (enye off)"; then tui_correr "$AQUI/enye" off; fi
+      else tui_correr "$AQUI/enye" on; fi
+    elif [ "$n" = $((t + 4)) ]; then if command -v ox-enye >/dev/null; then printf '\n$ ox-enye\n'; suelto ox-enye; else echo '  falta «ox-enye» (sale del repo ox)'; fi
+    elif command -v ox >/dev/null; then ox panel; else echo '  falta «ox» (sale del repo ox)'; fi
+  }
+  estado_escribir; enye_bucle panel_estado panel_ejecutar
+}
+
+case "${1:-}" in
+  '')            if [ -t 0 ] && [ -t 1 ]; then panel; else lista; fi ;;
+  lista|status)  if [ "${2:-}" = --json ]; then lista_json; else lista; fi ;;
+  panel)         panel ;;
+  help|ayuda|-h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//' ;;
+  instalar|apuntar)   instalar "${2:-}" ;;
+  parar)         if [ "${2:-}" = todo ]; then parar_todo
+                 else [ -n "${2:-}" ] || { echo "uso: enye-juegos parar <carpeta|id> · enye-juegos parar todo" >&2; exit 2; }
+                   d=$(realpath -m -- "$2"); [ -f "$d/app.json" ] || d=$(while IFS= read -r x; do [ -f "$x/app.json" ] && [ "$(app_leer "$x" | head -1 | cut -d'|' -f2)" = "$2" ] && echo "$x"; done < <(biblioteca) | head -1)
+                   [ -n "$d" ] || { echo "enye-juegos: no hay app «$2» en la biblioteca" >&2; exit 1; }
+                   app_parar "$d"; fi ;;
+  parar-todo)    parar_todo ;;
+  desinstalar)   [ -n "${2:-}" ] || { echo "uso: enye-juegos desinstalar <carpeta>" >&2; exit 2; }
+                 tui_cargar; d=$(realpath -m -- "$2"); mapfile -t F < <(app_leer "$d")
+                 [ "${F[0]%%|*}" = ok ] || { echo "enye-juegos: ${F[0]#roto|}" >&2; exit 1; }
+                 IFS="|" read -r _ AID ANOM _ _ AENT <<<"${F[0]}"; app_desinstalar "$d" "$AID" "$ANOM" "$AENT" ;;
+  restaurar)     [ -n "${2:-}" ] || { echo "uso: enye-juegos restaurar <carpeta>" >&2; exit 2; }
+                 tui_cargar; d=$(realpath -m -- "$2"); mapfile -t F < <(app_leer "$d")
+                 [ "${F[0]%%|*}" = ok ] || { echo "enye-juegos: ${F[0]#roto|}" >&2; exit 1; }
+                 IFS="|" read -r _ AID ANOM _ _ AENT <<<"${F[0]}"; app_restaurar "$d" "$AID" "$ANOM" "$AENT" ;;
+  estado)        estado_escribir; cat "$ESTADO_APPS/estado.json" ;;                       # EstadoLanzador, y lo deja escrito
+  registro)      [ -f "$ESTADO_APPS/registro.jsonl" ] && cat "$ESTADO_APPS/registro.jsonl" || true ;;   # los sucesos, uno por línea
+  abrir)         # abrir <carpeta de una app> <n>: la vía n, sin panel (para un icono o una prueba)
+                 [ -n "${2:-}" ] && [ -n "${3:-}" ] || { echo "uso: enye-juegos abrir <carpeta> <n>" >&2; exit 2; }
+                 tui_cargar; mapfile -t F < <(app_leer "$(realpath -m -- "$2")")
+                 [ "${F[0]%%|*}" = ok ] || { echo "enye-juegos: ${F[0]#roto|}" >&2; exit 1; }
+                 IFS="|" read -r _ AID ANOM _ _ AENT <<<"${F[0]}"
+                 [ -n "${F[$3]:-}" ] || { echo "enye-juegos: no hay vía $3" >&2; exit 2; }
+                 app_abrir "$(realpath -m -- "$2")" "$3" "$AID" "$ANOM" "$AENT" "${F[$3]}" ;;
+  quitar|desinstalar) quitar "${2:-}" ;;
+  */*)           panel_paquete "$1" ;;
+  *)             if [ -d "$1" ]; then panel_paquete "$1"; else panel_juego "$1"; fi ;;
+esac

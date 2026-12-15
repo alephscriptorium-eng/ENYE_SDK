@@ -1500,6 +1500,17 @@ await prueba('ningún fichero nuestro importa de un anfitrión ajeno ni lo nombr
     for (const ajeno of AJENOS) cierto(!codigo.toLowerCase().includes(ajeno.toLowerCase()), `${rel} nombra a «${ajeno}»`);
   }
 });
+await prueba('lanzador/: las órdenes de «Ñ · juegos» son bash válido, no nombran a ningún anfitrión ajeno y firman con la clave de docs/', () => {
+  const LANZ = join(RAIZ, 'lanzador');
+  for (const f of ['enye-juegos', 'enye', 'enye-instalar-ventana', 'instalar.sh', 'tui-plana.sh']) {
+    const r = spawnSync('bash', ['-n', join(LANZ, f)], { encoding: 'utf8' });
+    igual(r.status, 0, `lanzador/${f} no es bash válido: ${r.stderr}`);
+    const texto = readFileSync(join(LANZ, f), 'utf8').toLowerCase();
+    for (const ajeno of AJENOS) cierto(!texto.includes(ajeno.toLowerCase()), `lanzador/${f} nombra a «${ajeno}»`);
+  }
+  cierto(readFileSync(join(LANZ, 'enye-juegos'), 'utf8').includes('$REPO/docs/servicios-alephscriptorium.asc'), 'la clave de la casa sale de docs/');
+  cierto(existsSync(join(RAIZ, 'docs', 'servicios-alephscriptorium.asc')), 'falta docs/servicios-alephscriptorium.asc');
+});
 await prueba('la página suelta y los packs no nombran a ningún anfitrión ajeno', () => {
   const textos = { 'dist/compila.html': sueltaHtml };
   for (const id of listaPacks()) for (const f of ['contenido.json', 'intercambios.json']) {

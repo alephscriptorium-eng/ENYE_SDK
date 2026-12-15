@@ -56,6 +56,16 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
+> **Nota del 15 de diciembre de 2026 · «Ñ · juegos» vive en ñ-sdk (local, sin publicar).** Decisión de aleph: «cada orden
+> a su repo». `lanzador/` trae `enye-juegos` (la biblioteca y su panel, el instalador de `.enye`, abrir, parar,
+> desinstalar y restaurar apps), `enye` (el servidor local, `:3010`), `enye-instalar-ventana` (el doble clic en un
+> `.enye`), `tui-plana.sh` (el panel sin plantilla) e `instalar.sh` (órdenes en `~/.local/bin`, unidad `enye.service`,
+> icono y tipo `.enye`; `deshacer` lo quita). La plantilla `ox-tui.sh` sale de lanzador-sdk, por el PATH. La clave de la
+> casa con la que se comprueban los `.enye` es `docs/servicios-alephscriptorium.asc`. En ox quedan reenvíos.
+> Se comprueba con `node probar.mjs` (150 bien; una prueba nueva para `lanzador/`) y con `instalar.sh` sobre un HOME de
+> prueba: enlaces, `.desktop`, panel con plantilla y sin ella, «Firma ✓ de la casa» con la clave de `docs/`, y `deshacer`.
+> **Sin comprobar:** una instalación desde cero en otra máquina.
+
 > **Nota del 15 de diciembre de 2026 · 0.7.3 · «Verificar lo que descargas», publicado con go de aleph vía MC Sala.**
 > `packs/verificar/`: un pack «tramos». Cinco rondas en las que 42 afirma algo de una descarga y un recorrido «Compruébalo
 > tú» con las órdenes reales sobre «¿Optimizar el pensamiento?» 0.6.1, publicado en la forja: la huella, la firma, la

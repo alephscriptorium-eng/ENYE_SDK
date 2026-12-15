@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# enye — enciende/apaga el servidor local de los juegos de Ñ_SDK (~/repos/tablero/ñ-sdk, :3010) y abre uno, por defecto «¿Compila?».
+# El servidor sirve todas las páginas de dist/ (los cinco juegos); cuál se abre lo dice ENYE_PAGINA. La biblioteca
+# entera, con las vías de cada juego, es `enye-juegos` (el icono «Ñ · juegos»).
+# Servido (y no con doble clic sobre dist/compila.html) porque así valen también «Dedos» y el 42 con modelo local.
+# Puerto 3010: el 3000 por defecto de servir.mjs es el de Open WebUI (`ia on`).
+#   enye abrir|launch   arranca el servidor si hace falta y abre el juego en el navegador (lo que hace el icono)
+#   enye on|start · off|stop · status · log
+# El servidor es la unidad de usuario enye.service (la instala scripts/76): systemd lo vigila y guarda su
+# registro en el journal. No está «enabled»: no arranca con la sesión, como Docker y Ollama.
+# 42 con Ollama: una línea ENYE_MODELO=qwen2.5:3b en ~/.config/enye-sdk/env, `ia on` y `enye off; enye on`.
+set -euo pipefail
+# Otro juego del mismo kit (p. ej. bin/letra) reutiliza este mando cambiando estas variables.
+REPO="${ENYE_REPO:-$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)}"   # ñ-sdk: el repo donde vive esta orden (lanzador/)
+PUERTO="${ENYE_PUERTO:-3010}"
+PAGINA="${ENYE_PAGINA:-compila.html}"
+NOMBRE="${ENYE_NOMBRE:-Ñ · ¿Compila?}"
+YO="${ENYE_MANDO:-enye}"
+BASE="http://localhost:$PUERTO"
+URL="$BASE/$PAGINA"
+UNIDAD="${ENYE_UNIDAD:-enye.service}"
+
+responde() { curl -sf -o /dev/null --max-time 2 "$URL"; }
+
+case "${1:-status}" in
+  servir)   # interno: lo que ejecuta la unidad, en primer plano
+    # systemd (como los lanzadores de escritorio) no carga ~/.bashrc: node (fnm) no está en el PATH.
+    if ! command -v node >/dev/null; then
+      export PATH="$HOME/.local/share/fnm:$PATH"
+      eval "$(fnm env --shell bash)"
+    fi
+    cd "$REPO"
+    [ -f "dist/$PAGINA" ] || node construir.mjs
+    [ -n "${ENYE_MODELO:-}" ] && export OLLAMA_MODEL="$ENYE_MODELO"
+    exec node servir.mjs --puerto "$PUERTO"
+    ;;
+  on|start)
+    systemctl --user cat "$UNIDAD" >/dev/null 2>&1 || { echo "$YO: falta la unidad $UNIDAD; ejecuta lanzador/instalar.sh de ñ-sdk" >&2; exit 1; }
+    systemctl --user start "$UNIDAD"
+    for _ in $(seq 1 25); do responde && break; sleep 0.2; done
+    if responde; then echo "$NOMBRE en $URL"; else echo "$NOMBRE: no arranca; mira '$YO log'" >&2; exit 1; fi
+    ;;
+  abrir|launch)
+    if "$0" on >/dev/null 2>&1; then xdg-open "$URL" >/dev/null 2>&1 &
+    else
+      # Sin servidor (falta node, puerto ocupado…): queda la página suelta, que vale con doble clic.
+      notify-send "$NOMBRE" "El servidor no arranca ($YO log). Abro la página suelta." 2>/dev/null || true
+      xdg-open "$REPO/dist/$PAGINA" >/dev/null 2>&1 &
+    fi
+    ;;
+  off|stop)
+    systemctl --user stop "$UNIDAD" 2>/dev/null || true
+    echo "$NOMBRE: apagado"
+    ;;
+  status)
+    printf '%-9s %s\n' servidor "$(systemctl --user is-active "$UNIDAD" 2>/dev/null || true)"
+    if responde; then
+      printf '%-9s %s\n' juego "responde en $URL"
+      printf '%-9s %s\n' 42 "$(curl -sf --max-time 2 "$BASE/42/estado" 2>/dev/null | grep -o '"modelo":"[^"]*"' | cut -d'"' -f4 | sed 's/^/modelo local: /' | grep . || echo 'guion (sin modelo local)')"
+    else
+      printf '%-9s %s\n' juego "no responde en $URL"
+    fi
+    if [ -f "$REPO/terceros/mediapipe/gesture_recognizer.task" ]; then printf '%-9s %s\n' dedos "modelo bajado"
+    else printf '%-9s %s\n' dedos "falta el modelo: cd $REPO && npm run modelo"; fi
+    ;;
+  aviso)    # el estado como notificación: acción «Estado» del botón derecho del icono
+    # (aquí y no en el .desktop: su Exec no admite comillas simples ni $ sin escapar)
+    notify-send "$NOMBRE" "$("$0" status)"
+    ;;
+  log)
+    journalctl --user -u "$UNIDAD" -n "${2:-40}" --no-pager
+    ;;
+  *) echo "uso: $YO abrir|on|off|status|log   (alias: launch|start|stop)" >&2; exit 2 ;;
+esac
