@@ -56,6 +56,12 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
+> **Nota del 15 de diciembre de 2026 · clave pública de la casa en el portal (local, sin publicar).**
+> `docs/servicios-alephscriptorium.asc`: la pública de servicios@alephscriptorium.eu (F1EB C8DE B95D 3C2C 1739 31C1 AA6F
+> D6AE D4E2 8274), con la subclave de firma de paquetes 59911F702643509B, que caduca el 15 de diciembre de 2027. Sirve para
+> comprobar a mano los .enye. **Mantenimiento:** cuando la subclave se renueve o se revoque, hay que regenerar esta copia y
+> la del instalador de «Ñ · juegos» (avisa Claves).
+
 > **Nota del 15 de diciembre de 2026 · 0.7.2, solo portal (publicada con go de aleph, vía MC Sala).** Instrumentum en el
 > catálogo, la ficha del lanzador al día (abre apps; enlaza lanzador-sdk) y el repo de traje-sdk en la vuelta 3. Sale de
 > la revisión de enlaces de la sala: antes, 51 enlaces y ninguno roto, pero sin nombrar Instrumentum, lanzador-sdk ni
