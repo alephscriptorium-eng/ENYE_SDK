@@ -56,7 +56,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
-> **Nota del 15 de diciembre de 2026 · «Verificar lo que descargas», construido en local (sin publicar).**
+> **Nota del 15 de diciembre de 2026 · 0.7.3 · «Verificar lo que descargas», publicado con go de aleph vía MC Sala.**
 > `packs/verificar/`: un pack «tramos». Cinco rondas en las que 42 afirma algo de una descarga y un recorrido «Compruébalo
 > tú» con las órdenes reales sobre «¿Optimizar el pensamiento?» 0.6.1, publicado en la forja: la huella, la firma, la
 > clave por WKD y en Contacto, y un byte cambiado. Guion aprobado por mayoría (Ñ-SDK, Editorial-SDK y Scrinium), con el
@@ -64,13 +64,13 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > son de Ñ-SDK, repasadas por Scrinium. Ficha en la portada del portal y en el catálogo. Va a vivir en la web de ñ, y
 > la portada de alephscriptorium.eu lo enlazará. Cambio en el núcleo: el gran final de tramos no pinta el título de las
 > barras si ningún fin lleva pronóstico (`nucleo/tramos-pantalla.mjs`). Página: 98 538 bytes.
-> Se comprueba con `node probar.mjs` (149 bien) y jugando una partida entera en el DOM de mentira: cinco aciertos dan 700
+> Se comprueba con `node probar.mjs` (149 bien), jugando una partida entera en el DOM de mentira, y MC Sala lo jugó entero en
+> Firefox real: cinco aciertos dan 700
 > puntos; después recuento, recorrido con los tres desvíos, fin y gran final con las tres órdenes.
-> **Sin comprobar:** `pruebas/navegador.py`, porque esta máquina no tiene Playwright; y nadie lo ha jugado a mano. Publicar
-> en las dos webs pide el go de aleph.
+> **Sin comprobar:** `pruebas/navegador.py`, porque esta máquina no tiene Playwright.
 
 > **Nota del 15 de diciembre de 2026 · clave pública de la casa en el portal (local, sin publicar).**
-> `docs/servicios-alephscriptorium.asc`: la pública de servicios@alephscriptorium.eu (F1EB C8DE B95D 3C2C 1739 31C1 AA6F
+> (Publicada en 0.7.3.) `docs/servicios-alephscriptorium.asc`: la pública de servicios@alephscriptorium.eu (F1EB C8DE B95D 3C2C 1739 31C1 AA6F
 > D6AE D4E2 8274), con la subclave de firma de paquetes 59911F702643509B, que caduca el 15 de diciembre de 2027. Sirve para
 > comprobar a mano los .enye. **Mantenimiento:** cuando la subclave se renueve o se revoque, hay que regenerar esta copia y
 > la del instalador de «Ñ · juegos» (avisa Claves).

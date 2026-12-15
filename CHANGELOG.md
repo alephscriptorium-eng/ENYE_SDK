@@ -1,5 +1,15 @@
 # Changelog — Ñ_SDK
 
+## 0.7.3 — 2026-12-15
+
+- «Verificar lo que descargas», un pack «tramos» nuevo (`packs/verificar/`): cinco rondas en las que 42 afirma algo de una
+  descarga y un recorrido «Compruébalo tú» con las órdenes reales sobre «¿Optimizar el pensamiento?» 0.6.1 publicado en la
+  forja (la huella, la firma, la clave por WKD y en Contacto, y un byte cambiado). Hablan 42, Censo, Nodo, Fiel y Llana.
+  Ficha en la portada y en el catálogo. Lo enlaza la portada de alephscriptorium.eu.
+- El gran final de tramos no pinta el título de las barras si ningún fin lleva pronóstico.
+- En el portal, la clave pública de servicios@ (`servicios-alephscriptorium.asc`), con la subclave de firma de paquetes
+  59911F702643509B, para comprobar los `.enye` a mano. Descarga firmada, sin cambios (0.6.1).
+
 ## 0.7.2 — 2026-12-15
 
 - Solo portal. Instrumentum, en el catálogo: una app con servidores que se abre desde el lanzador «Ñ · juegos», con su
