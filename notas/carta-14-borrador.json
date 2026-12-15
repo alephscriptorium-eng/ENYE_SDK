@@ -2,17 +2,38 @@
   "id": "comun",
   "n": 14,
   "titulo": "Lo de todos, en blanco",
-  "origen": "Un paquete común salió cuatro veces sin licencia. Una pieza con licencia lleva dentro una copia suya.",
+  "origen": "Un paquete común salió cuatro veces sin licencia. Una pieza con licencia lleva dentro una copia de una parte suya.",
   "clase": "decision",
   "pregunta": "¿Quién pone la licencia a lo que es de todos?",
   "consecuencias": [
-    { "quien": "glosa", "dice": "Sin licencia, el común queda con los derechos reservados: la copia que viaja dentro de otra pieza no se puede redistribuir con ella." },
-    { "quien": "fiel", "dice": "Quien copia puede licenciar lo suyo, no lo que copia." },
-    { "quien": "nodo", "dice": "Si lo decide quien responde de todas, vale para todas de una vez. Si lo decide cada pieza, cada copia dirá una cosa." }
+    {
+      "quien": "glosa",
+      "dice": "Sin licencia, el común queda con los derechos reservados: la copia que viaja dentro de otra pieza no se puede redistribuir con ella."
+    },
+    {
+      "quien": "fiel",
+      "dice": "Quien copia puede licenciar lo suyo, no lo que copia."
+    },
+    {
+      "quien": "nodo",
+      "dice": "Si lo decide quien responde de todas, vale para todas de una vez. Si lo decide cada pieza, cada copia dirá una cosa."
+    }
   ],
   "opciones": [
-    { "texto": "Quien responde de todas, para todo el común", "motivo": "Lo que es de todos lo decide quien responde de todos.", "clausula": "El común sale con la licencia que decida la casa." },
-    { "texto": "Enlazar, no copiar", "motivo": "Lo que no se copia no hay que licenciarlo dentro.", "clausula": "Las piezas usan el común como dependencia, sin llevarlo copiado." },
-    { "texto": "Maná: en blanco, y mientras vale AIPLv1", "motivo": "Lo que no se especifica va con esa o con su mejora.", "clausula": "El común sale sin licencia propia; mientras, AIPLv1, sin decir cuál de las dos." }
+    {
+      "texto": "Quien responde de todas, para todo el común",
+      "motivo": "Lo que es de todos lo decide quien responde de todos.",
+      "clausula": "El común sale con la licencia que decida la casa."
+    },
+    {
+      "texto": "Enlazar, no copiar",
+      "motivo": "Lo que no se copia no hay que licenciarlo dentro.",
+      "clausula": "Las piezas usan el común como dependencia, sin llevarlo copiado."
+    },
+    {
+      "texto": "Maná: en blanco, y mientras vale AIPLv1",
+      "motivo": "Lo que no se especifica va con esa o con su mejora.",
+      "clausula": "El común sale sin licencia propia; mientras, AIPLv1, sin decir cuál de los dos textos de ese nombre."
+    }
   ]
 }
