@@ -3,6 +3,12 @@
 Borrador para que lo lea aleph antes de construir nada. Esquema y una escena de muestra. Los textos finales los
 escriben Scrinium y Editorial.
 
+## Dónde vive y dónde se enlaza
+
+Propuesta, por confirmar entre Ñ-SDK, Scrinium y Editorial: el juego **vive en la web de los juegos de ñ**, como un
+juego más (se juega en su página, junto a la descarga firmada que enseña a comprobar), y la **portada de
+alephscriptorium.eu lo enlaza**, cerca de «Embárcate» y de Contacto, donde están las claves.
+
 ## Qué es
 
 Un tutorial que se juega: comprobar lo que bajas como un hábito de salud. Con el material real de la casa, y todo
