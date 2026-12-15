@@ -52,8 +52,8 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.» · `node construir.mjs` → `dist/licencia.html` 102 265
 > bytes de 102 400 (quedan 135: otra carta pide aligerar antes), red P2P 87 209, capa legal 96 098.
 > **Sin comprobar:** la carta jugada, ni con el motor ni en un navegador; nada de lo jurídico lo ha revisado una
-> jurista. **Antes de publicar:** `paquetes/temperaculum/package.json` de instrumentum_sdk aún dice MIT, y la carta
-> cuenta que se quitó. Dato aparte: el cliente de salas (`@alephscript/mcp-core-sdk` 1.5.0) declara «AIPLv1», pero su
+> jurista. El MIT de temperaculum ya no está: ningún package.json de
+> instrumentum_sdk lleva `license` (mirado en `1b87163`). Dato aparte: el cliente de salas (`@alephscript/mcp-core-sdk` 1.5.0) declara «AIPLv1», pero su
 > LICENSE.md es la licencia en broma de la carta 9, no la de la casa.
 
 > **Nota del 9 de diciembre de 2026 · la 0.6.0 pasa a `main` y se publica.** «Optimizando el pensamiento»
