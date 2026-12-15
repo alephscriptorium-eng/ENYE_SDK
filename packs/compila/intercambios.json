@@ -1,5 +1,5 @@
 {
-  "nota": "Lo que sabe el 42 de guion. Cada entrada es un intercambio aprobado (question, answer, tags, rating, lang). Escritos por Claude; fecha de corte 2026-12-02.",
+  "nota": "Lo que sabe el 42 de guion. Cada entrada es un intercambio aprobado (question, answer, tags, rating, lang). Escritos por una IA generativa; fecha de corte 2026-12-02.",
   "intercambios": [
     {
       "question": "¿Qué es Lean?",
