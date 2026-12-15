@@ -56,6 +56,11 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
+> **Nota del 15 de diciembre de 2026, noche · el icono de «Ñ · juegos» lleva sus marcas.** `lanzador/enye-juegos.svg`
+> lleva las dos marcas pequeñas en las esquinas que usan todos los iconos de la casa: abre una consola; es para usar.
+> La nota con la que el papel Ñ-SDK retoma el trabajo en la casa donde se desarrolla vive fuera de este repo: este
+> ESTADO.md habla solo del paquete.
+
 > **Nota del 15 de diciembre de 2026 · «Ñ · juegos» vive en ñ-sdk (publicado en GitHub con go de aleph vía MC Sala).** Decisión de aleph: «cada orden
 > a su repo». `lanzador/` trae `enye-juegos` (la biblioteca y su panel, el instalador de `.enye`, abrir, parar,
 > desinstalar y restaurar apps), `enye` (el servidor local, `:3010`), `enye-instalar-ventana` (el doble clic en un
