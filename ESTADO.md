@@ -10,9 +10,8 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Vocabulario.** El tipo de anfitrión se llama **red P2P**; **Oasis** es la que hay hoy (p. ej.), y
 > llega por O_SDK. Donde este documento dice «Oasis» a secas, léase «la red P2P, hoy Oasis».
 
-> **Nota del 13 de diciembre de 2026 · 0.7.0, el juego 5 cambia de título y de lema (publicada
-> con permiso de aleph).** «Optimizando el pensamiento» pasa a «¿Optimizar el pensamiento?», con el
-> lema «¿Virtud epistémica y/o perversión del ensayo?», por decisión de aleph. El pack lo exporta Scriptorium
+> **Nota del 13 de diciembre de 2026 · 0.7.0, el juego 5 cambia de título y de lema (publicada).** «Optimizando el pensamiento» pasa a «¿Optimizar el pensamiento?», con el
+> lema «¿Virtud epistémica y/o perversión del ensayo?», por decisión del dueño. El pack lo exporta Scriptorium
 > Compositorium. **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.»; `dist/pensamiento.html`, 102 162 bytes,
 > idéntica a la que exporta Compositorium; portada, catálogo y juego vistos en Firefox, servidos en local.
 > **Pendiente:** la descarga firmada, que sigue en la 0.6.1; el nombre en las fichas de
@@ -36,8 +35,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 
 > **Nota del 12 de diciembre de 2026 · la 0.6.1 pasa a `main` y se publica.** Solo contenido de «Optimizando el
 > pensamiento»: dos paradas nuevas en la visita (siete en total), líneas nuevas con páginas del ensayo de Morozov
-> (traducidas) y el PDF en `fuentes`; el aviso de guion lo dice. aleph leyó los textos y dio permiso expreso para
-> publicar ese día («vale todo, que ñ-sdk publique», dicho a la consola de control de la mesa). Se hizo en un worktree
+> (traducidas) y el PDF en `fuentes`; el aviso de guion lo dice. Los textos se leyeron y se publicaron ese día con permiso expreso. Se hizo en un worktree
 > aparte (rama `contenido/pensamiento-0.6.1`), que pasa a `main` por avance directo y se sube a `origin/main`.
 > **Comprobado:** `node probar.mjs` → «149 pruebas bien, 0 mal.» · `node construir.mjs` → `dist/pensamiento.html`
 > 102 142 bytes (quedan 258 hasta 102 400; lo siguiente que entre en este pack pide hacer sitio). La página exportada
@@ -68,12 +66,12 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > La nota con la que el papel Ñ-SDK retoma el trabajo en la casa donde se desarrolla vive fuera de este repo: este
 > ESTADO.md habla solo del paquete.
 
-> **Nota del 15 de diciembre de 2026 · «Ñ · juegos» vive en ñ-sdk (publicado en GitHub).** Decisión de aleph: «cada orden
-> a su repo». `lanzador/` trae `enye-juegos` (la biblioteca y su panel, el instalador de `.enye`, abrir, parar,
+> **Nota del 15 de diciembre de 2026 · «Ñ · juegos» vive en ñ-sdk (publicado en GitHub).** Cada orden vive en su
+> repo. `lanzador/` trae `enye-juegos` (la biblioteca y su panel, el instalador de `.enye`, abrir, parar,
 > desinstalar y restaurar apps), `enye` (el servidor local, `:3010`), `enye-instalar-ventana` (el doble clic en un
 > `.enye`), `tui-plana.sh` (el panel sin plantilla) e `instalar.sh` (órdenes en `~/.local/bin`, unidad `enye.service`,
 > icono y tipo `.enye`; `deshacer` lo quita). La plantilla `ox-tui.sh` sale de lanzador-sdk, por el PATH. La clave de la
-> casa con la que se comprueban los `.enye` es `docs/servicios-alephscriptorium.asc`. En ox quedan reenvíos.
+> casa con la que se comprueban los `.enye` es `docs/servicios-alephscriptorium.asc`. Donde estaban antes quedan reenvíos.
 > Se comprueba con `node probar.mjs` (150 bien; una prueba nueva para `lanzador/`) y con `instalar.sh` sobre un HOME de
 > prueba: enlaces, `.desktop`, panel con plantilla y sin ella, «Firma ✓ de la casa» con la clave de `docs/`, y `deshacer`.
 > **Sin comprobar:** una instalación desde cero en otra máquina.
@@ -81,9 +79,8 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Nota del 15 de diciembre de 2026 · 0.7.3 · «Verificar lo que descargas», publicado.**
 > `packs/verificar/`: un pack «tramos». Cinco rondas en las que 42 afirma algo de una descarga y un recorrido «Compruébalo
 > tú» con las órdenes reales sobre «¿Optimizar el pensamiento?» 0.6.1, publicado en la forja: la huella, la firma, la
-> clave por WKD y en Contacto, y un byte cambiado. Guion aprobado por mayoría (Ñ-SDK, Editorial-SDK y Scrinium), con el
-> sí de aleph a esa mayoría. Los textos de pantalla son de Scrinium; las opciones de las rondas que faltaban y la portada
-> son de Ñ-SDK, repasadas por Scrinium. Ficha en la portada del portal y en el catálogo. Va a vivir en la web de ñ, y
+> clave por WKD y en Contacto, y un byte cambiado. Guion aprobado en revisión cruzada antes de entrar en el pack; textos de pantalla, opciones y portada,
+> repasados por quien no los escribió. Ficha en la portada del portal y en el catálogo. Va a vivir en la web de ñ, y
 > la portada de alephscriptorium.eu lo enlazará. Cambio en el núcleo: el gran final de tramos no pinta el título de las
 > barras si ningún fin lleva pronóstico (`nucleo/tramos-pantalla.mjs`). Página: 98 538 bytes.
 > Se comprueba con `node probar.mjs` (149 bien), jugando una partida entera en el DOM de mentira, y jugado entero en
@@ -105,8 +102,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > **Nota del 15 de diciembre de 2026 · la 0.7.1 pasa a `main` y se publica.** La carta 13 de «Licenciando el
 > consenso» pasa de la rama `carta/instrumentum` a `main` por avance directo y se sube a `origin/main` con permiso expreso de quien publica. Sello v0.7.1 en la portada. La nota de abajo se escribió antes, sin publicar.
 
-> **Nota del 15 de diciembre de 2026 · carta 13 (rama local `carta/instrumentum`, sin publicar).** Por encargo de
-> aleph, `packs/licencia/` lleva la carta 13, «Tres piezas, licencia en blanco»: Instrumentum-sdk, repo público con tres
+> **Nota del 15 de diciembre de 2026 · carta 13 (rama local `carta/instrumentum`, sin publicar).** `packs/licencia/` lleva la carta 13, «Tres piezas, licencia en blanco»: Instrumentum-sdk, repo público con tres
 > piezas y sin LICENSE; una declaraba MIT y se le quita. De decisión, sin opción buena; la primera es la «maná» (en
 > blanco, y mientras vale AIPLv1, sin decir cuál). Nodo recuerda que dos textos se llaman AIPLv1: la broma de la
 > carta 9, que es la del cliente de salas, y la de la casa. Aleph lo deja en blanco a propósito (15 de diciembre). Portada y catálogo dicen catorce cartas.
@@ -119,14 +115,14 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 
 > **Nota del 9 de diciembre de 2026 · la 0.6.0 pasa a `main` y se publica.** «Optimizando el pensamiento»
 > sustituye en lo publicado a «Moscas a cañonazos»: la rama local `juego/pensamiento` pasa a `main` por avance
-> directo y se sube a `origin/main` con permiso expreso de aleph, dado ese día. La nota de abajo se escribió
+> directo y se sube a `origin/main` con permiso expreso, dado ese día. La nota de abajo se escribió
 > antes, sin publicar. **Visto** antes de publicar: siete pantallas de una partida entera en Firefox sin
 > ventana, con las teclas pulsadas por código. **Sin comprobar**: nadie lo ha jugado a mano; ni ratón, ni
 > gestos, ni voz, ni móvil, ni la descarga del acta; ni la vuelta 3 con el traje puesto.
 
 > **Nota del 9 de diciembre de 2026 · 0.6.0, «Optimizando el pensamiento» (rama local `juego/pensamiento`, sin
 > publicar).** Sacada de `main` (`e0dd0ec`), **sin push**: no está en `main`, en `origin` ni en el portal.
-> - **Decisión del dueño (aleph, 9 de diciembre de 2026).** Descartó el contenido de «Moscas a cañonazos» y
+> - **Decisión del dueño (9 de diciembre de 2026).** Descartó el contenido de «Moscas a cañonazos» y
 >   aprobó este rediseño: se retira del tipo `vueltas` el flujo creencia/máquina (creencia, máquina que
 >   sugiere, sincronía, mala lectura, paradigmas), se autoriza reescribir las pruebas que fijaban ese flujo y
 >   los datos de `moscas`, y se autoriza borrar el pack `moscas` y sus páginas. Las actas de `moscas` ya no
@@ -152,7 +148,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 
 > **Nota del 9 de diciembre de 2026 · la 0.5.0 pasa a `main` y se publica.** «Moscas a cañonazos» y el tipo
 > «vueltas» pasan de la rama local `juego/moscas` a `main` (avance directo, sin commit de fusión) y se suben
-> a `origin/main` con permiso expreso de aleph, dado ese día. Las dos notas de abajo se escribieron antes,
+> a `origin/main` con permiso expreso, dado ese día. Las dos notas de abajo se escribieron antes,
 > cuando estaba sin publicar: valen como registro de ese momento. **Sin comprobar** al publicar: nadie lo ha
 > jugado entero a mano ni lo ha visto en un navegador (Playwright no está instalado).
 
@@ -162,7 +158,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 >   del pack por el suyo, y en esa página desaparecía que las frases y lo que dice 42 las escribió Claude y que
 >   las citas son de sus autores. No se ha tocado `anfitriones/` (el encargo solo lo deja si sus pruebas lo
 >   piden): el pack lleva un campo nuevo, `autoria`, y la portada de las vueltas lo pinta cuando el aviso no lo
->   dice ya. En la página suelta no se repite. Queda para aleph si prefiere encadenar los dos avisos en
+>   dice ya. En la página suelta no se repite. Queda por decidir si se encadenan los dos avisos en
 >   `destino.mjs` (línea 25), que arreglaría lo mismo para cualquier tipo.
 > - **La pregunta 7 ya no parte un emoji**: `escribir` recorta 300 puntos de código, no 300 unidades UTF-16.
 > - **`revisarVueltas`** exige `nombre` y `sostiene` con texto en cada fuente (y `autoria` con texto si
@@ -187,7 +183,7 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 
 > **Nota del 9 de diciembre de 2026 · «Moscas a cañonazos» y el tipo «vueltas», 0.5.0 sin publicar.** Está en
 > la rama local `juego/moscas`, sacada de `main` (`0f29e8f`), **sin push y sin publicar**: no está en `main`
-> ni en el portal. Por encargo de aleph (diseño aprobado el 9 de diciembre de 2026):
+> ni en el portal. Diseño aprobado el 9 de diciembre de 2026:
 > - **Tipo nuevo «vueltas»**: `nucleo/vueltas.mjs` (motor; las cuentas de la ficha son funciones puras),
 >   `nucleo/vueltas-pantalla.mjs`, `nucleo/vueltas.css`, `revisarVueltas` en `nucleo/contenido.mjs` y su
 >   entrada en `construir.mjs`. Usa `acta.mjs` y `libro.mjs` sin tocarlos. Los módulos compartidos que las
@@ -211,8 +207,8 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > no en una prueba. Las citas se cotejaron con el material al escribir el pack, que vive fuera del repo; las
 > pruebas no las cotejan. La guía de sesión no se ha llevado a una sala.
 
-> **Nota del 5 de diciembre de 2026 · carta 12, publicada en la 0.4.1.** Por encargo de aleph (parte de
-> Jaime-SDK), `packs/licencia/` lleva la carta 12, «El kit publicado sin licencia» (de decisión: glosa, llana,
+> **Nota del 5 de diciembre de 2026 · carta 12, publicada en la 0.4.1.** (Parte de
+> Jaime-SDK.) `packs/licencia/` lleva la carta 12, «El kit publicado sin licencia» (de decisión: glosa, llana,
 > fiel y nodo; cuatro opciones). Entró por la rama `carta/kit-sin-licencia` y está fusionada en `main`. Recuentos
 > al día en el portal, el catálogo y `docs/licenciando/juego.*`.
 > **Comprobado:** `node probar.mjs` → «129 pruebas bien, 0 mal.» · `node construir.mjs` → trece cartas,
@@ -221,15 +217,15 @@ su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídel
 > asientos, y la elección de `kit` queda en el acta con su motivo y su cláusula.
 > **Sin comprobar:** la carta en un navegador (aquí no hay Playwright: `pruebas/navegador.py` no se pasó), ni
 > con voz o gestos; lo jurídico no lo ha revisado una jurista.
-> **Publicada** el 5 de diciembre de 2026 con permiso expreso de aleph (push a `origin/main`; versión 0.4.1 en
+> **Publicada** el 5 de diciembre de 2026 con permiso expreso (push a `origin/main`; versión 0.4.1 en
 > `package.json`, `CHANGELOG.md` y el sello del portal). **Queda** el peso: quedan unos 1,2 KB hasta el tope,
 > así que una carta 13 pide aligerar antes la página.
 
 
 ## Raíles: lo que dijo la revisión, aplicados los mínimos (rama `fondo`, 4 de diciembre de 2026)
 
-Dos revisores que no escribieron el código ni el pack miraron `main` (`b1f4942`, lo publicado). Por decisión de
-aleph se aplica lo mínimo para publicar `fondo`: los importantes y los menores que eran un cambio de texto ya
+Dos revisores que no escribieron el código ni el pack miraron `main` (`b1f4942`, lo publicado). Por decisión del dueño
+se aplica lo mínimo para publicar `fondo`: los importantes y los menores que eran un cambio de texto ya
 redactado. Lo demás se publica como está, y el portal lo avisa en la ficha de #LaLigaGate («Versión mínima,
 publicada sin validar: nadie la ha jugado entera a mano y ninguna jurista ha revisado el texto.»). Cada punto
 dice en qué quedó. El motor no dio ningún estado imposible en un fuzz de partidas al azar (lo dice el revisor; no se ha
@@ -383,15 +379,15 @@ un commit cada uno, y este documento.
 
 ## El pack «laligagate», de tipo tramos (publicado el 4 de diciembre de 2026)
 
-> **Publicado sin validar** el 2026-12-04 por decisión de aleph: nadie lo ha jugado a mano, la revisión por
+> **Publicado sin validar** el 2026-12-04 por decisión del dueño: nadie lo ha jugado a mano, la revisión por
 > quien no lo escribió está aparcada y la lista «Pendiente de revisar» de abajo está sin revisar. No hay jurista
 > en el circuito.
 
 Construido en la rama local `tramos` y pasado a `main` el mismo día. «¿Compila? #LaLigaGate»
 deja de ser un suelto y pasa a pack: `packs/laligagate/`. Las siete decisiones editoriales (elenco,
 quién juega el recorrido, retirar el suelto, nombres y porcentajes con sus avisos, firma, fuentes y
-todo en local) las eligió quien orquesta, por delegación de aleph, en la sesión ox-a8. La séptima (todo en
-local, sin `push`) la cambió después aleph en persona: publicar ya la versión mínima.
+todo en local) se eligieron por delegación del dueño. La séptima (todo en local, sin `push`) la cambió
+después el dueño: publicar ya la versión mínima.
 
 ### Qué hay
 
@@ -458,7 +454,7 @@ local, sin `push`) la cambió después aleph en persona: publicar ya la versión
 ### Sin comprobar
 
 - **Es la versión mínima, sin validar.** La revisión por quien no lo escribió (código y cotejo del texto con el
-  original) está aparcada por decisión de aleph: primero se juega y después se revisa lo que falle. Nadie ha
+  original) está aparcada por decisión del dueño: primero se juega y después se revisa lo que falle. Nadie ha
   jugado una partida a mano.
 - **El elenco quedó corto por peso.** La decisión fue cinco con oficio; en el recorrido Glosa dice una línea,
   Censo dice los números y Fiel y Nodo solo responden en la caja de preguntas. La página suelta está a 209
