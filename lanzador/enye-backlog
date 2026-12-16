@@ -11,6 +11,13 @@
 # eso nunca se abre a la red). Puerto: el default_port de su config.yml si está libre; si no, el primero libre de 6421 a 6449.
 # Solo apaga lo que encendió él: guarda el grupo de procesos y el puerto en ~/.local/state/enye-sdk/backlog/.
 # Necesita «backlog» en el PATH (npm backlog.md; en ox, scripts/106-backlog-md.sh).
+# Órdenes (onStatusChange / on_status_change): Backlog.md ejecuta, con la cuenta de quien lo usa, la orden que diga el config.yml
+# o el frontmatter de una tarea al cambiar de estado; y su visor no tiene clave ni mira la cabecera Host, así que una página
+# abierta en el navegador podría llegar a 127.0.0.1 (reenlace de DNS). Por eso:
+#   1. Antes de encender, las órdenes que haya se enseñan y piden el sí, por huella (~/.config/enye-sdk/backlog-aprobadas), la
+#      primera vez y cada vez que cambien. Sin órdenes, abre sin preguntar. Sin terminal, no se aprueba nada: no abre.
+#   2. Mientras está encendido, un vigía relee las órdenes cada 5 s: si cambian (o aparece una nueva), apaga el visor.
+#   3. Con órdenes aprobadas, el visor se apaga solo a los 30 minutos (ENYE_BACKLOG_TOPE, en segundos).
 set -euo pipefail
 AQUI="$(dirname "$(readlink -f "$0")")"
 RAICES="${ENYE_BACKLOGS:-$HOME/.config/enye-sdk/backlogs}"
@@ -22,6 +29,60 @@ tui_cargar() {
 
 raices() { if [ -s "$RAICES" ]; then grep -v '^[[:space:]]*\(#\|$\)' "$RAICES" | sed "s|^~|$HOME|"; else echo "$HOME/repos"; fi; }
 nombre_de() { sed -n 's/^project_name:[[:space:]]*["'\'']\{0,1\}\([^"'\'']*\).*/\1/p' "$1/backlog/config.yml" | head -1; }
+APROBADAS="${ENYE_BACKLOG_APROBADAS:-$HOME/.config/enye-sdk/backlog-aprobadas}"
+TOPE="${ENYE_BACKLOG_TOPE:-1800}"
+# Las órdenes del proyecto, una por línea «fichero: orden», en orden fijo.
+ordenes_de() {
+  python3 - "$1" <<'PY'
+import os, re, sys
+d = sys.argv[1]; b = os.path.join(d, 'backlog'); out = []
+clave = re.compile(r'^\s*(on_status_change|onStatusChange)\s*:\s*(.*?)\s*$')
+def mira(f, solo_frontmatter):
+    try: lineas = open(f, encoding='utf-8', errors='replace').read().split('\n')
+    except OSError: return
+    if solo_frontmatter:
+        if not lineas or lineas[0].strip() != '---': return
+        fin = next((i for i, l in enumerate(lineas[1:], 1) if l.strip() == '---'), len(lineas)); lineas = lineas[1:fin]
+    for l in lineas:
+        m = clave.match(l)
+        if m and m.group(2).strip('\'" '): out.append(os.path.relpath(f, d) + ': ' + m.group(2))
+mira(os.path.join(b, 'config.yml'), False)
+for raiz, dirs, ficheros in os.walk(b):
+    dirs.sort()
+    for n in sorted(ficheros):
+        if n.endswith('.md'): mira(os.path.join(raiz, n), True)
+print('\n'.join(out))
+PY
+}
+huella_de() { { printf '%s\n' "$1"; ordenes_de "$1"; } | sha256sum | cut -c1-64; }
+aprobada() { [ -f "$APROBADAS" ] && grep -qx "$1" "$APROBADAS"; }
+# Pide el sí a las órdenes del proyecto si las hay y no están aprobadas con esta huella.
+pedir_si() {  # $1 carpeta
+  local o h r
+  o=$(ordenes_de "$1"); [ -n "$o" ] || return 0
+  h=$(huella_de "$1"); aprobada "$h" && return 0
+  [ -t 0 ] || { echo "«$(nombre_de "$1")» trae órdenes sin aprobar; ábrelo desde el panel, con terminal, para verlas" >&2; return 1; }
+  printf '\n  «%s» trae órdenes que Backlog.md ejecuta con tu cuenta al cambiar una tarea de estado:\n' "$(nombre_de "$1")"
+  printf '%s\n' "$o" | sed 's/^/    /'
+  printf '  Con órdenes, el visor se apaga solo a los %s min y se apaga antes si cambian. ¿Las apruebas? Escribe «sí»: ' $((TOPE / 60))
+  read -r r || r=''
+  [ "$r" = sí ] || [ "$r" = si ] || { echo '  no se ha encendido nada'; return 1; }
+  mkdir -p "$(dirname "$APROBADAS")"; echo "$h" >> "$APROBADAS"
+}
+# El visor con su vigía, en un grupo de procesos propio (lo que guarda y apaga «parar»).
+servir() {  # $1 carpeta · $2 puerto · $3 huella aprobada
+  local d=$1 p=$2 h=$3 hijo t=0 tope=0
+  [ -n "$(ordenes_de "$d")" ] && tope=$TOPE
+  ( cd "$d" && BACKLOG_CWD="$d" exec backlog browser --port "$p" --host 127.0.0.1 --no-open ) &
+  hijo=$!
+  trap 'kill -TERM "$hijo" 2>/dev/null; exit 0' TERM INT
+  while kill -0 "$hijo" 2>/dev/null; do
+    sleep 5; t=$((t + 5))
+    if [ "$(huella_de "$d")" != "$h" ]; then echo "$(date -Is) las órdenes han cambiado: se apaga el visor"; break; fi
+    if [ "$tope" -gt 0 ] && [ "$t" -ge "$tope" ]; then echo "$(date -Is) tope de $tope s con órdenes: se apaga el visor"; break; fi
+  done
+  kill -TERM "$hijo" 2>/dev/null || true
+}
 puerto_conf() { sed -n 's/^default_port:[[:space:]]*\([0-9]\{1,5\}\).*/\1/p' "$1/backlog/config.yml" | head -1; }
 clave() { printf '%s' "$1" | sha1sum | cut -c1-12; }
 ocupado() { ss -ltnH "sport = :$1" 2>/dev/null | grep -q .; }
@@ -57,11 +118,12 @@ encender() {  # $1 carpeta · da el puerto
   k=$(clave "$d")
   if p=$(vivo "$d"); then echo "$p"; return 0; fi
   command -v backlog >/dev/null || { echo "falta «backlog» (npm backlog.md; en ox, scripts/106-backlog-md.sh)" >&2; return 1; }
+  pedir_si "$d" >&2 || return 1
   p=$(puerto_conf "$d")
   if [ -z "$p" ] || ocupado "$p"; then p=''; for i in $(seq 6421 6449); do ocupado "$i" || { p=$i; break; }; done; fi
   [ -n "$p" ] || { echo "no hay puerto libre entre 6421 y 6449" >&2; return 1; }
   mkdir -p "$ESTADO"
-  ( cd "$d" && BACKLOG_CWD="$d" exec setsid backlog browser --port "$p" --host 127.0.0.1 --no-open >"$ESTADO/$k.log" 2>&1 ) &
+  setsid "$0" _servir "$d" "$p" "$(huella_de "$d")" >"$ESTADO/$k.log" 2>&1 < /dev/null &
   g=$!
   echo "$p" > "$ESTADO/$k.puerto"; echo "$g" > "$ESTADO/$k.grupo"; echo "$d" > "$ESTADO/$k.carpeta"
   for i in $(seq 1 20); do responde "$p" && { echo "$p"; return 0; }; sleep 0.5; done
@@ -144,6 +206,7 @@ panel() {
 case "${1:-}" in
   '')         if [ -t 0 ] && [ -t 1 ]; then panel; else descubrir; lista; fi ;;
   panel)      panel ;;
+  _servir)    servir "$2" "$3" "$4" ;;   # interna: la usa «encender»
   lista)      descubrir; lista ;;
   abrir)      descubrir; abrir "${2:?uso: enye-backlog abrir <n>}" ;;
   parar)      if [ "${2:-}" = todo ]; then parar_todo; else descubrir; f=${BACKLOGS[${2:?uso: enye-backlog parar <n|todo>}-1]:-}; [ -n "$f" ] || { echo "no hay backlog $2" >&2; exit 2; }; parar "${f%%|*}"; fi ;;

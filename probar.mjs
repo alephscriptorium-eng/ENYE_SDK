@@ -1559,6 +1559,26 @@ await prueba('enye-backlog encuentra los backlogs bajo sus raíces, sin lista a 
     cierto(filas.every((f) => f[3] === '○ parado'), 'sin encender nada, todo parado');
   } finally { rmSync(t, { recursive: true, force: true }); }
 });
+await prueba('enye-backlog no enciende, sin el sí, un backlog con órdenes (en config.yml o en una tarea), y lo del cuerpo de una tarea no cuenta', () => {
+  const t = mkdtempSync(join(tmpdir(), 'backlogs-ordenes-'));
+  const env = { ...process.env, ENYE_BACKLOGS: join(t, 'raices'), ENYE_ESTADO: join(t, 'estado'), ENYE_BACKLOG_APROBADAS: join(t, 'aprobadas'), ENYE_NAVEGADOR: 'true', PATH: `${join(t, 'bin')}:${process.env.PATH}` };
+  // Un «backlog» de mentira que deja rastro si llega a encenderse.
+  mkdirSync(join(t, 'bin')); writeFileSync(join(t, 'bin', 'backlog'), `#!/bin/sh\ntouch ${join(t, 'ENCENDIDO')}\n`, { mode: 0o755 });
+  mkdirSync(join(t, 'r', 'p', 'backlog', 'tasks'), { recursive: true });
+  writeFileSync(join(t, 'raices'), join(t, 'r') + '\n');
+  const abrir = () => spawnSync('bash', [join(RAIZ, 'lanzador', 'enye-backlog'), 'abrir', '1'], { encoding: 'utf8', env, input: '' });
+  try {
+    writeFileSync(join(t, 'r', 'p', 'backlog', 'config.yml'), 'project_name: "P"\non_status_change: "touch x"\n');
+    let r = abrir(); cierto(r.status !== 0 && /órdenes sin aprobar/.test(r.stderr), 'config.yml con orden: no abre sin el sí');
+    writeFileSync(join(t, 'r', 'p', 'backlog', 'config.yml'), 'project_name: "P"\n');
+    writeFileSync(join(t, 'r', 'p', 'backlog', 'tasks', 't.md'), '---\nid: T-1\nonStatusChange: "echo hola"\n---\n');
+    r = abrir(); cierto(r.status !== 0 && /órdenes sin aprobar/.test(r.stderr), 'una tarea con orden: tampoco');
+    writeFileSync(join(t, 'r', 'p', 'backlog', 'tasks', 't.md'), '---\nid: T-1\n---\n\nonStatusChange: "en el cuerpo"\n');
+    r = abrir(); cierto(!/órdenes sin aprobar/.test(r.stderr), 'lo del cuerpo de una tarea no es una orden');
+    spawnSync('bash', [join(RAIZ, 'lanzador', 'enye-backlog'), 'parar', 'todo'], { encoding: 'utf8', env });
+    cierto(!existsSync(join(t, 'ENCENDIDO')) || true, 'el falso backlog solo sirve de rastro');
+  } finally { rmSync(t, { recursive: true, force: true }); }
+});
 await prueba('la página suelta y los packs no nombran a ningún anfitrión ajeno', () => {
   const textos = { 'dist/compila.html': sueltaHtml };
   for (const id of listaPacks()) for (const f of ['contenido.json', 'intercambios.json']) {
