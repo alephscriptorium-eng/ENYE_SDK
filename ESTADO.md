@@ -3,6 +3,8 @@
 Puesto al día el **4 de diciembre de 2026**, con la 0.4.0 publicada. Los apartados de más abajo llevan
 su fecha: lo que dice cada uno es lo que había ese día. Antes de tocar, mídelo.
 
+Medido el 16 de diciembre de 2026.
+
 > **Lo que no va aquí.** Este fichero es el estado del producto y sale a GitHub: qué hay, cómo se prueba y qué
 > queda sin comprobar. Las normas de trabajo de quien lo lleva, sus rutas y sus pendientes van en su propia nota,
 > fuera del repo. Desde el 15 de diciembre de 2026, una prueba de `probar.mjs` falla si aquí aparecen.
