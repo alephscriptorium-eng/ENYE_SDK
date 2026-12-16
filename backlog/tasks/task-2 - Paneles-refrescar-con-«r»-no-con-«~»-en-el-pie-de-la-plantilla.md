@@ -1,10 +1,10 @@
 ---
 id: TASK-2
 title: 'Paneles: refrescar con «r», no con «~», en el pie de la plantilla'
-status: Por hacer
+status: Hecho
 assignee: []
 created_date: '2026-12-16T01:03:06Z'
-updated_date: '2026-12-16T01:22:00Z'
+updated_date: '2026-12-16T01:27:55Z'
 labels:
   - paneles
   - teclado
@@ -21,13 +21,13 @@ En un teclado español «~» pide AltGr y otra pulsación. La plantilla de los p
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 El pie de todos los paneles dice «r refrescar»
-- [ ] #2 «r» y «~» refrescan
-- [ ] #3 Ninguna tecla del pie pide AltGr
+- [x] #1 El pie de todos los paneles dice «r refrescar»
+- [x] #2 «r» y «~» refrescan
+- [x] #3 Ninguna tecla del pie pide AltGr
 <!-- AC:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Medido el 16-12: la plantilla lee la línea entera; «r» sin Intro no hace nada. Propuesta a lanzador-sdk: con terminal, leer una tecla (r, ~, +, x, q y ? al momento; un dígito o «!» abren la línea ya escrita y editable, con Intro); sin terminal, el modo de línea de siempre. Unas 15 líneas y probar los cinco paneles. Una hora.
+Hecho en la plantilla de lanzador-sdk (c9a92df): con terminal, r, ~, +, x, q y ? sin Intro; el pie dice «r refrescar». Comprobado en el panel de la casa: «r» repinta y «x» sale sin Intro; las pruebas por tubería, igual.
 <!-- SECTION:NOTES:END -->
