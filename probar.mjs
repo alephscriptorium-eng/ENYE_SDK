@@ -1579,6 +1579,14 @@ await prueba('enye-backlog no enciende, sin el sí, un backlog con órdenes (en 
     cierto(!existsSync(join(t, 'ENCENDIDO')) || true, 'el falso backlog solo sirve de rastro');
   } finally { rmSync(t, { recursive: true, force: true }); }
 });
+await prueba('lanzador/temas: las hojas del visor solo traen estilos (sin url(), @import ni @font-face) y redefinen la letra y los grises', () => {
+  for (const t of ['casa', 'fanzine']) {
+    const css = readFileSync(join(RAIZ, 'lanzador', 'temas', `${t}.css`), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    cierto(!/url\(|@import|@font-face/i.test(css), `${t}.css no puede traer nada de fuera`);
+    cierto(/--font-sans:\s*'Courier New'/.test(css), `${t}.css: la letra`);
+    for (const k of [50, 500, 950]) cierto(new RegExp(`--color-gray-${k}:`).test(css), `${t}.css: gris ${k}`);
+  }
+});
 await prueba('la página suelta y los packs no nombran a ningún anfitrión ajeno', () => {
   const textos = { 'dist/compila.html': sueltaHtml };
   for (const id of listaPacks()) for (const f of ['contenido.json', 'intercambios.json']) {
