@@ -12,6 +12,9 @@
 # eso nunca se abre a la red). Puerto: el default_port de su config.yml si está libre; si no, el primero libre de 6421 a 6449.
 # Solo apaga lo que encendió él: guarda el grupo de procesos y el puerto en ~/.local/state/enye-sdk/backlog/.
 # Necesita «backlog» en el PATH (npm backlog.md; en ox, scripts/106-backlog-md.sh).
+# Capa y tema: si está la capa de lanzador-sdk (src/visor.ts; ENYE_CAPA o LANZADOR_SDK), el visor va a un puerto interno y la capa
+# da la cara en el público, con la hoja lanzador/temas/<ENYE_BACKLOG_TEMA>.css («casa» por defecto; «fanzine», o la ruta de una
+# hoja propia). Apagar apaga los dos: van en el mismo grupo de procesos. Sin capa, como antes: el visor solo y sin tema.
 # Órdenes (onStatusChange / on_status_change): Backlog.md ejecuta, con la cuenta de quien lo usa, la orden que diga el config.yml
 # o el frontmatter de una tarea al cambiar de estado; y su visor no tiene clave ni mira la cabecera Host, así que una página
 # abierta en el navegador podría llegar a 127.0.0.1 (reenlace de DNS). Por eso:
@@ -71,18 +74,36 @@ pedir_si() {  # $1 carpeta
   mkdir -p "$(dirname "$APROBADAS")"; echo "$h" >> "$APROBADAS"
 }
 # El visor con su vigía, en un grupo de procesos propio (lo que guarda y apaga «parar»).
-servir() {  # $1 carpeta · $2 puerto · $3 huella aprobada
-  local d=$1 p=$2 h=$3 hijo t=0 tope=0
+# La capa (lanzador-sdk, src/visor.ts): se pone delante del visor en el puerto público, da 403 a otro Host u Origin, deja pasar
+# la conexión viva y añade la hoja de tema. Si está, el visor va a un puerto interno y solo la capa da la cara.
+CAPA="${ENYE_CAPA:-${LANZADOR_SDK:-$HOME/repos/tablero/lanzador-sdk}/src/visor.ts}"
+TEMA_NOMBRE="${ENYE_BACKLOG_TEMA:-casa}"
+tema_fichero() { case "$TEMA_NOMBRE" in */*|*.css) echo "$TEMA_NOMBRE" ;; *) echo "$AQUI/temas/$TEMA_NOMBRE.css" ;; esac; }
+hay_capa() { [ -f "$CAPA" ] && [ -f "$(tema_fichero)" ] && con_node true 2>/dev/null; }
+con_node() {
+  local b
+  if ! command -v node >/dev/null; then
+    b=$(ls -d "$HOME"/.local/share/fnm/node-versions/*/installation/bin 2>/dev/null | sort -V | tail -1)
+    [ -n "$b" ] || return 1; PATH="$b:$PATH"
+  fi
+  "$@"
+}
+servir() {  # $1 carpeta · $2 puerto público · $3 huella aprobada · $4 puerto del visor (si es otro: va la capa delante)
+  local d=$1 p=$2 h=$3 v=${4:-$2} hijo capa='' t=0 tope=0
   [ -n "$(ordenes_de "$d")" ] && tope=$TOPE
-  ( cd "$d" && BACKLOG_CWD="$d" exec backlog browser --port "$p" --host 127.0.0.1 --no-open ) &
+  ( cd "$d" && BACKLOG_CWD="$d" exec backlog browser --port "$v" --host 127.0.0.1 --no-open ) &
   hijo=$!
-  trap 'kill -TERM "$hijo" 2>/dev/null; exit 0' TERM INT
-  while kill -0 "$hijo" 2>/dev/null; do
+  if [ "$v" != "$p" ]; then
+    con_node node "$CAPA" --visor "http://127.0.0.1:$v" --puerto "$p" --tema "$(tema_fichero)" &
+    capa=$!
+  fi
+  trap 'kill -TERM $hijo $capa 2>/dev/null; exit 0' TERM INT
+  while kill -0 "$hijo" 2>/dev/null && { [ -z "$capa" ] || kill -0 "$capa" 2>/dev/null; }; do
     sleep 5; t=$((t + 5))
     if [ "$(huella_de "$d")" != "$h" ]; then echo "$(date -Is) las órdenes han cambiado: se apaga el visor"; break; fi
     if [ "$tope" -gt 0 ] && [ "$t" -ge "$tope" ]; then echo "$(date -Is) tope de $tope s con órdenes: se apaga el visor"; break; fi
   done
-  kill -TERM "$hijo" 2>/dev/null || true
+  kill -TERM $hijo $capa 2>/dev/null || true
 }
 puerto_conf() { sed -n 's/^default_port:[[:space:]]*\([0-9]\{1,5\}\).*/\1/p' "$1/backlog/config.yml" | head -1; }
 clave() { printf '%s' "$1" | sha1sum | cut -c1-12; }
@@ -115,7 +136,7 @@ vivo() {
 }
 
 encender() {  # $1 carpeta · da el puerto
-  local d=$1 k p g i
+  local d=$1 k p g i v
   k=$(clave "$d")
   if p=$(vivo "$d"); then echo "$p"; return 0; fi
   command -v backlog >/dev/null || { echo "falta «backlog» (npm backlog.md; en ox, scripts/106-backlog-md.sh)" >&2; return 1; }
@@ -123,11 +144,18 @@ encender() {  # $1 carpeta · da el puerto
   p=$(puerto_conf "$d")
   if [ -z "$p" ] || ocupado "$p"; then p=''; for i in $(seq 6421 6449); do ocupado "$i" || { p=$i; break; }; done; fi
   [ -n "$p" ] || { echo "no hay puerto libre entre 6421 y 6449" >&2; return 1; }
+  # Con capa, el visor va a un puerto interno: el público + 100 si está libre; si no, el primero libre de 6520 a 6549.
+  v=$p
+  if hay_capa; then
+    v=$((p + 100)); if ocupado "$v"; then v=''; for i in $(seq 6520 6549); do ocupado "$i" || { v=$i; break; }; done; fi
+    [ -n "$v" ] || { echo "no hay puerto interno libre entre 6520 y 6549" >&2; return 1; }
+  else echo "  (sin capa: el visor sale sin tema y sin comprobar Host; la capa está en lanzador-sdk)" >&2; fi
   mkdir -p "$ESTADO"
-  setsid "$0" _servir "$d" "$p" "$(huella_de "$d")" >"$ESTADO/$k.log" 2>&1 < /dev/null &
+  setsid "$0" _servir "$d" "$p" "$(huella_de "$d")" "$v" >"$ESTADO/$k.log" 2>&1 < /dev/null &
   g=$!
   echo "$p" > "$ESTADO/$k.puerto"; echo "$g" > "$ESTADO/$k.grupo"; echo "$d" > "$ESTADO/$k.carpeta"
-  for i in $(seq 1 20); do responde "$p" && { echo "$p"; return 0; }; sleep 0.5; done
+  # Listo cuando responden el visor y, si la hay, la capa.
+  for i in $(seq 1 30); do responde "$v" && responde "$p" && { echo "$p"; return 0; }; sleep 0.5; done
   echo "el visor no responde en :$p; mira $ESTADO/$k.log" >&2; return 1
 }
 
@@ -247,7 +275,7 @@ case "${1:-}" in
   '')         if [ -t 0 ] && [ -t 1 ]; then panel; else descubrir; lista; fi ;;
   panel)      panel ;;
   tablero)    tablero ;;
-  _servir)    servir "$2" "$3" "$4" ;;   # interna: la usa «encender»
+  _servir)    servir "$2" "$3" "$4" "${5:-}" ;;   # interna: la usa «encender»
   lista)      descubrir; lista ;;
   abrir)      descubrir; abrir "${2:?uso: enye-backlog abrir <n>}" ;;
   parar)      if [ "${2:-}" = todo ]; then parar_todo; else descubrir; f=${BACKLOGS[${2:?uso: enye-backlog parar <n|todo>}-1]:-}; [ -n "$f" ] || { echo "no hay backlog $2" >&2; exit 2; }; parar "${f%%|*}"; fi ;;

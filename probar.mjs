@@ -1561,7 +1561,7 @@ await prueba('enye-backlog encuentra los backlogs bajo sus raíces, sin lista a 
 });
 await prueba('enye-backlog no enciende, sin el sí, un backlog con órdenes (en config.yml o en una tarea), y lo del cuerpo de una tarea no cuenta', () => {
   const t = mkdtempSync(join(tmpdir(), 'backlogs-ordenes-'));
-  const env = { ...process.env, ENYE_BACKLOGS: join(t, 'raices'), ENYE_ESTADO: join(t, 'estado'), ENYE_BACKLOG_APROBADAS: join(t, 'aprobadas'), ENYE_NAVEGADOR: 'true', PATH: `${join(t, 'bin')}:${process.env.PATH}` };
+  const env = { ...process.env, ENYE_BACKLOGS: join(t, 'raices'), ENYE_ESTADO: join(t, 'estado'), ENYE_BACKLOG_APROBADAS: join(t, 'aprobadas'), ENYE_NAVEGADOR: 'true', ENYE_CAPA: join(t, 'sin-capa.ts'), PATH: `${join(t, 'bin')}:${process.env.PATH}` };
   // Un «backlog» de mentira que deja rastro si llega a encenderse.
   mkdirSync(join(t, 'bin')); writeFileSync(join(t, 'bin', 'backlog'), `#!/bin/sh\ntouch ${join(t, 'ENCENDIDO')}\n`, { mode: 0o755 });
   mkdirSync(join(t, 'r', 'p', 'backlog', 'tasks'), { recursive: true });
