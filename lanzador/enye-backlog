@@ -1,0 +1,152 @@
+#!/usr/bin/env bash
+# enye-backlog — los backlogs de Backlog.md que hay en este equipo, y su visor web, desde «Ñ · juegos».
+#   enye-backlog            con terminal, el panel: un backlog por fila, ✓ si su visor está encendido; elegir uno lo abre
+#   enye-backlog lista      una línea por backlog: nombre, carpeta, puerto y si está vivo
+#   enye-backlog abrir <n>  enciende (si hace falta) el visor del backlog n y lo abre en el navegador
+#   enye-backlog parar <n|todo>   apaga el visor del backlog n, o todos los que encendió esta orden
+# Un backlog es una carpeta con backlog/config.yml (el formato de Backlog.md). No hay lista escrita a mano: se buscan bajo las
+# raíces de ~/.config/enye-sdk/backlogs (una por línea; si no está, ~/repos). Si dos carpetas tienen el mismo project_name, vale
+# la primera que se encuentra, en el orden de las raíces: así una copia en un repo no sale dos veces.
+# El visor es «backlog browser», solo en 127.0.0.1 (el de Backlog.md, sin clave: quien llegue al puerto puede cambiar tareas, por
+# eso nunca se abre a la red). Puerto: el default_port de su config.yml si está libre; si no, el primero libre de 6421 a 6449.
+# Solo apaga lo que encendió él: guarda el grupo de procesos y el puerto en ~/.local/state/enye-sdk/backlog/.
+# Necesita «backlog» en el PATH (npm backlog.md; en ox, scripts/106-backlog-md.sh).
+set -euo pipefail
+AQUI="$(dirname "$(readlink -f "$0")")"
+RAICES="${ENYE_BACKLOGS:-$HOME/.config/enye-sdk/backlogs}"
+ESTADO="${ENYE_ESTADO:-$HOME/.local/state/enye-sdk}/backlog"
+tui_cargar() {
+  local t="${OX_TUI:-$(command -v ox-tui.sh 2>/dev/null || true)}"
+  if [ -n "$t" ] && [ -f "$t" ]; then source "$t"; else source "$AQUI/tui-plana.sh"; fi
+}
+
+raices() { if [ -s "$RAICES" ]; then grep -v '^[[:space:]]*\(#\|$\)' "$RAICES" | sed "s|^~|$HOME|"; else echo "$HOME/repos"; fi; }
+nombre_de() { sed -n 's/^project_name:[[:space:]]*["'\'']\{0,1\}\([^"'\'']*\).*/\1/p' "$1/backlog/config.yml" | head -1; }
+puerto_conf() { sed -n 's/^default_port:[[:space:]]*\([0-9]\{1,5\}\).*/\1/p' "$1/backlog/config.yml" | head -1; }
+clave() { printf '%s' "$1" | sha1sum | cut -c1-12; }
+ocupado() { ss -ltnH "sport = :$1" 2>/dev/null | grep -q .; }
+responde() { curl -s -o /dev/null --max-time 2 "http://127.0.0.1:$1/"; }
+
+# BACKLOGS: «carpeta|nombre», sin repetir nombre.
+BACKLOGS=()
+descubrir() {
+  local r c d n vistos='|'
+  BACKLOGS=()
+  while IFS= read -r r; do
+    [ -d "$r" ] || continue
+    while IFS= read -r c; do
+      d=$(dirname "$(dirname "$c")"); n=$(nombre_de "$d"); n=${n:-$(basename "$d")}
+      case "$vistos" in *"|$n|"*) continue ;; esac
+      vistos+="$n|"; BACKLOGS+=("$d|$n")
+    done < <(find "$r" -maxdepth 7 \( -name node_modules -o -name .git -o -name dist -o -name .venv \) -prune \
+               -o -path '*/backlog/config.yml' -print 2>/dev/null | sort)
+  done < <(raices)
+}
+
+# Vivo: lo encendió esta orden, su grupo sigue y el puerto responde. Da el puerto.
+vivo() {
+  local k p g; k=$(clave "$1")
+  [ -f "$ESTADO/$k.puerto" ] && [ -f "$ESTADO/$k.grupo" ] || return 1
+  p=$(cat "$ESTADO/$k.puerto"); g=$(cat "$ESTADO/$k.grupo")
+  kill -0 -- "-$g" 2>/dev/null && responde "$p" && { echo "$p"; return 0; }
+  return 1
+}
+
+encender() {  # $1 carpeta · da el puerto
+  local d=$1 k p g i
+  k=$(clave "$d")
+  if p=$(vivo "$d"); then echo "$p"; return 0; fi
+  command -v backlog >/dev/null || { echo "falta «backlog» (npm backlog.md; en ox, scripts/106-backlog-md.sh)" >&2; return 1; }
+  p=$(puerto_conf "$d")
+  if [ -z "$p" ] || ocupado "$p"; then p=''; for i in $(seq 6421 6449); do ocupado "$i" || { p=$i; break; }; done; fi
+  [ -n "$p" ] || { echo "no hay puerto libre entre 6421 y 6449" >&2; return 1; }
+  mkdir -p "$ESTADO"
+  ( cd "$d" && BACKLOG_CWD="$d" exec setsid backlog browser --port "$p" --host 127.0.0.1 --no-open >"$ESTADO/$k.log" 2>&1 ) &
+  g=$!
+  echo "$p" > "$ESTADO/$k.puerto"; echo "$g" > "$ESTADO/$k.grupo"; echo "$d" > "$ESTADO/$k.carpeta"
+  for i in $(seq 1 20); do responde "$p" && { echo "$p"; return 0; }; sleep 0.5; done
+  echo "el visor no responde en :$p; mira $ESTADO/$k.log" >&2; return 1
+}
+
+parar() {  # $1 carpeta
+  local k g; k=$(clave "$1")
+  [ -f "$ESTADO/$k.grupo" ] || { echo "  ○ $(basename "$1"): no lo encendió esta orden"; return 0; }
+  g=$(cat "$ESTADO/$k.grupo")
+  if kill -0 -- "-$g" 2>/dev/null; then
+    kill -TERM -- "-$g" 2>/dev/null || true
+    for _ in 1 2 3 4 5 6; do kill -0 -- "-$g" 2>/dev/null || break; sleep 0.5; done
+    kill -0 -- "-$g" 2>/dev/null && kill -KILL -- "-$g" 2>/dev/null || true
+  fi
+  rm -f "$ESTADO/$k.grupo" "$ESTADO/$k.puerto" "$ESTADO/$k.carpeta"
+  echo "  ✓ $(nombre_de "$1"): visor apagado"
+}
+
+parar_todo() {
+  local f d n=0
+  for f in "$ESTADO"/*.carpeta; do [ -f "$f" ] || continue; d=$(cat "$f"); parar "$d"; n=$((n + 1)); done
+  [ "$n" -gt 0 ] || echo "  ○ backlogs: ningún visor encendido desde aquí"
+}
+
+abrir() {  # $1 n (1…)
+  local fila d n p
+  fila=${BACKLOGS[$1-1]:-}; [ -n "$fila" ] || { echo "no hay backlog $1" >&2; return 2; }
+  d=${fila%%|*}; n=${fila#*|}
+  p=$(encender "$d") || return 1
+  printf '\n  %s · http://127.0.0.1:%s\n' "$n" "$p"
+  local nav="${ENYE_NAVEGADOR:-xdg-open}"   # como en enye-juegos; en las pruebas, «true»
+  if command -v "$nav" >/dev/null; then setsid "$nav" "http://127.0.0.1:$p" >/dev/null 2>&1 & fi
+}
+
+lista() {
+  local f d n p
+  for f in "${BACKLOGS[@]}"; do
+    d=${f%%|*}; n=${f#*|}
+    if p=$(vivo "$d"); then printf '%s\t%s\t:%s\t✓ vivo\n' "$n" "${d/#$HOME/\~}" "$p"; else printf '%s\t%s\t—\t○ parado\n' "$n" "${d/#$HOME/\~}"; fi
+  done
+}
+
+panel() {
+  TUI_ANCHO="${TUI_ANCHO:-100}"
+  tui_cargar
+  TUI_PAGINA=20
+  panel_estado() {
+    local f d n p vivos=0
+    descubrir
+    tui_cabecera "Ñ · juegos · Backlog" "${#BACKLOGS[@]} backlogs · Backlog.md $(backlog --version 2>/dev/null || echo 'sin instalar')"
+    tui_linea "raíces: $(raices | sed "s|^$HOME|~|" | paste -sd ' ' -)"
+    TUI_OPCIONES=()
+    for f in "${BACKLOGS[@]}"; do
+      d=${f%%|*}; n=${f#*|}
+      if p=$(vivo "$d"); then vivos=$((vivos + 1)); TUI_OPCIONES+=("✓ $n$(tui_rep $((34 - $(tui_largo "$n"))) ' ')${d/#$HOME/\~}|:$p")
+      else TUI_OPCIONES+=("○ $n$(tui_rep $((34 - $(tui_largo "$n"))) ' ')${d/#$HOME/\~}|abrir"); fi
+    done
+    if [ "$vivos" -gt 0 ]; then TUI_OPCIONES+=("Apagar los visores encendidos ($vivos)|enye-backlog parar todo"); fi
+    TUI_ESTRELLA=1; TUI_POR_QUE="elegir un backlog enciende su visor en 127.0.0.1 (si no lo está) y lo abre en el navegador"
+  }
+  panel_ejecutar() {
+    local n=$1 d p
+    if [ "$n" -le "${#BACKLOGS[@]}" ]; then
+      d=${BACKLOGS[n-1]%%|*}
+      if p=$(vivo "$d"); then
+        printf '\n  ✓ encendido en :%s. 1 · abrir en el navegador · 2 · apagar (vacío, nada): ' "$p"; local r; read -r r || r=''
+        case "$r" in
+          1) abrir "$n" ;;
+          2) if tui_confirmar "apagar el visor de «${BACKLOGS[n-1]#*|}» (:$p)"; then parar "$d"; fi ;;
+          *) echo '  no se ha tocado nada' ;;
+        esac
+      else abrir "$n" || true; fi
+    elif tui_confirmar "apagar todos los visores de backlog encendidos desde aquí"; then parar_todo; fi
+  }
+  # El bucle de la plantilla (ox-tui.sh o tui-plana.sh).
+  tui_bucle panel_estado panel_ejecutar
+}
+
+case "${1:-}" in
+  '')         if [ -t 0 ] && [ -t 1 ]; then panel; else descubrir; lista; fi ;;
+  panel)      panel ;;
+  lista)      descubrir; lista ;;
+  abrir)      descubrir; abrir "${2:?uso: enye-backlog abrir <n>}" ;;
+  parar)      if [ "${2:-}" = todo ]; then parar_todo; else descubrir; f=${BACKLOGS[${2:?uso: enye-backlog parar <n|todo>}-1]:-}; [ -n "$f" ] || { echo "no hay backlog $2" >&2; exit 2; }; parar "${f%%|*}"; fi ;;
+  help|ayuda|-h|--help) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *)          echo "uso: enye-backlog [lista | abrir <n> | parar <n|todo>]" >&2; exit 2 ;;
+esac

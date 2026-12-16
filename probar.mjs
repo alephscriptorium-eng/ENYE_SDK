@@ -1536,7 +1536,7 @@ await prueba('ningún fichero nuestro importa de un anfitrión ajeno ni lo nombr
 });
 await prueba('lanzador/: las órdenes de «Ñ · juegos» son bash válido, no nombran a ningún anfitrión ajeno y firman con la clave de docs/', () => {
   const LANZ = join(RAIZ, 'lanzador');
-  for (const f of ['enye-juegos', 'enye', 'enye-instalar-ventana', 'instalar.sh', 'tui-plana.sh']) {
+  for (const f of ['enye-juegos', 'enye', 'enye-backlog', 'enye-instalar-ventana', 'instalar.sh', 'tui-plana.sh']) {
     const r = spawnSync('bash', ['-n', join(LANZ, f)], { encoding: 'utf8' });
     igual(r.status, 0, `lanzador/${f} no es bash válido: ${r.stderr}`);
     const texto = readFileSync(join(LANZ, f), 'utf8').toLowerCase();
@@ -1544,6 +1544,20 @@ await prueba('lanzador/: las órdenes de «Ñ · juegos» son bash válido, no n
   }
   cierto(readFileSync(join(LANZ, 'enye-juegos'), 'utf8').includes('$REPO/docs/servicios-alephscriptorium.asc'), 'la clave de la casa sale de docs/');
   cierto(existsSync(join(RAIZ, 'docs', 'servicios-alephscriptorium.asc')), 'falta docs/servicios-alephscriptorium.asc');
+});
+await prueba('enye-backlog encuentra los backlogs bajo sus raíces, sin lista a mano, y una copia con el mismo nombre no sale dos veces', () => {
+  const t = mkdtempSync(join(tmpdir(), 'backlogs-'));
+  const hacer = (d, nombre) => { mkdirSync(join(t, d, 'backlog'), { recursive: true }); writeFileSync(join(t, d, 'backlog', 'config.yml'), `project_name: "${nombre}"\ndefault_port: 6420\n`); };
+  hacer('compartido/sc', 'Compartido'); hacer('repos/a', 'Repo A'); hacer('repos/b/docs/copia', 'Compartido'); hacer('repos/node_modules/x', 'Escondido');
+  writeFileSync(join(t, 'raices'), `${join(t, 'compartido')}\n${join(t, 'repos')}\n`);
+  try {
+    const r = spawnSync('bash', [join(RAIZ, 'lanzador', 'enye-backlog'), 'lista'], { encoding: 'utf8', env: { ...process.env, ENYE_BACKLOGS: join(t, 'raices'), ENYE_ESTADO: join(t, 'estado') } });
+    igual(r.status, 0, r.stderr);
+    const filas = r.stdout.trim().split('\n').map((l) => l.split('\t'));
+    igual(filas.map((f) => f[0]).join(','), 'Compartido,Repo A', 'el compartido primero, la copia del repo no, node_modules tampoco');
+    cierto(filas[0][1].endsWith('compartido/sc'), 'vale el de la primera raíz');
+    cierto(filas.every((f) => f[3] === '○ parado'), 'sin encender nada, todo parado');
+  } finally { rmSync(t, { recursive: true, force: true }); }
 });
 await prueba('la página suelta y los packs no nombran a ningún anfitrión ajeno', () => {
   const textos = { 'dist/compila.html': sueltaHtml };

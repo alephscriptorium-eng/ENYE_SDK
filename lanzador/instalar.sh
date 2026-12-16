@@ -14,7 +14,7 @@ ICONOS="$HOME/.local/share/icons"
 MIME="$HOME/.local/share/mime"
 UNIDADES="$HOME/.config/systemd/user"
 ESC="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Escritorio")"
-ORDENES=(enye enye-juegos enye-instalar-ventana)
+ORDENES=(enye enye-juegos enye-backlog enye-instalar-ventana)
 
 if [ "${1:-}" = deshacer ]; then
   systemctl --user stop enye.service 2>/dev/null || true

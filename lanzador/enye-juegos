@@ -14,6 +14,7 @@
 #   enye-juegos registro   los sucesos del lanzador, uno por línea (registro.jsonl), con la forma de ./orden
 #   enye-juegos parar todo           el servidor de juegos (:3010) y cada app encendida desde aquí; lo usa «ox panel»
 #   enye-juegos abrir <carpeta> <n>  abre la vía n de una app (scriptorium-app/1), sin panel: para un icono o una prueba
+# Backlog: la fila «Backlog» abre enye-backlog (aquí al lado): los backlogs de Backlog.md del equipo y su visor web.
 # Apps: una carpeta con app.json (scriptorium-app/1) y sin contenido.json se apunta igual. Su ficha dice cómo se abre
 # (página, programa o servicio); el lanzador no lleva nada de ella escrito. Ver «Apps», más abajo.
 # No guarda ni copia nada. Los juegos son los packs de ~/repos/tablero/ñ-sdk (packs/<id>/contenido.json) y la versión,
@@ -624,6 +625,7 @@ parar_todo() {
   if systemctl --user is-active -q enye.service 2>/dev/null; then "$AQUI/enye" off >/dev/null && echo "  ✓ servidor local :$PUERTO: parado" || { echo "  ✗ servidor local :$PUERTO: no para"; fallos=1; }
   else echo "  ○ servidor local :$PUERTO: ya estaba parado"; fi
   while IFS= read -r d; do [ -f "$d/app.json" ] || continue; app_parar "$d" || fallos=1; done < <(biblioteca)
+  "$AQUI/enye-backlog" parar todo || fallos=1
   if [ "$fallos" = 0 ]; then echo "✓ todo parado"; suceso parar_todo true '{}'; else echo "✗ algo no ha parado"; suceso parar_todo false '{}' quedan_vivos; return 1; fi
 }
 
@@ -1090,6 +1092,7 @@ panel() {
       TUI_OPCIONES+=("$titulo$(tui_rep $((28 - $(tui_largo "$titulo"))) ' ')${version:+$version · }$(marca_de "$estado")${v:+ · ${v// / · }}|…/$(basename "$(dirname "$d")")/$(basename "$d")")
     done
     TUI_OPCIONES+=("Catálogo en la web|xdg-open …/catalogo.html")
+    TUI_OPCIONES+=("Backlog: el compartido y el de cada repo, en su tablero|enye-backlog")
     TUI_OPCIONES+=("Instalar un paquete o una app (los .enye de ~/repos/entregas, o su ruta)|enye-juegos instalar <.enye|carpeta>")
     if [ "$VIVO" = 1 ]; then TUI_OPCIONES+=("✓ servidor local — apagar|enye off"); else TUI_OPCIONES+=("○ servidor local — encender|enye on"); fi
     TUI_OPCIONES+=("Operador Ñ-SDK (otra ventana)|ox-enye" "Panel de ox|ox panel")
@@ -1100,7 +1103,8 @@ panel() {
     if [ "$n" -le "$p" ]; then "$0" "${JUEGOS[n-1]%%|*}"
     elif [ "$n" -le "$t" ]; then "$0" "${LOCALES[n-p-1]}"
     elif [ "$n" = $((t + 1)) ]; then navegador "$WEB/catalogo.html"
-    elif [ "$n" = $((t + 2)) ]; then
+    elif [ "$n" = $((t + 2)) ]; then "$AQUI/enye-backlog" panel || true
+    elif [ "$n" = $((t + 3)) ]; then
       # Instalar es apuntar: se comprueban las huellas y la ficha, y se pide el sí de sus órdenes. Corre aparte, para que
       # un fallo no cierre el panel.
       # Lo exportado para instalar se deja en ENTREGAS (~/repos/entregas, acordado en la sala el 15-12-2026): se ofrece primero.
@@ -1116,11 +1120,11 @@ panel() {
       if [[ "$ruta" =~ ^[1-9]$ ]] && [ "$ruta" -le "${#ofrecidos[@]}" ]; then ruta=${ofrecidos[ruta-1]}; fi
       ruta=${ruta/#\~/$HOME}
       if [ -n "$ruta" ]; then tui_correr "$0" instalar "$ruta"; else echo '  no se ha tocado nada'; fi
-    elif [ "$n" = $((t + 3)) ]; then
+    elif [ "$n" = $((t + 4)) ]; then
       if [ "$VIVO" = 1 ]; then
         if tui_confirmar "apagar el servidor local de los juegos (enye off)"; then tui_correr "$AQUI/enye" off; fi
       else tui_correr "$AQUI/enye" on; fi
-    elif [ "$n" = $((t + 4)) ]; then if command -v ox-enye >/dev/null; then printf '\n$ ox-enye\n'; suelto ox-enye; else echo '  falta «ox-enye» (sale del repo ox)'; fi
+    elif [ "$n" = $((t + 5)) ]; then if command -v ox-enye >/dev/null; then printf '\n$ ox-enye\n'; suelto ox-enye; else echo '  falta «ox-enye» (sale del repo ox)'; fi
     elif command -v ox >/dev/null; then ox panel; else echo '  falta «ox» (sale del repo ox)'; fi
   }
   estado_escribir; enye_bucle panel_estado panel_ejecutar
