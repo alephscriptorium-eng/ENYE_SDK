@@ -4,6 +4,7 @@
 #   enye-backlog lista      una línea por backlog: nombre, carpeta, puerto y si está vivo
 #   enye-backlog abrir <n>  enciende (si hace falta) el visor del backlog n y lo abre en el navegador
 #   enye-backlog parar <n|todo>   apaga el visor del backlog n, o todos los que encendió esta orden
+#   enye-backlog tablero    el tablero en la terminal: cada backlog con sus tareas por estado; no enciende nada ni abre puertos
 # Un backlog es una carpeta con backlog/config.yml (el formato de Backlog.md). No hay lista escrita a mano: se buscan bajo las
 # raíces de ~/.config/enye-sdk/backlogs (una por línea; si no está, ~/repos). Si dos carpetas tienen el mismo project_name, vale
 # la primera que se encuentra, en el orden de las raíces: así una copia en un repo no sale dos veces.
@@ -167,6 +168,45 @@ lista() {
   done
 }
 
+# Cuántas tareas hay en cada estado, en una línea («Por hacer 3 · En curso 1 · Hecho 5»).
+recuento() {
+  (cd "$1" && BACKLOG_CWD="$1" backlog task list --plain 2>/dev/null) | python3 -c '
+import sys, re
+n = {}; e = None
+for l in sys.stdin:
+    if l and not l[0].isspace() and l.rstrip().endswith(":"): e = l.rstrip()[:-1]; n.setdefault(e, 0)
+    elif e and re.search(r"\b[A-Z]+-[0-9]+(\.[0-9]+)*\b", l): n[e] += 1
+print(" · ".join(f"{k} {v}" for k, v in n.items()) or "sin tareas")'
+}
+tablero() {
+  TUI_ANCHO="${TUI_ANCHO:-100}"
+  tui_cargar
+  TUI_PAGINA=20
+  tablero_estado() {
+    local f d n
+    descubrir
+    tui_cabecera "Backlog · tablero" "${#BACKLOGS[@]} backlogs · en la terminal, sin servidor"
+    command -v backlog >/dev/null || tui_linea "falta «backlog» (npm backlog.md; en ox, scripts/106-backlog-md.sh)"
+    TUI_OPCIONES=()
+    for f in "${BACKLOGS[@]}"; do
+      d=${f%%|*}; n=${f#*|}
+      TUI_OPCIONES+=("$n$(tui_rep $((40 - $(tui_largo "$n"))) ' ')$(command -v backlog >/dev/null && recuento "$d")|${d/#$HOME/\~}")
+    done
+    TUI_OPCIONES+=("Abrir uno en el navegador (visor web)|enye-backlog")
+    TUI_ESTRELLA=1; TUI_POR_QUE="elegir un backlog enseña sus tareas por estado; solo lee los ficheros"
+  }
+  tablero_ejecutar() {
+    local n=$1 d
+    if [ "$n" -le "${#BACKLOGS[@]}" ]; then
+      d=${BACKLOGS[n-1]%%|*}
+      command -v backlog >/dev/null || { echo '  falta «backlog»'; return 0; }
+      printf '\n%s$ backlog task list --plain%s   (en %s)\n' "${TUI_T:-}" "${TUI_N:-}" "${d/#$HOME/\~}"
+      (cd "$d" && BACKLOG_CWD="$d" backlog task list --plain 2>&1) | sed 's/^/  /'
+    else panel; fi
+  }
+  tui_bucle tablero_estado tablero_ejecutar
+}
+
 panel() {
   TUI_ANCHO="${TUI_ANCHO:-100}"
   tui_cargar
@@ -206,6 +246,7 @@ panel() {
 case "${1:-}" in
   '')         if [ -t 0 ] && [ -t 1 ]; then panel; else descubrir; lista; fi ;;
   panel)      panel ;;
+  tablero)    tablero ;;
   _servir)    servir "$2" "$3" "$4" ;;   # interna: la usa «encender»
   lista)      descubrir; lista ;;
   abrir)      descubrir; abrir "${2:?uso: enye-backlog abrir <n>}" ;;
