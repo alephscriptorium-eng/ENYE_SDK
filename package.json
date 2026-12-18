@@ -3,8 +3,10 @@
   "version": "0.7.4",
   "private": true,
   "license": "SEE LICENSE IN LICENSE.md",
-  "description": "Ñ_SDK — el juego separado de su anfitrión: packs como datos, entradas, voces de 42 y anfitriones. Sin dependencias.",
-  "engines": { "node": ">=18" },
+  "description": "Ñ_SDK — el juego separado de su anfitrión: packs como datos, entradas, voces de 42 y anfitriones. Las páginas, sin dependencias; el lanzador fija el común para revisar fichas de app.",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "construir": "node construir.mjs",
     "probar": "node probar.mjs",
@@ -16,5 +18,8 @@
     "modelo": "node terceros/traer-modelo.mjs",
     "red-p2p": "node anfitriones/oasis/simulador/servidor.mjs",
     "oasis": "node anfitriones/oasis/simulador/servidor.mjs"
+  },
+  "dependencies": {
+    "@aleph/scriptorium-shared-sdk": "0.1.0-beta.5"
   }
 }
