@@ -49,6 +49,12 @@ Medido el 16 de diciembre de 2026.
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
+> **Nota del 18 de diciembre de 2026 · salir de la semilla (anotado, sin construir).** Lo que entra en «Ñ · juegos» se
+> comprobará con las piezas del común y no con una copia: en las apps, `revisarApp` de scriptorium-shared-sdk en lugar de
+> las reglas que hoy repite `app_leer` (ya divergen en «desinstalar», «restaurar», «red» y «lema»). Primero aviso, luego
+> rechazo en una versión anunciada; lo instalado no se quita. Juegos (packs) y entregas .enye no tienen forma en el común
+> todavía. Tarea TASK-4 del backlog. Medido: instrumentum y sala pasan las dos revisiones.
+
 > **Nota del 18 de diciembre de 2026 · carta 15 de «Licenciando el consenso» (local, sin publicar).** La carta 15, «Dos
 > puertas y una plantilla» (de decisión: ¿una licencia para todo, una por puerta o ninguna?), por encargo: un repo
 > hermano, aún sin remoto, con guías para personas, código para máquinas y una plantilla hecha para que otro
