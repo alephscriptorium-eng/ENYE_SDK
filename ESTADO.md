@@ -49,6 +49,19 @@ Medido el 16 de diciembre de 2026.
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
+> **Nota del 18 de diciembre de 2026 · carta 15 de «Licenciando el consenso» (local, sin publicar).** La carta 15, «Dos
+> puertas y una plantilla» (de decisión: ¿una licencia para todo, una por puerta o ninguna?), por encargo de aleph: un repo
+> hermano de asesoría, aún sin remoto, con guías para personas, código para máquinas y una plantilla hecha para que otro
+> equipo la copie, sin LICENSE, y que se queda así. Sin nombrar el repo, porque no está publicado. Hablan Glosa, Llana, Fiel y
+> Nodo; ninguna voz decide. Cuatro opciones, sin opción buena: una para todo, una por puerta, la plantilla aparte y la
+> «maná» en último lugar, como en la carta 14. Borrador en `notas/carta-15-borrador.json`. Portada y catálogo dicen
+> dieciséis cartas, ocho de decisión.
+> **Comprobado:** `node construir.mjs` → `dist/licencia.html` 94 431 bytes (antes, 93 979); las demás páginas no cambian.
+> `node probar.mjs` → «156 pruebas bien, 0 mal.» Una partida entera con el motor y el pack real, hasta el fin: 21 asientos,
+> 10 elecciones; la de la carta 15 llega al acuerdo con su cláusula.
+> **Sin comprobar:** la carta en un navegador de verdad; nada de lo jurídico lo ha revisado una jurista. Publicarla pide el
+> go de aleph.
+
 > **Nota del 15 de diciembre de 2026, noche · carta 14 de «Licenciando el consenso», y sus datos comprimidos (local, sin
 > publicar).** La carta 14, «Lo de todos, en blanco» (de decisión: ¿quién pone la licencia a lo que es de todos?), se decidió
 > y se aprobó antes de entrar en el pack. No cabía: la página

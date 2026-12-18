@@ -1,0 +1,48 @@
+{
+  "id": "puertas",
+  "n": 15,
+  "titulo": "Dos puertas y una plantilla",
+  "origen": "Un repo hermano, sin publicar: guías para personas, código para máquinas y una app hecha para que otro la copie. Ningún LICENSE.",
+  "clase": "decision",
+  "pregunta": "¿Una licencia para todo, una por puerta o ninguna?",
+  "consecuencias": [
+    {
+      "quien": "glosa",
+      "dice": "Sin licencia, la plantilla se puede leer. Copiarla en otro programa pide permiso a quien la escribió."
+    },
+    {
+      "quien": "llana",
+      "dice": "Una puerta es para leer; la otra, para ejecutar. Y el LEEME de la plantilla dice «Copiarla para tu programa»."
+    },
+    {
+      "quien": "fiel",
+      "dice": "La plantilla usa el común como dependencia, sin copiarlo. Lo que se escriba aquí vale para lo suyo; el común sigue en la carta 14."
+    },
+    {
+      "quien": "nodo",
+      "dice": "Hoy el repo no tiene remoto. Cuando salga, quien encuentre la plantilla leerá lo que diga el hueco."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Una para todo el repo",
+      "motivo": "Una sola cosa que explicar.",
+      "clausula": "Todo el repo lleva la misma licencia, por elegir."
+    },
+    {
+      "texto": "Una por puerta",
+      "motivo": "Las guías se leen y el código se ejecuta.",
+      "clausula": "Las guías llevan una licencia de textos y el código, una de código, por elegir."
+    },
+    {
+      "texto": "La plantilla, aparte",
+      "motivo": "Lo que se hace para copiar dice hasta dónde se copia.",
+      "clausula": "La plantilla lleva su licencia, por elegir; el resto del repo, la suya."
+    },
+    {
+      "texto": "Maná: en blanco, y mientras vale AIPLv1",
+      "motivo": "Lo que no se especifica va con esa o con su mejora.",
+      "clausula": "El repo sale sin licencia propia; mientras, AIPLv1, sin decir cuál de los dos textos de ese nombre."
+    }
+  ]
+}
