@@ -746,7 +746,7 @@
       "id": "puertas",
       "n": 15,
       "titulo": "Dos puertas y una plantilla",
-      "origen": "Un repo hermano, sin publicar: guías para personas, código para máquinas y una app hecha para que otro la copie. Ningún LICENSE.",
+      "origen": "Un repo hermano, sin publicar: guías para personas, código para máquinas y una plantilla hecha para que otro la copie. Ningún LICENSE.",
       "clase": "decision",
       "pregunta": "¿Una licencia para todo, una por puerta o ninguna?",
       "consecuencias": [
