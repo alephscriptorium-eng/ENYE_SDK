@@ -49,6 +49,15 @@ Medido el 16 de diciembre de 2026.
 > a medias y con cambios sin guardar, sin tocar: está sin decidir. Material y tabla: dosier
 > `escrivivir/dossier-juego-enye-sdk-reescritura-3/31-mejora-0.6.1.md`.
 
+> **Nota del 18 de diciembre de 2026 · la ficha de app, revisada con el común (local, sin publicar).** El lanzador
+> comprueba la forma de `app.json` con `revisarApp` de `@aleph/scriptorium-shared-sdk` 0.1.0-beta.5, fijado en
+> `package.json` y `package-lock.json` (`npm ci`; al ejecutar no se baja nada), desde `lanzador/ficha-comun.mjs`. El disco lo
+> sigue mirando `app_leer`. Lo que el común rechaza se instala igual, con aviso al instalar y en el panel, y queda en el
+> registro; todavía no se rechaza nada. `app_leer` ya no se rompe con un «lema», «abre» o «salud» que no son texto.
+> **Comprobado:** `node probar.mjs` → «157 pruebas bien, 0 mal.» (antes, 156): la nueva pasa 19 fichas por los dos lados.
+> Instrumentum y sala pasan. **Sin comprobar:** el panel visto en una terminal; el lanzador instalado sigue con el código
+> anterior hasta reinstalarlo.
+
 > **Nota del 18 de diciembre de 2026 · salir de la semilla (anotado, sin construir).** Lo que entra en «Ñ · juegos» se
 > comprobará con las piezas del común y no con una copia: en las apps, `revisarApp` de scriptorium-shared-sdk en lugar de
 > las reglas que hoy repite `app_leer` (ya divergen en «desinstalar», «restaurar», «red» y «lema»). Primero aviso, luego

@@ -1,9 +1,10 @@
 ---
 id: TASK-4
 title: 'Salir de la semilla: el lanzador comprueba las apps con revisarApp del común y avisa antes de rechazar'
-status: Por hacer
+status: En curso
 assignee: []
 created_date: '2026-12-18T03:15:00Z'
+updated_date: '2026-12-18T04:15:00Z'
 labels:
   - lanzador
   - comun
@@ -29,14 +30,16 @@ Rechazar, en dos tiempos, sin romper lo instalado:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Una prueba de probar.mjs pasa los mismos casos (buenos y rotos, incluidos «desinstalar», «restaurar», «red» y «lema») por app_leer y por revisarApp de una versión fijada del común, y falla si uno acepta lo que el otro rechaza en la forma
-- [ ] #2 El lanzador usa revisarApp de esa versión fijada, dentro del repo y sin bajar nada al ejecutar; el disco lo sigue mirando él
+- [x] #1 Una prueba de probar.mjs pasa los mismos casos (buenos y rotos, incluidos «desinstalar», «restaurar», «red» y «lema») por app_leer y por revisarApp de una versión fijada del común, y falla si uno acepta lo que el otro rechaza en la forma
+- [x] #2 El lanzador usa revisarApp de esa versión fijada, dentro del repo y sin bajar nada al ejecutar; el disco lo sigue mirando él
 - [ ] #3 Una ficha que no pasa se instala con el aviso de arriba y deja un suceso; tras la versión anunciada, no se instala y lo dice
-- [ ] #4 Las apps apuntadas hoy (instrumentum, sala) pasan; si alguna no, se avisa a su dueño antes del rechazo
+- [x] #4 Las apps apuntadas hoy (instrumentum, sala) pasan; si alguna no, se avisa a su dueño antes del rechazo
 <!-- AC:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Medido el 18-12-2026 con revisarApp de scriptorium-shared-sdk 0.1.0-beta.5 (dist local) y app_leer: instrumentum (repo y copia instalada) y sala pasan los dos sin fallos. El juego pensamiento no tiene app.json: le toca la revisión de packs, no esta. Hoy el repo no depende del común (ninguna referencia en package.json).
+
+18-12-2026, construido (sin el rechazo, aplazado): el común fijado en 0.1.0-beta.5 (package.json y package-lock.json; se pone con npm ci; la copia no se sube porque el común sale sin licencia). lanzador/ficha-comun.mjs revisa con revisarApp; app_leer ya no se rompe con «lema», «abre» o «salud» que no son texto. Aviso al instalar y en el panel, y en el registro (datos.aviso del suceso «instalar»). La prueba de probar.mjs pasa 19 casos por los dos lados. #3, a medias: el aviso está; el rechazo, no.
 <!-- SECTION:NOTES:END -->
