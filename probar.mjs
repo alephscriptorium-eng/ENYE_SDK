@@ -7,7 +7,7 @@
 // y hay una prueba que lo demuestra sobre una copia sin ellas.
 
 import http from 'node:http';
-import { readFileSync, existsSync, readdirSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -1545,6 +1545,69 @@ await prueba('lanzador/: las órdenes de «Ñ · juegos» son bash válido, no n
   cierto(readFileSync(join(LANZ, 'enye-juegos'), 'utf8').includes('$REPO/docs/servicios-alephscriptorium.asc'), 'la clave de la casa sale de docs/');
   cierto(existsSync(join(RAIZ, 'docs', 'servicios-alephscriptorium.asc')), 'falta docs/servicios-alephscriptorium.asc');
 });
+await prueba('lanzador: la forma de app.json la decide revisarApp del común (copia fijada); app_leer solo añade el disco, y lo que el común rechaza sale como aviso', async () => {
+  const LANZ = join(RAIZ, 'lanzador');
+  const { FIJADA } = await import(pathToFileURL(join(LANZ, 'ficha-comun.mjs')).href);
+  const dep = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8')).dependencies?.['@aleph/scriptorium-shared-sdk'];
+  igual(dep, FIJADA, 'package.json fija la misma versión del común que ficha-comun.mjs');
+  const COMUN = join(RAIZ, 'node_modules', '@aleph', 'scriptorium-shared-sdk');
+  cierto(existsSync(join(COMUN, 'package.json')), 'falta la copia fijada del común: «npm ci» en este repo');
+  igual(JSON.parse(readFileSync(join(COMUN, 'package.json'), 'utf8')).version, FIJADA, 'la copia de node_modules es la fijada');
+  const { revisarApp } = await import(pathToFileURL(join(COMUN, 'dist', 'app.js')).href);
+  const base = { formato: 'scriptorium-app/1', id: 'demo', nombre: 'Demo', version: '0.1.0' };
+  const pag = { nombre: 'web', clase: 'pagina', abre: 'https://ejemplo.org' };
+  const srv = { nombre: 'local', clase: 'servicio', abre: 'http://127.0.0.1:9/', salud: 'http://127.0.0.1:9/salud', encender: { script: 'go' }, apagar: { script: 'go', args: ['--ya'] } };
+  // comun: lo que dice revisarApp; lanzador: si app_leer la acepta; disco: el rechazo es del lanzador (mira el disco o sus variables).
+  const casos = [
+    ['buena, página', { ...base, vias: [pag] }, true, true],
+    ['buena, servicio con red, lema, desinstalar y restaurar', { ...base, lema: 'l', entorno: ['UNA_VAR'], desinstalar: { script: 'go' }, restaurar: { script: 'go', args: ['a'] }, vias: [{ ...srv, red: { host: 'node-red', puerto: 1880 } }] }, true, true],
+    ['buena, programa', { ...base, vias: [{ nombre: 'p', clase: 'programa', script: 'go' }] }, true, true],
+    ['buena, página de la carpeta', { ...base, vias: [{ nombre: 'f', clase: 'pagina', abre: 'pagina.html' }] }, true, true],
+    ['formato que no es', { ...base, formato: 'otro', vias: [pag] }, false, false],
+    ['id con mayúsculas', { ...base, id: 'Mal_Id', vias: [pag] }, false, false],
+    ['sin vías', { ...base, vias: [] }, false, false],
+    ['página http de fuera', { ...base, vias: [{ ...pag, abre: 'http://ejemplo.org' }] }, false, false],
+    ['página con abre que no es texto', { ...base, vias: [{ ...pag, abre: 5 }] }, false, false],
+    ['servicio que abre fuera', { ...base, vias: [{ ...srv, abre: 'https://ejemplo.org' }] }, false, false],
+    ['entorno en minúsculas', { ...base, entorno: ['minus'], vias: [pag] }, false, false],
+    ['lema que no es texto', { ...base, lema: 5, vias: [pag] }, false, true],
+    ['desinstalar sin script', { ...base, desinstalar: {}, vias: [pag] }, false, true],
+    ['restaurar con args que no es lista', { ...base, restaurar: { script: 'go', args: 'x' }, vias: [pag] }, false, true],
+    ['red mal escrita', { ...base, vias: [{ ...srv, red: { host: 'Mal', puerto: 0 } }] }, false, true],
+    ['programa con args nulo', { ...base, vias: [{ nombre: 'p', clase: 'programa', script: 'go', args: null }] }, false, true],
+    ['página de la carpeta que no existe', { ...base, vias: [{ nombre: 'f', clase: 'pagina', abre: 'no-existe.html' }] }, true, false, 'disco'],
+    ['script que no está en package.json', { ...base, vias: [{ nombre: 'p', clase: 'programa', script: 'falta' }] }, true, false, 'disco'],
+    ['carpeta con una variable que no existe', { ...base, vias: [{ nombre: 'p', clase: 'programa', carpeta: '{NADA}/x', script: 'go' }] }, true, false, 'disco'],
+  ];
+  const t = mkdtempSync(join(tmpdir(), 'ficha-comun-'));
+  const leer = `eval "$(sed -n '/^app_leer() {/,/^}/p' ${JSON.stringify(join(LANZ, 'enye-juegos'))})"; app_leer "$1" | head -1`;
+  try {
+    casos.forEach(([nombre, ficha, comun, lanzador, disco], i) => {
+      const d = join(t, String(i)); mkdirSync(d);
+      writeFileSync(join(d, 'app.json'), JSON.stringify(ficha));
+      writeFileSync(join(d, 'package.json'), JSON.stringify({ scripts: { go: 'true' } }));
+      writeFileSync(join(d, 'pagina.html'), '<p>hola</p>');
+      const c = revisarApp(ficha).length === 0;
+      const l = spawnSync('bash', ['-c', leer, '_', d], { encoding: 'utf8' }).stdout.startsWith('ok|');
+      const v = spawnSync(process.execPath, [join(LANZ, 'ficha-comun.mjs'), d], { encoding: 'utf8' }).stdout.trim();
+      igual(c, comun, `${nombre}: revisarApp`); igual(l, lanzador, `${nombre}: app_leer`);
+      igual(v.split('|')[0], c ? 'pasa' : 'aviso', `${nombre}: ficha-comun dice lo mismo que revisarApp`);
+      if (!c) cierto(!l || v.startsWith('aviso|'), `${nombre}: el común la rechaza y el lanzador la acepta sin aviso`);
+      if (c && !l) igual(disco, 'disco', `${nombre}: el lanzador rechaza en la forma algo que el común acepta`);
+    });
+    const sin = spawnSync(process.execPath, [join(LANZ, 'ficha-comun.mjs'), join(t, '0')], { encoding: 'utf8', env: { ...process.env, ENYE_COMUN: join(t, 'no-hay') } }).stdout.trim();
+    cierto(sin.startsWith('sin-comun|'), 'sin la copia fijada, dice que no ha revisado: ' + sin);
+    // Instalar una ficha que el común rechaza: se apunta igual, con su aviso, y el aviso queda en el registro.
+    const d = join(t, String(casos.findIndex((c) => c[0] === 'lema que no es texto')));
+    const env = { ...process.env, ENYE_BIBLIOTECA: join(t, 'bib'), ENYE_ESTADO: join(t, 'estado'), ENYE_APROBADAS: join(t, 'aprobadas') };
+    const r = spawnSync('bash', [join(LANZ, 'enye-juegos'), 'instalar', d], { encoding: 'utf8', env, input: '' });
+    igual(r.status, 0, r.stderr);
+    cierto(/aviso: la ficha no pasa la revisión del común: «lema» es un texto\. Se instala igual/.test(r.stdout), r.stdout);
+    cierto(readFileSync(join(t, 'bib'), 'utf8').includes(d), 'apuntada igual');
+    const suceso = JSON.parse(readFileSync(join(t, 'estado', 'registro.jsonl'), 'utf8').trim().split('\n').pop());
+    cierto(suceso.name === 'instalar' && suceso.aceptado && /lema/.test(suceso.datos.aviso), 'el aviso queda en el registro');
+  } finally { rmSync(t, { recursive: true, force: true }); }
+});
 await prueba('enye-backlog encuentra los backlogs bajo sus raíces, sin lista a mano, y una copia con el mismo nombre no sale dos veces', () => {
   const t = mkdtempSync(join(tmpdir(), 'backlogs-'));
   const hacer = (d, nombre) => { mkdirSync(join(t, d, 'backlog'), { recursive: true }); writeFileSync(join(t, d, 'backlog', 'config.yml'), `project_name: "${nombre}"\ndefault_port: 6420\n`); };
@@ -1639,6 +1702,8 @@ if (!process.env.SIN_AJENOS) {
         if (fuera.has(n) || n === '.DS_Store') continue;
         cpSync(join(RAIZ, n), join(copia, n), { recursive: true, filter: (origen) => !AJENOS.some((a) => origen === join(RAIZ, 'anfitriones', a)) });
       }
+      // Las dependencias fijadas (npm ci) no son lo ajeno: la copia usa las mismas, enlazadas.
+      if (existsSync(join(RAIZ, 'node_modules'))) symlinkSync(join(RAIZ, 'node_modules'), join(copia, 'node_modules'));
       const corre = (...args) => spawnSync(process.execPath, args, { cwd: copia, encoding: 'utf8', env: { ...process.env, SIN_AJENOS: '1' } });
       const c = corre('construir.mjs');
       igual(c.status, 0, `construir.mjs falla sin lo ajeno: ${c.stderr.slice(-400)}`);

@@ -166,8 +166,8 @@ for i, v in enumerate(vias, 1):
     d = "vía %d" % i
     if not isinstance(v, dict) or not isinstance(v.get("nombre"), str) or not v["nombre"].strip(): roto(d + ": falta «nombre»")
     clase = v.get("clase")
-    abre = v.get("abre") or ""
-    salud = v.get("salud") or ""
+    abre = v.get("abre") if isinstance(v.get("abre"), str) else ""   # la forma la mira el común; aquí, sin romperse
+    salud = v.get("salud") if isinstance(v.get("salud"), str) else ""
     enc = apa = pas = ("", "", "")
     if clase == "pagina":
         if not (re.match(r"^https://\S+$", abre) or LOCAL.match(abre) or (abre and os.path.isfile(os.path.join(raiz, abre)))): roto(d + ": «abre» es una dirección https, una local o un fichero de la carpeta")
@@ -181,9 +181,21 @@ for i, v in enumerate(vias, 1):
         pas = orden(v.get("pase"), d + " pase")
     else: roto(d + ": la clase es pagina, programa o servicio")
     filas.append("|".join([clase, v["nombre"].replace("|", "/"), abre, salud, *enc, *apa, *pas]))
-print("|".join(["ok", a["id"], a["nombre"].replace("|", "/"), a["version"], (a.get("lema") or "").replace("|", "/"), " ".join(ent)]))
+lema = a.get("lema") if isinstance(a.get("lema"), str) else ""
+print("|".join(["ok", a["id"], a["nombre"].replace("|", "/"), a["version"], lema.replace("|", "/"), " ".join(ent)]))
 print("\n".join(filas))
 PY
+}
+# La forma de la ficha la decide el común: revisarApp de @aleph/scriptorium-shared-sdk, en su copia fijada (node_modules/
+# de este repo, con package-lock.json; se pone con «npm ci»). app_leer mira además el disco. Lo que no pase la revisión
+# del común sale como aviso: hoy no se rechaza nada por ella. Sin la copia, se dice que no se ha revisado.
+app_comun() { con_node node "$REPO/lanzador/ficha-comun.mjs" "$1" 2>/dev/null || echo "sin-comun|no se pudo ejecutar node"; }
+app_aviso() {  # una línea para enseñar; vacía si pasa
+  local r; r=$(app_comun "$1")
+  case "$r" in
+    aviso\|*)     echo "la ficha no pasa la revisión del común: ${r#aviso|}. Se instala igual; más adelante una ficha así no se instalará" ;;
+    sin-comun\|*) echo "ficha sin revisar con el común: ${r#sin-comun|}" ;;
+  esac
 }
 # Una orden de arriba de la ficha («desinstalar», «restaurar»), si la trae: «carpeta|script|args» (args con \x1f).
 app_orden_desinstalar() { app_orden desinstalar "$1"; }
@@ -303,6 +315,7 @@ panel_app() {
     tui_cabecera "Ñ · $nombre" "app · $version"
     [ -n "$lema" ] && tui_linea "$lema"
     tui_punto "carpeta   $d"
+    local av; av=$(app_aviso "$d"); [ -z "$av" ] || tui_punto "aviso     $av"
     TUI_OPCIONES=(); TUI_ESTRELLA=1
     if [ -f "$d/contenido.json" ]; then   # trae además un juego de ñ: su página, como en cualquier paquete
       local pe pi pv pm pt pl pp _r
@@ -878,12 +891,15 @@ instalar() {
              [ -z "$mal" ] || { echo "enye-juegos: $d no se apunta: su app.json no vale ($mal)" >&2; exit 1; }
              echo "app.json leído: vale"; mec="app" ;;
   esac
+  local aviso=""; [ -f "$d/app.json" ] && aviso=$(app_aviso "$d")
+  [ -z "$aviso" ] || echo "aviso: $aviso"
   if biblioteca | grep -qxF -- "$d"; then echo "«$titulo» ya estaba apuntado: $d"; return; fi
   mkdir -p "$(dirname "$BIB")"
   printf '%s\n' "$d" >> "$BIB"
   echo "apuntado: «$titulo» ${version:+$version }($mec) · $d"
   [ -f "$d/app.json" ] && app_aprobar_todo "$d"
-  suceso instalar true "$(jdatos app "enye:$id" carpeta "${d/#$HOME/\~}")"
+  if [ -n "$aviso" ]; then suceso instalar true "$(jdatos app "enye:$id" carpeta "${d/#$HOME/\~}" aviso "$aviso")"
+  else suceso instalar true "$(jdatos app "enye:$id" carpeta "${d/#$HOME/\~}")"; fi
   echo "biblioteca local: $BIB · se quita con: enye-juegos quitar $d"
 }
 
